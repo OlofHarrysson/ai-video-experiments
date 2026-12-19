@@ -1,0 +1,12 @@
+# Tasks
+
+Open work for this repository, most important first within each section. The `tasks` skill owns the format.
+
+## Now
+
+## Next
+
+- 2026-11-25 Continue the Sunlit Sketchbook storyboard from the room-v003 still.
+- 2026-11-25 Score The Curve; add sound effects to The Moon Fisher.
+
+## Later

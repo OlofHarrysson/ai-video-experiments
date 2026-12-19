@@ -50,8 +50,3 @@ No unsettled threads. Open work from settled threads:
   (Sunlit Sketchbook).
 - Moon Fisher's cat pounce lacks a true crouch and its tail is stiff.
 - Continuing any Deforum film means regenerating its input stills.
-
-## Likely next steps
-
-- Continue the Sunlit Sketchbook storyboard from the room-v003 still.
-- Score The Curve; add sound effects to The Moon Fisher.
