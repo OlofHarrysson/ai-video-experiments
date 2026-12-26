@@ -78,17 +78,20 @@ def exposed(stack_at, shutter=0.6, moments=40):
 
 AI = {0: 1.0, 11: 2.0, 17: 2.5, 22: 3.0, 27: 3.1, 28: 3.5, 31: 4.0, 32: 4.1, 33: 4.2, 34: 4.5, 35: 4.6, 36: 5.0, 37: 5.1, 38: 5.2, 39: 5.4, 40: 5.5, 41: 6.0,
       51: 7.0, 53: 7.5, 56: 8.0, 57: 8.6, 58: 9.5, 59: 11.0, 60: 13.2, 61: 16.0, 68: 17.0, 70: 17.5, 73: 18.4, 74: 19.1, 75: 19.8, 76: 20.0,
-      79: 20.4, 80: 20.9, 81: 21.5, 82: 22.2, 83: 22.9, 84: 23.0, 86: 24.0, 88: 25.0, 90: 26.0, 96: 26.1, 98: 26.2, 101: 26.3, 104: 26.4, 107: 26.5, 113: 26.7, 115: 26.8,
+      79: 20.4, 80: 20.9, 81: 21.5, 82: 22.2, 83: 22.9, 84: 23.0, 86: 24.0, 88: 25.0, 90: 26.0, 96: 26.1, 98: 26.2, 101: 26.3, 104: 26.4, 107: 26.5, 112: 26.7, 115: 26.8,
       118: 27.0, 120: 27.7, 121: 28.8, 122: 30.0, 124: 31.0, 125: 33.0, 126: 36.0, 127: 40.0, 128: 45.0,
+      138: 52.0, 139: 55.0, 140: 58.0, 141: 61.0, 143: 63.0, 144: 65.0, 145: 67.0, 146: 69.1, 147: 71.2, 148: 73.3, 149: 75.4, 150: 77.5, 151: 79.6, 152: 81.7, 153: 83.8, 154: 85.9,
       155: 87.1, 158: 88.4, 159: 90.2, 160: 92.9, 161: 95.9}
-FOOT = 650
+FOOT = 622
 
 
 def version(f):
-    """The version number. It starts right under the word, and from frame 28 it has one place that nothing can move it from."""
-    y = 165 if f < 22 or f == 27 or f >= 155 else 440 + 24 * (f - 22) if f < 27 else FOOT
-    number = text(f"AI {AI[max(t for t in AI if t <= f)]:.1f}", pos=(0, y))
-    return [dict(look="flat", colours=[K], clipBox=(0, y, 176, 46)), number] if y == FOOT else [number]
+    """The version number. It starts right under the word, sinks to the foot of the frame and then nothing can move it from there."""
+    y = 165 if f < 22 or f >= 155 else [440, 482, 530, 580][f - 22] if f < 26 else FOOT
+    size = 60 if f < 22 or f >= 155 else min(60 + 2 * (f - 21), 70)
+    words = f"AI {AI[max(t for t in AI if t <= f)]:.1f}"
+    number = text(words, size=size, pos=(0, y))
+    return [dict(look="flat", colours=[K], clipBox=(0, y - 2, 0.30 * size * len(words) + 24, 45)), number] if y == FOOT else [number]
 
 
 # ---------------------------------------------------------------- NEW MODEL
@@ -200,7 +203,7 @@ def billions(f):
             return bars([0.0, 0.30, 0.66, 1.0][g], (GREEN, GOLD))
         engraved = lambda c, **k: hatch("bi-bars", c, gap=16, duty=0.55, region=1, relief=60, soft=40, **k)
         outline = lambda c, **k: line("bi-bars", c, w=9, **k)
-        now = [1.45, 2.3][g - 4]
+        now = [1.62, 2.4][g - 4]
         return bars(now, (IVORY, GOLD), engraved) + bars(now, (GREEN, GOLD), outline)
     if b < 23:
         g = b - 17
@@ -214,8 +217,8 @@ def billions(f):
     if b < 28:
         g = b - 23
         lit, swapped = ink("bi-marquee", [IVORY, GOLD, GREEN]), ink("bi-marquee", [GOLD, GREEN, GOLD], grow=(3, 0.1, 0))
-        halo = lambda reach, phase: rings("bi-marquee", [GREEN, K, GOLD, K], gap=28, lo=34, hi=reach, phase=phase)
-        return [[lit], [swapped], [halo(146, 0), lit], [halo(258, 0.5), swapped], [halo(600, 0), lit]][g]
+        beam = lambda turn: [rays("bi-marquee", ["#00803F", K, "#A87A10", K], count=56, phase=turn, centre=(0, 500), region=2), solid("bi-marquee", K, grow=30)]
+        return [[lit], [swapped], beam(0) + [lit], beam(0.7) + [swapped], beam(1.4) + [lit]][g]
     if b < 34:
         g = b - 28
         if g < 3:
@@ -226,12 +229,12 @@ def billions(f):
         return chips(b - 34)
     g = b - 39  # one block of letters, and the pile of money under it swings round and keeps growing
     angle, reach = 0.86 + 0.30 * g, [9, 11, 15, 22, 32, 50][g]
-    return [stack("bi-block", [IVORY, K, GREEN, K, GOLD, K], step=(34 * cos(angle), 34 * sin(angle)), n=reach, scale=0.98 + 0.03 * g, pos=(0, -90 - 14 * g))]
+    return [stack("bi-block", [IVORY, K, GREEN, K, GOLD, K], step=(34 * cos(angle), 34 * sin(angle)), n=reach, scale=0.92 + 0.03 * g, pos=(0, -52 - 14 * g))]
 
 
 # ---------------------------------------------------------------- NEXT
 
-X_OF = {"nx-speed": (4, 5), "nx-pixel": (2,), "nx-bubble": (1,), "nx-construct": (2,), "nx-arrows": (2,)}
+X_OF = {"nx-speed": (4, 5), "nx-pixel": (2,), "nx-bubble": (1,), "nx-arrows": (2,)}
 
 
 def red_x(d, c, look=solid, **k):
@@ -301,24 +304,18 @@ def next_word(f):
             return weights(g, "#F2F2F2")
         s = 1.0 + 0.05 * (g - 3)
         return weights(g, BLUE, BLUE) + [solid("nx-pixel", K, grow=22, scale=s, pos=(-60, 40)), ink("nx-pixel", [None, W, None], scale=s, pos=(-60, 40)), red_x("nx-pixel", LIME, scale=s, pos=(-60, 40))]
-    if b < 23:  # old news shows inside the new word
+    if b < 28:  # one idea for eleven frames: old news shows through the new word, until its X swells and takes over
         g = b - 17
-        field = lambda hi, phase: rings("nx-bubble", [LIME, K, BLUE, K, W, K], gap=34, phase=phase, lo=10, hi=hi)
-        inside = lambda d, **k: [solid("nx-bubble", K), d | dict(mask="nx-bubble", maskGrow=-4, **k)]
-        return [[field(180, 0.3), red_x("nx-bubble", W)],
-                [field(316, 0.3), red_x("nx-bubble", LIME)],
-                [field(1e5, 0.6)] + inside(ink("bi-engrave", [W, GREEN])),
-                [field(1e5, 0.9)] + inside(ink("bi-engrave", [W, GREEN])),
-                [field(1e5, 1.2)] + inside(ink("nm-modular", [W, RED], scale=1.25)),
-                [field(1e5, 1.5), red_x("nx-bubble", BLUE)]][g]
-    if b < 28:
-        g = b - 23
+        field = rings("nx-bubble", [LIME, K, BLUE, K, NAVY if 5 <= g < 8 else W, K], gap=34, phase=0.3 * min(g + 1, 9), lo=10, hi=[180, 316, 1e5][min(g, 2)])
+        window = lambda d, grow: [field, solid("nx-bubble", K, grow=grow + 10), d | dict(mask="nx-bubble", maskGrow=grow)]
         if g < 2:
-            trail = stack("nx-arrows", [LIME, K, W, K], step=(30, 0), n=[9, 50][g], scale=1.1, pos=(-120 * g, 0))
-            return [trail, solid("nx-arrows", K, grow=10, scale=1.1, pos=(-120 * g, 0)), red_x("nx-arrows", LIME, scale=1.1, pos=(-120 * g, 0))]
-        s, at = [1.0, 1.10, 1.22][g - 2], [(-120, 60), (-60, 30), (0, 0)][g - 2]
-        beams = ink("nx-construct", [None, None, W if g == 3 else LIME], scale=s, pos=at)
-        return [beams, solid("nx-construct", K, grow=12, scale=s, pos=at), red_x("nx-construct", LIME if g == 3 else W, scale=s, pos=at)]
+            return [field, red_x("nx-bubble", [W, LIME][g])]
+        if g < 5:
+            return window(ink("bi-engrave", [W, GREEN]), [2, 12, 22][g - 2])
+        if g < 8:
+            return window(ink("nm-modular", [W, RED], scale=1.25), [2, 12, 22][g - 5])
+        big = dict(scale=[1.0, 1.42, 2.1][g - 8], pivot=(305, 43), pos=(305 - 60 * (g - 8), 30))
+        return [field, red_x("nx-bubble", BLUE)] + ([solid("whole:nx-bubble:1", K, grow=13, **big), solid("whole:nx-bubble:1", RED, **big)] if g > 8 else [])
     if b < 34:  # NEXT MODEL: six frames to read it
         g = b - 28
         return [lockup(g), lockup(g, W, LIME), lockup(g), lockup(g, W, LIME), lockup(g), lockup(g)][g]
@@ -344,15 +341,19 @@ SHOUTS = [  # cards of the wall: design, background, inks. The first half are KE
     ("nm-burst", K, None), ("nm-modular", K, None), ("nm-inline", BLUE, [W]), ("nm-badge", RED, [W]),
     ("bi-marquee", K, None), ("bi-headline", K, [GREEN]), ("bi-blackletter", K, None), ("bi-slot", K, None), ("bi-fatface", GREEN, [IVORY, K, K]), ("bi-deco", K, None),
     ("nx-weave", K, None), ("nx-pixel", BLUE, [LIME, K, W]), ("nx-bubble", K, None), ("nx-arrows", K, None), ("nx-rave", K, None), ("nx-ribbon", K, None), ("nx-giantx", K, None)]
+NEWS = [(f"nw-{name}", K, None) for name in ("justin", "again", "times", "unread", "billion", "replaces", "slept", "old", "update", "live", "later", "miss")]
 BURST = [YELLOW, RED, CYAN]
 SIDE = 37
+NEXT_TO = {  # what comes into view first when the camera pulls back
+    (0, -1): "nw-justin", (1, 0): "nw-unread", (0, 1): "nw-times", (-1, -1): "nw-billion", (-1, 1): "nw-slept", (-1, 0): "ku-graffiti", (1, -1): "ku-script", (1, 1): "ku-ransom"}
 
 
 def pinned(seed=5):
-    """A wall of SIDE by SIDE units filled with cards of one to five units, the comic card in the middle."""
+    """A wall of SIDE by SIDE units filled with cards of one to five units, the comic card in the middle. A quarter of it is news."""
     r, middle = Random(seed), SIDE // 2
-    free = {(x, y) for x in range(SIDE) for y in range(SIDE)} - {(middle, middle)}
-    out, used = [(middle, middle, 1, ("ku-comic", K, BURST))], {(middle, middle): "ku-comic"}
+    out = [(middle, middle, 1, ("ku-comic", K, BURST))] + [(middle + x, middle + y, 1, (name, K, None)) for (x, y), name in NEXT_TO.items()]
+    used = {(x, y): card[0] for x, y, _, card in out}
+    free = {(x, y) for x in range(SIDE) for y in range(SIDE)} - set(used)
     for size, count in ((5, 3), (4, 6), (3, 20), (2, 120), (1, SIDE ** 2)):
         spots = sorted(free)
         r.shuffle(spots)
@@ -361,9 +362,9 @@ def pinned(seed=5):
             if count == 0 or not block <= free or max(abs(x + size / 2 - middle - 0.5), abs(y + size / 2 - middle - 0.5)) < 1.7 * size - 0.8:
                 continue
             near = {used.get((x + i, y + j)) for i in range(-2, size + 2) for j in range(-2, size + 2)}
-            own = [c for c in SHOUTS[:29] if c[0] not in near] or SHOUTS[:29]
-            others = [c for c in SHOUTS[29:] if c[0] not in near] or SHOUTS[29:]
-            card = r.choice(others if size < 3 and r.random() < 0.38 else own)
+            dice = r.random()
+            kind = NEWS if dice < 0.27 else SHOUTS[29:] if dice < 0.50 and size < 3 else SHOUTS[:29]
+            card = r.choice([c for c in kind if c[0] not in near] or kind)
             out.append((x, y, size, card))
             used.update({b: card[0] for b in block})
             free -= block
@@ -388,45 +389,50 @@ def wall(zoom):
     return grounds + sorted(words, key=lambda d: d["design"])
 
 
+def strip(d, line, top, foot, colours=None):
+    """One line of a card, stretched to fill the frame from top to foot."""
+    a, b = line
+    return ink(d, colours, crop=(-1280, a, 1280, b), pivot=(0, (a + b) / 2), pos=(0, (top + foot) / 2), stretch=(1, (foot - top) / (b - a)))
+
+
 def keep_up(f):
     k = f - 135
     if k < 3:
         s = dict(scale=0.97)
         return [[ink("ku-circus", **s)], [rings("ku-circus", [K, RED, RED, YELLOW, YELLOW], gap=15, hi=0, **s)], [ink("ku-circus", [RED, YELLOW], **s)]][k]
-    if k < 6:
-        g = k - 3
-        n, colours = [(11, [YELLOW, K]), (20, [YELLOW, K]), (60, [YELLOW, K, RED, K])][g]
-        at = (30 + 25 * g, -30 - 25 * g)
-        return [stack("ku-script", colours, step=(-14, 16), n=n, pos=at), solid("ku-script", K, grow=8, pos=at), ink("ku-script", pos=at)]
+    if k < 6:  # NEW MODEL AGAIN, AGAIN, AGAIN; the version number keeps the foot of the frame for itself
+        cuts = [[-720, -190, 520], [-720, -390, 70, 520], [-720, -540, -270, 0, 262, 520]][k - 3]
+        return [strip("nw-again", (-720, -182) if i == 0 else (-104, 720), top, foot, [[YELLOW, YELLOW, ORANGE, PINK, RED][i]]) for i, (top, foot) in enumerate(zip(cuts, cuts[1:]))]
     if k < 8:
-        return [ink("ku-ransom", TILES[2 * (k - 6):] + TILES[:2 * (k - 6)])]
+        g = k - 6
+        return [ink("nw-miss", [[W, CYAN][g]], scale=[0.84, 0.88][g], pos=(0, -96), rot=[-0.03, 0.03][g])]
     if k < 11:
         return [ink("ku-comic", [[YELLOW, K, K], [YELLOW, RED, K], BURST][k - 8])]  # letters, sides, burst
     if k < 20:  # the camera pulls back from that card
         return wall(2 ** -[0.18, 0.48, 0.86, 1.30, 1.80, 2.40, 3.10, 3.95, 5.0][k - 11])
     if k < 28:  # the opening again, except that the version number is running away
         return [solid("ku-calm", W, scale=0.70, grow=[0, 0.5, 0, 0, 0.9, 0.3, 0, 0.5][k - 20])]
-    t = k - 28  # one long fall into the word, which melts and catches fire on the way
-    width = [620, 690, 790, 960, 1230, 1640, 2150, 2430, 2520, 2600, 2700, 2840, 3060, 3420, 4000, 4950, 6500][t]
-    way = [0, 0, 0, 0, 0.35, 0.75, 1, 1, 1.2, 1.45, 1.7, 2, 2, 2.35, 2.7, 3, 3][t]
-    steps = ["ku-calm", "ku-tall", "ku-circus", "ku-psych"]
-    i = min(int(way), 2)
-    word, own = ("ku-calm", 859) if t < 4 else (f"melt:{steps[i]}:{steps[i + 1]}:{way - i:.2f}", 2400)
+    t = k - 28  # one long fall into the word. Warm rings inside the letters and cold ones outside keep it readable, until nothing does
+    width = [620, 690, 790, 960, 1290, 1720, 2140, 2380, 2480, 2560, 2640, 2740, 2880, 3150, 3700, 4700, 6500][t]
+    word, own = ("ku-calm", 859) if t < 4 else ("melt:ku-calm:ku-tall:1.00", 2400) if t < 14 else (f"melt:ku-tall:ku-psych:{[0.55, 1, 1][t - 14]:.2f}", 2400)
     s = width / own
     gap = [26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 25, 24, 22, 20, 18, 16][t] / s
-    colours = [[W, K], [W, K], [W, K, PINK, K], [W, K, PINK, K], [W, K, PINK, K, YELLOW, K]][t] if t < 5 else ALL
-    near = dict(lo=22 / s, hi=[80, 300, 760, 1e5][t] / s) if t < 4 else {}
-    out = [rings(word, colours, gap=gap, phase=0.7 - 0.27 * t, scale=s, rot=0.018 * max(0, t - 6) ** 1.3, wob=2.0 * max(0, t - 10) / s, wobsize=170 / s, **near)]
+    sway = [0, 0, 0, 0, 0, 0, 0, 0, 14, 40, 84, 140, 200, 270, 280, 260, 200][t]
+    k = dict(gap=gap, phase=0.7 - 0.27 * t, scale=s, rot=0.018 * max(0, t - 6) ** 1.3 * 0.6, wave=(sway, 1500 - 40 * t, 0.9 * t, 0))
     if t < 4:
-        out.append(solid(word, W, scale=s))
-    return out
+        near = dict(lo=22 / s, hi=[80, 300, 760, 1e5][t] / s)
+        return [rings(word, [[W, K], [W, K], [W, K, PINK, K], [W, K, PINK, K]][t], **k, **near), solid(word, W, scale=s)]
+    if t < 14:
+        cold = [PINK, K, BLUE, K] if t < 9 else [PINK, K, BLUE, K, CYAN, K] if t < 12 else ALL[:2] + ALL[4:]
+        return [rings(word, cold, lo=0, **k), rings(word, [YELLOW, K, W, K], hi=0, **k)]
+    return [rings(word, ALL, **k)]
 
 
 def frame_layers(f):
     if f >= 180:
         return []
     picture = new_model(f) if f < 45 else billions(f) if f < 90 else next_word(f) if f < 135 else keep_up(f)
-    counting = f < 43 or 51 <= f < 129 or 155 <= f < 163
+    counting = f < 41 or 51 <= f < 129 or 138 <= f < 163
     if not counting:
         return picture
     return tuple(moment + version(f) for moment in picture) if isinstance(picture, tuple) else picture + version(f)

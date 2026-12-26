@@ -85,6 +85,30 @@ def melt(spec):
     return d, d[..., None].astype(np.float16), np.zeros(d.shape, np.uint8)
 
 
+def whole(spec):
+    """Distance fields for "whole:WORD:LETTER": one letter on its own, where it stands in the word.
+
+    Neighbours cut into the left side of a letter, so its right side is mirrored in the line through its two notches.
+    """
+    _, name, letter = spec.split(":")
+    saved = np.load(SHAPES / f"{name}.npz")
+    m = ((saved["sil"] < 0) & (saved["cell"] == int(letter))).astype(np.float32)
+    rows, columns = np.where(m > 0)
+    middle = range(columns.min() + 120, columns.max() - 120)
+    head = max(middle, key=lambda x: np.argmax(m[:, x]))
+    foot = max(middle, key=lambda x: np.argmax(m[::-1, x]))
+    a = np.array([head, np.argmax(m[:, head])], np.float32)
+    b = np.array([foot, 1439 - np.argmax(m[::-1, foot])], np.float32)
+    n = np.array([b[1] - a[1], a[0] - b[0]]) / np.hypot(*(b - a))
+    x, y = np.meshgrid(np.arange(2560, dtype=np.float32), np.arange(1440, dtype=np.float32))
+    side = np.minimum((x - a[0]) * n[0] + (y - a[1]) * n[1], 0) * 2
+    m = cv2.remap(m, x - side * n[0], y - side * n[1], cv2.INTER_LINEAR)
+    inside = (cv2.GaussianBlur(m, (0, 0), 3) > 0.5).astype(np.uint8)
+    d = np.where(inside > 0, 0.5 - cv2.distanceTransform(inside, cv2.DIST_L2, cv2.DIST_MASK_PRECISE), cv2.distanceTransform(1 - inside, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) - 0.5)
+    d = cv2.GaussianBlur(d.astype(np.float32), (0, 0), 1.5)
+    return d, d[..., None].astype(np.float16), np.zeros(d.shape, np.uint8)
+
+
 class Engine:
     def __init__(self, width=1920, height=1080, supersample=2):
         self.size, self.big = (width, height), (width * supersample, height * supersample)
@@ -115,7 +139,7 @@ class Engine:
                 for t in self.loaded.pop(next(iter(self.loaded))):
                     if t is not None:
                         t.release()
-            make = {"text": typeset, "melt": melt}.get(name.split(":")[0])
+            make = {"text": typeset, "melt": melt, "whole": whole}.get(name.split(":")[0])
             sil, ink, cell = make(name) if make else np.load(SHAPES / f"{name}.npz").values()
             h, w, n = ink.shape
             pad = np.zeros((h, w, 8), np.float16)

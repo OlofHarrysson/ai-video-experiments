@@ -51,5 +51,17 @@
  "ku-crowd":    {"inks": ["#FFFFFF", "#FFE100", "#FF1E8C", "#FF7A00", "#00E0FF", "#FF2A1F"], "rows": true, "sil": [0, 1, 2, 3, 4, 5]},
  "ku-spiral":   {"inks": ["#FFFFFF", "#FF1E8C"], "rows": true, "sil": [0, 1]},
  "ku-tall":     {"inks": ["#FFFFFF"], "sil": [0]},
- "ku-comic":    {"inks": ["#FFE100", "#FF2A1F", "#FFFFFF"], "sil": [0]}
+ "ku-comic":    {"inks": ["#FFE100", "#FF2A1F", "#FFFFFF"], "sil": [0]},
+ "nw-justin": {"inks": ["#FF2A1F", "#FFFFFF"], "sil": [0, 1], "rows": true},
+ "nw-again": {"inks": ["#FFE100"], "sil": [0], "rows": true},
+ "nw-times": {"inks": ["#FFFFFF", "#FFC02E"], "sil": [0, 1], "rows": true},
+ "nw-unread": {"inks": ["#FF2A1F", "#FFFFFF"], "sil": [0, 1], "rows": true},
+ "nw-billion": {"inks": ["#00C46A", "#FFF3D6"], "sil": [0, 1], "rows": true},
+ "nw-replaces": {"inks": ["#FFFFFF", "#00D5FF"], "sil": [0, 1], "rows": true},
+ "nw-slept": {"inks": ["#FFFFFF", "#1F5BFF"], "sil": [0, 1], "rows": true},
+ "nw-old": {"inks": ["#FF1E8C"], "sil": [0], "rows": true},
+ "nw-update": {"inks": ["#C8FF00"], "sil": [0], "rows": true},
+ "nw-live": {"inks": ["#FF2A1F", "#FFFFFF"], "sil": [0, 1], "rows": true},
+ "nw-later": {"inks": ["#FF7A00"], "sil": [0], "rows": true},
+ "nw-miss": {"inks": ["#FFFFFF"], "sil": [0], "rows": true}
 }

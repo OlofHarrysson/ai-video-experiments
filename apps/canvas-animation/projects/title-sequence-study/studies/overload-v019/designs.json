@@ -5,7 +5,8 @@
  "styles": {
   "flat": "This is one finished card from a film title sequence, drawn by a world-class lettering artist. The custom lettering is the whole picture. Flat 2D vector artwork with razor-sharp edges, solid flat colours only, on a pure black #000000 background that runs to every edge. No gradients, no glow, no soft shadows, no texture, no paper, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given.",
   "fine": "This is one finished card from a film title sequence, drawn by a world-class lettering artist. The custom lettering is the whole picture. Extremely fine, crisp, high-contrast line work with razor-sharp edges in flat colours on a pure black #000000 background that runs to every edge. No glow, no blur, no paper, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given.",
-  "ornament": "Extremely fine, crisp line work with razor-sharp edges in one flat colour on a pure black #000000 background. No text, no letters, no numbers, no glow, no blur, no paper, no photographic material, no border or frame, no signature."
+  "ornament": "Extremely fine, crisp line work with razor-sharp edges in one flat colour on a pure black #000000 background. No text, no letters, no numbers, no glow, no blur, no paper, no photographic material, no border or frame, no signature.",
+  "news": "This is one full-frame card from a film title sequence about news overload, drawn by a world-class editorial designer. The lettering is the whole picture, as large as it can be, so that it still reads as a thumbnail. Flat 2D vector artwork with razor-sharp edges, solid flat colours only, exactly the colours named. No gradients, no glow, no soft shadows, no texture, no paper, no photographic material, no 3D render, no border or frame around the card, no extra words, no logos, no signature. Spell the text exactly as given."
  },
  "designs": {
   "nm-didone": {
@@ -160,6 +161,54 @@
   },
   "calm-b": {
    "prompt": "Two separate lines of lettering in exactly the same alphabet and size, on one pure black frame: the words NEW MODEL centred in the upper half of the frame, and the words KEEP UP centred in the lower half, with a very large empty black gap between them. A razor-sharp modern display serif in capitals with very high contrast, narrow elegant proportions, small triangular serifs and thin tapered joins, evenly and slightly loosely spaced, like the main title of a serious film. Each line about 45% of the frame width at most. A clear, normal word space between the two words of each line. No ligatures, no decoration, no dots or marks between the words. Pure white only."
+  },
+  "nw-justin": {
+   "style": "news",
+   "prompt": "A television breaking-news banner enlarged to fill the entire frame: the upper third is a solid signal red #FF2A1F bar holding the words JUST IN in heavy white slanted condensed capitals; the rest of the frame is a solid white #FFFFFF bar holding the words NEW MODEL on one line in gigantic black ultra-condensed grotesque capitals that reach from edge to edge. Only red, white and black."
+  },
+  "nw-again": {
+   "style": "news",
+   "prompt": "A tabloid front page reduced to its headline: the words NEW MODEL on the first line and the much larger word AGAIN on the second, in brutal black wood-type slab capitals squeezed edge to edge over the whole frame, on a solid flat yellow #FFE100 background that runs to every edge, with one thick black rule between the lines. Only black and yellow."
+  },
+  "nw-times": {
+   "style": "news",
+   "prompt": "A split-flap departure board that fills the entire frame with five rows. Every row is a time followed by the same two words: 09:01 NEW MODEL, 09:04 NEW MODEL, 09:06 NEW MODEL, 09:07 NEW MODEL, 09:08 NEW MODEL. Times in white, words in amber #FFC02E, heavy condensed grotesque capitals, every character cut in half by one thin horizontal black line. Pure black #000000 background. Only white, amber and black."
+  },
+  "nw-unread": {
+   "style": "news",
+   "prompt": "A phone notification badge enlarged to fill the frame: the number 4,812 in gigantic heavy white rounded grotesque figures inside a solid signal red #FF2A1F pill that nearly touches the left and right edges, and below the pill the word UNREAD in wide heavy white capitals, as wide as the pill. Pure black #000000 background. Only red, white and black."
+  },
+  "nw-billion": {
+   "style": "news",
+   "prompt": "A financial headline as a full-frame poster in three justified lines of equal width: $90 BILLION on the first line, BEFORE on the second, LUNCH on the third. Very heavy high-contrast newspaper serif capitals packed tightly. The first line in green #00C46A, the other two in ivory #FFF3D6. Pure black #000000 background. Only green, ivory and black."
+  },
+  "nw-replaces": {
+   "style": "news",
+   "prompt": "A news headline in three packed lines that fill the entire frame: AI 61 on the first line in gigantic heavy white grotesque capitals, REPLACES on the second line in black capitals on a solid cyan #00D5FF bar that runs from edge to edge, AI 60 on the third line in the same gigantic white capitals, struck through by one thick cyan line. Pure black #000000 background. Only cyan, white and black."
+  },
+  "nw-slept": {
+   "style": "news",
+   "prompt": "A morning news digest as a full-frame poster in three packed lines: WHILE YOU on the first line and SLEPT on the second in enormous heavy white condensed grotesque capitals, and 11 NEW MODELS on the third line in white condensed capitals on a solid blue #1F5BFF bar that runs from edge to edge. Pure black #000000 background. Only white, blue and black."
+  },
+  "nw-old": {
+   "style": "news",
+   "prompt": "One enormous rectangular rubber stamp that fills the frame, tilted ten degrees: the words OUT OF on the first line and DATE on the second in very heavy stencil capitals inside a thick rounded rectangular outline, all in one solid magenta #FF1E8C with clean unbroken edges. Pure black #000000 background. Only magenta and black."
+  },
+  "nw-update": {
+   "style": "news",
+   "prompt": "A software update screen enlarged to fill the frame: the word UPDATING in gigantic heavy lime #C8FF00 squared grotesque capitals from edge to edge, under it one very thick horizontal progress bar outlined in lime and filled with chunky lime blocks except for the last block, and under the bar the text 99% in gigantic lime figures. Pure black #000000 background. Only lime and black."
+  },
+  "nw-live": {
+   "style": "news",
+   "prompt": "A live-blog header enlarged to fill the frame: a big solid signal red #FF2A1F circle beside the word LIVE in gigantic heavy white grotesque capitals on the first line, and the text 3,406 UPDATES in heavy white condensed capitals on the second line, as wide as the first. Pure black #000000 background. Only red, white and black."
+  },
+  "nw-later": {
+   "style": "news",
+   "prompt": "The words READ LATER repeated as a list of seven rows that fill the entire frame from edge to edge, each row lower than the one above it so that the rows get more and more squashed towards the bottom, in very heavy black grotesque capitals on a solid flat orange #FF7A00 background that runs to every edge. Only black and orange."
+  },
+  "nw-miss": {
+   "style": "news",
+   "prompt": "The question WHAT DID I MISS? as a comic speech balloon that fills the entire frame: one solid white #FFFFFF balloon with a pointed tail at the lower left, holding the words in three packed lines, WHAT, DID I, MISS?, in enormous heavy black hand-cut capitals. Pure black #000000 background. Only white and black."
   }
  }
 }

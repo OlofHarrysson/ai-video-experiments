@@ -100,12 +100,14 @@ def crack(t, gain=1.0, pitch=190):
 
 
 def hats(bar, steps, gain=1.0, pitch=1.0):
-    """Running sixteenths, open on the off-beat."""
+    """Running sixteenths, open on the off-beat, with quiet thirty-seconds between them."""
     for s in steps:
         if s % 4 == 2:
             add("drums", st(bar, s), hat(0.085, 0.026, pitch), 0.56 * gain, pan=0.15)
         else:
             add("drums", st(bar, s), hat(0.03, 0.008, 1.1 * pitch), (0.36 if s % 2 else 0.22) * gain, pan=-0.28 if s % 2 else 0.05)
+        for half in (0.5, 0.75) if s % 4 == 3 else (0.5,):  # and a finer clockwork under it that never lets go
+            add("drums", st(bar, s + half), hat(0.020, 0.005, 1.35 * pitch), 0.17 * gain, pan=0.45 * (-1) ** s)
 
 
 def say(t, length, pitch, mouth, gain=1.0, choke=(), pan=0.0, seed=0, b="voice", root=ROOT, **k):
@@ -187,25 +189,28 @@ add("machines", st(1, 0), quake(0.34, 88, 50, 0.11), 0.62)
 say(st(1, 0) + 0.010, 1.8 * STEP, [(0, 12), (0.17, 0), (1, -1)], [(0, "ah"), (0.30, "ow"), (1, "oo")], 1.25, seed=3)
 hook(1, 0)
 for i in range(10):  # the ticker prints, two characters a frame
-    add("machines", fr(51 + i / 2), relay(0.05, 1.3 + 0.1 * ((i * 3) % 4)), 0.09, pan=0.8 - 0.16 * i)
-for i, (n, vowel) in enumerate(((5, "oo"), (12, "ow"), (17, "ah"), (24, "aa"))):  # the chart: a staircase of four notes, high enough to hear as notes
-    say(fr(56 + 1.45 * i) + 0.010 * (i == 0), 0.044, [(0, n), (1, n)], [(0, vowel), (1, vowel)], 0.95 + 0.05 * i, seed=5 + i, rattle=0.0, grit=2.2, size=1.12)
+    add("machines", fr(51 + i / 2), relay(0.05, 1.3 + 0.1 * ((i * 3) % 4)), 0.13, pan=0.8 - 0.16 * i)
+for i, (n, vowel) in enumerate(((0, "oo"), (12, "ow"), (24, "aa"))):  # the chart: three steps up, an octave each
+    say(fr(56 + 2 * i) + 0.012 * (i == 0), 0.074 - 0.012 * (i == 0), [(0, n), (1, n)], [(0, vowel), (1, vowel)], 1.05 + 0.10 * i, seed=5 + i, rattle=0.0, grit=2.4, size=1.12)
+gate(("loops",), fr(57.6), fr(62), 0.25)
 gate(("bass", "loops", "drums"), fr(62) - 0.012, st(1, 7), 0.0)  # the press takes one sixteenth for itself, and the beat goes on
 add("machines", fr(62), press(), 1.15)
 KICKS.append((fr(62), 1.0))
+for i in range(22):  # the fresh notes run through a counting machine
+    add("machines", fr(63.2) + 0.0085 * i, flap(0.0, 1.45 + 0.012 * i)[: int(0.008 * SR)] * np.linspace(1, 0, int(0.008 * SR)), 0.20, pan=-0.6 + 0.055 * i)
 hook(1, 1, notes=("wah",), effort=1.12)
 for i, f in enumerate((68, 69, 70, 71, 72)):  # bulbs switching
-    add("machines", fr(f), relay(0.2, 1.1 + 0.08 * i), 0.13, pan=0.5 * (-1) ** i)
+    add("machines", fr(f), relay(0.2, 1.1 + 0.08 * i), 0.18, pan=0.5 * (-1) ** i)
 for i in range(18):  # the reels: a ratchet, then eight stops, then the lock
-    add("machines", fr(73) + 0.0062 * i * (1 + 0.012 * i), relay(0.0, 1.5), 0.08, pan=0.6 * (-1) ** i)
+    add("machines", fr(73) + 0.0062 * i * (1 + 0.012 * i), relay(0.0, 1.5), 0.10, pan=0.6 * (-1) ** i)
 for i in range(8):
-    add("machines", fr(74 + 0.20 * i), relay(0.35, 0.72 + 0.08 * i)[: int(0.016 * SR)] * np.linspace(1, 0, int(0.016 * SR)) ** 0.5, 0.36, pan=-0.7 + 0.2 * i)
+    add("machines", fr(74 + 0.26 * i), relay(0.35, 0.72 + 0.08 * i)[: int(0.016 * SR)] * np.linspace(1, 0, int(0.016 * SR)) ** 0.5, 0.24 if i % 2 else 0.52, pan=-0.7 + 0.2 * i)
 hook(1, 2, notes=("oo",), effort=0.9)  # the lock swallows the second note
 gate(BUSES, fr(76) - 0.012, fr(76))
 gate(("bass", "loops", "drums"), fr(76) - 0.012, st(1, 12))
 add("machines", fr(76), lock(), 1.75)
 for i, f in enumerate(range(79, 84)):  # chips stacking up
-    add("machines", fr(f) + 0.004, chip(1.0 + 0.09 * i), 0.28, pan=0.5 * (-1) ** i)
+    add("machines", fr(f) + 0.004, chip(1.0 + 0.09 * i), 0.36, pan=0.5 * (-1) ** i)
 for i, s in enumerate((14.5, 15, 15.25, 15.5, 15.75)):
     add("drums", st(1, s), snare(0.07, 200 + 24 * i), 0.26 + 0.08 * i, pan=0.25 * (-1) ** i)
 hook(1, 3, effort=1.2)
@@ -230,7 +235,7 @@ add("machines", fr(98), lock(0.72, 0.13), 1.05, pan=0.1)
 KICKS.append((fr(98), 0.6))
 say(fr(98) + 0.036, 0.100, [(0, -7), (0.3, -7), (0.55, 9), (1, 4)], [(0, "er"), (0.5, "aa"), (1, "ow")], 1.20, seed=19)
 for i, f in enumerate((101, 102, 103)):  # the list scrolls
-    add("machines", fr(f), flap(1.0, 0.80 + 0.08 * i), 0.24, pan=0.35 * (i - 1))
+    add("machines", fr(f), flap(1.0, 0.80 + 0.08 * i), 0.32, pan=0.35 * (i - 1))
 add("voice", st(2, 5), crush(wah(0.80 * STEP, SHARP * 2, seed=21), 13, 4), 0.24)  # the same voice, in pixels
 hook(2, 1, 1.0, SHARP, notes=("oo",), effort=0.88)
 
@@ -241,6 +246,7 @@ add("voice", fr(109) + 0.022, wah(2 / FPS - 0.024, ROOT, seed=72, rattle=0.25), 
 for i, f in enumerate((115, 116, 117)):
     add("drums", fr(f), snare(0.036, 210 + 40 * i), 0.34 + 0.10 * i, pan=0.2 * (-1) ** i)
 beat(fr(117), 0.60, length=0.038, room_=0.4)
+gate(("voice",), st(1, 0), fr(118), 0.84)  # in bars two and three the machinery stands in front of the voice
 # frames 118-123, NEXT MODEL: the floor goes, the voice is alone and small, and bends upwards while the board keeps turning
 gate(BUSES, fr(118) - 0.004, fr(118))
 add("machines", fr(118), lock(0.55, 0.09), 0.40)
@@ -252,30 +258,31 @@ for i, (f, accent) in enumerate(zip(range(124, 129), (0.80, 0.62, 0.70, 0.52, 0.
     beat(fr(f), accent, length=0.016, base=50, room_=0.2)
     add("drums", fr(f), snare(0.015, 220 + 22 * i), 0.50 * accent)
     say(fr(f) + 0.002, 0.018, [(0, p), (1, p + 2)], [(0, ("ow", "aa", "er", "aa", "ee")[i]), (1, "ow")], 1.35 * accent, seed=40 + i, root=SHARP)
-# frame 129: the X cancels it. As it comes at us there is only a thin hiss, and then nothing, before the heaviest hit
-add("machines", fr(129), quake(0.10, 84, 60, 0.035), 0.62)
-add("machines", fr(129), lock(0.62, 0.10), 0.62)
+# frame 129: the X cancels it. While it comes at us the split-flap board spins up, and then nothing at all before the heaviest hit
+add("machines", fr(129), quake(0.10, 84, 62, 0.030), 0.45)
+add("machines", fr(129), lock(0.62, 0.10), 0.66)
 crack(fr(129), 0.50, 170)
 KICKS.append((fr(129), 1.0))
-hush = fr(133.4)
-rush = suck(hush - fr(129.6), 900, 9000, 1.6)
-add("air", fr(129.6), band(rush, 1200), 0.42)
-for i in range(11):
-    x = (i / 11) ** 0.72
-    add("machines", fr(129.8) + x * fr(3.5), flap(0.0, 0.9 + 0.06 * i), 0.08 + 0.014 * i, pan=0.4 * (-1) ** i)
+hush = fr(133.2)
+spin = 26
+for i in range(spin):
+    x = (i / spin) ** 0.62
+    add("machines", fr(129.7) + x * (hush - fr(129.7)), flap(0.10, 0.80 + 0.030 * i)[: int(0.030 * SR)] * np.linspace(1, 0, int(0.030 * SR)), 0.26 + 0.012 * i, pan=0.55 * (-1) ** i)
 gate(BUSES, hush, st(3, 0))
 
 # ------------------------------------------------------------ bar 4, KEEP UP
-add("machines", st(3, 0), drive(quake(0.66, 104, 45, 0.23), 1.5), 1.35)  # one enormous ugly note, and nothing bright near it for four frames
+add("machines", st(3, 0), drive(quake(0.66, 104, 45, 0.23), 2.0), 1.40)  # one enormous ugly note, and nothing bright near it for four frames
 KICKS.append((st(3, 0), 1.0))
 crack(st(3, 0), 1.0, 165)
 chest = throat(0.24, [(0, ROOT * 2), (0.05, ROOT), (0.24, ROOT * 0.97)], [(0, "ah"), (0.06, "ow"), (0.24, "oo")], seed=60, rattle=0.4)
-add("voice", st(3, 0) + 0.030, band(chest, None, 1100), 0.42)
+add("voice", st(3, 0) + 0.030, band(chest, None, 1100), 0.52)
 blow = clap(0.10, 500, 3000) + 0.6 * kick(0.10, 60, 1, 3)[: int(0.10 * SR)]
 add("air", st(3, 0), room(blow, 0.34, 8, 220, 3500), 0.50)
 for s in (1, 1.5, 2.5, 3, 3.5):
     add("drums", st(3, s), hat(0.03, 0.008, 1.1), 0.16 + 0.05 * s, pan=0.28 * (-1) ** int(2 * s))
 gate(("machines",), st(3, 2) - 0.004, fr(146), 0.0)
+for i, at in enumerate((138, 139, 139.5, 140, 140.2, 140.4)):  # the board prints AGAIN once, twice, and then faster than it can
+    add("machines", fr(at), flap(1.0, 0.66 + 0.05 * i), 0.30 + 0.04 * i, pan=0.4 * (-1) ** i)
 beat(st(3, 2), 0.90)
 crack(st(3, 2), 0.70)
 add("loops", st(3, 2), cutout(wall, 2, 3.9), 0.9)
@@ -284,30 +291,45 @@ add("voice", st(3, 3), wah(0.86 * STEP, seed=72, rattle=0.15), 0.40)
 for i, f in enumerate((143, 144, 145)):  # letters, sides, burst
     add("drums", fr(f), snare(0.030, 170 + 60 * i), 0.26 + 0.09 * i)
 gate(BUSES, fr(146) - 0.006, fr(146))
-# frames 146-154: the camera pulls back. The beat stays where it was and gets small. The tune at double speed, from one mouth, then seven, then sixty
+# frames 146-154: the camera pulls back. The beat stays where it was and gets small. The tune at double speed: one mouth, then three, then
+# everybody, each with a throat, a register and an opinion of their own
 for i, s in enumerate((4, 5, 6)):
     x = i / 2.4
     hit = 0.8 * kick(0.16, 46, 1, 1.6, 0.06) + 0.9 * np.r_[snare(0.12, 200), np.zeros(int(0.04 * SR))]
     add("drums", st(3, s), band(hit, 35 * 5 ** x, 9000 * 0.16 ** x), 0.60 * 0.30 ** x)
     add("crowd", st(3, s), room(hit, 0.45, 20 + i), 0.10 + 0.22 * x)
-for i, (s, mouths) in enumerate(zip((4, 5, 6), (1, 7, 60))):
-    for j in range(mouths):
-        first = j == 0
-        k = dict(cents=0 if first else r.normal(0, (0, 0.20, 0.35)[i]) + (0 if i < 2 else r.choice([0, 0, 0, 0, 12, -12])), size=1.0 if first else r.uniform(0.78, 1.28), grit=1.8 + 0.6 * i, rattle=0.1 + 0.1 * i)
-        late = 0 if first else (0.006 * j if i == 1 else r.uniform(0.004, 0.050))  # seven one after the other, sixty all over the place
-        slow = 1 if first else r.uniform(0.85, (1, 1.25, 1.9)[i])
-        word = np.zeros(int(2.2 * STEP * SR))
-        for at, x in ((0, oo(0.36 * STEP * slow, seed=900 + 100 * i + j, **k) * 0.9), (0.47 * STEP * slow, wah(0.50 * STEP * slow, seed=901 + 100 * i + j, **k))):
-            at = int(at * SR)
-            word[at:at + len(x)] += x[: len(word) - at]
-        away = 0.12 * i if first else r.uniform(0.1, 1)
-        word = band(band(word, 200), None, 8500 - 4200 * away)
-        g = (0.62, 0.50, 0.36)[i] if first else (0, 0.24, 0.115)[i] * (1.15 - 0.6 * away)
-        side = 0 if first else (0.95 - 0.1 * j) * (-1) ** j if i == 1 else r.uniform(-1, 1)
-        add("crowd", st(3, s) + 0.003 + late, word, g, side)
-        add("crowd", st(3, s) + 0.003 + late, room(word, 0.40, 50 + j % 7), g * (0.04, 0.16, 0.40)[i] * (0.4 + away))
-torn = crush(throat(fr(155) - st(3, 6), [(0, ROOT), (0.12, ROOT * 1.6)], [(0, "er"), (0.12, "aa")], grit=6, rattle=0.9, seed=77), 9, 3)
-add("crowd", st(3, 6), torn * np.linspace(0.2, 1, len(torn)), 0.13)
+
+
+def mouth(t, vowels, semitones, size, grit, rattle, slow, gain, pan, away, seed):
+    """One person in the crowd saying the tune their way."""
+    a, z = vowels
+    first, second = 0.40 * STEP * slow, 0.54 * STEP * slow
+    p = lambda pairs, length: [(u * length, ROOT * 2 ** ((v + semitones) / 12)) for u, v in pairs]
+    k = dict(size=size, grit=grit, rattle=rattle)
+    one = throat(first, p([(0, 3), (0.2, 0), (1, 2)], first), [(0, a), (0.55 * first, a), (first, "ow")], seed=seed, **k)
+    two = throat(second, p([(0, 5), (0.35, 12), (1, 9)], second), [(0, "ow"), (0.30 * second, z), (second, z)], seed=seed + 1, **k)
+    x = band(band(np.r_[0.9 * one, two], 180), None, 9000 - 5000 * away)
+    add("crowd", t, x, gain, pan)
+    add("crowd", t, room(x, 0.40, 50 + seed % 7), gain * (0.05 + 0.45 * away))
+
+
+me = dict(vowels=("oo", "aa"), semitones=0, size=1.0, rattle=0.1, slow=1.0, pan=0.0)
+giant = dict(vowels=("oo", "ah"), semitones=-12, size=1.55, grit=4.5, rattle=0.55, slow=1.15)
+child = dict(vowels=("ow", "ee"), semitones=12, size=0.66, grit=1.5, rattle=0.0, slow=0.90)
+rasp = dict(vowels=("er", "aa"), semitones=-5, size=1.20, grit=6.0, rattle=0.85, slow=1.05)
+nose = dict(vowels=("ee", "er"), semitones=7, size=0.82, grit=2.5, rattle=0.1, slow=0.95)
+loud = dict(vowels=("ah", "aa"), semitones=3, size=0.92, grit=3.5, rattle=0.3, slow=1.25)
+mouth(st(3, 4) + 0.003, grit=1.8, gain=0.62, away=0.0, seed=900, **me)
+mouth(st(3, 5) + 0.003, grit=2.0, gain=0.50, away=0.05, seed=910, **me)
+mouth(st(3, 5) + 0.016, gain=0.34, pan=-0.85, away=0.10, seed=920, **giant)
+mouth(st(3, 5) + 0.030, gain=0.30, pan=0.85, away=0.10, seed=930, **child)
+mouth(st(3, 6) + 0.003, grit=2.2, gain=0.34, away=0.15, seed=940, **me)
+for i, (who, late, pan, g) in enumerate(((giant, 0.000, -0.75, 0.30), (child, 0.012, 0.80, 0.26), (rasp, 0.022, -0.35, 0.24), (nose, 0.034, 0.45, 0.25), (loud, 0.045, -0.95, 0.27), (child | dict(semitones=15, size=0.60), 0.056, 0.15, 0.20), (rasp | dict(semitones=0, size=1.0), 0.040, 0.95, 0.20))):
+    mouth(st(3, 6) + 0.003 + late, gain=g, pan=pan, away=0.12 + 0.03 * i, seed=950 + 10 * i, **who)
+people = [giant, child, rasp, nose, loud]
+for j in range(50):  # and thousands more, far away
+    who = people[j % 5]
+    mouth(st(3, 6) + r.uniform(0, 0.060), gain=0.045, pan=r.uniform(-1, 1), away=r.uniform(0.6, 1), seed=2000 + 10 * j, **(who | dict(semitones=who["semitones"] + r.normal(0, 0.4), size=who["size"] * r.uniform(0.9, 1.1), slow=r.uniform(0.9, 1.4))))
 gate(BUSES, fr(155), fr(163), 0.0, 0.001)
 
 # frames 155-162: has it stopped? Only the board is still turning
