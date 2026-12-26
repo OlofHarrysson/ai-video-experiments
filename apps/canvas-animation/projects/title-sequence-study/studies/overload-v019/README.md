@@ -4,7 +4,7 @@
 
 **Picture: approved.** Olof on film-05: "I think it looks very good. It's very fast-paced and looks amazing." Film-06 only adds small repairs.
 
-**Sound: Bounce, level 2.** Olof turned down the first soundtrack (`score.py`): "I think it should be a little bit more dark and bassy … a bit too fast-paced but maybe that is because I asked for it." Of three darker ones (`dark.py`: club, bounce, slow) he picked Bounce: "Bounce is the best. I think it's a really cool intro with music. But the main beat, when it's 4 seconds in or something, is not as high-energy as I want it. It's a little bit too chill." So `bounce.py` keeps that opening and that bass line and puts our own drums on them, in three levels: `output-film/film-07-1.mp4`, `film-07-2.mp4` and `film-07-3.mp4`. `film-07-compare.mp4` plays the old beat and the three levels in a row. Olof chose level 2: "level 2 is the best one". `film-07-2.mp4` is the film. Next he wants to try Suno for comparison.
+**Sound: Bounce, level 2.** Olof turned down the first soundtrack (`score.py`): "I think it should be a little bit more dark and bassy … a bit too fast-paced but maybe that is because I asked for it." Of three darker ones (`dark.py`: club, bounce, slow) he picked Bounce: "Bounce is the best. I think it's a really cool intro with music. But the main beat, when it's 4 seconds in or something, is not as high-energy as I want it. It's a little bit too chill." So `bounce.py` keeps that opening and that bass line and puts our own drums on them, in three levels: `output-film/film-07-1.mp4`, `film-07-2.mp4` and `film-07-3.mp4`. `film-07-compare.mp4` plays the old beat and the three levels in a row. Olof chose level 2: "level 2 is the best one". `film-07-2.mp4` is the film. The Suno trial is described [below](#suno-trial); two cleaner versions made from it, `film-08-ours.mp4` and `film-08-suno.mp4`, await his verdict.
 
 ## The idea in one paragraph
 
@@ -61,6 +61,22 @@ Generated originals exist only in the ignored `output-designs/` (128 MB) and `ou
 - The assistant cannot listen. Judgments about sound come from GPT-6.3 Astra and from measurements.
 
 Astra also watched the cut cold, with no word of explanation (`prompt-cold-view.md`). It read "the ridiculous speed at which AI is advancing, the money being thrown at it, and the pressure to constantly stay up to date", remembered NEW MODEL, BILLIONS, NEXT, KEEP UP in that order, and asked "billions of what?". The slot machine now stops between rows of dollar signs. A model is not a person who has never heard of the film; show it to one.
+
+## Suno trial
+
+Olof bought one month of Suno Pro (2026-12-26, renewal cancelled, ends 2027-01-26). Listening on suno.com is free; every download costs one of 27 credits, and one credit unlocks a song together with all its separated parts. So songs go into a private playlist, Olof listens there ("this playlist idea worked well"), and only what he picks is downloaded.
+
+**First batch, eight clips** ([playlist](https://suno.com/playlist/10d3a335-2142-418e-84a8-46799d7dc08d)): industrial, warehouse and bass-led techno, model v6.1, and two drum loops. Olof: "pretty high-quality stuff but it's not the sound that I want … way too grungy or it's not clean enough. I think the best one is Bassline 1." He suggested using Suno for "Lego pieces" instead of whole tracks, and called our own version "not half bad".
+
+**Bassline 1 taken apart** (`19d3bb1c-d12c-4dda-ae5d-4d52479951a2`, one download; parts in `output-music/bassline-1/` as mp3). Measured at its main part (0:43 on), its bass is close to a pure 37 Hz tone with an octave jump at the end of the bar. Its kick stands alone, with silence between hits. Its claps contain the chopped "hey" voice, and an AI listener heard its cymbals as the gritty part. Kick and bass are therefore the usable pieces.
+
+**`clean.py`** makes two versions. Both keep the opening, claps, hats and rolls of level 2 and use the kick of Bassline 1. `ours` replays level 2's bass line note for note on a synth without distortion; `suno` uses the bass line of Bassline 1 at 128 BPM.
+
+**Second batch, asked to be clean** ([playlist](https://suno.com/playlist/c425f65a-5709-43b1-acba-482f29be8f8e)): two remixes of Bassline 1, two new songs, two bass loops, two drum loops. Nothing downloaded; no verdict yet.
+
+```sh
+uv run --script clean.py ours output-sound/clean-ours   # or: suno output-sound/clean-suno; needs output-sound/bounce-2
+```
 
 ## What we learned
 

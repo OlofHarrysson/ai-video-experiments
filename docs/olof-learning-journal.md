@@ -596,6 +596,8 @@ On the resulting [Overload v019](../apps/canvas-animation/projects/title-sequenc
 - **Pace, unsure:** "I think it's a bit too fast-paced but maybe that is because I asked for it. I'm not completely sure. Maybe that was the peak or something like that."
 - **Second soundtrack, Bounce picked out of three dark ones:** "Bounce is the best. I think it's a really cool intro with music. But the main beat, when it's 4 seconds in or something, is not as high-energy as I want it. It's a little bit too chill. I'm not sure how to explain this."
 - **Harder beat, chosen:** of three energy levels, "level 2 is the best one": hard kick, claps, and fast hats and ride from NEXT on. He also calls Suno "definitely" the best music production site and wants to try it.
+- **Suno, first batch:** "you can tell that it's pretty high-quality stuff but it's not the sound that I want … way too grungy or it's not clean enough". Best of eight: Bassline 1. He would rather use Suno for "Lego pieces" than for whole tracks, and calls the assistant's own soundtrack "not half bad".
+- **Listening to candidates:** a private Suno playlist beside the chat "worked well. It was easy for me to listen to songs."
 - **Showing versions:** one clip with all versions in a row confused him ("I can only see two videos here but you say number 1, number 2, number 3"). Show each version as its own labelled video.
 - **Learning question:** he asks how the soundtracks are generated, whether the sound can be edited, and whether the assistant can produce music itself. The answer in short: the bass line is generated with Google Lyria, everything on top of it is written in code and can be changed note by note.
 
