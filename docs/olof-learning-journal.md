@@ -594,5 +594,7 @@ On the resulting [Overload v019](../apps/canvas-animation/projects/title-sequenc
 - **Picture, approved:** "I think it looks very good. It's very fast-paced and looks amazing."
 - **Soundtrack, turned down:** "it just doesn't have the right feeling. Not sure what I don't like about it but I just don't like the sound. I think it should be a little bit more dark and bassy or something like that."
 - **Pace, unsure:** "I think it's a bit too fast-paced but maybe that is because I asked for it. I'm not completely sure. Maybe that was the peak or something like that."
+- **Second soundtrack, Bounce picked out of three dark ones:** "Bounce is the best. I think it's a really cool intro with music. But the main beat, when it's 4 seconds in or something, is not as high-energy as I want it. It's a little bit too chill. I'm not sure how to explain this."
+- **Learning question:** he asks how the soundtracks are generated, whether the sound can be edited, and whether the assistant can produce music itself. The answer in short: the bass line is generated with Google Lyria, everything on top of it is written in code and can be changed note by note.
 
 The rejected track had a synthesiser that "talked", crowd voices and many small machine sounds. This fits his earlier music feedback: he approves heavy bass lines and strong drums and rejects what sounds playful. Assistant's reading, unconfirmed: "too fast" is mostly about the music, and "the peak" may mean that these eight seconds could be the climax of a longer, slower build.

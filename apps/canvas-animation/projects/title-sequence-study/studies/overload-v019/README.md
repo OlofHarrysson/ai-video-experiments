@@ -4,7 +4,7 @@
 
 **Picture: approved.** Olof on film-05: "I think it looks very good. It's very fast-paced and looks amazing." Film-06 only adds small repairs.
 
-**Sound: open.** The first soundtrack (`score.py`) was turned down: "it just doesn't have the right feeling … I think it should be a little bit more dark and bassy … a bit too fast-paced but maybe that is because I asked for it." Three darker ones wait for Olof's ears: `output-film/film-06-club.mp4`, `film-06-bounce.mp4` and `film-06-slow.mp4`. The pictures in the three files are identical.
+**Sound: Bounce, with its energy still to be chosen.** Olof turned down the first soundtrack (`score.py`): "I think it should be a little bit more dark and bassy … a bit too fast-paced but maybe that is because I asked for it." Of three darker ones (`dark.py`: club, bounce, slow) he picked Bounce: "Bounce is the best. I think it's a really cool intro with music. But the main beat, when it's 4 seconds in or something, is not as high-energy as I want it. It's a little bit too chill." So `bounce.py` keeps that opening and that bass line and puts our own drums on them, in three levels: `output-film/film-07-1.mp4`, `film-07-2.mp4` and `film-07-3.mp4`. `film-07-compare.mp4` plays the old beat and the three levels in a row.
 
 ## The idea in one paragraph
 
@@ -13,8 +13,8 @@ The [Astra comparison](../astra-comparison-v018/README.md) found that our Octobe
 | Frames | Picture | Sound |
 |---|---|---|
 | 0–44 | A small calm NEW MODEL, interrupted by newer versions of itself; the first red | The track is already playing, heard through a wall |
-| 45–89 | BILLIONS: headline, LED ticker, chart, banknote, marquee, slot reels that stop between dollar signs, stacks of chips, a growing pile | The door opens |
-| 90–134 | NEXT, its X always red; old news shows through it until the X swells; NEXT MODEL holds six frames; a list of NEXTs doubles; the X runs at the camera | The track goes on; at frame 129 the red X shuts the door |
+| 45–89 | BILLIONS: headline, LED ticker, chart, banknote, marquee, slot reels that stop between dollar signs, stacks of chips, a growing pile | The door opens on kick, clap and bass. For the last beat the low end drops out |
+| 90–134 | NEXT, its X always red; old news shows through it until the X swells; NEXT MODEL holds six frames; a list of NEXTs doubles; the X runs at the camera | Everything lands at once, now with driving hats; a snare roll climbs until the red X shuts the door at frame 129 |
 | 135–179 | KEEP UP. WHAT DID I MISS? KEEP UP again, the first of 687 cards on a wall of news; one calm moment; one fall into pure pattern | The door flies open on the first beat of a new phrase, the heaviest moment. Outside again for the calm moment, inside for the fall |
 | 180–191 | Black | Digital silence |
 
@@ -23,20 +23,26 @@ The [Astra comparison](../astra-comparison-v018/README.md) found that our Octobe
 - **Designs.** `designs.json` holds 63 prompts; `generate.py` draws them with GPT Image 2.6 Sunburst at 2560×1440. Every word is spelled correctly, so none was redrawn for spelling. The cut uses 53 of them. The headlines and numbers on the news cards are invented.
 - **Shapes.** `prepare.py` separates each picture into its flat inks (`inks.json`), measures the distance to every edge and labels the letters. After this step no picture is played back: code redraws the lettering in any colour, outline, ring, stack, dot board or engraving, at any size, one letter at a time.
 - **Frames.** `film.py` is the whole cut as data, one stack of layers per frame. `engine.py` and `looks.glsl` draw it on the GPU with four samples per pixel, light mixed linearly, a little glow and grain. Fast moves average 40–96 moments per frame. The ending interpolates between three KEEP UPs and re-measures the distances at every step, so its rings stay even.
-- **Sound.** The picture is frantic, so the music is implacable. `dark.py` cuts four bars in one piece out of a generated bass track and lays them under the whole film. The track ignores the fast cuts; what changes is whether we are in the room with it. Our own layer is one deep hit under each opening door. The three versions differ only in the track: `club` is steady rolling techno (`concrete-11`), `bounce` has a bass line that moves and leaves gaps (`concrete-7`), `slow` runs at half the speed with long bass notes (`basement-7`). The tracks are by Google Lyria 4 (`music.py`, prompts in `music-prompts.json`).
+- **Sound.** The picture is frantic, so the music is implacable: one club track runs under the whole film and ignores the fast cuts. What changes is whether we are in the room with it. The bass line and the tail of the kick come from a generated track (Google Lyria 4, take `concrete-7`, prompt in `music-prompts.json`). Demucs separates that track, which lets us throw out a bleeping arpeggio in it. The rest is made in code by `bounce.py`: a hard front on every kick that joins the track's own kick in phase, a TR-909 written out step by step, a distorted double of the bass, and a deep hit under each opening door. The beat is a table of digits (`BEAT`), so changing a digit changes the beat.
+- **The three levels** differ in what plays, not only in loudness. Level 1 is kick, clap and off-beat hat. Level 2 adds sixteenth-note hats and a ride from NEXT on. Level 3 also claps on every beat of KEEP UP, rolls faster and distorts more.
 
 ## Reproduce
 
 ```sh
 OPENAI_API_KEY=...     uv run --script generate.py designs.json output-designs   # pays only for missing designs
-OPENROUTER_API_KEY=... uv run --script music.py concrete 11 output-music         # and: concrete 7, basement 7
+OPENROUTER_API_KEY=... uv run --script music.py concrete 7 output-music           # one take of the track
 uv run --script prepare.py output-designs output-shapes                          # about 30 s
-uv run --script dark.py club output-sound/club                                   # or bounce, slow: mix.wav and one stem per bus
-uv run --script render.py film output-film/NAME.mp4 output-sound/club/mix.wav    # about a minute
+ffmpeg -i output-music/concrete-7.mp3 -af "atrim=140:185,asetpts=PTS-STARTPTS" -ar 48000 -c:a pcm_f32le excerpt.wav
+uvx --with numpy --with soundfile demucs -n htdemucs --float32 --shifts 2 -o split excerpt.wav   # about 15 s
+mkdir -p output-music/concrete-7-split && mv split/htdemucs/excerpt/*.wav output-music/concrete-7-split/
+uv run --script bounce.py 2 output-sound/bounce-2                                # level 1, 2 or 3: mix.wav and one stem per part
+uv run --script render.py film output-film/NAME.mp4 output-sound/bounce-2/mix.wav  # about a minute
 uv run --script check.py NAME=output-film/NAME.mp4                               # change and flash counts
 ```
 
-Generated originals exist only in the ignored `output-designs/` (128 MB) and `output-music/` (82 MB). Both generators are not repeatable bit by bit, so keep these folders. `output-shapes/` (2 GB) is rebuilt by `prepare.py`.
+The drum samples in `output-music/kit/` (`bd sd cp hh oh rd cr`) are the RolandTR909 set of the [tidal-drum-machines](https://github.com/geikha/tidal-drum-machines) collection, which `apps/music` also uses. The collection states no licence, so settle that or swap the samples before publishing.
+
+Generated originals exist only in the ignored `output-designs/` (128 MB) and `output-music/` (147 MB). Both generators are not repeatable bit by bit, so keep these folders. `output-shapes/` (2 GB) is rebuilt by `prepare.py`.
 
 ## Checks
 
@@ -49,8 +55,8 @@ Generated originals exist only in the ignored `output-designs/` (128 MB) and `ou
 | October's v016 | 3.7 | 69% | 1 |
 | This cut | 13.2 | 12% | 3 |
 
-- 192 frames, 24 fps, 8.000 s of picture and sound. The three soundtracks sit between −12.8 and −12.4 LUFS with encoded peaks at −1.7 dBFS, start in step with the picture and are digitally silent from frame 180.
-- Laptop speakers lose the deepest notes. Measured above 160 Hz, KEEP UP is still the loudest part in all three and the muffled opening is still there.
+- 192 frames, 24 fps, 8.000 s of picture and sound. The three levels sit at −12.1, −11.3 and −10.6 LUFS with true peaks at or below −1.2 dBFS, start in step with the picture and are digitally silent from frame 180. Until the door opens they are identical to the version Olof liked, sample for sample.
+- At NEXT, the moment he called too chill, the levels are 4, 7 and 8 dB louder than the old beat between 2 and 5 kHz, and 2, 3.5 and 5 dB louder on a laptop, which plays nothing below about 160 Hz. The deepest bass stays within 1 dB. KEEP UP is the loudest part; on a laptop the fall comes level with it.
 - Three whole-picture flashes in a second is the published limit. Counted by area, where parts of the picture swap light and dark, the worst second has eight. The estimate is ours, so run a certified photosensitivity test and add a warning before anyone outside sees it.
 - The assistant cannot listen. Judgments about sound come from GPT-6.3 Astra and from measurements.
 
@@ -62,10 +68,12 @@ Astra also watched the cut cold, with no word of explanation (`prompt-cold-view.
 - **The jump came from causes, not from more designs.** Astra's strongest moments are the ones where a word does what it says: the chart that goes through the roof, the X that cancels, the wall that shrinks its own headline. Its weakest were always a row of attractive designs without a reason.
 - **An AI's taste is not Olof's.** The first soundtrack had a synthesiser that talked, and seven rounds with Astra took it to 8.8 out of 10. Olof disliked it at once. `apps/music` already said why: he approves heavy bass lines and strong drums, and rejects what sounds playful. Read the recorded taste first, and let him hear a rough sketch before polishing. Astra stays useful for faults: it caught two basses overloading in one mix. It also changed its favourite of the new versions between two calls.
 - **"Dark and bassy" can be measured.** In the two music pieces Olof approved, nearly all the energy sits below 250 Hz. The soundtrack he turned down was about 15 dB louder between 500 Hz and 4 kHz. The new ones sit close to the approved balance.
-- **Take away before you give back.** A growl into KEEP UP made it feel smaller. Shutting everything off for a quarter of a second made it bigger.
+- **Take away before you give back.** A growl into KEEP UP made it feel smaller. Shutting everything off for a quarter of a second made it bigger. NEXT got the same treatment: one beat without kick or bass in front of it.
+- **"Too chill" can be measured as well.** The old beat had the right bass, but its kick took 5 ms to arrive and slid down in pitch for 100 ms, its claps and hats were about 12 dB quieter than the reference's, and nothing changed at 3.75 s, where the picture speeds up. The answer is arrangement before loudness: a kick with a hard front, sixteenths that begin at NEXT, and the gap before it. In the last check (`prompt-listen-12.md`, names shuffled) Astra gives the old beat 5 out of 10 for energy and the new levels 7, 9 and 9; the step up at NEXT goes from 4 to 6, 9 and 9. It can hardly tell level 2 from level 3. Olof has not heard them yet.
+- **Listen to every part of a generated track.** The later, stronger bars of the take carry the same bass line, but also the kind of game-like blips he rejects. They only showed up once the track was split.
 - **Similar brightness, different everything else.** Swapping solid, outline and colour gives the nerves of the reference's strobing with 3 whole-picture flashes in the worst second instead of its 5 to 8.
 - **Compare inside one session.** Astra's absolute scores drift between calls. Useful answers came from two versions and the reference in the same call, asking which is better, where and by how much. It called two nearly identical mixes a tie, which makes its preferences more believable.
 
 ## Cost
 
-About $12.50, calculated from reported usage at list price: lettering $3.70, music takes $2.00, Astra's reviews of sound and picture the rest.
+About $13.30, calculated from reported usage at list price: lettering $3.70, music takes $2.00, Astra's reviews of sound and picture the rest.
