@@ -1,7 +1,7 @@
 """Small drum, bass and noise synthesiser. Every function returns mono float arrays at 48 kHz."""
 import numpy as np
 from numba import njit
-from scipy.signal import butter, resample_poly, sosfilt
+from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 SR = 48000
 rng = np.random.default_rng(19)
@@ -86,38 +86,48 @@ def tone(freq):
     return np.sin(2 * np.pi * np.cumsum(freq) / SR)
 
 
-def kick(length=0.34, base=46, punch=1.0, dirt=2.4, decay=0.13):
+def kick(length=0.32, base=43, punch=1.0, dirt=1.5, decay=0.090):
     t = secs(length)
-    f = base + 420 * punch * np.exp(-t / 0.0045) + 95 * np.exp(-t / 0.032)
+    f = base + 420 * punch * np.exp(-t / 0.0045) + 62 * np.exp(-t / 0.024)
     body = tone(f) * np.exp(-t / decay) * np.minimum(t / 0.0006, 1)
-    click = band(noise(len(t)), 1800, 9000) * np.exp(-t / 0.0022) * 0.5
+    click = band(noise(len(t)), 1800, 9000) * np.exp(-t / 0.0026) * 0.8
     y = drive(body * 1.15 + click * punch, dirt)
     grit = band(drive(body + 0.2 * click, 9), 180, 3200) * np.exp(-t / 0.05)
     y = y + 0.28 * grit
     return y * np.minimum((length - t) / 0.01, 1)
 
 
-def boom(length=0.9):
+def quake(length=0.42, top=95, base=48, decay=0.13):
+    """The heaviest hit: a short crack, then a low body that falls for a tenth of a second."""
     t = secs(length)
-    sub = tone(41 + 90 * np.exp(-t / 0.05)) * np.exp(-t / 0.16)
-    crack = band(noise(len(t)), 250, 6500) * np.exp(-t / 0.045)
-    plate = metal(t, [(183, 0.5, 0.12), (311, 0.4, 0.10), (467, 0.3, 0.08), (709, 0.25, 0.06), (1130, 0.2, 0.04)])
-    return (drive(sub * 1.2, 2.0) + 0.9 * drive(crack, 2.0) + 0.45 * drive(plate, 2.0)) * np.minimum((length - t) / 0.03, 1)
+    low = tone(base + (top - base) * np.exp(-t / 0.045) + 700 * np.exp(-t / 0.0022)) * np.exp(-((t / decay) ** 1.4))
+    crack = band(noise(len(t)), 300, 7000) * (np.exp(-t / 0.006) + 0.30 * np.exp(-t / 0.045))
+    plate = metal(t, [(183, 0.5, 0.09), (311, 0.4, 0.08), (467, 0.3, 0.06), (709, 0.25, 0.05), (1130, 0.2, 0.03)])
+    return (1.25 * drive(low * 1.2, 1.9) + 0.42 * drive(crack, 2.0) + 0.16 * drive(plate, 2.0)) * np.minimum((length - t) / 0.03, 1)
+
+
+def bass(length, pitch, bite=0.5):
+    """One dry, short note of the engine: saw and square through a filter that snaps shut."""
+    t = secs(length)
+    f = np.full(len(t), float(pitch))
+    osc = 0.55 * saw(f) + 0.40 * np.tanh(5 * tone(f)) + 0.55 * tone(f)
+    y = svf(osc, 150 + (350 + 1500 * bite) * np.exp(-t / (0.022 + 0.02 * bite)), 1.9)[0]
+    return drive(y, 2.6, 0.12) * np.minimum(t / 0.0015, 1) * np.clip((length - t) / 0.010, 0, 1)
 
 
 def clap(length=0.22, tone_lo=850, tone_hi=3000):
     t = secs(length)
-    e = np.exp(-np.maximum(t - 0.028, 0) / 0.055) * (t >= 0.028)
-    for s in (0, 0.0095, 0.0195):
+    e = np.exp(-np.maximum(t - 0.024, 0) / 0.036) * (t >= 0.024)
+    for s in (0, 0.0080, 0.0160):
         e = np.maximum(e, np.exp(-np.maximum(t - s, 0) / 0.0035) * (t >= s))
     return drive(band(noise(len(t)), tone_lo, tone_hi) * e * 1.6, 2.2)
 
 
 def snare(length=0.13, pitch=190):
     t = secs(length)
-    body = tone(pitch + 160 * np.exp(-t / 0.008)) * np.exp(-t / 0.035)
-    rattle = band(noise(len(t)), 1600, 11000) * np.exp(-t / 0.045)
-    return drive(0.8 * body + 0.75 * rattle, 2.0)
+    body = tone(pitch + 160 * np.exp(-t / 0.008)) * np.exp(-t / 0.030)
+    rattle = band(noise(len(t)), 1600, 9000) * (np.exp(-t / 0.004) + 0.45 * np.exp(-t / 0.040))
+    return drive(0.7 * body + 0.9 * rattle, 1.5)
 
 
 def hat(length=0.05, decay=0.014, pitch=1.0):
@@ -130,33 +140,52 @@ def metal(t, partials):
     return sum(a * np.sin(2 * np.pi * f * t + f) * np.exp(-t / d) for f, a, d in partials)
 
 
+def delayed(x, seconds, gain):
+    d = int(seconds * SR)
+    return np.r_[np.zeros(d), x[:len(x) - d]] * gain
+
+
+def flap(weight=0.5, pitch=1.0):
+    """One leaf of a split-flap board falling: a papery slap, a hollow body and a second contact as it settles."""
+    t = secs(0.075)
+    slap = band(noise(len(t)), 1100, 6500) * np.exp(-t / 0.0014)
+    body = metal(t, [(640 * pitch, 0.55, 0.009), (1010 * pitch, 0.42, 0.007), (1530 * pitch, 0.22, 0.005)])
+    once = 0.75 * slap + 0.8 * body + weight * tone(150 + 200 * np.exp(-t / 0.004)) * np.exp(-t / 0.014)
+    return drive(once + delayed(once, 0.0085, 0.34), 1.6)
+
+
 def relay(weight=0.3, pitch=1.0):
-    """A relay closing: a hard snap, two contact bounces, a very short ring, and the thump of what it moves."""
-    t = secs(0.09)
-    n = band(noise(len(t)), 1700, 12500)
+    """A relay closing: a hard snap, two contact bounces and the thump of what it moves."""
+    t = secs(0.07)
+    n = band(noise(len(t)), 1300, 11000)
     snap = sum(a * n * np.exp(-np.maximum(t - at, 0) / 0.0009) * (t >= at) for at, a in ((0, 1), (0.0064, 0.42), (0.0108, 0.22)))
-    ring = metal(t, [(2130 * pitch, 0.30, 0.008), (3470 * pitch, 0.24, 0.006), (5210 * pitch, 0.18, 0.004), (910 * pitch, 0.22, 0.009)])
-    thump = tone(140 + 260 * np.exp(-t / 0.003)) * np.exp(-t / 0.016)
-    return drive(0.8 * snap + ring + weight * thump, 1.8)
+    ring = metal(t, [(1130 * pitch, 0.24, 0.006), (1870 * pitch, 0.18, 0.004), (820 * pitch, 0.24, 0.008)])
+    return drive(0.8 * snap + ring + weight * tone(140 + 260 * np.exp(-t / 0.003)) * np.exp(-t / 0.016), 1.8)
 
 
-def latch(pitch=1.0):
-    """Something heavy locking into place, twice in 26 ms."""
-    t = secs(0.26)
-    once = band(noise(len(t)), 500, 7000) * np.exp(-t / 0.0035) + 0.8 * tone(62 + 190 * np.exp(-t / 0.006)) * np.exp(-t / 0.055)
-    once = once + metal(t, [(382 * pitch, 0.35, 0.050), (611 * pitch, 0.28, 0.040), (973 * pitch, 0.22, 0.030), (1571 * pitch, 0.16, 0.022)])
-    d = int(0.026 * SR)
-    return drive(0.55 * once + np.r_[np.zeros(d), once[:-d]], 2.6)
+def lock(pitch=1.0, length=0.17):
+    """Moving metal running into its stop, and the pawl that catches it 15 ms later."""
+    t = secs(length)
+    stop = band(noise(len(t)), 700, 9000) * np.exp(-t / 0.0022) + 0.9 * tone(105 + 170 * np.exp(-t / 0.005)) * np.exp(-t / 0.034)
+    stop = stop + metal(t, [(543 * pitch, 0.34, 0.034), (871 * pitch, 0.30, 0.028), (1327 * pitch, 0.24, 0.022), (2210 * pitch, 0.17, 0.014), (3470 * pitch, 0.10, 0.008)])
+    return drive(stop + delayed(stop, 0.015, 0.55), 2.0)
 
 
 def press():
-    """A printing press coming down on a sheet of banknotes."""
-    t = secs(0.34)
-    down = tone(46 + 150 * np.exp(-t / 0.010)) * np.exp(-t / 0.10)
-    crunch = band(noise(len(t)), 350, 4200) * (np.exp(-t / 0.012) + 0.35 * np.exp(-np.maximum(t - 0.018, 0) / 0.030) * (t > 0.018))
-    plate = metal(t, [(207, 0.35, 0.085), (346, 0.26, 0.070), (533, 0.20, 0.050), (871, 0.14, 0.035)])
-    air = band(noise(len(t)), 3500, 11000) * np.exp(-np.abs(t - 0.15) / 0.035) * 0.10
-    return drive(1.1 * down + 0.8 * crunch + plate, 2.4) + air
+    """A printing press: tons coming down on paper, a plate that rings, and air let out on the way up."""
+    t = secs(0.36)
+    down = tone(56 + 150 * np.exp(-t / 0.014)) * np.exp(-((t / 0.11) ** 1.3)) + 0.85 * tone(148 + 70 * np.exp(-t / 0.01)) * np.exp(-t / 0.055)
+    paper = band(noise(len(t)), 500, 5200) * (np.exp(-t / 0.007) + 0.30 * np.exp(-np.maximum(t - 0.020, 0) / 0.022) * (t > 0.020))
+    plate = metal(t, [(207, 0.30, 0.080), (346, 0.22, 0.060), (533, 0.18, 0.045), (871, 0.14, 0.030), (1420, 0.10, 0.018)])
+    air = band(noise(len(t)), 3500, 11000) * np.exp(-np.abs(t - 0.16) / 0.030) * 0.10
+    return drive(1.3 * down + 0.7 * paper + plate, 2.2) + air
+
+
+def chip(pitch=1.0):
+    """A chip landing on a stack."""
+    t = secs(0.06)
+    once = band(noise(len(t)), 2500, 11000) * np.exp(-t / 0.0010) + metal(t, [(1480 * pitch, 0.35, 0.010), (2390 * pitch, 0.30, 0.008), (3870 * pitch, 0.20, 0.006)])
+    return drive(once + delayed(once, 0.006, 0.4), 1.4) + 0.5 * tone(320 * pitch + 200 * np.exp(-t / 0.003)) * np.exp(-t / 0.010)
 
 
 def tick(pitch=1.0):
@@ -170,6 +199,17 @@ def suck(length, lo=300, hi=7000, curve=3.0):
     x = t / length
     _, bp = svf(noise(len(t)), lo * (hi / lo) ** x, 1.6)
     return bp * x ** curve
+
+
+def room(x, size=0.5, seed=3, lo=180, hi=6500):
+    """What a mono sound leaves behind in a large hard space, as stereo without the sound itself."""
+    t = secs(size)
+    r = np.random.default_rng(seed)
+    out = []
+    for _ in range(2):
+        tail = band(r.standard_normal(len(t)), lo, hi) * np.exp(-t / (size / 5)) * np.minimum(t / 0.004, 1)
+        out.append(fftconvolve(x, tail / np.sqrt((tail ** 2).sum()))[: len(x) + len(t)])
+    return np.stack(out, 1)
 
 
 def hum(length, base=43.0):
@@ -200,8 +240,8 @@ VOWELS = {  # three resonances of a throat, in Hz, and how loud each one is
     "aa": (690, 1720, 2500, 1.0, 0.80, 0.42), "er": (500, 1380, 1750, 1.0, 0.70, 0.50), "ee": (320, 2250, 3050, 0.8, 0.85, 0.60)}
 
 
-def throat(length, pitch, mouth, choke=(), grit=3.0, rattle=0.5, breath=0.04, seed=1):
-    """One filthy mono synth voice. pitch is [(time, Hz)], mouth is [(time, vowel)], choke is [(time, 0 closed .. 1 open)]."""
+def throat(length, pitch, mouth, choke=(), grit=3.0, rattle=0.5, breath=0.04, size=1.0, seed=1):
+    """One filthy mono synth voice. pitch is [(time, Hz)], mouth is [(time, vowel)], choke is [(time, 0 closed .. 1 open)]. A larger size is a longer throat."""
     t = secs(length)
     r = np.random.default_rng(seed)
     f = np.exp(np.interp(t, [p[0] for p in pitch], np.log([p[1] for p in pitch])))
@@ -212,12 +252,14 @@ def throat(length, pitch, mouth, choke=(), grit=3.0, rattle=0.5, breath=0.04, se
     y = np.zeros(len(t))
     when = [m[0] for m in mouth]
     for k in range(3):
-        fc = np.exp(np.interp(t, when, np.log([VOWELS[m[1]][k] for m in mouth])))
+        fc = np.exp(np.interp(t, when, np.log([VOWELS[m[1]][k] / size for m in mouth])))
         loud = np.interp(t, when, [VOWELS[m[1]][k + 3] for m in mouth])
-        y += svf(osc, fc, (7, 9, 9)[k])[1] * loud * (1.0, 1.1, 1.0)[k]
-    y = 1.5 * drive(y, grit, 0.35) + 0.55 * band(drive(osc, 2.0), None, 170)
+        y += svf(osc, fc, (7, 9, 7)[k])[1] * loud * (0.75, 1.45, 2.4)[k]
+    y = y + 0.55 * svf(osc, 4300, 3.0)[1]  # teeth
+    y = 1.5 * drive(y, grit, 0.35) + 0.30 * band(drive(osc, 2.0), None, 170)
     y = drive(fold(0.8 * y, 0.9) * 0.6 + 0.6 * y, 2.0, -0.15)
-    y = band(band(y, 38, None), None, 6800, 2)
+    y = y + 0.9 * band(y, 1400, None, 1)  # forward in the mix without being louder
+    y = 0.8 * band(band(y, 38, None), None, 8200, 2)
     if choke:
         y = y * np.interp(t, [c[0] for c in choke], [c[1] for c in choke])
     return y * np.minimum(np.minimum(t / 0.002, 1), np.maximum((length - t) / 0.004, 0))

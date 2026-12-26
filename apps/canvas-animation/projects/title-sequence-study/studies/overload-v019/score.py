@@ -6,9 +6,12 @@
 
     uv run --script score.py OUT_DIR
 
-Three things sound: a machine (hum, relays, latches), a beat cut from two generated drum takes, and one voice, a
-synthesiser with a throat. The voice barks in bar two, stammers in bar three and screams at the end.
-Writes mix.wav and one stem per bus. From frame 180 there is digital silence.
+A drum machine and a bass line keep strict time from bar two and do not care what happens on screen. One voice, a
+synthesiser with a throat, answers every beat with the same two notes: oo, WAH. Bar two teaches that tune. In bar three
+an arrow knocks it off pitch, a pixel font crushes it, frame 118 stretches it and frame 124 chops it up. In bar four a
+crowd takes it over, and the last scream is the same tune pulled as far as it goes. A split-flap board sounds every time
+the version number changes. Presses, reels and chips belong to the picture. Two generated drum takes add grit above the
+low end. Writes mix.wav and one stem per bus. From frame 180 there is digital silence.
 """
 import subprocess, sys
 from pathlib import Path
@@ -16,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+from film import AI
 from synth import *
 
 OUT = Path(sys.argv[1])
@@ -24,9 +28,12 @@ FPS, BAR = 24, 1.875
 STEP = BAR / 16
 TOTAL, STOP = 192 / FPS, 180 / FPS
 N = int(TOTAL * SR)
-BUSES = ["hum", "relays", "beat", "hits", "voice", "air"]
+BUSES = ["hum", "flaps", "drums", "loops", "bass", "machines", "voice", "crowd", "air"]
 bus = {b: np.zeros((N, 2)) for b in BUSES}
-ROOT = 43.0
+ROOT = 43.65
+SHARP = ROOT * 2 ** (1 / 12)
+KICKS = []  # (time, how much everything else makes room)
+r = np.random.default_rng(5)
 
 
 def fr(f):
@@ -49,14 +56,15 @@ def add(b, t, x, gain=1.0, pan=0.0):
     bus[b][i:i + n] += x[:n] * gain
 
 
-def gate(b, a, z, level=0.0, edge=0.0015):
-    """Turn a bus down between two times."""
+def gate(names, a, z, level=0.0, edge=0.0015):
+    """Turn buses down between two times."""
     i, j, e = int(a * SR), int(z * SR), int(edge * SR)
     env = np.ones(N)
     env[i:j] = level
     env[max(0, i - e):i] = np.linspace(1, level, min(e, i))
     env[j:j + e] = np.linspace(level, 1, len(env[j:j + e]))
-    bus[b] *= env[:, None]
+    for b in names:
+        bus[b] *= env[:, None]
 
 
 def take(name, bar, first_beat):
@@ -64,12 +72,12 @@ def take(name, bar, first_beat):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", MUSIC / f"{name}.mp3", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, "f4").reshape(-1, 2).astype(float)
     i = int((first_beat + bar * BAR) * SR)
-    near = x[i - 1440:i + 1440].mean(1)
-    click = np.abs(band(near, 1500))
+    click = np.abs(band(x[i - 1440:i + 1440].mean(1), 1500))
     i += int(np.argmax(click > 0.4 * click.max())) - 1440 - 24
     y = x[i:i + int(BAR * SR) + 2400].copy()
     y[:24] *= np.linspace(0, 1, 24)[:, None]
-    return y * 0.16 / np.sqrt((y ** 2).mean())
+    y = np.stack([band(y[:, c], 170, None, 3) for c in (0, 1)], 1)  # the low end belongs to our own kick and bass
+    return y * 0.10 / np.sqrt((y ** 2).mean())
 
 
 def cutout(x, a, z, fade=0.002):
@@ -80,180 +88,323 @@ def cutout(x, a, z, fade=0.002):
     return y
 
 
-def say(t, length, pitch, mouth, gain=1.0, choke=(), pan=0.0, seed=0, **k):
+def beat(t, gain=1.0, dirt=1.5, length=0.32, base=43, room_=1.0):
+    add("drums", t, kick(length, base, 1.0, dirt), gain)
+    KICKS.append((t, room_ * min(gain, 1)))
+
+
+def crack(t, gain=1.0, pitch=190):
+    """The backbeat: clap and snare as one dry hit."""
+    add("drums", t, clap(0.15, 900, 5200), 0.85 * gain, -0.12)
+    add("drums", t + 0.0005, snare(0.12, pitch), 0.95 * gain, 0.12)
+
+
+def hats(bar, steps, gain=1.0, pitch=1.0):
+    """Running sixteenths, open on the off-beat."""
+    for s in steps:
+        if s % 4 == 2:
+            add("drums", st(bar, s), hat(0.085, 0.026, pitch), 0.56 * gain, pan=0.15)
+        else:
+            add("drums", st(bar, s), hat(0.03, 0.008, 1.1 * pitch), (0.36 if s % 2 else 0.22) * gain, pan=-0.28 if s % 2 else 0.05)
+
+
+def say(t, length, pitch, mouth, gain=1.0, choke=(), pan=0.0, seed=0, b="voice", root=ROOT, **k):
     """One sound from the voice: pitch in semitones above the root and vowels, both against time 0..1."""
-    x = throat(length, [(a * length, ROOT * 2 ** (b / 12)) for a, b in pitch], [(a * length, v) for a, v in mouth], [(a * length, b) for a, b in choke], seed=seed or int(t * 1000) + 7, **k)
-    add("voice", t, x, 0.42 * gain, pan)
+    x = throat(length, [(a * length, root * 2 ** (n / 12)) for a, n in pitch], [(a * length, v) for a, v in mouth], [(a * length, c) for a, c in choke], seed=seed or int(t * 1000) + 7, **k)
+    add(b, t, x, 0.34 * gain, pan)
+    return x
+
+
+def oo(length, root=ROOT, cents=0.0, **k):
+    """First note of the tune: mouth nearly shut."""
+    p = [(0, 3), (0.2, 0), (1, 2)]
+    return throat(length, [(a * length, root * 2 ** ((n + cents) / 12)) for a, n in p], [(0, "oo"), (0.6 * length, "oo"), (length, "ow")], **k)
+
+
+def wah(length, root=ROOT, cents=0.0, **k):
+    """Second note: it opens wide and jumps an octave."""
+    p = [(0, 5), (0.35, 12), (1, 10)]
+    return throat(length, [(a * length, root * 2 ** ((n + cents) / 12)) for a, n in p], [(0, "ow"), (0.35 * length, "aa"), (length, "ah")], **k)
+
+
+def hook(bar, beat_, gain=1.0, root=ROOT, notes=("oo", "wah"), effort=1.0):
+    """The tune answers a beat on its last two sixteenths. More effort is a tighter, dirtier throat."""
+    s = 4 * beat_ + 2
+    k = dict(size=1.0 / effort ** 0.6, grit=3.0 * effort, rattle=0.12 + 0.25 * effort ** 2, seed=int(70 * effort) + 4 * bar + beat_)
+    if "oo" in notes:
+        add("voice", st(bar, s) + 0.004, oo(0.74 * STEP, root, **k), 0.34 * 1.10 * gain)
+    if "wah" in notes:
+        add("voice", st(bar, s + 1), wah(0.86 * STEP, root, **k), 0.34 * 1.10 * gain)
+
+
+def riff(bar, steps, notes, gain=1.0, root=ROOT):
+    """The engine: sixteenths with the kicks left open."""
+    for s in steps:
+        n = notes[int(s) % len(notes)]
+        if n is not None:
+            add("bass", st(bar, s), bass(STEP * 0.80, root * 2 ** (n / 12), 0.35 + 0.35 * (n >= 12)), gain)
 
 
 hard, broken, wall = take("throttled-7", 28, 0.07), take("short-circuit-7", 27, 0.075), take("short-circuit-7", 21, 0.075)
+LINE = [None, 0, 0, 12, None, 0, 0, 12, None, 0, 0, 12, None, 0, 3, 12]
 
-# ------------------------------------------------------------ bar 1, NEW MODEL: an idling machine, relays, a heartbeat
-h = hum(fr(44.6), ROOT)
+# ------------------------------------------------------------ every change of the version number: a split-flap board
+shown = sorted(f for f in AI if f > 0)
+for i, f in enumerate(shown):
+    loud = 0.24 + 0.26 * (f / 44) ** 1.5 if f < 45 else 0.34 if f < 118 else 0.62 if f < 129 else 0.21
+    add("flaps", fr(f), flap(r.uniform(0.2, 0.65), r.uniform(0.86, 1.14)), loud, pan=0.18 * (-1) ** i)
+
+# ------------------------------------------------------------ bar 1, NEW MODEL: a machine idles, and the beat is already running behind the wall
+h = hum(fr(44), ROOT)
 t = np.arange(len(h)) / SR
-add("hum", 0, h * np.interp(t, [0, 0.05, 1.0, 1.7, 1.86], [0, 0.075, 0.085, 0.16, 0.30]))
-for f in (11, 17):
-    gate("hum", fr(f), fr(f + 1), 0.10)
-changes = [0, 11, 12, 17, 18, 22, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40, 41, 43, 44]
-for i, f in enumerate(changes):
-    x = f / 44
-    add("relays", fr(f), relay(0.2 + 0.9 * x ** 2, 1 + 0.07 * ((i * 7) % 5 - 2)), 0.34 + 0.30 * x ** 1.5, pan=0.4 * ((i * 3) % 3 - 1) * x)
-add("hits", st(0, 8), kick(0.3, 43, 0.4, 1.6), 0.34)
-add("hits", st(0, 12), kick(0.3, 43, 0.6, 1.8), 0.50)
-add("beat", st(0, 14), cutout(hard, 14, 16), 0.45)
-say(fr(38), 0.105, [(0, 7), (1, 0)], [(0, "er"), (1, "oo")], 0.60)  # the red dot
-say(fr(42), 0.118, [(0, 12), (0.3, 0), (1, 3)], [(0, "aa"), (1, "ow")], 0.95)  # the red sticker
-add("air", BAR - 0.30, suck(0.30, 250, 8000, 2.6), 0.42)
+turning = np.exp(-5 * (t / STEP % 1)) * np.interp(t, [0, 0.5, 1.8], [0, 0.5, 1.4])  # the idle settles into sixteenths
+add("hum", 0, h * np.interp(t, [0, 0.06, 0.9, 1.6, 1.83], [0, 0.085, 0.10, 0.16, 0.24]) * (0.85 + turning))
+for s, g, top in ((0, 0.26, 130), (4, 0.32, 170), (8, 0.46, 260), (12, 0.66, 600), (14, 0.55, 1500)):
+    add("drums", st(0, s), band(kick(), None, top), g)
+for s, g, top in ((4, 0.5, 500), (12, 0.9, 1100)):
+    add("drums", st(0, s), band(clap(0.15, 250, 2000), 200, top), g)
+for s in range(3, 15):
+    if s % 4:
+        add("bass", st(0, s), band(bass(STEP * 0.8, ROOT * 2 ** (LINE[s] / 12), 0.2), None, 90 * 1.23 ** (s - 3)), 0.12 + 0.045 * (s - 3))
+for s in (10, 11, 13, 13.5, 14, 14.25, 14.5, 14.75):
+    add("drums", st(0, s), hat(0.03, 0.007, 1.1), 0.05 + 0.03 * (s - 10), pan=0.3 * (-1) ** int(2 * s))
+say(fr(38), 0.105, [(0, 7), (1, 0)], [(0, "er"), (1, "oo")], 0.50)  # the red dot
+crack(fr(42), 0.75, 230)  # the red sticker
+say(fr(42) + 0.008, 0.070, [(0, 12), (0.4, 0), (1, 3)], [(0, "aa"), (1, "ow")], 0.90)
+gate(BUSES, st(1, 0) - 0.034, st(1, 0))
 
-# ------------------------------------------------------------ bar 2, BILLIONS: the beat, and the voice barks
-add("beat", st(1, 0), hard, 1.0)
-add("hits", st(1, 0), boom(), 0.62)
-say(st(1, 0), 2.5 * STEP, [(0, 12), (0.15, 0), (1, 0)], [(0, "ah"), (0.35, "ow"), (1, "oo")], 1.0, seed=3)
+# ------------------------------------------------------------ bar 2, BILLIONS
+for s in (0, 4, 8, 12):
+    beat(st(1, s))
+beat(st(1, 10), 0.60)
+beat(st(1, 14), 0.70)
+crack(st(1, 4), 0.85)
+crack(st(1, 12))
+hats(1, range(16))
+riff(1, range(16), LINE, 0.50)
+add("loops", st(1, 0), hard, 1.0)
+add("machines", st(1, 0), quake(0.34, 88, 50, 0.11), 0.62)
+say(st(1, 0) + 0.010, 1.8 * STEP, [(0, 12), (0.17, 0), (1, -1)], [(0, "ah"), (0.30, "ow"), (1, "oo")], 1.25, seed=3)
+hook(1, 0)
 for i in range(10):  # the ticker prints, two characters a frame
-    add("relays", fr(51 + i / 2), relay(0.05, 1.5 + 0.12 * ((i * 3) % 4)), 0.17, pan=0.8 - 0.16 * i)
-rise = fr(62) - fr(56)
-say(fr(56), rise - 0.012, [(0, 0), (0.45, 2), (0.75, 10), (1, 26)], [(0, "oo"), (0.4, "ow"), (0.75, "aa"), (1, "ee")], 1.0, seed=5)  # the chart goes through the roof
-add("hits", fr(62), press(), 0.95)
-for f in (64, 66):
-    add("relays", fr(f), relay(0.8, 0.8), 0.36)
-for i, f in enumerate((68, 69, 70, 71, 72)):
-    add("relays", fr(f), relay(0.3, 1.1 + 0.1 * i), 0.30, pan=0.5 * (-1) ** i)
-gate("beat", fr(75) + 0.018, st(1, 11), 0.15)
-for i in range(16):  # the reels run down
-    add("relays", fr(73) + 0.112 * (i / 16) ** 1.5, tick(0.9), 0.55, pan=0.6 * (-1) ** i)
-add("hits", st(1, 11), latch(), 1.0)
-say(st(1, 12), 1.9 * STEP, [(0, 0), (0.5, 5), (1, 19)], [(0, "er"), (0.5, "aa"), (1, "ee")], 0.95, seed=8)
-for i, (a, n, p, v) in enumerate([(14, 0.5, 0, "ow"), (14.5, 0.5, 3, "aa"), (15, 0.33, 0, "ow"), (15.33, 0.33, 5, "aa"), (15.66, 0.33, 10, "ee")]):
-    say(st(1, a), n * STEP * 0.9, [(0, p), (1, p - 2)], [(0, v), (1, "oo")], 0.80, seed=11 + i)
-add("air", st(2, 0) - 0.22, suck(0.22, 400, 9000, 2.2), 0.40)
+    add("machines", fr(51 + i / 2), relay(0.05, 1.3 + 0.1 * ((i * 3) % 4)), 0.09, pan=0.8 - 0.16 * i)
+for i, (n, vowel) in enumerate(((5, "oo"), (12, "ow"), (17, "ah"), (24, "aa"))):  # the chart: a staircase of four notes, high enough to hear as notes
+    say(fr(56 + 1.45 * i) + 0.010 * (i == 0), 0.044, [(0, n), (1, n)], [(0, vowel), (1, vowel)], 0.95 + 0.05 * i, seed=5 + i, rattle=0.0, grit=2.2, size=1.12)
+gate(("bass", "loops", "drums"), fr(62) - 0.012, st(1, 7), 0.0)  # the press takes one sixteenth for itself, and the beat goes on
+add("machines", fr(62), press(), 1.15)
+KICKS.append((fr(62), 1.0))
+hook(1, 1, notes=("wah",), effort=1.12)
+for i, f in enumerate((68, 69, 70, 71, 72)):  # bulbs switching
+    add("machines", fr(f), relay(0.2, 1.1 + 0.08 * i), 0.13, pan=0.5 * (-1) ** i)
+for i in range(18):  # the reels: a ratchet, then eight stops, then the lock
+    add("machines", fr(73) + 0.0062 * i * (1 + 0.012 * i), relay(0.0, 1.5), 0.08, pan=0.6 * (-1) ** i)
+for i in range(8):
+    add("machines", fr(74 + 0.20 * i), relay(0.35, 0.72 + 0.08 * i)[: int(0.016 * SR)] * np.linspace(1, 0, int(0.016 * SR)) ** 0.5, 0.36, pan=-0.7 + 0.2 * i)
+hook(1, 2, notes=("oo",), effort=0.9)  # the lock swallows the second note
+gate(BUSES, fr(76) - 0.012, fr(76))
+gate(("bass", "loops", "drums"), fr(76) - 0.012, st(1, 12))
+add("machines", fr(76), lock(), 1.75)
+for i, f in enumerate(range(79, 84)):  # chips stacking up
+    add("machines", fr(f) + 0.004, chip(1.0 + 0.09 * i), 0.28, pan=0.5 * (-1) ** i)
+for i, s in enumerate((14.5, 15, 15.25, 15.5, 15.75)):
+    add("drums", st(1, s), snare(0.07, 200 + 24 * i), 0.26 + 0.08 * i, pan=0.25 * (-1) ** i)
+hook(1, 3, effort=1.2)
+gate(BUSES, st(2, 0) - 0.032, st(2, 0))
 
-# ------------------------------------------------------------ bar 3, NEXT: every new version cuts off the last
-gate("beat", st(2, 0) - 0.020, st(2, 0))
-add("beat", st(2, 0), broken, 1.05)
-add("hits", st(2, 0), boom(0.7), 0.70)
-say(st(2, 0), 2.7 * STEP, [(0, 24), (0.16, 0), (1, -1)], [(0, "ee"), (0.25, "ow"), (1, "oo")], 1.1, seed=16)
-go = fr(100) - fr(96)  # the arrow: a push, then a dead stop
-_, rush = svf(noise(int(go * SR)), 260 * 24 ** np.linspace(0, 1, int(go * SR)), 1.3)
-add("air", fr(96), rush * np.linspace(0, 1, len(rush)) ** 1.6, 0.75, pan=np.linspace(-0.9, 0.7, len(rush)))
-say(fr(96), go - 0.004, [(0, -5), (0.55, 0), (1, 14)], [(0, "oo"), (0.5, "er"), (1, "aa")], 0.75, seed=18)
-add("hits", fr(100), latch(0.8), 0.90)
+# ------------------------------------------------------------ bar 3, NEXT: the same engine half a step higher, and everything in it gets interrupted
+for s in (0, 4, 6, 8):
+    beat(st(2, s), base=45)
+crack(st(2, 4), 0.90)
+crack(st(2, 8), 0.90)
+hats(2, range(9), 0.90, 1.05)
+riff(2, range(10), LINE, 0.54, SHARP)
+add("loops", st(2, 0), cutout(broken, 0, 9.95), 1.05)
+add("machines", st(2, 0), quake(0.34, 92, 52, 0.11), 0.66)
+say(st(2, 0) + 0.010, 1.8 * STEP, [(0, 24), (0.18, 0), (1, -2)], [(0, "ee"), (0.25, "ow"), (1, "oo")], 1.25, seed=16)
+go = fr(2)  # frame 98: the arrow runs into the voice. First the blow, then a gap, then the voice knocked off its pitch
+_, rush = svf(noise(int(go * SR)), 300 * 14 ** np.linspace(0, 1, int(go * SR)), 1.3)
+add("air", fr(96), rush * np.linspace(0, 1, len(rush)) ** 1.5, 0.50, pan=np.linspace(-0.9, 0.3, len(rush)))
+hook(2, 0, 1.0, SHARP, notes=("oo",), effort=1.25)
+gate(("bass", "loops"), fr(98) - 0.004, fr(98) + 0.110, 0.0)
+add("machines", fr(98), lock(0.72, 0.13), 1.05, pan=0.1)
+KICKS.append((fr(98), 0.6))
+say(fr(98) + 0.036, 0.100, [(0, -7), (0.3, -7), (0.55, 9), (1, 4)], [(0, "er"), (0.5, "aa"), (1, "ow")], 1.20, seed=19)
 for i, f in enumerate((101, 102, 103)):  # the list scrolls
-    add("relays", fr(f), relay(0.6, 0.9 + 0.12 * i), 0.46, pan=0.3 * (i - 1))
-say(st(2, 5), 0.9 * STEP, [(0, 3), (1, 0)], [(0, "aa"), (1, "oo")], 0.85, seed=21)
-say(st(2, 6), 1.6 * STEP, [(0, 1), (1, -5)], [(0, "ee"), (1, "oo")], 0.80, seed=22)
-gate("beat", fr(109), fr(111), 0.0)  # old news inside the new word: two frames of the last bar
-add("beat", fr(109), cutout(hard, 4, 4 + 2 / FPS / STEP), 0.9)
-say(st(2, 8), 0.8 * STEP, [(0, 0), (1, 7)], [(0, "oo"), (1, "aa")], 0.85, seed=23)
-say(st(2, 9), 0.8 * STEP, [(0, 7), (1, 12)], [(0, "er"), (1, "ee")], 0.85, seed=24)
-for i, f in enumerate((107, 113, 115, 116, 117)):
-    add("relays", fr(f), relay(0.7, 0.85 + 0.1 * (i % 3)), 0.46, pan=0.4 * (-1) ** i)
-# frames 118-123: NEXT MODEL. The beat drops out and the voice bends upwards alone
-gate("beat", fr(118), fr(124))
-add("hits", fr(118), latch(1.2), 0.60)
-say(fr(118), fr(6) - 0.004, [(0, 0), (0.30, 1), (0.75, 13), (1, 24)], [(0, "oo"), (0.3, "ow"), (0.65, "aa"), (1, "ee")], 1.25, seed=30, rattle=0.65)
-for f in range(119, 124):
-    add("relays", fr(f), tick(1 + 0.04 * (f - 119)), 0.30)
-# frames 124-134: strips of everything so far, two frames each, then one
-gate("beat", fr(124), fr(135))
-cuts = [(124, 2, broken, 12), (126, 2, broken, 4), (128, 1, broken, 14), (129, 1, wall, 0), (130, 1, broken, 6), (131, 1, wall, 4), (132, 1, wall, 12), (133, 1, wall, 4)]
-for i, (f, n, src, step) in enumerate(cuts):
-    size = n / FPS / STEP
-    parts = 2 if n == 2 else 1 + (i > 5)
-    for p in range(parts):
-        add("beat", fr(f) + p * n / FPS / parts, cutout(src, step, step + size / parts), 1.15 - 0.1 * p)
-    add("relays", fr(f), relay(0.9, 0.9 + 0.06 * i), 0.42, pan=0.5 * (-1) ** i)
-gargle = [(124, 1.6, 12, 0, "aa", "oo"), (126, 0.9, 0, 3, "ow", "ee"), (127, 0.9, 1, -4, "er", "oo"), (128, 0.9, 0, 10, "oo", "aa"), (129, 0.9, -2, 5, "ow", "er"),
-          (130, 0.45, 7, 7, "aa", "aa"), (130.5, 0.45, 7, 3, "ee", "ow"), (131, 0.45, 5, 12, "ow", "aa"), (131.5, 0.45, 12, 5, "aa", "oo"), (132, 0.9, 0, 19, "er", "ee"), (133, 0.5, 0, 24, "ow", "ee")]
-for i, (f, n, p, q, v, w) in enumerate(gargle):
-    say(fr(f), n / FPS * 0.94, [(0, p), (1, q)], [(0, v), (1, w)], 0.95, seed=40 + i, pan=0.25 * (-1) ** i)
-add("air", fr(129), suck(fr(134.2) - fr(129), 200, 7000, 2.4), 0.55)
-for b in ("beat", "voice", "relays", "air"):  # a breath before the heaviest hit
-    gate(b, fr(134.4), fr(135))
+    add("machines", fr(f), flap(1.0, 0.80 + 0.08 * i), 0.24, pan=0.35 * (i - 1))
+add("voice", st(2, 5), crush(wah(0.80 * STEP, SHARP * 2, seed=21), 13, 4), 0.24)  # the same voice, in pixels
+hook(2, 1, 1.0, SHARP, notes=("oo",), effort=0.88)
+
+gate(BUSES, fr(109), fr(112), 0.0)  # old news inside the new word: two frames of bar two, and one frame of nothing
+add("drums", fr(109), kick(0.080), 0.95)
+add("loops", fr(109), cutout(hard, 4, 4 + 2 / FPS / STEP), 1.1)
+add("voice", fr(109) + 0.022, wah(2 / FPS - 0.024, ROOT, seed=72, rattle=0.25), 0.38)
+for i, f in enumerate((115, 116, 117)):
+    add("drums", fr(f), snare(0.036, 210 + 40 * i), 0.34 + 0.10 * i, pan=0.2 * (-1) ** i)
+beat(fr(117), 0.60, length=0.038, room_=0.4)
+# frames 118-123, NEXT MODEL: the floor goes, the voice is alone and small, and bends upwards while the board keeps turning
+gate(BUSES, fr(118) - 0.004, fr(118))
+add("machines", fr(118), lock(0.55, 0.09), 0.40)
+bend = fr(124) - fr(118) - 0.028
+say(fr(118) + 0.022, bend, [(0, 0), (0.30, 0.5), (0.70, 9), (0.86, 13), (1, 19)], [(0, "oo"), (0.35, "ow"), (0.70, "ah"), (1, "aa")], 0.80, seed=30, rattle=0.12, grit=1.7, root=SHARP)
+# frames 124-128: every frame another NEXT. Five dry contacts with air between them
+for i, (f, accent) in enumerate(zip(range(124, 129), (0.80, 0.62, 0.70, 0.52, 0.60))):
+    p = (0, 3, 0, 6, 12)[i]
+    beat(fr(f), accent, length=0.016, base=50, room_=0.2)
+    add("drums", fr(f), snare(0.015, 220 + 22 * i), 0.50 * accent)
+    say(fr(f) + 0.002, 0.018, [(0, p), (1, p + 2)], [(0, ("ow", "aa", "er", "aa", "ee")[i]), (1, "ow")], 1.35 * accent, seed=40 + i, root=SHARP)
+# frame 129: the X cancels it. As it comes at us there is only a thin hiss, and then nothing, before the heaviest hit
+add("machines", fr(129), quake(0.10, 84, 60, 0.035), 0.62)
+add("machines", fr(129), lock(0.62, 0.10), 0.62)
+crack(fr(129), 0.50, 170)
+KICKS.append((fr(129), 1.0))
+hush = fr(133.4)
+rush = suck(hush - fr(129.6), 900, 9000, 1.6)
+add("air", fr(129.6), band(rush, 1200), 0.42)
+for i in range(11):
+    x = (i / 11) ** 0.72
+    add("machines", fr(129.8) + x * fr(3.5), flap(0.0, 0.9 + 0.06 * i), 0.08 + 0.014 * i, pan=0.4 * (-1) ** i)
+gate(BUSES, hush, st(3, 0))
 
 # ------------------------------------------------------------ bar 4, KEEP UP
-add("beat", st(3, 0), cutout(wall, 0, 13 * 2.8125 / 2.8125), 1.12)
-add("hits", st(3, 0), boom(0.9), 1.0)
-add("hits", st(3, 0), kick(0.36, 41, 1.2, 3.6, 0.15), 0.95)
-add("hits", st(3, 0), clap(0.24, 700, 3600), 0.55)
-say(st(3, 0), 1.0 * STEP * 1.9, [(0, 12), (0.18, 0), (1, 0)], [(0, "aa"), (0.3, "ow"), (1, "oo")], 1.15, seed=60)
-for i, (a, n, p, q, v, w) in enumerate([(2, 0.85, 0, 5, "oo", "aa"), (3, 0.85, 12, 3, "ee", "ow"), (4, 0.42, 7, 7, "aa", "aa"), (4.5, 0.42, 8, 3, "aa", "oo")]):
-    say(st(3, a), n * STEP, [(0, p), (1, q)], [(0, v), (1, w)], 0.95, seed=62 + i)
-for i, f in enumerate((138, 141, 143, 146)):
-    add("relays", fr(f), relay(1.0, 0.9 + 0.1 * i), 0.46, pan=0.4 * (-1) ** i)
-# frames 148-154: the camera pulls back; one voice becomes a crowd and the beat runs together
-gate("beat", fr(148), fr(155))
-away = fr(155) - fr(148)
-add("beat", fr(148), roll([(0, 17), (away * 0.5, 40), (away, 210)], away, cutout(wall, 4, 5)), 1.05)
-r = np.random.default_rng(5)
-for i in range(7):
-    for j in range(2 ** min(i, 4)):
-        p = r.choice([0, 3, 5, 7, 10, 12, 15, 19, 24]) + r.uniform(-0.4, 0.4)
-        v, w = r.choice(["oo", "ow", "ah", "aa", "er", "ee"], 2, replace=False)
-        size = 0.95 / FPS * r.uniform(0.5, 1.0)
-        say(fr(148 + i) + r.uniform(0, 0.4) / FPS * min(i, 1), size, [(0, p), (1, p + r.uniform(-4, 6))], [(0, v), (1, w)], 1.0 / (2 ** min(i, 4)) ** 0.62, seed=100 + 20 * i + j, pan=r.uniform(-1, 1) * min(1, i / 3))
-for b in BUSES:
-    gate(b, fr(155), fr(163), 0.0, 0.001)
+add("machines", st(3, 0), drive(quake(0.66, 104, 45, 0.23), 1.5), 1.35)  # one enormous ugly note, and nothing bright near it for four frames
+KICKS.append((st(3, 0), 1.0))
+crack(st(3, 0), 1.0, 165)
+chest = throat(0.24, [(0, ROOT * 2), (0.05, ROOT), (0.24, ROOT * 0.97)], [(0, "ah"), (0.06, "ow"), (0.24, "oo")], seed=60, rattle=0.4)
+add("voice", st(3, 0) + 0.030, band(chest, None, 1100), 0.42)
+blow = clap(0.10, 500, 3000) + 0.6 * kick(0.10, 60, 1, 3)[: int(0.10 * SR)]
+add("air", st(3, 0), room(blow, 0.34, 8, 220, 3500), 0.50)
+for s in (1, 1.5, 2.5, 3, 3.5):
+    add("drums", st(3, s), hat(0.03, 0.008, 1.1), 0.16 + 0.05 * s, pan=0.28 * (-1) ** int(2 * s))
+gate(("machines",), st(3, 2) - 0.004, fr(146), 0.0)
+beat(st(3, 2), 0.90)
+crack(st(3, 2), 0.70)
+add("loops", st(3, 2), cutout(wall, 2, 3.9), 0.9)
+add("voice", st(3, 2) + 0.004, oo(0.74 * STEP, seed=71, rattle=0.15), 0.37)  # the tune once more, on its own, so we know what they are all saying
+add("voice", st(3, 3), wah(0.86 * STEP, seed=72, rattle=0.15), 0.40)
+for i, f in enumerate((143, 144, 145)):  # letters, sides, burst
+    add("drums", fr(f), snare(0.030, 170 + 60 * i), 0.26 + 0.09 * i)
+gate(BUSES, fr(146) - 0.006, fr(146))
+# frames 146-154: the camera pulls back. The beat stays where it was and gets small. The tune at double speed, from one mouth, then seven, then sixty
+for i, s in enumerate((4, 5, 6)):
+    x = i / 2.4
+    hit = 0.8 * kick(0.16, 46, 1, 1.6, 0.06) + 0.9 * np.r_[snare(0.12, 200), np.zeros(int(0.04 * SR))]
+    add("drums", st(3, s), band(hit, 35 * 5 ** x, 9000 * 0.16 ** x), 0.60 * 0.30 ** x)
+    add("crowd", st(3, s), room(hit, 0.45, 20 + i), 0.10 + 0.22 * x)
+for i, (s, mouths) in enumerate(zip((4, 5, 6), (1, 7, 60))):
+    for j in range(mouths):
+        first = j == 0
+        k = dict(cents=0 if first else r.normal(0, (0, 0.20, 0.35)[i]) + (0 if i < 2 else r.choice([0, 0, 0, 0, 12, -12])), size=1.0 if first else r.uniform(0.78, 1.28), grit=1.8 + 0.6 * i, rattle=0.1 + 0.1 * i)
+        late = 0 if first else (0.006 * j if i == 1 else r.uniform(0.004, 0.050))  # seven one after the other, sixty all over the place
+        slow = 1 if first else r.uniform(0.85, (1, 1.25, 1.9)[i])
+        word = np.zeros(int(2.2 * STEP * SR))
+        for at, x in ((0, oo(0.36 * STEP * slow, seed=900 + 100 * i + j, **k) * 0.9), (0.47 * STEP * slow, wah(0.50 * STEP * slow, seed=901 + 100 * i + j, **k))):
+            at = int(at * SR)
+            word[at:at + len(x)] += x[: len(word) - at]
+        away = 0.12 * i if first else r.uniform(0.1, 1)
+        word = band(band(word, 200), None, 8500 - 4200 * away)
+        g = (0.62, 0.50, 0.36)[i] if first else (0, 0.24, 0.115)[i] * (1.15 - 0.6 * away)
+        side = 0 if first else (0.95 - 0.1 * j) * (-1) ** j if i == 1 else r.uniform(-1, 1)
+        add("crowd", st(3, s) + 0.003 + late, word, g, side)
+        add("crowd", st(3, s) + 0.003 + late, room(word, 0.40, 50 + j % 7), g * (0.04, 0.16, 0.40)[i] * (0.4 + away))
+torn = crush(throat(fr(155) - st(3, 6), [(0, ROOT), (0.12, ROOT * 1.6)], [(0, "er"), (0.12, "aa")], grit=6, rattle=0.9, seed=77), 9, 3)
+add("crowd", st(3, 6), torn * np.linspace(0.2, 1, len(torn)), 0.13)
+gate(BUSES, fr(155), fr(163), 0.0, 0.001)
 
-# frames 155-162: the opening again, only the counter is running
+# frames 155-162: has it stopped? Only the board is still turning
 calm = hum(fr(8), ROOT)
-add("hum", fr(155), calm * np.minimum(np.arange(len(calm)) / 300, 1), 0.075)
-for i, f in enumerate((155, 158, 159, 160, 161, 162)):
-    add("relays", fr(f), relay(0.15, 1 + 0.05 * i), 0.36)
+add("hum", fr(155), calm * np.minimum(np.arange(len(calm)) / 300, 1), 0.070)
+for i, f in enumerate(f for f in shown if f >= 155):
+    add("flaps", fr(f), flap(0.35, 1.0 + 0.05 * i), 0.24, pan=0.18 * (-1) ** i)
 
-# frames 163-179: the scream, over the beat being wound up until it is a tone
+# frames 163-179: one long scream over a drum that doubles its speed until it is a tone
 fall = fr(180) - fr(163)
 n = int(round(fall * SR))
 x = np.arange(n) / n
-add("hits", fr(163), boom(0.7), 0.95)
-add("hits", fr(163), kick(0.36, 41, 1.2, 3.6, 0.15), 1.0)
-say(fr(163), fall, [(0, 0), (0.18, 0), (0.30, 7), (0.40, 3), (0.62, 15), (0.72, 12), (1, 31)],
-    [(0, "oo"), (0.16, "ow"), (0.34, "ah"), (0.55, "er"), (0.75, "aa"), (1, "ee")], 1.45, seed=200, rattle=0.6, grit=3.6)
-say(fr(163) + 0.30 * fall, 0.70 * fall, [(0, -12), (0.4, 0), (1, 19)], [(0, "ow"), (0.5, "aa"), (1, "ee")], 0.55, seed=201, pan=-0.7)
-say(fr(163) + 0.45 * fall, 0.55 * fall, [(0, 0), (0.5, 7), (1, 27)], [(0, "er"), (0.5, "ah"), (1, "ee")], 0.55, seed=202, pan=0.7)
-wind = roll([(0, 8.5), (0.30, 17), (0.52, 48), (fall, 260)], fall, cutout(wall, 4, 5))[:n]
-add("beat", fr(163), wind * (0.75 + 0.35 * x[:, None]), 1.0)
-sub = tone(43 * 2 ** (np.maximum(x - 0.55, 0) * 1.6)) * np.minimum(x / 0.02, 1)
-add("hits", fr(163), drive(0.6 * sub * (0.75 + 0.25 * np.sin(2 * np.pi * np.cumsum(np.interp(x, [0, 1], [8.5, 40])) / SR)), 1.8), 0.42)
-_, wind_up = svf(noise(n), 900 * 9 ** x, 1.2)
-add("air", fr(163), wind_up * x ** 2.2, 0.45)
+add("machines", fr(163), quake(0.34, 96, 46, 0.11), 0.80)
+crack(fr(163), 1.0, 170)
+KICKS.append((fr(163), 1.0))
+t0, rate, gun = fr(163), 1 / (STEP / 2), []
+for hits in (4, 8, 12, 40):
+    for _ in range(hits):
+        if t0 < fr(180) - 0.002:
+            gun.append((t0, 1 / rate))
+        t0 += 1 / rate
+    rate *= 2
+for i, (at, gap) in enumerate(gun):
+    share = (at - fr(163)) / fall
+    size = min(0.045, gap * 0.58)  # always some air before the next one, so each stays a hit for as long as it can
+    k = kick(0.10, 50 + 26 * share, 1, 2.2, 0.040)[: int(size * SR)]
+    s = snare(0.07, 200 + 120 * share)[: int(size * SR)]
+    edge = np.minimum((len(k) - np.arange(len(k))) / 60, 1)
+    add("drums", at, (0.95 * k + (0.95 if i % 2 else 0.40) * s) * edge, (0.74 if i % 4 == 0 else 0.56) - 0.24 * share, pan=0.22 * (-1) ** i * share)
+for s, g in ((12, 1.0), (14, 1.0), (15, 0.9)):
+    beat(st(3, s), g)
+for s in (12, 14, 15, 15.5):
+    crack(st(3, s), 0.62, 200)
+say(fr(163) + 0.020, fall - 0.020, [(0, 0), (0.12, 0.5), (0.35, 5), (0.60, 12), (0.80, 18), (1, 25)],
+    [(0, "oo"), (0.18, "ow"), (0.42, "ah"), (0.72, "aa"), (1, "aa")], 1.10, choke=[(0, 0.80), (0.2, 0.68), (0.70, 0.66), (0.84, 1.05), (1, 1.15)], seed=200, rattle=0.22, grit=2.8)
+say(fr(163) + 0.45 * fall, 0.55 * fall, [(0, -12), (0.5, -3), (1, 8)], [(0, "oo"), (0.5, "ow"), (1, "ah")], 0.50, seed=201, pan=-0.55, rattle=0.2, size=1.15)
+say(fr(163) + 0.60 * fall, 0.40 * fall, [(0, -5), (0.5, 4), (1, 15)], [(0, "ow"), (0.5, "er"), (1, "aa")], 0.40, seed=202, pan=0.55, rattle=0.2, size=0.88)
+sub = tone(ROOT * 2 ** (np.maximum(x - 0.35, 0) * 1.1)) * np.minimum(x / 0.03, 1)
+add("bass", fr(163), drive(0.7 * sub, 1.7), 0.42)
+for side in (-0.8, 0.8):  # the room itself gets louder
+    _, w = svf(noise(n), 500 * 9 ** x, 0.9)
+    add("air", fr(163), w * x ** 2.2, 0.26, pan=side)
 
 # ------------------------------------------------------------ mix
 cut = np.ones(N)
 stop, e = int(STOP * SR), int(0.0012 * SR)
 cut[stop - e:stop] = np.linspace(1, 0, e)
 cut[stop:] = 0
-bus = {b: v * cut[:, None] for b, v in bus.items()}
-LEVEL = dict(hum=1.0, relays=1.0, beat=1.0, hits=0.50, voice=1.15, air=0.70)
 
 
 def follow(v, attack=0.002, release=0.055):
-    """Loudness of a bus over time, for making room."""
-    y = np.abs(v).max(1)
-    a, r = np.exp(-1 / (attack * SR)), np.exp(-1 / (release * SR))
-    return envelope(y, a, r)
+    return envelope(np.abs(v).max(1) if v.ndim == 2 else np.abs(v), np.exp(-1 / (attack * SR)), np.exp(-1 / (release * SR)))
 
 
-voice = np.clip(follow(bus["voice"]) / 0.30, 0, 1)
-hits = np.clip(follow(bus["hits"]) / 0.6, 0, 1)
-room = dict(hum=1 - 0.6 * voice, beat=(1 - 0.38 * voice) * (1 - 0.35 * hits), voice=1 - 0.35 * hits, air=1 - 0.3 * hits)
-PARTS = [(0, 0.95), (44, 0.95), (45, 0.72), (89, 0.75), (90, 0.80), (117, 0.82), (118, 0.80), (123, 0.85), (124, 0.88), (134, 0.98), (135, 0.98), (147, 0.95), (148, 0.95), (154, 1.35), (155, 0.80), (162, 0.80), (163, 0.90), (179, 1.15), (192, 1.15)]
-ride = np.interp(np.arange(N) / SR * FPS, [p[0] for p in PARTS], [p[1] for p in PARTS])
-mix = sum(LEVEL[b] * v * (room[b][:, None] if b in room else 1) for b, v in bus.items()) * ride[:, None]
+def tame(v, lo, hi, most, start):
+    """Pull a band down by up to `most` dB while it is loud."""
+    out = v.copy()
+    for c in range(2):
+        b = band(v[:, c], lo, hi, 1)
+        share = np.clip(follow(b, 0.003, 0.050) / start - 1, 0, 1) * (1 - 10 ** (-most / 20))
+        out[:, c] -= share * b
+    return out
 
 
-def tone_shape(v):
-    """Tidy the lowest octave, take a little box out around 300 Hz, add bite around 3 kHz."""
-    y = band(v, 33, None, 4)
-    y = y - 0.35 * band(y, 33, 62, 1)
-    return y - 0.18 * band(y, 220, 420, 1) + 0.28 * band(y, 2200, 5200, 1)
+def low_cut(v, hz, order=2):
+    return np.stack([band(v[:, c], hz, None, order) for c in (0, 1)], 1)
 
 
-mix = np.stack([tone_shape(mix[:, c]) for c in (0, 1)], 1)
-mix = limit(np.tanh(mix * 1.15) / 1.0) * cut[:, None]
+def make_room(depth, hold):
+    """Gain that dips by `depth` dB at every kick and comes back within `hold` seconds."""
+    g = np.zeros(N)
+    shape = np.exp(-np.arange(int(hold * 3 * SR)) / (hold * SR * 0.55))
+    for t, much in KICKS:
+        i = max(0, int((t - 0.0015) * SR))
+        m = min(len(shape), N - i)
+        g[i:i + m] = np.maximum(g[i:i + m], shape[:m] * much)
+    return 10 ** (-depth * g / 20)[:, None]
+
+
+bus["voice"] = tame(tame(low_cut(bus["voice"], 150), 2200, 4700, 4.0, 0.045), 5500, 8500, 3.0, 0.030)
+bus["voice"] = tame(bus["voice"], 280, 900, 3.0, 0.20)
+bus["crowd"] = tame(low_cut(bus["crowd"], 90), 2200, 4700, 3.0, 0.05)
+i, j = int(fr(165) * SR), int(fr(176) * SR)  # the stick of the drum stays audible until the scream swallows it
+bus["voice"][i:j] -= 0.35 * np.stack([band(bus["voice"][i:j, c], 1900, 4400, 1) for c in (0, 1)], 1) * np.minimum(np.minimum(np.arange(j - i), np.arange(j - i)[::-1]) / 1500, 1)[:, None]
+bus["bass"] *= make_room(12, 0.080)
+bus["loops"] *= make_room(5, 0.050)
+bus["voice"] *= make_room(6, 0.050)
+bus["loops"] *= (1 - 0.30 * np.clip(follow(bus["voice"]) / 0.30, 0, 1))[:, None]
+LEVEL = dict(hum=0.90, flaps=0.58, drums=0.52, loops=0.72, bass=0.31, machines=0.46, voice=0.58, crowd=0.62, air=0.30)
+bus = {b: LEVEL[b] * v * cut[:, None] for b, v in bus.items()}
+mix = low_cut(sum(bus.values()), 28)
+mix = np.stack([mix[:, c] - 0.20 * band(mix[:, c], 260, 520, 1) for c in (0, 1)], 1)
+mix = limit(np.tanh(mix * 0.95) / np.tanh(0.95) * 0.86, 0.80) * cut[:, None]
 OUT.mkdir(parents=True, exist_ok=True)
 sf.write(OUT / "mix.wav", mix, SR, subtype="PCM_24")
 for b, v in bus.items():
-    sf.write(OUT / f"stem-{b}.wav", np.clip(LEVEL[b] * v, -1, 1), SR, subtype="PCM_24")
+    sf.write(OUT / f"stem-{b}.wav", np.clip(v, -1, 1), SR, subtype="PCM_24")
 rms = lambda a, z: 20 * np.log10(np.sqrt((mix[int(fr(a) * SR):int(fr(z) * SR)] ** 2).mean()) + 1e-9)
-print("dB  calm %.0f | billions %.0f | next %.0f | next model %.0f | cut-ups %.0f | keep up %.0f | crowd %.0f | clear moment %.0f | scream %.0f | after the stop %.0f | peak %.2f" % (
-    rms(0, 22), rms(45, 90), rms(90, 118), rms(118, 124), rms(124, 134), rms(135, 148), rms(148, 155), rms(155, 163), rms(163, 180), rms(180, 192), np.abs(mix).max()))
+print("dB  calm %.0f | billions %.0f | next %.0f | next model %.0f | stabs %.0f | keep up %.0f | wall %.0f | clear moment %.0f | scream %.0f | after the stop %.0f | peak %.2f" % (
+    rms(0, 22), rms(45, 90), rms(90, 118), rms(118, 124), rms(124, 129), rms(135, 146), rms(146, 155), rms(155, 163), rms(163, 180), rms(180, 192), np.abs(mix).max()))

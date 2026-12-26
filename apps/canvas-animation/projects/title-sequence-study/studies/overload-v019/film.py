@@ -283,7 +283,7 @@ def next_word(f):
         behind = [None, ink("bi-engrave", [IVORY, GREEN]), ink("bi-slot", [GOLD, DEEP]), ink("bi-prisma"), ink("bi-marquee", [IVORY, GOLD, GREEN]), ink("bi-block", [IVORY, GREEN])][b]
         striped = lambda c, phase: rings("nx-giantx", c, gap=19, hi=0, phase=phase)
         face = [giant(), giant(), striped([K, W, K, RED], 0), striped([RED, W, RED, K], 0.5), giant(), giant()][b]
-        return ([dict(behind, mask="nx-giantx", maskMode=2, maskGrow=16)] if behind else []) + [face]
+        return ([dict(behind, mask="nx-giantx", maskMode=2, maskGrow=24)] if behind else []) + [face]
     if b < 11:  # a fast NEXT, and an arrow that shoves it out of the frame
         g = b - 6
         if g == 0:
