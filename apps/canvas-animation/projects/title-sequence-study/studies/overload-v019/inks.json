@@ -1,5 +1,5 @@
 {
- "nm-calm":     {"inks": ["#FFFFFF"], "sil": [0], "source": "calm-b", "rows_of_source": [0, 720]},
+ "nm-calm":     {"inks": ["#FFFFFF"], "sil": [0], "smooth": 1.2, "source": "calm-b", "rows_of_source": [0, 720]},
  "nm-didone":   {"inks": ["#FFFFFF"], "sil": [0]},
  "nm-badge":    {"inks": ["#FFFFFF"], "sil": [0]},
  "nm-draft":    {"inks": ["#FFFFFF"], "rows": true, "sil": [0], "open": 0},
@@ -7,6 +7,7 @@
  "nm-micr":     {"inks": ["#FFFFFF"], "sil": [0]},
  "nm-wide":     {"inks": ["#FFFFFF"], "sil": [0]},
  "nm-burst":    {"inks": ["#FFFFFF", "#FF1E14"], "rows": true, "sil": [0]},
+ "nm-star":     {"inks": ["#FFFFFF", "#FF1E14"], "rows": true, "sil": [0, 1], "source": "nm-burst"},
  "nm-inline":   {"inks": ["#FFFFFF"], "rows": true, "sil": [0]},
 
  "bi-engrave":  {"inks": ["#FFF3D6", "#00C46A"], "sil": [0], "close": 9, "fine": true},
@@ -24,7 +25,7 @@
 
  "or-guilloche": {"inks": ["#00C46A"], "sil": [0], "fine": true},
 
- "nx-speed":    {"inks": ["#C8FF00", "#1F5BFF"], "sil": [0]},
+ "nx-speed":    {"inks": ["#C8FF00", "#1F5BFF"], "sil": [0], "pieces": [[1404, 1041, 5]]},
  "nx-weave":    {"inks": ["#C8FF00", "#1F5BFF", "#FF2A1F"], "sil": [0, 1, 2]},
  "nx-giantx":   {"inks": ["#FFFFFF", "#FF1E14"], "sil": [0, 1]},
  "nx-weights":  {"inks": ["#FFFFFF", "#C8FF00"], "rows": true, "sil": [0, 1], "open": 0},
@@ -37,7 +38,7 @@
  "nx-ribbon":   {"inks": ["#C8FF00", "#1F5BFF"], "sil": [0, 1]},
  "nx-arrows":   {"inks": ["#C8FF00", "#FF1E14"], "sil": [0, 1]},
 
- "ku-calm":     {"inks": ["#FFFFFF"], "sil": [0], "source": "calm-b", "rows_of_source": [720, 1440]},
+ "ku-calm":     {"inks": ["#FFFFFF"], "sil": [0], "smooth": 1.2, "source": "calm-b", "rows_of_source": [720, 1440]},
  "ku-metal":    {"inks": ["#FFFFFF"], "sil": [0]},
  "ku-script":   {"inks": ["#FF2A1F", "#FFE100"], "sil": [0, 1]},
  "ku-psych":    {"inks": ["#FF0A82", "#FF7A00"], "rows": true, "sil": [0, 1]},

@@ -40,8 +40,10 @@ def disc(r):
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
 
 
-def letters(word, rows):
-    """Number the separate pieces of a word in reading order; small pieces join the nearest letter."""
+def letters(word, rows, pieces):
+    """Number the separate pieces of a word in reading order; small pieces join the nearest letter.
+
+    pieces lists [x, y, letter] for pieces that belong to another letter than the nearest one."""
     n, lab, stat, centre = cv2.connectedComponentsWithStats(word.astype(np.uint8))
     big = [k for k in range(1, n) if stat[k, 4] > 0.004 * word.size * max(word.mean(), 0.02) * 4]
     big = big or list(range(1, min(n, 2)))
@@ -49,12 +51,20 @@ def letters(word, rows):
     row = {k: round((centre[k][1] - top) / (word.shape[0] * 0.3)) if rows else 0 for k in big}
     order = sorted(big, key=lambda k: (row[k], centre[k][0]))
     seeds = np.isin(lab, order)
-    _, near = cv2.distanceTransformWithLabels((~seeds).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    far, near = cv2.distanceTransformWithLabels((~seeds).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
     rank = np.zeros(n, np.uint8)
     rank[order] = np.arange(len(order)) % 250
     lookup = np.zeros(near.max() + 1, np.uint8)
     lookup[near[seeds]] = rank[lab[seeds]]
-    return lookup[near], len(order)
+    cell = lookup[near]
+    for k in set(range(1, n)) - set(order):  # a small piece goes to one letter as a whole
+        x, y, w, h = stat[k, :4]
+        piece = lab[y:y + h, x:x + w] == k
+        closest = np.where(piece, far[y:y + h, x:x + w], np.inf).argmin()
+        cell[y:y + h, x:x + w][piece] = cell[y:y + h, x:x + w].flat[closest]
+    for x, y, k in pieces:
+        cell[lab == lab[y, x]] = k
+    return cell, len(order)
 
 
 def prepare(name):
@@ -81,8 +91,10 @@ def prepare(name):
     word = np.isin(label, [k + 1 for k in c["sil"]])
     if r := c.get("close"):
         word = cv2.morphologyEx(word.astype(np.uint8), cv2.MORPH_CLOSE, disc(2 * r)) > 0
-    sil = signed(word)
-    cell, count = letters(word[::2, ::2], c.get("rows", False))
+    # the outlines of thresholded pixels wobble by about one pixel, and contour rings repeat that wobble many times
+    sil = signed(cv2.GaussianBlur(word.astype(np.float32), (0, 0), c.get("smooth", 3)) > 0.5)
+    sil = cv2.GaussianBlur(sil, (0, 0), 1.2)
+    cell, count = letters(word[::2, ::2], c.get("rows", False), c.get("pieces", []))
     y, x = np.where(sil < 0)
     np.savez(OUT / f"{name}.npz", sil=sil.astype(np.float32), ink=ink.astype(np.float16), cell=cell)
     (OUT / f"{name}.box").write_text(json.dumps([int(v) for v in (x.min() - 1280, y.min() - 720, x.max() - 1279, y.max() - 719)]))

@@ -32,6 +32,8 @@ void main() {
   float l = dot(c, vec3(.299, .587, .114));
   o = vec4(clamp(c + n * grain * (.25 + .75 * smoothstep(0., .25, l)), 0., 1.), 1.);
 }"""
+ADD = """#version 410
+out vec4 o; uniform sampler2D src; uniform float share; void main() { o = share * texelFetch(src, ivec2(gl_FragCoord.xy), 0); }"""
 BLUR = """#version 410
 out vec4 o; uniform sampler2D src; uniform vec2 dir; uniform vec2 size;
 void main() { vec3 c = vec3(0.); float w = 0.;
@@ -61,6 +63,28 @@ def typeset(spec):
     return d, d[..., None].astype(np.float16), np.zeros(d.shape, np.uint8)
 
 
+def melt(spec):
+    """Distance fields for "melt:WORD:WORD:SHARE": the shape part of the way between two words, both 2400 wide.
+
+    Averaging two distance fields gives a good shape but uneven distances, so the distances are measured again.
+    """
+    _, first, second, share = spec.split(":")
+    fields = []
+    for name in (first, second):
+        a, b, c, e = json.loads((SHAPES / f"{name}.box").read_text())
+        s = 2400 / (c - a)
+        sil = np.load(SHAPES / f"{name}.npz")["sil"]
+        x = (np.arange(2560, dtype=np.float32) - 1279.5) / s + (a + c) / 2
+        y = (np.arange(1440, dtype=np.float32) - 719.5) / s + (b + e) / 2
+        x, y = np.meshgrid(x, y)
+        u, v = np.clip(x, -1279, 1279), np.clip(y, -719, 719)
+        fields.append((cv2.remap(sil, u + 1279.5, v + 719.5, cv2.INTER_LINEAR) + np.hypot(x - u, y - v)) * s)
+    inside = (fields[0] * (1 - float(share)) + fields[1] * float(share) < 0).astype(np.uint8)
+    d = np.where(inside > 0, 0.5 - cv2.distanceTransform(inside, cv2.DIST_L2, cv2.DIST_MASK_PRECISE), cv2.distanceTransform(1 - inside, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) - 0.5)
+    d = cv2.GaussianBlur(d.astype(np.float32), (0, 0), 2.5)
+    return d, d[..., None].astype(np.float16), np.zeros(d.shape, np.uint8)
+
+
 class Engine:
     def __init__(self, width=1920, height=1080, supersample=2):
         self.size, self.big = (width, height), (width * supersample, height * supersample)
@@ -72,7 +96,10 @@ class Engine:
         self.canvas.color_attachments[0].filter = (moderngl.LINEAR, moderngl.LINEAR)
         small = (width // 4, height // 4)
         self.halo = [g.framebuffer([g.texture(small, 4, dtype="f2")]) for _ in range(2)]
-        for t in [self.canvas] + self.halo:
+        self.exposure = g.framebuffer([g.texture(self.big, 4, dtype="f2")])
+        self.add = g.program(vertex_shader=TRIANGLE, fragment_shader=ADD)
+        self.add_pass = g.simple_vertex_array(self.add, corners, "p")
+        for t in [self.canvas, self.exposure] + self.halo:
             t.color_attachments[0].repeat_x = t.color_attachments[0].repeat_y = False
         self.blur = g.program(vertex_shader=TRIANGLE, fragment_shader=BLUR)
         self.blur_pass = g.simple_vertex_array(self.blur, corners, "p")
@@ -88,7 +115,8 @@ class Engine:
                 for t in self.loaded.pop(next(iter(self.loaded))):
                     if t is not None:
                         t.release()
-            sil, ink, cell = typeset(name) if name.startswith("text:") else np.load(SHAPES / f"{name}.npz").values()
+            make = {"text": typeset, "melt": melt}.get(name.split(":")[0])
+            sil, ink, cell = make(name) if make else np.load(SHAPES / f"{name}.npz").values()
             h, w, n = ink.shape
             pad = np.zeros((h, w, 8), np.float16)
             pad[..., :n] = ink
@@ -140,16 +168,33 @@ class Engine:
             self.set(k, tuple(float(x) for x in v) if isinstance(v, tuple) else v)
         self.layer.render()
 
-    def frame(self, layers, seed=0, bloom=0.045, grain=0.035, weave=(0.0, 0.0)):
-        g = self.gl
+    def expose(self, layers):
         self.canvas.use()
-        g.clear(0, 0, 0, 1)
-        g.enable(moderngl.BLEND)
-        g.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA
+        self.gl.clear(0, 0, 0, 1)
+        self.gl.enable(moderngl.BLEND)
+        self.gl.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA
         for d in layers:
             self.draw(d)
-        g.disable(moderngl.BLEND)
-        src, small = self.canvas.color_attachments[0], self.halo[0].size
+        self.gl.disable(moderngl.BLEND)
+
+    def frame(self, layers, seed=0, bloom=0.045, grain=0.035, weave=(0.0, 0.0)):
+        """Draw one frame. A tuple of layer stacks is one frame exposed over several moments, which is motion blur."""
+        g, picture = self.gl, self.canvas
+        if isinstance(layers, tuple):
+            picture = self.exposure
+            picture.clear(0, 0, 0, 0)
+            for moment in layers:
+                self.expose(moment)
+                picture.use()
+                self.canvas.color_attachments[0].use(0)
+                self.add["src"].value, self.add["share"].value = 0, 1 / len(layers)
+                g.enable(moderngl.BLEND)
+                g.blend_func = moderngl.ONE, moderngl.ONE
+                self.add_pass.render()
+                g.disable(moderngl.BLEND)
+        else:
+            self.expose(layers)
+        src, small = picture.color_attachments[0], self.halo[0].size
         for fb, direction in zip(self.halo, ((1, 0), (0, 1))):
             fb.use()
             src.use(0)
@@ -157,7 +202,7 @@ class Engine:
             self.blur_pass.render()
             src = fb.color_attachments[0]
         self.out.use()
-        self.canvas.color_attachments[0].use(0)
+        picture.color_attachments[0].use(0)
         src.use(1)
         for k, v in dict(big=0, glow=1, size=self.size, seed=float(seed), bloom=bloom, grain=grain, weave=weave).items():
             self.post[k].value = v
