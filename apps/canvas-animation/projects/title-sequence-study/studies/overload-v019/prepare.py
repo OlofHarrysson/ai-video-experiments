@@ -75,6 +75,9 @@ def prepare(name):
         img[part[1]:] = 0
         y, x = np.where(img.max(-1) > 127)
         img = np.roll(img, (720 - (y.min() + y.max()) // 2, 1280 - (x.min() + x.max()) // 2), (0, 1))
+    if edge := c.get("border"):  # letters that run off the picture end in a straight edge just inside it
+        img[:edge] = img[-edge:] = 0
+        img[:, :edge] = img[:, -edge:] = 0
     big = cv2.resize(img, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC).astype(np.float32)
     palette = np.stack([np.zeros(3, np.float32)] + [bgr(h) for h in c["inks"]])
     dist = np.stack([((big - p) ** 2).sum(-1) for p in palette])

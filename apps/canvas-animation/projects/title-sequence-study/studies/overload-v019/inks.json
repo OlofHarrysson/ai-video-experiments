@@ -12,7 +12,7 @@
 
  "bi-engrave":  {"inks": ["#FFF3D6", "#00C46A"], "sil": [0], "close": 9, "fine": true},
  "bi-marquee":  {"inks": ["#FFF3D6", "#FFC02E", "#00C46A"], "sil": [1], "close": 10},
- "bi-headline": {"inks": ["#FFF3D6"], "sil": [0]},
+ "bi-headline": {"inks": ["#FFF3D6"], "sil": [0], "border": 6},
  "bi-bars":     {"inks": ["#00C46A", "#FFC02E"], "sil": [0, 1]},
  "bi-blackletter": {"inks": ["#FFF3D6", "#FFC02E"], "sil": [0]},
  "bi-zeros":    {"inks": ["#FFF3D6", "#FFC02E", "#00C46A"], "sil": [0, 1, 2]},

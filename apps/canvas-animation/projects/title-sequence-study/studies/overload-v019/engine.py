@@ -111,7 +111,7 @@ class Engine:
 
     def shape(self, name):
         if name not in self.loaded:
-            if len(self.loaded) >= 24:
+            if len(self.loaded) >= 44:
                 for t in self.loaded.pop(next(iter(self.loaded))):
                     if t is not None:
                         t.release()
@@ -166,7 +166,14 @@ class Engine:
         assert not unknown, f"unknown layer settings {unknown}"
         for k, v in {**DEFAULTS, **d}.items():
             self.set(k, tuple(float(x) for x in v) if isinstance(v, tuple) else v)
+        x, y, w, h = d.get("clipBox", (0, 0, 1e5, 1e5))
+        if not d.get("clipRot"):  # skip everything outside the box
+            px = self.big[0] / 2560
+            left, top = (max(0, int((c - r + half) * px) - 1) for c, r, half in ((x, w, 1280), (y, h, 720)))
+            right, foot = (min(size, int((c + r + half) * px) + 2) for c, r, half, size in ((x, w, 1280, self.big[0]), (y, h, 720, self.big[1])))
+            self.canvas.scissor = (left, top, max(0, right - left), max(0, foot - top))
         self.layer.render()
+        self.canvas.scissor = None
 
     def expose(self, layers):
         self.canvas.use()
