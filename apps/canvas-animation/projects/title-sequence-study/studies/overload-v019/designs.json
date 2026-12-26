@@ -1,0 +1,165 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "size": "2560x1440",
+ "quality": "high",
+ "styles": {
+  "flat": "This is one finished card from a film title sequence, drawn by a world-class lettering artist. The custom lettering is the whole picture. Flat 2D vector artwork with razor-sharp edges, solid flat colours only, on a pure black #000000 background that runs to every edge. No gradients, no glow, no soft shadows, no texture, no paper, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given.",
+  "fine": "This is one finished card from a film title sequence, drawn by a world-class lettering artist. The custom lettering is the whole picture. Extremely fine, crisp, high-contrast line work with razor-sharp edges in flat colours on a pure black #000000 background that runs to every edge. No glow, no blur, no paper, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given.",
+  "ornament": "Extremely fine, crisp line work with razor-sharp edges in one flat colour on a pure black #000000 background. No text, no letters, no numbers, no glow, no blur, no paper, no photographic material, no border or frame, no signature."
+ },
+ "designs": {
+  "nm-didone": {
+   "prompt": "The words NEW MODEL on one line, small and exact in the middle of a large empty black frame, about 40% of the frame width. An extremely high-contrast fashion-magazine Didone: thick black-weight stems against hairlines so thin they almost vanish, ball terminals, elegant ligature where the W touches the M. Pure white only."
+  },
+  "nm-badge": {
+   "prompt": "The words New Model as a 1950s car-badge script: one continuous flowing monoline stroke of even thickness, connected letters leaning right, the last l whipping back under the whole name as a long fast underline that ends in a needle point. Centred, about 60% of the frame width. Pure white only."
+  },
+  "nm-draft": {
+   "style": "fine",
+   "prompt": "The words NEW MODEL as a type designer's technical construction drawing. NEW above MODEL. Only thin outlines: each letter built from visible compass circles, diagonals, centre lines, baseline and cap-height guides running past the letters, little tick marks and dimension arrows without numbers. White hairlines about 3 pixels wide, with the letter outlines themselves slightly heavier. About 75% of the frame width."
+  },
+  "nm-modular": {
+   "prompt": "The words NEW MODEL, NEW above MODEL, both lines justified to exactly the same width. A modular 1920s geometric alphabet made only from solid squares, quarter circles, half circles and triangles, tightly packed so the shapes almost touch. White, with exactly one small round shape in the letter O in signal red #FF2A1F. About 55% of the frame width, centred."
+  },
+  "nm-micr": {
+   "prompt": "The words NEW MODEL on one line in a 1960s machine-readable computer alphabet: square letters with strange heavy blocks fused onto thin strokes, magnetic-ink cheque style, rounded inner corners, wide spacing. About 70% of the frame width, centred. Pure white only."
+  },
+  "nm-wide": {
+   "prompt": "The words NEW MODEL on one line in an ultra-wide, ultra-low extended sans serif: letters stretched so far horizontally that they become long flat bars, running from the left edge to the right edge of the frame, only about 12% of the frame height, vertically centred. Pure white only."
+  },
+  "nm-burst": {
+   "prompt": "A loud supermarket starburst sticker: a flat 24-point jagged star in signal red #FF2A1F holding the word NEW in heavy white hand-cut capitals, tilted, slightly overlapping a wide heavy white word MODEL underneath in rounded advertising capitals. Two flat colours only, white and red. Centred, about 60% of the frame height."
+  },
+  "nm-inline": {
+   "prompt": "The words NEW MODEL, NEW above MODEL, in heavy wide 1930s streamline capitals, each letter split by three thin parallel horizontal speed lines that run through both words and shoot past them out to the right edge of the frame. Pure white only. About 70% of the frame width."
+  },
+  "bi-engrave": {
+   "style": "fine",
+   "quality": "xhigh",
+   "prompt": "The word BILLIONS as a masterpiece of banknote engraving. Massive ornamental Victorian serif capitals running almost edge to edge, their faces modelled entirely by fine engraved parallel and cross-hatched lines, a crisp solid ivory outline, a deep engraved shade on the lower right, and intricate guilloche rosettes and lathe-work lace spreading behind the word to both sides. Colours: ivory #FFF3D6 lines for the letters, emerald green #00C46A lines for the lace."
+  },
+  "bi-marquee": {
+   "prompt": "The word BILLIONS as a Las Vegas casino marquee, drawn completely flat: chunky slab-serif capitals in gold #FFC02E with a thin black channel inside each letter that holds a single row of evenly spaced round ivory #FFF3D6 bulbs following the letter shape, and a second heavy emerald green #00C46A outline around the whole word. The letters bounce up and down a little and get bigger toward the middle. Fills about 90% of the frame width."
+  },
+  "bi-headline": {
+   "prompt": "The word BILLIONS as the biggest newspaper headline ever printed: the heaviest, tightest condensed grotesque capitals, so tall that they fill the frame from the very top edge to the very bottom edge, letters touching each other, the B and the final S partly cropped by the left and right edges. Solid ivory #FFF3D6 only."
+  },
+  "bi-bars": {
+   "prompt": "The word BILLIONS as a growth chart. All eight letters stand on one shared baseline at the bottom of the frame in the same heavy condensed sans serif, equal width, but each letter is stretched taller than the one before it: the B is short, the last S is enormous and shoots out of the top of the frame. The top edges form a steep exponential curve. Letters in emerald green #00C46A, the last S in gold #FFC02E."
+  },
+  "bi-blackletter": {
+   "prompt": "The word Billions as a newspaper masthead in razor-sharp blackletter: a huge ornate capital B with diamond spurs and hairline flourishes that sweep over the whole word, dense broken lowercase letters, a bold double rule underneath. Solid ivory #FFF3D6 letters with the hairline flourishes in gold #FFC02E. About 90% of the frame width."
+  },
+  "bi-zeros": {
+   "prompt": "The word BILLIONS where the letter O has multiplied out of control: BILLI and NS are set in heavy condensed gold #FFC02E capitals, and between them dozens of perfect O rings in emerald green #00C46A and ivory #FFF3D6, all sizes, nested inside each other and overlapping like bubbles, swell up and burst out above and below the line until they touch the top and bottom of the frame."
+  },
+  "bi-fatface": {
+   "prompt": "The word BILLIONS in an outrageous fat-face italic: hugely swollen thick strokes against razor-thin hairlines, ball terminals, swash B and swash S. Ivory #FFF3D6 letters, wrapped by four crisp concentric outlines that follow the whole word like ripples, alternating emerald green #00C46A, black, gold #FFC02E, black, emerald green. Fills about 92% of the frame width."
+  },
+  "bi-deco": {
+   "prompt": "The word BILLIONS as a skyline of Art Deco skyscrapers: extremely tall narrow capitals with stepped tops of different heights, each letter built from many thin vertical parallel stripes of gold #FFC02E on black with one wider solid ivory #FFF3D6 stripe, standing on the bottom edge of the frame and reaching almost to the top. Perfect symmetry and rhythm."
+  },
+  "bi-slot": {
+   "prompt": "The word BILLIONS caught on eight spinning slot-machine reels: eight tall narrow columns side by side separated by thin green lines, each column shows one heavy slab-serif letter of the word in ivory #FFF3D6, every letter at a different height as if still rolling, and above and below it the cut-off halves of other large letters and numerals in emerald green #00C46A. The word BILLIONS must be readable from left to right through the ivory letters."
+  },
+  "bi-prisma": {
+   "prompt": "The word BILLIONS in a 1970s multi-line prism alphabet: every letter is one folded ribbon of seven parallel stripes that turn sharp corners together, stripes in emerald green #00C46A, gold #FFC02E and ivory #FFF3D6, the ribbon continuing unbroken from one letter into the next. Fills the full width of the frame."
+  },
+  "bi-block": {
+   "prompt": "The word BILLIONS as gigantic flat isometric block lettering seen from below: heavy square capitals in ivory #FFF3D6 with a very deep straight extrusion that runs diagonally down and to the right out of the frame, the extrusion drawn as clean parallel stripes alternating emerald green #00C46A and black. Letters rise from lower left to upper right. Fills the frame."
+  },
+  "bi-stencil-ticker": {
+   "prompt": "The word BILLIONS built from a coarse grid of round dots like an electronic stock-exchange board, bright green #19E37A dots for the letters and a regular grid of tiny dark green #06381F dots everywhere else across the entire frame, the letters 7 dots wide and 11 dots tall, running across the full width of the frame, the last letter S partly sliding out of the right edge."
+  },
+  "nx-speed": {
+   "prompt": "The word NEXT as the fastest lettering ever drawn: extremely slanted heavy italic capitals sliced by long horizontal speed cuts, the left side of every letter dissolving into needle-sharp streaks that reach the left edge of the frame. Lime #C8FF00 with the streaks in electric blue #1F5BFF. Fills the frame width."
+  },
+  "nx-weave": {
+   "prompt": "The word NEXT drawn three times on top of itself in three completely different lettering styles, a heavy italic slab in lime #C8FF00, a wide geometric sans in electric blue #1F5BFF and a sharp condensed gothic in signal red #FF2A1F, all exactly the same size and place, interlaced over and under each other like woven ribbons with thin black gaps at every crossing. Fills about 85% of the frame."
+  },
+  "nx-giantx": {
+   "prompt": "The word NEXT where the X is gigantic: two massive crossing diagonal strokes in signal red #FF2A1F that run from corner to corner of the whole frame and are cropped by its edges. N, E and T are smaller heavy white letters locked tightly into the left and right openings of the X, so the word still reads NEXT from left to right. Colours: red and white only."
+  },
+  "nx-weights": {
+   "prompt": "The word NEXT stacked nine times in one tight justified block that fills the whole frame from edge to edge, no gaps between the rows. Every row is the same word in the same width but a different height and weight: hairline thin and very flat at the top, growing to monstrous ultra-black at the bottom. White rows, except one row in lime #C8FF00."
+  },
+  "nx-pixel": {
+   "prompt": "The word NEXT in chunky 8-bit arcade pixel capitals with a stepped pixel drop shadow running down to the left in four bands. Letters lime #C8FF00, shadow bands electric blue #1F5BFF, black, signal red #FF2A1F, black. Every edge follows one coarse square pixel grid. Fills about 85% of the frame width."
+  },
+  "nx-rave": {
+   "prompt": "The word NEXT as 1990s techno rave-flyer lettering: fluid, aggressive, symmetrical letters with swelling liquid curves that end in blade-like points, the strokes of the X stretching into long wings on both sides that pass behind N, E and T. Electric blue #1F5BFF letters with a crisp white inline. Fills about 90% of the frame width."
+  },
+  "nx-stencil": {
+   "prompt": "The word NEXT as a heavy freight-container stencil: huge square military stencil capitals with clean bridges, rotated 90 degrees so the word runs up the full height of the frame on the left half, and on the right half one enormous blunt arrow pointing right, cut by the same stencil bridges. White letters, signal red #FF2A1F arrow."
+  },
+  "nx-construct": {
+   "prompt": "The word NEXT as a 1920s constructivist poster: massive block letters on a steep rising diagonal, each letter larger than the one before, driven by a long sharp wedge that pierces the X. Letters white and lime #C8FF00, wedge and two thick parallel bars in signal red #FF2A1F. The composition is cropped by the edges of the frame."
+  },
+  "nx-bubble": {
+   "prompt": "The word NEXT in super-fat 1970s bubble lettering, letters squeezed into each other like balloons, white, surrounded by seven thick concentric outlines that follow the outside of the whole word and fill the frame to its edges, alternating electric blue #1F5BFF, black, lime #C8FF00, black, signal red #FF2A1F, black, electric blue."
+  },
+  "nx-opart": {
+   "prompt": "Op art: the entire frame is covered from edge to edge with even diagonal stripes, white and black. The word NEXT, in enormous heavy capitals, is visible only because inside the letters the stripes run in the opposite diagonal direction. No outlines. Every stripe is perfectly even, about 28 pixels wide, with sharp edges. White and black only."
+  },
+  "nx-ribbon": {
+   "prompt": "The word NEXT folded from a single flat paper ribbon: one continuous wide band enters from the left edge of the frame, folds sharply to form N, E, X and T, and leaves through the right edge. The front of the ribbon is lime #C8FF00, the back is electric blue #1F5BFF, every fold is a clean diagonal. Flat colours, fills the frame height."
+  },
+  "nx-arrows": {
+   "prompt": "The word NEXT where every single stroke of every letter is a thick arrow: the letters are assembled from bold arrows with big triangular heads pushing in different directions, tightly locked together like a road junction. Lime #C8FF00 arrows, with the X made from two signal red #FF2A1F arrows. Fills about 85% of the frame width."
+  },
+  "ku-metal": {
+   "prompt": "The words KEEP UP as an extreme-metal band logo: perfectly mirror-symmetrical silhouette, letters growing into dozens of needle-sharp thorns, roots and lightning-like spikes that spread sideways and downward to the edges of the frame, but KEEP UP is still readable in the middle. Pure white only."
+  },
+  "ku-script": {
+   "prompt": "The words Keep Up as a master sign-painter's brush script: huge, juicy, fast connected letters with extreme swelling strokes, rising from lower left to upper right, a giant swash that loops from the K under both words and cracks like a whip. Hot red #FF2A1F with a crisp yellow #FFE100 highlight line inside each stroke. Fills the frame."
+  },
+  "ku-psych": {
+   "prompt": "The words KEEP UP as a 1967 psychedelic concert poster: melting, swelling letters that fit together like a jigsaw with only hairline gaps between them, filling a big flame-shaped silhouette that touches the top and bottom of the frame. KEEP in hot magenta #FF1E8C, UP in orange #FF7A00."
+  },
+  "ku-graffiti": {
+   "prompt": "The words KEEP UP as a wildstyle graffiti piece: dense interlocking letters with arrows, bars and sharp connections shooting out in every direction, a hard black gap between all shapes and one thick outer outline. Fill cyan #00D5FF and white, outer outline hot magenta #FF1E8C, a flat hard-edged block shadow in orange #FF7A00. Fills the frame."
+  },
+  "ku-ransom": {
+   "prompt": "The words KEEP UP as a ransom note enlarged to fill the entire frame: six huge tightly packed rectangular cut-out tiles, KEEP on the top row and UP on the bottom row, each tile a different flat bright colour with its letter in a radically different typeface: blackletter, fat slab, thin Didone, pixel, brush script, condensed grotesque. Colours: yellow #FFE100, hot magenta #FF1E8C, cyan #00D5FF, white, orange #FF7A00, red #FF2A1F, letters black. The tiles are slightly rotated and leave no large gaps."
+  },
+  "ku-radiate": {
+   "prompt": "The words KEEP UP, KEEP above UP, drawn entirely with parallel lines in the spirit of 1968 op-art lettering: the letters are triple-line outlines, and the same evenly spaced white lines continue outward around the letters, echoing their contours again and again until they fill the whole frame to every edge. Even line thickness of about 14 pixels, even gaps. White and black only."
+  },
+  "ku-y2k": {
+   "prompt": "The words KEEP UP as year-2000 cyber tribal lettering: sharp symmetrical curved blades, stretched wide, with a long horizontal spike left and right that reaches the edges of the frame, and a star-shaped sparkle cut out of one stroke. Cyan #00D5FF with a crisp white outer outline separated by a thin black gap. Fills the frame width."
+  },
+  "ku-circus": {
+   "prompt": "The words KEEP UP as circus-poster wood type: KEEP above UP, both lines justified to the full frame width, gigantic ornamental slab letters with pointed mid-stem spurs, split serifs and decorative diamond cut-outs inside every stem. KEEP in yellow #FFE100, UP in red #FF2A1F. The block fills the frame from top to bottom."
+  },
+  "ku-bulge": {
+   "prompt": "Op art: a black and white checkerboard covers the entire frame, and the words KEEP UP, in huge heavy rounded letters, KEEP above UP, bulge out of it: the squares swell and bend over the letters as if the letters were pushing up from beneath an elastic checkerboard cloth. Flat black and white only, no grey shading."
+  },
+  "ku-crowd": {
+   "prompt": "A wall of type: the words KEEP UP repeated about forty times in about twenty different typefaces, scripts, blackletters, slabs, pixels, condensed and ultra-wide, at every size from tiny to gigantic, some rotated 90 degrees, packed together like a jigsaw with only thin black gaps so that the whole frame is covered from edge to edge. Flat colours: white, yellow #FFE100, hot magenta #FF1E8C, orange #FF7A00, cyan #00D5FF, red #FF2A1F. Every instance spells KEEP UP correctly."
+  },
+  "ku-spiral": {
+   "prompt": "The words KEEP UP repeated along one continuous spiral that winds from the edges of the frame into its exact centre: heavy condensed white capitals, enormous on the outside and shrinking smoothly to nothing in the middle, like falling into a whirlpool of type. The letters bend with the spiral. White only, with every fourth KEEP UP in hot magenta #FF1E8C."
+  },
+  "ku-tall": {
+   "prompt": "The words KEEP UP on one line in absurdly tall condensed capitals stretched from the top edge to the bottom edge of the frame, all vertical strokes hugely elongated like a barcode, all horizontal strokes squeezed together at the very top, middle and bottom. The letters fill the frame from left edge to right edge. Pure white only."
+  },
+  "ku-comic": {
+   "prompt": "The words KEEP UP! without the exclamation mark, just KEEP UP, as a comic-book sound effect: huge chunky slanted letters in yellow #FFE100 that burst toward the viewer in strong perspective, K and P biggest, a thick red #FF2A1F block extrusion converging to the centre, on top of a jagged white explosion shape with a black outline that is cropped by the frame."
+  },
+  "ku-didone": {
+   "from": "nm-didone",
+   "prompt": "Replace the words with KEEP UP on one line, in exactly the same high-contrast Didone lettering as the reference: the same letter height, the same thick stems against vanishing hairlines, the same ball terminals and one elegant ligature between P and U, centred at the same position in the same empty black frame. Pure white only. Change nothing else."
+  },
+  "or-guilloche": {
+   "style": "ornament",
+   "quality": "xhigh",
+   "prompt": "A huge banknote guilloche rosette that fills the entire 16:9 frame and is cropped by its edges: hundreds of extremely fine interlacing lathe-turned curves, perfectly regular, radially symmetrical around the exact centre of the frame, forming nested petals, waves and moire lace all the way to the corners. Emerald green #00C46A hairlines, each about 3 pixels wide."
+  },
+  "calm-a": {
+   "prompt": "Two separate lines of lettering in exactly the same alphabet and size, on one pure black frame: the words NEW MODEL centred in the upper half of the frame, and the words KEEP UP centred in the lower half, with a very large empty black gap between them. An extremely high-contrast fashion-magazine Didone in capitals: heavy vertical stems against hairlines so thin they almost vanish, razor-flat hairline serifs, tight and perfectly even letter spacing. Each line about 45% of the frame width at most. A clear, normal word space between the two words of each line. No ligatures, no decoration, no dots or marks between the words. Pure white only."
+  },
+  "calm-b": {
+   "prompt": "Two separate lines of lettering in exactly the same alphabet and size, on one pure black frame: the words NEW MODEL centred in the upper half of the frame, and the words KEEP UP centred in the lower half, with a very large empty black gap between them. A razor-sharp modern display serif in capitals with very high contrast, narrow elegant proportions, small triangular serifs and thin tapered joins, evenly and slightly loosely spaced, like the main title of a serious film. Each line about 45% of the frame width at most. A clear, normal word space between the two words of each line. No ligatures, no decoration, no dots or marks between the words. Pure white only."
+  }
+ }
+}

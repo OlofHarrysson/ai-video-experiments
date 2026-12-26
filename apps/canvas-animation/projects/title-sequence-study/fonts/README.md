@@ -16,3 +16,7 @@ v005 uses Audiowide, Alfa Slab One, Racing Sans One and Rubik Mono One from [Goo
 Cormorant Garamond Italic is a variable-weight face; v005 uses weight 700. Its source and SHA-256 are in `cormorantgaramond-source.json`, with the OFL license alongside. No global font installation is required. Unused candidate faces are not included in the library.
 
 Night Fever in the earlier v003/v004 study still uses the local macOS Snell Roundhand face. That earlier artwork is preserved; the v005 library artwork uses bundled faces and its own vector alphabets only.
+
+## Overload study
+
+IBM Plex Mono Regular (SIL Open Font License, `IBMPlexMono-OFL.txt`) sets the small version numbers in v019. Source: https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf, retrieved 2026-12-26, SHA-256 `6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46`.
