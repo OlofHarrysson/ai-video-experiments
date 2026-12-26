@@ -582,3 +582,7 @@ Olof says the four opening stills are close enough to the reference. He feels th
 ### 2026-11-11 — Sunlit Sketchbook needs richer art and designed motion
 
 After seeing the first cut, Olof asks to experiment with camera motion, small zooms and cuts, and says the original artwork has more detail while ours feels flat. He agrees to first remake one room still from an actual original-film reference, then use a better storyboard for subsequent shots. The proposed sequence includes a forward room move, angled pencil insert, transformation and galaxy reveal. Earlier acceptance of the stills does not settle this later objection. Room-v003 is an assistant recommendation, not yet a human-selected look. [Room-depth study](../apps/deforum/projects/sunlit-sketchbook/experiments/room-depth.md).
+
+### 2026-12-26 — Title sequence: October is better, still far from the reference
+
+Olof says the October version of the [Title Sequence Study](../apps/canvas-animation/projects/title-sequence-study/README.md) was "much better than it was in the beginning" but "still not nearly as good as Enter the Void". He asks to use a model that can take in audio and video to explain the difference before building a new version from scratch. This closes the open verdict on v016; it does not approve a concept for the new version.
