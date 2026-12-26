@@ -163,7 +163,7 @@ def reels(when, colours=None):
         left = max(0, 74 + 0.26 * i - when)
         fall = -430 * left if left > 0.35 else 90 * left
         a, b = REELS[i] - 1280, REELS[i + 1] - 1280
-        out.append(ink("bi-slot", colours, clipBox=((a + b) / 2, 0, (b - a) / 2, 720), scroll=(0, fall), tile=(1e6, 1440, 0, 0)))
+        out.append(ink("bi-dollar", colours, clipBox=((a + b) / 2, 0, (b - a) / 2, 720), scroll=(0, fall), tile=(1e6, 1440, 0, 0)))
     return out
 
 
@@ -172,7 +172,7 @@ def chips(g):
     out = []
     for i, speed_ in enumerate((9, 5, 11, 6, 8, 12, 7, 10)):
         n = 1 + round(speed_ * (0.18, 0.42, 0.70, 1.0, 1.35)[g])
-        out.append(stack("bi-slot", [IVORY, K, GOLD, K, GREEN, K], step=(0, 30), n=2 * n, pos=(0, -13 * n),
+        out.append(stack("bi-dollar", [IVORY, K, GOLD, K, GREEN, K], step=(0, 30), n=2 * n, pos=(0, -13 * n),
                          crop=(REELS[i] - 1280, -330, REELS[i + 1] - 1280, 1e5)))
     return out
 
@@ -223,7 +223,7 @@ def billions(f):
         g = b - 28
         if g < 3:
             return exposed(lambda t: reels(f + t), 0.55)
-        flash = rings("bi-slot", [IVORY, K, GOLD, K], gap=16, hi=[24, 40, 56][g - 3], lo=-200, phase=0.5 * (g - 3))
+        flash = rings("bi-dollar", [IVORY, K, GOLD, K], gap=16, hi=[24, 40, 56][g - 3], lo=-200, phase=0.5 * (g - 3))
         return reels(f, [None, GREEN]) + [flash]
     if b < 39:
         return chips(b - 34)
@@ -283,7 +283,7 @@ def releases(n, top=-690, foot=590):
 def next_word(f):
     b = f - 90
     if b < 6:  # the X of NEXT crosses out everything the last bar was about
-        behind = [None, ink("bi-engrave", [IVORY, GREEN]), ink("bi-slot", [GOLD, DEEP]), ink("bi-prisma"), ink("bi-marquee", [IVORY, GOLD, GREEN]), ink("bi-block", [IVORY, GREEN])][b]
+        behind = [None, ink("bi-engrave", [IVORY, GREEN]), ink("bi-dollar", [GOLD, DEEP]), ink("bi-prisma"), ink("bi-marquee", [IVORY, GOLD, GREEN]), ink("bi-block", [IVORY, GREEN])][b]
         striped = lambda c, phase: rings("nx-giantx", c, gap=19, hi=0, phase=phase)
         face = [giant(), giant(), striped([K, W, K, RED], 0), striped([RED, W, RED, K], 0.5), giant(), giant()][b]
         return ([dict(behind, mask="nx-giantx", maskMode=2, maskGrow=24)] if behind else []) + [face]
@@ -339,7 +339,7 @@ SHOUTS = [  # cards of the wall: design, background, inks. The first half are KE
     ("ku-bulge", K, [W]), ("ku-bulge", RED, [K]), ("ku-y2k", K, None), ("ku-y2k", W, [K, K]), ("ku-ransom", K, None), ("ku-ransom", K, TILES[2:] + TILES[:2]),
     ("ku-spiral", K, None), ("ku-spiral", YELLOW, [K, RED]), ("ku-psych", K, None), ("ku-psych", CYAN, [K, RED]), ("ku-radiate", K, [W]), ("ku-radiate", K, [PINK]),
     ("nm-burst", K, None), ("nm-modular", K, None), ("nm-inline", BLUE, [W]), ("nm-badge", RED, [W]),
-    ("bi-marquee", K, None), ("bi-headline", K, [GREEN]), ("bi-blackletter", K, None), ("bi-slot", K, None), ("bi-fatface", GREEN, [IVORY, K, K]), ("bi-deco", K, None),
+    ("bi-marquee", K, None), ("bi-headline", K, [GREEN]), ("bi-blackletter", K, None), ("bi-dollar", K, None), ("bi-fatface", GREEN, [IVORY, K, K]), ("bi-deco", K, None),
     ("nx-weave", K, None), ("nx-pixel", BLUE, [LIME, K, W]), ("nx-bubble", K, None), ("nx-arrows", K, None), ("nx-rave", K, None), ("nx-ribbon", K, None), ("nx-giantx", K, None)]
 NEWS = [(f"nw-{name}", K, None) for name in ("justin", "again", "times", "unread", "billion", "replaces", "slept", "old", "update", "live", "later", "miss")]
 BURST = [YELLOW, RED, CYAN]

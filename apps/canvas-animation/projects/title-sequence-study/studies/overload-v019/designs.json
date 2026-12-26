@@ -209,6 +209,10 @@
   "nw-miss": {
    "style": "news",
    "prompt": "The question WHAT DID I MISS? as a comic speech balloon that fills the entire frame: one solid white #FFFFFF balloon with a pointed tail at the lower left, holding the words in three packed lines, WHAT, DID I, MISS?, in enormous heavy black hand-cut capitals. Pure black #000000 background. Only white and black."
+  },
+  "bi-dollar": {
+   "from": "bi-slot",
+   "prompt": "Replace every emerald green letter and numeral above and below the word with one large emerald green #00C46A dollar sign $, in the same heavy slab-serif style, one in each of the eight columns above the word and one in each of the eight columns below it, as large as the ivory letters and cut off by the top and bottom edges of the picture like the characters they replace. Each dollar sign has a bold S with a vertical bar through it that shows clearly above or below the S. Keep the eight ivory letters B I L L I O N S and the thin green vertical lines exactly as they are: same shapes, same sizes, same positions. Change nothing else."
   }
  }
 }
