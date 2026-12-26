@@ -119,10 +119,11 @@ def new_model(f):
                 [line("nm-modular", W, w=7, n=3, off=-6, gap=-20, scale=1.12), ink("nm-modular", [None, RED], scale=1.12)],
                 [rings("nm-modular", [W, K], gap=22, phase=0.2, hi=0, scale=1.12), ink("nm-modular", [None, RED], scale=1.12, grow=(0, 26))]][g] + [number(600)]
     if f == 41:  # the red dot of the O grows into a sticker, and its points keep growing
-        return [ink("nm-modular", scale=1.12), ink("nm-burst", [None, RED], scale=0.52, pos=(-272, 240), rot=0.2), number(600)]
+        at = dict(scale=0.52, pos=(-272, 240), rot=0.2)
+        return [ink("nm-modular", scale=1.12), solid("nm-star", K, grow=24, **at), ink("nm-burst", **at), number(655)]
     g = f - 42
     s = [1.0, 1.1, 1.24][g]
-    points = [] if g == 0 else [rings("nm-star", [K, W, K, RED], gap=46 / s, phase=0, lo=0, hi=[0, 230, 900][g] / s, scale=s, pos=(-60 * s, 30))]
+    points = [] if g == 0 else [rings("nm-star", [K, W, K, RED], gap=46 / s, phase=0, lo=0, hi=[0, 222, 900][g] / s, scale=s, pos=(-60 * s, 30))]
     return points + [ink("nm-burst", scale=s, pos=(-60 * s, 30))]
 
 
@@ -205,7 +206,7 @@ def billions(f):
         return reels(f, [None, GREEN]) + [flash]
     if b < 39:
         g = b - 34
-        return [rings("bi-fatface", [GREEN, K, GOLD, K], gap=25, phase=0.36 - g * 0.5, lo=9, hi=[34, 84, 134, 209, 309][g]), solid("bi-fatface", IVORY)]
+        return [rings("bi-fatface", [GREEN, K, GOLD, K], gap=25, phase=0.36 - g * 0.5, lo=11, hi=[32, 84, 128, 209, 304][g]), solid("bi-fatface", IVORY)]
     g = b - 39  # one block of letters, and the pile of money under it swings round and keeps growing
     angle, reach = 0.86 + 0.30 * g, [9, 11, 15, 22, 32, 50][g]
     return [stack("bi-block", [IVORY, K, GREEN, K, GOLD, K], step=(34 * cos(angle), 34 * sin(angle)), n=reach, scale=0.98 + 0.03 * g, pos=(0, -90 - 14 * g))]
@@ -353,7 +354,7 @@ def keep_up(f):
         return [stack("ku-script", colours, step=(-14, 16), n=n, pos=at), solid("ku-script", K, grow=8, pos=at), ink("ku-script", pos=at)]
     if k < 8:
         g = k - 6
-        return [[rings("ku-psych", [K, PINK, K, ORANGE], gap=24, lo=4, hi=124, wob=14, wobsize=90), ink("ku-psych", scale=1.02)],
+        return [[rings("ku-psych", [K, PINK, K, ORANGE], gap=24, lo=4, hi=114, wob=14, wobsize=90), ink("ku-psych", scale=1.02)],
                 [rings("ku-psych", [PINK, K, ORANGE, K], gap=24, phase=0.4, wob=14, wobsize=90), ink("ku-psych", [ORANGE, PINK])]][g]
     if k < 11:
         g = k - 8
