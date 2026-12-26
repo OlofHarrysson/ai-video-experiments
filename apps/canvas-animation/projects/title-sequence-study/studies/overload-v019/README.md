@@ -72,6 +72,8 @@ Olof bought one month of Suno Pro (2026-12-26, renewal cancelled, ends 2027-01-2
 
 **`clean.py`** makes two versions. Both keep the opening, claps, hats and rolls of level 2 and use the kick of Bassline 1. `ours` replays level 2's bass line note for note on a synth without distortion; `suno` uses the bass line of Bassline 1 at 128 BPM.
 
+Olof prefers level 2 to both and calls the Suno bass "clearly the worst one", so level 2 stays. He is "not happy with this quality" either; the next soundtrack comes out of the [music harness](/Users/olof/git/music-harness/README.md).
+
 **Second batch, asked to be clean** ([playlist](https://suno.com/playlist/c425f65a-5709-43b1-acba-482f29be8f8e)): two remixes of Bassline 1, two new songs, two bass loops, two drum loops. Nothing downloaded; no verdict yet.
 
 ```sh
