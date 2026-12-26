@@ -2,7 +2,7 @@
 
 Keep original paintings, references, cuts and final videos. Treat documented, reproducible finishing frames as temporary working media and clean them up when an experiment is finished, following the completion checklist below. Historical media with incomplete records needs a separate audit.
 
-**Current storage status, November 22:** Deforum occupies **75 GB** by `du`, down from **316.8 GB**, after the [older-project PNG retirement](#approved-older-png-retirement-october-26), the [World Seed / Glass Tide cleanup](#additional-newer-project-png-retirement-october-26) and the [shelved-project PNG retirement](#shelved-project-png-retirement-november-22). All three include original generated paintings; the records below identify affected projects and restoration limits. The preservation rule above still applies to future work.
+**Current storage status, December 26:** no work archives remain. Olof approved deleting all **226 archives (46.3 GB)** under `apps/deforum/work/`, after the three PNG passes ([older projects](#approved-older-png-retirement-october-26), [World Seed / Glass Tide](#additional-newer-project-png-retirement-october-26), [shelved projects](#shelved-project-png-retirement-november-22)). Statements below that an archive is retained, or that files can be restored from one, describe the state before this date. See the [archive retirement](#work-archive-retirement-december-26).
 
 ## What was taking space
 
@@ -154,3 +154,11 @@ With the disk nearly full, Olof said the Deforum projects are shelved and asked 
 Deforum now measures about **75 GB**. Observed volume free space increased by **33.90 GB** during the pass. The script confirmed all selected paths absent, all **142,430 retained files** unchanged by identity/size/modification time, and all **10,245 retained video paths** unchanged by SHA-256. No rendering, re-encoding or archive deletion occurred. The same restoration limits apply: videos remain playable, but PNG-based review, editing and continuation in these projects require regenerating their inputs.
 
 Private evidence is in `apps/deforum/work/storage-audit/final-pngs-20261122/`: the plan builder, exact allowlist, execution script, per-file deletion hashes, preservation snapshot, video hashes, free-space observations and completion receipt. Sunlit Sketchbook is the only project still holding its generated PNGs.
+
+### Work archive retirement, December 26
+
+With the disk nearly full, Olof approved deleting the zipped working files of the shelved Deforum videos: every `.tar.gz` and `.tar` under `apps/deforum/work/`, 226 files and 46.3 GB. They were probably the last copies of many generated stills, which cannot be recreated exactly.
+
+Before deletion, all 5,934 video and audio entries in the archives were listed and compared with the repository. Each had a file with the same name and size outside the archives, apart from one 163-byte macOS metadata file. Contents were not hash-compared. Loose files, project folders and finished films were not touched.
+
+The deleted paths and sizes, and the media listing, are in `apps/deforum/work/storage-audit/archives-20261226/`.
