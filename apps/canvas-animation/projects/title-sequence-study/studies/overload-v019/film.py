@@ -348,9 +348,9 @@ def keep_up(f):
         return [[ink("ku-circus")], [rings("ku-circus", [YELLOW, YELLOW, RED, K], gap=17, hi=0)], [ink("ku-circus", [RED, YELLOW])]][k]
     if k < 6:
         g = k - 3
-        n, colours, face = [(7, [YELLOW, K], None), (18, [RED, K, YELLOW, K], [YELLOW, RED]), (60, [RED, K, RED, K, YELLOW, K], None)][g]
+        n, colours = [(7, [YELLOW, K]), (18, [YELLOW, K]), (60, [YELLOW, K, RED, K])][g]
         at = (30 + 25 * g, -30 - 25 * g)
-        return [stack("ku-script", colours, step=(-14, 16), n=n, pos=at), solid("ku-script", K, grow=8, pos=at), ink("ku-script", face, pos=at)]
+        return [stack("ku-script", colours, step=(-14, 16), n=n, pos=at), solid("ku-script", K, grow=8, pos=at), ink("ku-script", pos=at)]
     if k < 8:
         g = k - 6
         return [[rings("ku-psych", [K, PINK, K, ORANGE], gap=24, lo=4, hi=124, wob=14, wobsize=90), ink("ku-psych", scale=1.02)],
