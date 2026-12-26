@@ -585,4 +585,14 @@ After seeing the first cut, Olof asks to experiment with camera motion, small zo
 
 ### 2026-12-26 — Title sequence: October is better, still far from the reference
 
-Olof says the October version of the [Title Sequence Study](../apps/canvas-animation/projects/title-sequence-study/README.md) was "much better than it was in the beginning" but "still not nearly as good as Enter the Void". He asks to use a model that can take in audio and video to explain the difference before building a new version from scratch. This closes the open verdict on v016; it does not approve a concept for the new version.
+Olof says the October version of the [Title Sequence Study](../apps/canvas-animation/projects/title-sequence-study/README.md) was "much better than it was in the beginning" but "still not nearly as good as Enter the Void". He asks to use a model that can take in audio and video to explain the difference before building a new version from scratch. This closes the open verdict on v016.
+
+After reading the [comparison](../apps/canvas-animation/projects/title-sequence-study/studies/astra-comparison-v018/README.md) he approves the proposed plan for an eight-second version with sound ("Yes build it").
+
+On the resulting [Overload v019](../apps/canvas-animation/projects/title-sequence-study/studies/overload-v019/README.md):
+
+- **Picture, approved:** "I think it looks very good. It's very fast-paced and looks amazing."
+- **Soundtrack, turned down:** "it just doesn't have the right feeling. Not sure what I don't like about it but I just don't like the sound. I think it should be a little bit more dark and bassy or something like that."
+- **Pace, unsure:** "I think it's a bit too fast-paced but maybe that is because I asked for it. I'm not completely sure. Maybe that was the peak or something like that."
+
+The rejected track had a synthesiser that "talked", crowd voices and many small machine sounds. This fits his earlier music feedback: he approves heavy bass lines and strong drums and rejects what sounds playful. Assistant's reading, unconfirmed: "too fast" is mostly about the music, and "the peak" may mean that these eight seconds could be the climax of a longer, slower build.

@@ -213,6 +213,10 @@
   "bi-dollar": {
    "from": "bi-slot",
    "prompt": "Replace every emerald green letter and numeral above and below the word with one large emerald green #00C46A dollar sign $, in the same heavy slab-serif style, one in each of the eight columns above the word and one in each of the eight columns below it, as large as the ivory letters and cut off by the top and bottom edges of the picture like the characters they replace. Each dollar sign has a bold S with a vertical bar through it that shows clearly above or below the S. Keep the eight ivory letters B I L L I O N S and the thin green vertical lines exactly as they are: same shapes, same sizes, same positions. Change nothing else."
+  },
+  "ku-comic-whole": {
+   "from": "ku-comic",
+   "prompt": "The same artwork seen from slightly further away, so that nothing is cut off by the edges of the picture: every letter of KEEP UP is complete with its whole outline inside the frame, including the left side of the big K and the entire round bowl of the last P, and the white jagged explosion behind them is complete too, all of its points ending in sharp tips inside the frame. The lettering fills about 90% of the width. Same letters, same strong perspective, same yellow #FFE100 faces, same red #FF2A1F block extrusion converging to the centre, same black outlines, same white explosion, on a pure black #000000 background with a clear black margin on all four sides. Change nothing else."
   }
  }
 }

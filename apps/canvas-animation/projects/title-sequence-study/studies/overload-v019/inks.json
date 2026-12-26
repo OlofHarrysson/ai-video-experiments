@@ -64,5 +64,6 @@
  "nw-live": {"inks": ["#FF2A1F", "#FFFFFF"], "sil": [0, 1], "rows": true},
  "nw-later": {"inks": ["#FF7A00"], "sil": [0], "rows": true},
  "nw-miss": {"inks": ["#FFFFFF"], "sil": [0], "rows": true},
- "bi-dollar": {"inks": ["#FFF3D6", "#00C46A"], "sil": [0]}
+ "bi-dollar": {"inks": ["#FFF3D6", "#00C46A"], "sil": [0]},
+ "ku-comic-whole": {"inks": ["#FFE100", "#FF2A1F", "#FFFFFF"], "sil": [0]}
 }

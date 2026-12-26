@@ -8,7 +8,7 @@ Develop an original short film or motion-graphics piece after studying the openi
 
 First understand the reference visually, then discuss what our project should be about. Do not infer a theme from the reference film's subject matter. Duration, aspect ratio, text, soundtrack, narration and degree of resemblance remain open.
 
-## Current state — 2026-10-10
+## Current state — 2026-12-26
 
 - Project initialized inside the existing canvas-animation workspace.
 - Reference source and intake recorded in [reference-source.json](reference-source.json).
@@ -32,6 +32,7 @@ First understand the reference visually, then discuss what our project should be
 - [Three identities, one rhythm v016](studies/rhythm-cut-v016/README.md) joins BILLIONS's component assembly, NEXT's opposing ink slides and scale cuts, and KEEP UP's broad curved reveals. [Watch the six-second silent cut](studies/rhythm-cut-v016/output-v004/three-identities.mp4). Native ornate-artwork holds remain pixel-identical to the originals. Human judgment of the connected rhythm is pending.
 - 2026-12-26: Olof resumes the project, asking for the same idea at higher quality with newer models. [Model probe v017](studies/model-probe-v017/README.md) compares current image models on October's BILLIONS and proposes a four-second, one-word, many-designs test. The proposal awaits his decision.
 - 2026-12-26: Olof judges the October version much better than the beginning but still not nearly as good as *Enter the Void*, and wants a new version from scratch after a diagnosis. [Astra comparison v018](studies/astra-comparison-v018/README.md) watches the reference and our cuts with sound and explains the gap: our cuts are mostly still.
+- 2026-12-26: Olof approves a new eight-second version from scratch with sound ("Yes build it"). [Overload v019](studies/overload-v019/README.md) uses each design up in a few frames, runs a version counter from AI 1.0 to 95.9 under the words, and cuts to 128 BPM. He approves the picture ("looks amazing") and turns down its first soundtrack as the wrong feeling, asking for something darker and more bassy. Three dark, bass-led soundtracks await his choice.
 - [Motion plan](MOTION-PLAN.md) records the authorized scope and deferred GPU effects, font collection, custom lettering, sound and theme work.
 - Local reference media belongs in `references/original/`; derived clips, frames and contact sheets belong elsewhere under `references/`. The entire reference directory is ignored by Git.
 - Olof selects the AI progress, investment and news-overload theme and authorizes repeatable lettering tooling. [KEEP UP v011](studies/keep-up-v011/README.md) contains three new vector identities, shared extraction/inspection tools and a proposed six-frame, eighteen-second silent intro. [Review the storyboard](studies/keep-up-v011/index.html). Storyboard and exact tone remain open; no production animation or soundtrack has been made.
@@ -42,7 +43,7 @@ Olof likes the text-based visual chaos and the gradual escalation from a calm be
 
 AI progress, investment and hype accelerating toward loss of control began as a candidate and was selected by Olof on 10 October. Possible material includes model names, money and headlines, but Olof questions whether historical model names such as BERT would resonate with a broad audience. His personal experience in AI informs the idea; this does not establish an insider-history format or verify on-screen claims.
 
-The immediate priority is a large variety of graphic identities and motion behaviors. Olof explicitly requested these feasibility tests ahead of theme and story selection. He likes the neon look but wants meaningful motion, finds the detached script flourish out of place, and likes the tangled outlines' activity. Simple treatments can coexist with complex ones. He authorized motion tooling and the next study, recommending GSAP from prior experience. Next: review the v006 image-to-code reconstruction alongside the v005 medium-high rhythm experiment, choose a handful of contrasting identities, and apply them to actual words when a theme is selected. More font filters alone are unlikely to close the remaining finish gap.
+The immediate priority is a large variety of graphic identities and motion behaviors. Olof explicitly requested these feasibility tests ahead of theme and story selection. He likes the neon look but wants meaningful motion, finds the detached script flourish out of place, and likes the tangled outlines' activity. Simple treatments can coexist with complex ones. He authorized motion tooling and the next study, recommending GSAP from prior experience. Next: Olof's choice of soundtrack for [Overload v019](studies/overload-v019/README.md).
 
 ## First milestone: inspect and discuss
 

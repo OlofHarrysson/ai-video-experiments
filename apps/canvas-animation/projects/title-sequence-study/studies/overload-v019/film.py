@@ -307,13 +307,14 @@ def next_word(f):
     if b < 28:  # one idea for eleven frames: old news shows through the new word, until its X swells and takes over
         g = b - 17
         field = rings("nx-bubble", [LIME, K, BLUE, K, NAVY if 5 <= g < 8 else W, K], gap=34, phase=0.3 * min(g + 1, 9), lo=10, hi=[180, 316, 1e5][min(g, 2)])
-        window = lambda d, grow: [field, solid("nx-bubble", K, grow=grow + 10), d | dict(mask="nx-bubble", maskGrow=grow)]
+        gap = dict(clipBox=(590, 50, 120, 110))  # the hole between X and T, which would show in the window
+        window = lambda d, grow: [field, solid("nx-bubble", K, grow=grow + 14), d | dict(mask="nx-bubble", maskGrow=grow), dict(look="flat", colours=[K], **gap), d | gap]
         if g < 2:
             return [field, red_x("nx-bubble", [W, LIME][g])]
         if g < 5:
-            return window(ink("bi-engrave", [W, GREEN]), [2, 12, 22][g - 2])
+            return window(ink("bi-engrave", [W, GREEN], scale=0.87, pos=(-6, 22)), [30, 33, 36][g - 2])
         if g < 8:
-            return window(ink("nm-modular", [W, RED], scale=1.25), [2, 12, 22][g - 5])
+            return window(ink("nm-modular", [W, RED], scale=1.12, pos=(-20, 26)), [30, 33, 36][g - 5])
         big = dict(scale=[1.0, 1.42, 2.1][g - 8], pivot=(305, 43), pos=(305 - 60 * (g - 8), 30))
         return [field, red_x("nx-bubble", BLUE)] + ([solid("whole:nx-bubble:1", K, grow=13, **big), solid("whole:nx-bubble:1", RED, **big)] if g > 8 else [])
     if b < 34:  # NEXT MODEL: six frames to read it
@@ -335,7 +336,7 @@ TILES = [YELLOW, PINK, CYAN, W, ORANGE, RED]
 SHOUTS = [  # cards of the wall: design, background, inks. The first half are KEEP UPs and are drawn twice as often
     ("ku-metal", K, [W]), ("ku-metal", YELLOW, [K]), ("ku-metal", RED, [K]), ("ku-circus", K, None), ("ku-circus", CYAN, [K, W]), ("ku-circus", W, [RED, K]),
     ("ku-graffiti", K, None), ("ku-graffiti", K, [YELLOW, RED, W, BLUE]), ("ku-tall", K, [W]), ("ku-tall", PINK, [K]), ("ku-tall", YELLOW, [K]), ("ku-tall", K, [RED]),
-    ("ku-script", K, None), ("ku-script", W, [RED, K]), ("ku-script", K, [CYAN, W]), ("ku-comic", K, [CYAN, PINK, W]), ("ku-comic", K, [W, RED, YELLOW]),
+    ("ku-script", K, None), ("ku-script", W, [RED, K]), ("ku-script", K, [CYAN, W]), ("ku-comic-whole", K, [CYAN, PINK, W]), ("ku-comic-whole", K, [W, RED, YELLOW]),
     ("ku-bulge", K, [W]), ("ku-bulge", RED, [K]), ("ku-y2k", K, None), ("ku-y2k", W, [K, K]), ("ku-ransom", K, None), ("ku-ransom", K, TILES[2:] + TILES[:2]),
     ("ku-spiral", K, None), ("ku-spiral", YELLOW, [K, RED]), ("ku-psych", K, None), ("ku-psych", CYAN, [K, RED]), ("ku-radiate", K, [W]), ("ku-radiate", K, [PINK]),
     ("nm-burst", K, None), ("nm-modular", K, None), ("nm-inline", BLUE, [W]), ("nm-badge", RED, [W]),
@@ -345,13 +346,13 @@ NEWS = [(f"nw-{name}", K, None) for name in ("justin", "again", "times", "unread
 BURST = [YELLOW, RED, CYAN]
 SIDE = 37
 NEXT_TO = {  # what comes into view first when the camera pulls back
-    (0, -1): "nw-justin", (1, 0): "nw-unread", (0, 1): "nw-times", (-1, -1): "nw-billion", (-1, 1): "nw-slept", (-1, 0): "ku-graffiti", (1, -1): "ku-script", (1, 1): "ku-ransom"}
+    (0, -1): "nw-justin", (1, 0): "nw-unread", (0, 1): "nw-times", (-1, -1): "nw-billion", (-1, 1): "nw-slept", (-1, 0): "ku-graffiti", (1, -1): "ku-script", (1, 1): "nw-again"}
 
 
 def pinned(seed=5):
     """A wall of SIDE by SIDE units filled with cards of one to five units, the comic card in the middle. A quarter of it is news."""
     r, middle = Random(seed), SIDE // 2
-    out = [(middle, middle, 1, ("ku-comic", K, BURST))] + [(middle + x, middle + y, 1, (name, K, None)) for (x, y), name in NEXT_TO.items()]
+    out = [(middle, middle, 1, ("ku-comic-whole", K, BURST))] + [(middle + x, middle + y, 1, (name, K, None)) for (x, y), name in NEXT_TO.items()]
     used = {(x, y): card[0] for x, y, _, card in out}
     free = {(x, y) for x in range(SIDE) for y in range(SIDE)} - set(used)
     for size, count in ((5, 3), (4, 6), (3, 20), (2, 120), (1, SIDE ** 2)):
@@ -389,25 +390,17 @@ def wall(zoom):
     return grounds + sorted(words, key=lambda d: d["design"])
 
 
-def strip(d, line, top, foot, colours=None):
-    """One line of a card, stretched to fill the frame from top to foot."""
-    a, b = line
-    return ink(d, colours, crop=(-1280, a, 1280, b), pivot=(0, (a + b) / 2), pos=(0, (top + foot) / 2), stretch=(1, (foot - top) / (b - a)))
-
-
 def keep_up(f):
     k = f - 135
     if k < 3:
         s = dict(scale=0.97)
         return [[ink("ku-circus", **s)], [rings("ku-circus", [K, RED, RED, YELLOW, YELLOW], gap=15, hi=0, **s)], [ink("ku-circus", [RED, YELLOW], **s)]][k]
-    if k < 6:  # NEW MODEL AGAIN, AGAIN, AGAIN; the version number keeps the foot of the frame for itself
-        cuts = [[-720, -190, 520], [-720, -390, 70, 520], [-720, -540, -270, 0, 262, 520]][k - 3]
-        return [strip("nw-again", (-720, -182) if i == 0 else (-104, 720), top, foot, [[YELLOW, YELLOW, ORANGE, PINK, RED][i]]) for i, (top, foot) in enumerate(zip(cuts, cuts[1:]))]
-    if k < 8:
-        g = k - 6
-        return [ink("nw-miss", [[W, CYAN][g]], scale=[0.84, 0.88][g], pos=(0, -96), rot=[-0.03, 0.03][g])]
+    if k < 8:  # somebody asks, for as long as it takes to read
+        g = k - 3
+        return [ink("nw-miss", [W if g < 3 else CYAN], scale=0.82 + 0.015 * g, pos=(0, -96), rot=-0.03 if g < 3 else 0.03)]
     if k < 11:
-        return [ink("ku-comic", [[YELLOW, K, K], [YELLOW, RED, K], BURST][k - 8])]  # letters, sides, burst
+        g = k - 8  # letters, sides, burst
+        return [ink("ku-comic-whole", [[YELLOW, K, K], [YELLOW, RED, K], BURST][g], scale=[1.16, 1.11, 1.04][g])]
     if k < 20:  # the camera pulls back from that card
         return wall(2 ** -[0.18, 0.48, 0.86, 1.30, 1.80, 2.40, 3.10, 3.95, 5.0][k - 11])
     if k < 28:  # the opening again, except that the version number is running away
@@ -424,7 +417,8 @@ def keep_up(f):
         return [rings(word, [[W, K], [W, K], [W, K, PINK, K], [W, K, PINK, K]][t], **k, **near), solid(word, W, scale=s)]
     if t < 14:
         cold = [PINK, K, BLUE, K] if t < 9 else [PINK, K, BLUE, K, CYAN, K] if t < 12 else ALL[:2] + ALL[4:]
-        return [rings(word, cold, lo=0, **k), rings(word, [YELLOW, K, W, K], hi=0, **k)]
+        warm = [YELLOW, K, K if t < 8 else W, K]
+        return [rings(word, cold, lo=0, **k), rings(word, warm, hi=0, **k)]
     return [rings(word, ALL, **k)]
 
 
