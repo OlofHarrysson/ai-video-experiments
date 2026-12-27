@@ -2,6 +2,15 @@
 
 What happened, newest week first, one bullet per settled thread.
 
+## Week of 2026-12-21
+
+- **Title sequence, "Overload"**: rebuilt from scratch as an eight-second film with
+  sound. Olof approves the picture and picked the level 2 soundtrack, but is unhappy
+  with our music quality, so a separate music harness was started and six rough
+  sketches await his ear. [Thread](threads/2026-12-26-title-sequence-overload.md)
+- **Disk clean-up**: the 226 zipped working archives of the shelved Deforum videos
+  (46.3 GB) were deleted with Olof's approval; finished films stay (`docs/storage.md`).
+
 ## Week of 2026-11-16
 
 - **Puppy painting canvas print** (personal): Sunburst-repainted artwork upscaled
