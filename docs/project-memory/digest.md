@@ -6,8 +6,13 @@ What happened, newest week first, one bullet per settled thread.
 
 - **Title sequence, "Overload"**: rebuilt from scratch as an eight-second film with
   sound. Olof approves the picture and picked the level 2 soundtrack, but is unhappy
-  with our music quality, so a separate music harness was started and six rough
-  sketches await his ear. [Thread](threads/2026-12-26-title-sequence-overload.md)
+  with our music quality. He named Daft Punk and C2C as references, then rejected beats
+  modelled on "The Spark"; three layered sketches over its original beat await his ear.
+  [Thread](threads/2026-12-26-title-sequence-overload.md)
+- **Music harness**: forked into its own chat. Suno v6.1 became the default, and the
+  harness gained an editor, effects and a tested AI listener. Olof's favourite Suno song
+  was recut twice; the second cut awaits his verdict.
+  [Thread](threads/2026-12-27-music-harness-models-editor.md)
 - **Disk clean-up**: the 226 zipped working archives of the shelved Deforum videos
   (46.3 GB) were deleted with Olof's approval; finished films stay (`docs/storage.md`).
 
