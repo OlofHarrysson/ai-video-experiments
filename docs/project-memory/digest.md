@@ -2,6 +2,15 @@
 
 What happened, newest week first, one bullet per settled thread.
 
+## Week of 2026-12-28
+
+- **Title sequence, beats**: Olof picked the "Spark" sketch with only new drums and wants
+  the main beat dominant. A 63-second version with a few scratches awaits his ear; the
+  film did not change. [Thread](threads/2026-12-26-title-sequence-overload.md)
+- **Music harness**: gained a page for marking instruments good or bad, and ACE Music, a
+  free generator on his Mac. Six of its songs await his ear against his Suno favourite.
+  [Thread](threads/2026-12-27-music-harness-models-editor.md)
+
 ## Week of 2026-12-21
 
 - **Title sequence, "Overload"**: rebuilt from scratch as an eight-second film with

@@ -1,17 +1,17 @@
 # Current state
 
-Updated: 2026-12-28
+Updated: 2026-12-29
 
 ## TL;DR
 
 - The new eight-second title sequence "Overload" has a picture Olof calls amazing.
-- Focus: finding music he likes; new beat sketches and a recut song await his ear.
+- Focus: finding music he likes; a longer beat and six free AI songs await his ear.
 - Watch out: the new music harness exists only on this Mac, without a remote copy.
 
 ## Needs Olof
 
-- [72] Listen to the three layered "Spark" beats and say which is closest and which sound to drop. Why: The next round builds on your pick. The beats are at the end of the title sequence chat.
-- [55] Say whether cut 2 of the turntable funk song beats cut 1, and whether ACE Music may download overnight. Why: The verdict shows whether effects help. ACE Music is free and could replace Suno, which ends on 26 January; the download takes about three hours.
+- [70] Listen to the 63-second "Spark" beat and say if the break at 0:33 works and where it drags. Why: It extends the sketch you picked, and the next round builds on your answer. It is at the end of the title sequence chat.
+- [55] Say which ACE Music songs, A to F, match your Suno favourite, and mark its instruments on the listening page. Why: ACE Music is free and could replace Suno, which ends on 26 January. The next funk version is made from your marks at localhost:3960.
 
 ## Now
 
@@ -20,7 +20,7 @@ Updated: 2026-12-28
   times it at 128 BPM. The film is `overload-v019/output-film/film-07-2.mp4` in
   `apps/canvas-animation/projects/title-sequence-study/studies/`.
 - Music: use the `music-harness` skill (`/Users/olof/git/music-harness`). It holds
-  Olof's verdicts, Suno v6.1 as default, an editor and effects.
+  Olof's verdicts, Suno v6.1 as default, ACE Music, an editor and a listening page.
 - Finished or resting: The Curve (Remotion, silent, locked), The Moon Fisher
   (pixel art, scored), Sunlit Sketchbook (generated stills, then image-to-video).
 - Deforum/Krea films are shelved. The videos play, but their PNG stills and zipped
@@ -29,8 +29,8 @@ Updated: 2026-12-28
 
 ## In progress
 
-- Title sequence: beats based on "The Spark", waiting on his pick.
-- Music harness: cut 2 and the ACE Music test, waiting on him. Suno Pro ends
+- Title sequence: the longer "Spark" beat (harness `studies/spark-layers-2`), waiting on him.
+- Music harness: ACE Music songs and instrument marks, waiting on him. Suno Pro ends
   2027-01-26; whether to keep it is undecided.
 
 Resting, with no chat since November:
@@ -41,7 +41,7 @@ Resting, with no chat since November:
 
 ## Recent decisions
 
-- 2026-12-27: When Olof likes a beat, keep it untouched and add layers on top.
+- 2026-12-28: A beat he likes plays untouched; added layers stay well below it.
   [Thread](threads/2026-12-26-title-sequence-overload.md)
 - 2026-12-27: Suno v6.1 is the default music model; Astra listens, with measurements.
   [Thread](threads/2026-12-27-music-harness-models-editor.md)

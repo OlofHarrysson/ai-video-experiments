@@ -4,7 +4,7 @@ title: "Title sequence: another go with newer AI models"
 provider: claudeAgent
 model: claude-opus-5-6
 created: 2026-12-26T15:53:30.676Z
-covered_until: 2026-12-27T11:30:33.787Z
+covered_until: 2026-12-28T19:29:15.967Z
 link: "[Title sequence: another go with newer AI models](t3-thread://v2/071bdbdb-bba7-4e87-b692-3de2e92037b2/mcp:launch:70f4c1b4a75b757729044c8e0d6b25685058cc944b86f9e3300a7ddf0bc58ade)"
 ---
 
@@ -13,8 +13,9 @@ link: "[Title sequence: another go with newer AI models](t3-thread://v2/071bdbdb
 The title sequence was rebuilt from scratch as "Overload" (v019), an eight-second
 film about AI news overload: NEW MODEL, BILLIONS, NEXT, KEEP UP, black. Olof
 approves the picture ("looks amazing"); it keeps the level 2 soundtrack for now. The
-chat then turned to beats based on "The Spark" by Kabin Crew. Three sketches that add
-layers over its untouched beat await his ear.
+chat then turned to beats based on "The Spark" by Kabin Crew. Of three sketches that add
+layers over its untouched beat, Olof found new drums only "clearly best". A 63-second
+version of it, with a few scratches, awaits his ear.
 
 ## Decisions
 
@@ -43,6 +44,10 @@ layers over its untouched beat await his ear.
   beats modelled on it were not "right at all", and two re-cuts of the original were
   "terrible". New rule: keep the liked beat untouched and add on top, the way his
   references progress.
+- On the three layered sketches: 1 (new drums) is "clearly best", with a good hi-hat. In 2
+  the guitar competes with the beat: "The main beat should be the dominant one". Some
+  scratches at the end of 3 were nice. So the longer version has no guitar or brass, and
+  additions stay at least 7 dB below the beat.
 
 ## Changes
 
@@ -53,13 +58,14 @@ layers over its untouched beat await his ear.
 - New repository `/Users/olof/git/music-harness` with the `music-harness` skill and a
   log of his verdicts. It has no remote, so it exists only on this Mac.
 - Studies there from 27 December: `references-1` (12b2203), `voices-1` (425e110),
-  `buildup-1` (bcf7173), `spark-edit-1` (76c4b4e), `spark-layers-1` (b657294).
+  `buildup-1` (bcf7173), `spark-edit-1` (76c4b4e), `spark-layers-1` (b657294). From 28 December:
+  `spark-layers-2` (1f50236), the 63-second version.
 - Suno's MCP server is connected for all Claude Code projects, not for Codex.
 
 ## Open ends
 
-- Olof to say which sketch in `music-harness/studies/spark-layers-1/output/` is closest
-  (new drums, turntable, growing) and which sound to drop. The agent bets on growing.
+- Olof to say whether the "underwater" break at 0:33 works in
+  `music-harness/studies/spark-layers-2/output/mix.mp3`, and where it gets repetitive.
 - Whether a Spark-based beat is meant for Overload was not said.
 - Rights: The Spark's beat is for private sketches only. The producer wants a lease for
   commercial use, the beat is marked sold, and its drum break is a second right to check.
