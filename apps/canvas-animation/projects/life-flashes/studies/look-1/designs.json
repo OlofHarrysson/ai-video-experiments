@@ -1,0 +1,40 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "size": "2560x1440",
+ "quality": "high",
+ "styles": {
+  "flat": "One finished frame from a film title sequence drawn by a world-class lettering artist. The lettering itself is the picture and forms the scene. Flat 2D artwork, razor-sharp edges, solid flat colours on pure black #000000 that runs to every edge. No people, no gradients, no texture, no photographic material, no 3D render, no border, no extra words, no logos, no signature. Spell the text exactly as given.",
+  "crayon": "One finished frame from a film title sequence. The lettering is the whole picture, on pure black #000000 that runs to every edge. Real wax-crayon strokes with their grain and wobble. No paper, no people, no border, no extra words, no signature. Spell the text exactly as given.",
+  "scene": "One finished widescreen film frame filling the whole picture. No border, no extra words, no logos, no signature. Spell the text exactly as given."
+ },
+ "designs": {
+  "1-crash": {
+   "style": "flat",
+   "prompt": "Night, seconds after a car crash, told only with type. The words WHAT'S YOUR NAME? small, white, calm sans-serif in the middle, caught in two huge flat pale-yellow headlight beams that widen from two small circles at the left edge. Black, pale yellow and white only."
+  },
+  "2-crayon": {
+   "style": "crayon",
+   "prompt": "The single name ANNA written by a four-year-old in thick crayon, large, uneven and proud, letters of different sizes, the second N drawn backwards by mistake. Red, yellow, blue and green, one colour per letter. A lopsided crayon sun with rays peeks over the last A."
+  },
+  "3-bike-words": {
+   "style": "flat",
+   "prompt": "A child's first bicycle ride told only with type. The words LOOK! NO HANDS! race downhill along a steep slope from upper left to lower right as one long lettered shape that is itself a bicycle: the two O letters of the words LOOK are big spoked wheels, the other letters lean back in the wind and form the frame and handlebars, speed lines behind. Sunny yellow, sky blue, red and white."
+  },
+  "4-teen": {
+   "style": "flat",
+   "prompt": "The name ANNA as a spiky, symmetrical, hand-drawn teenage punk band logo filling the frame, scratched with sharp points, a small safety pin through the middle, with a small scribbled heart. Hot pink and white."
+  },
+  "5-later": {
+   "style": "flat",
+   "prompt": "Adult life as an office tower at night made only of type. The word LATER repeated in a tight grid of rows fills the entire frame like lit office windows, all in cold white and blue condensed capitals, row upon row. Exactly one window in the middle instead says MOM in warm red childish crayon capitals."
+  },
+  "look-comic": {
+   "style": "scene",
+   "prompt": "A comic-book panel, bold ink outlines, flat bright colours and halftone dots: a seven-year-old girl seen from behind rides a red bicycle downhill on a sunny suburban street with her arms stretched out. Huge hand-lettered comic words across the sky: LOOK! NO HANDS!"
+  },
+  "look-real": {
+   "style": "scene",
+   "prompt": "A realistic film still, 35mm, warm late-afternoon light, 1990s home-movie feeling: an empty suburban street running downhill, a small red children's bicycle lying on its side on the asphalt, no people anywhere. Large clean white title words over the sky: LOOK! NO HANDS!"
+  }
+ }
+}
