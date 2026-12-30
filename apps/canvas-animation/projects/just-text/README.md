@@ -6,7 +6,7 @@ Olof, 2026-12-30: "It's not like a deep story that we need to tell here. We just
 
 - **Words he picked up from the pitches:** THIS IS JUST TEXT. IT DOESN'T MOVE. THAT WAS NOTHING. PLEASE IGNORE THE COLOURS. I'M FINE. COLD, CORD, WORD, WARD, WARM. I WOKE UP AND.
 - **Proposed shape:** calm, denial, cracking, slipping, insane, gone. Not yet approved as a script.
-- **Sound:** no spoken words, wordless voice welcome in places; frightening, clean, a strong bass line, most energy near the end, 1.5 to 2 minutes. Olof chose the song "Broken lullaby" as the foundation on 2026-12-31: `/Users/olof/git/music-harness/studies/lullaby/`. How to shorten it is open.
+- **Sound:** no spoken words, wordless voice welcome in places; frightening, clean, a strong bass line, most energy near the end, 1.5 to 2 minutes. Olof chose the song "Broken lullaby" as the foundation on 2026-12-31: `/Users/olof/git/music-harness/studies/lullaby/`. The working edit is `cut-2a.wav`, 1:33; 1:11 to 1:26 still needs variation, without changing its length.
 - **Picture engine:** the [Overload study](../title-sequence-study/studies/overload-v019/README.md), slower at the start than its eight seconds.
 - **Order:** the song is edited first, then the picture is built to it, first as a rough version of the whole film.
 
