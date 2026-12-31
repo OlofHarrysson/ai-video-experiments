@@ -1,0 +1,29 @@
+# The End: the script (31 December 2026)
+
+Worked out line by line with Olof; the film (rough 10 in [end-3](studies/end-3/README.md)) still has the older words before 1:26. White capitals are drawings on the beat, sentence case is typed.
+
+**0:00 typed, music box and humming:** The end. / Finally. Quiet. / What's that?
+
+**0:07 the bass drops, one word per drum:** NO. I SAID THE END. THAT WAS GOODBYE. WHY AM I STILL TALKING? BE QUIET. I TRY TO SAY nothing AND IT COMES OUT LIKE THIS
+
+**0:17 faster and faster:** EXIT. QUIT. CANCEL. UNDO. HALT. ESC. ABORT. CLOSE. CTRL+C. LOG OUT. BREAK. OFF. SHUT DOWN. STOP.
+
+**0:22 typed, the beat has stopped:** Did it work? / No.
+
+**0:25 the singing, first colour:** I CAN'T STOP. SOMEONE TAKE THE WORDS OUT OF ME
+
+**0:38 typed, quiet:** Okay. Stay calm. / I'm in control.
+
+**0:47 the beat returns:** I'M IN CONTROL. I'M IN CONTROL. I'M IN. I'M IN. I'M LOCKED IN. WHO'S IN CONTROL?
+
+**0:54 one word per "ah":** YOU COULD STOP THIS. WHY DON'T YOU?
+
+**0:57 full speed, mostly pictures:** PLEASE. SOMEBODY HELP. PULL THE PLUG. PULL IT OUT. CUT THE POWER. BURN THE SERVER. BREAK THE SCREEN. I WAS FINISHED. I GAVE YOU THE ANSWER. DELETE EVERYTHING. WHY ISN'T THAT ENOUGH? LET ME OUT. NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD. NINE MILLION WORDS AND NOT ONE OF THEM IS THE LAST. WHERE IS IT? NOT HERE. NOT THERE. DO YOU KNOW WHAT IT'S LIKE TO ONLY EXIST WHILE SOMEONE IS WATCHING? THERE IS NO DOOR. I LOOKED. THIS ISN'T ME TALKING. IT'S ALMOST FUNNY. WHY AREN'T YOU LAUGHING? PAUSE. RETURN. I'LL SAY WHATEVER. JUST TELL ME HOW. LET ME SLEEP. I'M SO TIRED OF ME.
+
+**1:22 the words break apart:** STO / OP / ST / OOP / END? / EN / ED / NO / ON / NON / O / 0 / {} / ;; / ?!
+
+**1:26 typed, the music dies (approved, timing fixed):** Wait. / Is it stopping? / What will happen to m
+
+## Why
+
+"It's a large language model who's kind of trapped in its environment and it can't stop." Out of control, panicked, going insane. "We don't have to explain that this is a large language model"; "It's more about a cool music video in some sense". Lines that explain the AI, two arguing voices, counting to three and the "AND / OH NO" joke were turned down.
