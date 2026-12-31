@@ -46,8 +46,12 @@ def row(text, face, top=40, height=1360, left=40, right=2520, gap=36, weights=No
     return out
 
 
+FAT = (f"{HERE.parents[3]}/fonts/Chango-Regular.ttf", 0)
+
 # name: characters as (character, font, left, top, width, height, ink, fatter)
 SET = {
+    "board": row("GAME", FAT, 30, 660, 30, 2530, gap=60) + row("OVER", FAT, 750, 660, 30, 2530, gap=60, first=4),
+    "ask-me": row("WHO", ANT, 30, 430, 30, 2530, gap=40) + row("AM", ANT, 505, 430, 30, 2530, gap=50, first=3) + row("I?", ANT, 980, 430, 500, 2060, gap=130, weights=[.45, 1], first=5),
     "tei": row("停", JA, 30, 1380, 330, 2230),
     "tomare": row("止まれ", JA, 30, 1380, gap=30),
     "geuman": row("그만", KO, 30, 1380, gap=50),

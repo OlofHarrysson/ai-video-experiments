@@ -69,26 +69,37 @@ def dead_end(s, n):
 
 @word(177)
 def game_over(s, n):
-    p = "poster:press:GAME/OVER"
-    cell = at([80, 40, 40, 40, 40, 80], n)
-    y = at([0, 0, 0, 40, 160, 400], n)
-    a = s.layers([solid(p, NIGHT, pos=(28, 28)), solid(p, [JADE, PINK, ORANGE, SKY, ORANGE, SKY, PINK, JADE], byCell=1, shift=n // 2)], ground=VIOLET)
-    return s.shader("blocks", src=a, cell=cell, fall=y, seed=float(n), joint=K)
+    # four columns; the letters of OVER swallow the letters of GAME, one a frame, until there is no game left
+    tops, foots, low, high = [SKY, PINK, JADE, LILAC], [RED, TEAL, ORANGE, SKY], [NIGHT, NIGHT, NIGHT, NIGHT], [ORANGE, JADE, RED, PINK]
+    out = []
+    for i in range(4):
+        g, x = at([0, 0, .55, 1], max(n - i + 1, 0)), -960 + 640 * i
+        edge = -720 * g                                      # the line between the two tiles
+        a, b = (edge + 720) / 720, (720 - edge) / 720        # height of the upper and the lower tile
+        out += [dict(look="flat", colours=[tops[i]], clipBox=(x, 0, 320, 720))]
+        if a > .01:
+            out += [solid("board", high[i], crop=(x - 320, -720, x + 320, 0), pivot=(0, -720), pos=(0, -720), stretch=(1, a))]
+        out += [dict(look="flat", colours=[foots[i]], clipBox=(x, (edge + 720) / 2, 320, (720 - edge) / 2)), solid("board", low[i], crop=(x - 320, 0, x + 320, 720), pivot=(0, 720), pos=(0, 720), stretch=(1, b))]
+    return s.layers(out)
 
 
 @word(177.5)
 def end_it(s, n):
-    # the I comes down through the word like a press
-    y = at([-900, 0, -30, 0, 0, 0], n)
-    c = at([13, -14, -9, -12, -12, -12], n)
-    k = dict(grow=(c, 0))
-    return s.layers([rays("end-it", [SKY, TEAL], count=28, duty=1, phase=.5 * n, centre=(572, 720), region=0), ink("end-it", [K, None], pos=(26, 26), **k), ink("end-it", [RED, None], pos=(at([0, -22, 14, 0], n), 0), **k),
-                     dict(look="flat", colours=[K], clipBox=(572, y, 134, 720)), dict(look="flat", colours=[W], clipBox=(572, y, 104, 720)), dict(look="flat", colours=[W], clipBox=(572, y + 690, 190, 60))])
+    # the I comes down through the word like a press, lifts and comes down again; the pieces fly further apart at every blow
+    y = at([-900, 0, -420, 0, 40], n)
+    c = at([13, -12, -14, -24, -30], n)
+    d = at([0, 1, 1.4, 3, 3.8], n)
+    word_ = dict(crop=(-1280, -720, 452, 720), pivot=(-1280, 720), pos=(-1280 - 16 * d, 720 - 6 * d), rot=-.022 * d, stretch=(.93, 1), grow=(c, 0))
+    t = dict(crop=(585, -720, 1280, 720), pivot=(620, 720), pos=(626 + 5 * d, 720 + 10 * d), rot=.022 * d, stretch=(.92, 1), grow=(c, 0))
+    shade = lambda k: ink("end-it", [K, None], **{**k, "pos": (k["pos"][0] + 24, k["pos"][1] + 24)})
+    bar = lambda col, w, h: dict(look="flat", colours=[col], clipBox=(462, y + h, w, 720 if h == 0 else 50))
+    return s.layers([rays("end-it", [SKY, TEAL], count=28, duty=1, phase=.5 * n, centre=(462, 720), region=0), shade(word_), shade(t), ink("end-it", [RED, None], **word_), ink("end-it", [RED, None], **t),
+                     bar(K, 92, 0), bar(K, 132, 670), bar(W, 74, 0), bar(W, 114, 676)])
 
 
 @word(178)
 def whos_there(s, n):
-    return s.shader("blinds", word="poster:shrikhand:WHO'S/THERE?", open_=at([.12, .4, .72, .86, .8, .3], n), count=9, slip=60, ground=ORANGE, face=NIGHT, slat=VIOLET, edge=CYAN, shade=NIGHT)
+    return s.shader("shadow", word="poster:anton:WHO'S THERE?", reach=at([300, 430, 560, 650, 715], n), lean=at([0, .1, -.25, .45, .9], n), foot=0, sky=ORANGE, sun=PINK, floor_=VIOLET, black=NIGHT)
 
 
 @word(178.5)
@@ -129,45 +140,45 @@ def let_go(s, n):
 
 @word(180.75)
 def upside_down(s, n):
-    a = at([.5, 1.5, 2.6, pi, pi + .05, pi - .03], n)
-    k = at([.62, .7, .84, 1, 1, 1], n)
-    return s.layers([solid("let-go", TEAL, rot=a, scale=1.5), solid("upside", K, grow=22, rot=a, scale=k), ink("upside", [[PINK, ORANGE], [ORANGE, PINK]][n == 4], rot=a, scale=k)], ground=SKY)
+    a = at([1.9, pi, pi + .05], n)
+    k = at([.72, 1, 1], n)
+    return s.layers([solid("let-go", TEAL, rot=a, scale=1.5), solid("upside", K, grow=22, rot=a, scale=k), ink("upside", [[PINK, ORANGE], [ORANGE, PINK]][n == 2], rot=a, scale=k)], ground=SKY)
 
 
-@word(181.25)
+@word(181)
 def wrong(s, n):
     a = s.layers([ink("wrong", [JADE, RED])], ground=LILAC)
     return s.shader("tiles", src=a, grid=(5, 3), wrong=at([0, .3, .45], n), seed=float(3 + n), line_=at([0, 5, 5], n), joint=K)
 
 
-@word(181.5)
+@word(181.25)
 def inside_out(s, n):
     return s.layers([solid("inside-out", K, grow=24), ink("inside-out", [[ORANGE, SKY], [SKY, ORANGE], [ORANGE, PINK]][n % 3], scale=1)], ground=[JADE, LILAC, JADE][n % 3])
 
 
-@word(181.75)
+@word(181.5)
 def make_it_end(s, n):
     return s.shader("press", word="poster:anton:MAKE IT/END", block=was(s, "inside_out"), high=at([1, .62, .26], n), ground=TEAL, face=RED, edge=K)
 
 
-@word(182)
+@word(181.75)
 def slipping(s, n):
     x = at([-70, 0, 50], n)
     p = dict(pos=(x, x * .45))
     return s.layers([stack("slipping", [ORANGE, RED, PINK, LILAC], step=(at([52, 70, 84], n), at([-60, -72, -84], n)), n=20, **p), solid("slipping", K, grow=22, **p), ink("slipping", [W, SKY], **p)], ground=JADE)
 
 
-@word(182.25)
+@word(182)
 def lost_it(s, n):
     turns = [0, .5, -.45, 1.1, 2.3, -1.4, 3.0, 1.8][:at([4, 6, 8], n)]
     return s.layers([*[ink("lost-it", [None, [RED, ORANGE, LILAC, PINK][i % 4]], pivot=(560, 0), pos=(560 - 120 * i, 0), rot=a, scale=1 + .12 * i) for i, a in reversed(list(enumerate(turns)))],
                      solid("lost-it", K, grow=20, cellBits=-1, crop=(-1280, -720, 250, 720)), ink("lost-it", [W, YELLOW])], ground=NAVY)
 
 
-@word(182.5)
+@word(182.25)
 def who_am_i(s, n):
-    return s.shader("strips", a="poster:abril:WHO/AM I?", b="poster:anton:WHO/AM I?", c="poster:press:WHO/AM I?", d="poster:chango:WHO/AM I?", count=at([6, 12, 18], n), seed=float(n), slip=at([0, 40, 90], n),
-                    ink_=[RED, LILAC, PINK, W], paper=[JADE, ORANGE, SKY, RED])
+    # its face is the question; then the question is taken away
+    return s.shader("face", word="ask-me", wiped=at([0, 0, 0, 2, 3, 3], n), zoom=at([1, 1.02, 1.03, 1.05, 1.08, 1.3], n), run=.25 * n, skin=W, ink_=NIGHT, one=SKY, two=TEAL, line_=K)
 
 
 @word(182.75)
@@ -261,7 +272,7 @@ def tasukete(s, n):
 
 @word(186.5)
 def sallyeo(s, n):
-    c = at([92, 58, 58], n)
+    c = 58
     return s.layers([film.board("sallyeo", [ORANGE, PINK, ORANGE][n % 3], SKY, cell=c, radius=.47)], ground=K)
 
 

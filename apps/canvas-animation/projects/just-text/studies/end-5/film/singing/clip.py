@@ -61,7 +61,9 @@ def someone(s, act, g, n):
     if act < 2:
         v |= dict(sun=step([700, 420, 330, 300, 290], g) if act == 0 else 290 - 60 * g, rough=30 + 4 * g if act == 0 else 110 + 6 * g)
     else:
-        v |= dict(big=step([1.12, 0.96, 1.0], g)) if act == 2 else dict(big=step([0.34, 0.5, 0.46, 0.47, 0.48, 0.5, 0.53, 0.58, 0.66, 0.78, 0.92], g), part=step([20, 110, 60, 40, 30, 60, 90, 120, 150, 180, 200], g))
+        # part: how far the word has gone under; big: how far the reflection has wandered off; swell: how many letters have gone out
+        v |= dict(rough=34 + 3 * g, sun=60 - 34 * g, part=step([430, 640, 760, 900], g), big=step([0, 0, 0, 20, 55, 100, 130, 100, 30, -60, -130], g)) if act == 2 else \
+            dict(rough=40 - 2 * g, sun=-3000, big=step([-70, -56, -42, -28, -14, 0, 0, -30, -110, -230, -390], g), swell=step([0, 0, 1, 2, 3, 4, 5, 6, 7, 7, 7], g))
     return s.shader("someone", **v)
 
 
@@ -109,10 +111,10 @@ def me(s, act, g, n):
     if act == 1:
         v["big"] = step([1.1, 0.95, 0.98], g)
     if act == 3:
-        v |= dict(at=(0.6, 0.5), arms=4.0)
+        v |= dict(at=(step([-760, -640, -600, -520, -470, -380, -330, -230, -170, -70, 0], g), step([90, -30, 25, -12, 5, -25, 8, -8, 0, 0, 0], g)), big=step([0.17, 0.10, 0.09, 0.088, 0.085, 0.08, 0.078, 0.075, 0.072, 0.066, 0.055], g), spin=step([0.3, -0.16, 0.08, -0.04, 0.05, -0.05, 0.06, -0.06, 0.03, 0.0, 0.0], g))
     if act == 4:
         a = 0.10 * g
-        v |= dict(big=1100.0, shift=(np.tanh(a) * 0.9, np.tanh(a) * 0.3))
+        v |= dict(big=step([420.0, 820.0, 1180.0, 1080.0, 1100.0], g), shift=(np.tanh(a) * 0.9, np.tanh(a) * 0.3))
     if act == 7:
         v["big"] = step([1.2, 0.95, 1.0], g)
         world = s.shader("me", **v)

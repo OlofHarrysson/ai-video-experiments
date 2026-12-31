@@ -210,5 +210,23 @@
   "sil": [
    0
   ]
+ },
+ "goodbye-word": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "goodbye-tail": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
  }
 }

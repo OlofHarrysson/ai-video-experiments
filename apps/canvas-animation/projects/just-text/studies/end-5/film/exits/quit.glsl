@@ -2,7 +2,7 @@
 uniform sampler2D word, word_ink; uniform vec4 word_box; uniform float rows, go, trail; uniform vec2 size; uniform vec3 ground, face, bar, echo;
 vec4 picture(vec2 p) {
   float h = 1440. / rows, r = floor((p.y + 720.) / h), way = mod(r, 2.) < .5 ? 1. : -1., f = px * 1.2;
-  float x = p.x - way * go * 2560. * (1. + .22 * mod(r * 1.7, 1.3)); x = mod(x + 1280., 2560.) - 1280.;
+  float x = p.x - way * go * 2560.; x = mod(x + 1280., 2560.) - 1280.;
   vec3 c = ground;
   for (int i = 9; i >= 1; i--) {                                         // what it leaves behind
     float y = x + way * float(i) * trail; y = mod(y + 1280., 2560.) - 1280.;

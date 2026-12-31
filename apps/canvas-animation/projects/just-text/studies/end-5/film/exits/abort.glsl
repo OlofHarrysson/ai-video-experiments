@@ -7,7 +7,7 @@ vec4 picture(vec2 p) {
   vec4 k = fiti(word_ink, word_box, q, vec2(0), size);
   float B0 = button.z, a = atan(v.y, v.x) - beam, s = abs(mod(a + PI / 2., PI) - PI / 2.) - wide; bool lit = s < 0. && r > button.z * 1.07;
   float t = (length(p - button.xy) - wave) / gap - run, ring = stripe(t, px * 1.5 / gap);
-  vec3 g = lit ? mix(W, R, ring) : mix(K, R, ring), ink = lit ? K : W;
+  vec3 g = lit ? W : K, ink = lit ? K : W;
   vec3 c = g; float d = fitd(word, word_box, q, vec2(0), size);
   if (r > button.z * 1.07) { c = mix(c, lit ? W : K, cover(d - 26., f)); c = mix(c, ink, cover(max(min(k.x, k.y), B0 * 1.09 - length(q - button.xy)), f)); }
   float B = button.z;                                                     // the button: a collar, a side, a top that travels

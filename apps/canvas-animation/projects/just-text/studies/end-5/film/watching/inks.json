@@ -223,5 +223,38 @@
    0
   ],
   "rows": true
+ },
+ "tongue": {
+  "inks": [
+   "#FF9E9E",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "ooze": {
+  "inks": [
+   "#9BE800",
+   "#FFF6DC"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "escape": {
+  "inks": [
+   "#FFB800",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
  }
 }

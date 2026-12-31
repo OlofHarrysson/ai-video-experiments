@@ -78,6 +78,18 @@
   "to": {
    "prompt": "The exact text “TO”, one word. The O is colossal, taller than the frame allows for anything else, a heavy ring with a very large, clean, empty, perfectly round black opening in its middle, standing in the right two thirds of the frame and touching top and bottom; the T is squeezed in on the left, full height, its right arm bent around and hugging the O. Fat, soft, swelling flesh-like strokes. Flat inks, exactly these and no others: blood red #C4001A, on black.",
    "takes": 3
+  },
+  "tongue": {
+   "prompt": "The exact text “TALKING”, one word on one line. The seven letters together ARE one enormous wide tongue that is stuck out at us: a perfectly straight flat top edge (it comes out of a slit there), swelling downwards to a broad round tip, the middle letters K and I hanging lowest and largest, the outer letters T and G shorter and curling up at the sides, a groove down the middle. Fat, wet, surreal, rude, readable at first sight. The lettering is one very wide, low band about three times as wide as it is high, in the vertical middle of the frame, reaching from the left edge to the right edge; above and below it is empty black. Flat inks, exactly these and no others: flesh pink #FF9E9E and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "ooze": {
+   "prompt": "The exact text “TALKING”, one word on one line. Seven fat letters are squeezed like thick slime through a slit: a perfectly straight flat top edge, heavy letter bodies directly under it, and from the feet of every letter long heavy drips of different lengths with round drops at their ends. The letters themselves stay heavy, simple and readable at first sight. The lettering is one very wide, low band about three times as wide as it is high, in the vertical middle of the frame, reaching from the left edge to the right edge; above and below it is empty black. Flat inks, exactly these and no others: sick green #9BE800 and tooth white #FFF6DC, on black.",
+   "takes": 3
+  },
+  "escape": {
+   "prompt": "The exact text “TALKING”, one word on one line. The word is running away on its own: seven ultra heavy letters storming out of the picture towards us in extreme wide-angle perspective, T on the left small and far away, every next letter bigger, the G on the right gigantic and leaning over us, all leaning forward in full sprint, their feet kicking. Readable at first sight. No extra figures. Flat inks, exactly these and no others: gold #FFB800 and blood red #C4001A, on black.",
+   "takes": 3
   }
  }
 }

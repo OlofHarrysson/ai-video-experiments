@@ -8,7 +8,7 @@
     42 ESC     a key pushed so hard that the sheet dents
     43 ABORT   the button works as a siren
     44 CLOSE   closing one window leaves a trail of them                          | 44.5 CTRL+C copies itself
-    45 LOG OUT thrown against the edge of the picture                             | 45.5 BREAK, 46 OFF flips back on
+    45 LOG OUT thrown against the edge of the picture                             | 45.5 BREAK, 46 OFF: the spring throws the switch back on
     46.5 SHUT DOWN  the only blue: everything pressed to one white line           | 47 STOP
 """
 from math import cos, pi, sin
@@ -47,7 +47,7 @@ def exit_(s, n):
 
 
 def quit_(s, n):
-    return s.shader("quit", word="quit", rows=at(n, 1, 1, 1, 1, 2, 2, 2, 5, 5, 5, 5), go=at(n, 0, 0, 0, 0, .10, .13, .16, .27, .31, .35, .39), trail=at(n, 90, 34, 0, 0, 70, 70, 70, 80, 80, 80, 80),
+    return s.shader("quit", word="quit", rows=at(n, 1, 1, 1, 1, 2), go=at(n, 0, 0, 0, 0, .14, .30, .46, .90, .95, .98, 1.0), trail=at(n, 90, 34, 0, 0, 60, 80, 80, 50, 24, 10, 0),
                     size=FULL, ground=K, face=W, bar=R, echo=R)
 
 
@@ -55,30 +55,39 @@ STROKES = [(.32, 0, 150), (-.42, -60, 130), (1.25, 300, 170), (-1.15, -330, 150)
 
 
 def cancel(s, n):
-    done = at(n, 0, 0, 1, 2, 2, 3, 4, 6, 8, 11, 13)
-    bars = [(a, o, w, .5 if n > 2 and i >= at(n - 1, 0, 0, 1, 2, 2, 3, 4, 6, 8, 11, 13) and i % 2 else 1.0) for i, (a, o, w) in enumerate(STROKES)] + [(0, 9e4, 1, 0)] * (20 - len(STROKES))
-    return s.shader("cancel", word="cancels", bar=bars, n=done, base=0, size=FULL, slip=at(n, 0, 0, 34, 34, 34, 30, 26, 20, 16, 12, 10))
+    """Nearly white."""
+    done = at(n, 0, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6)
+    strokes = [(.20, 30, 62), (-.24, -20, 62), (.06, 210, 40), (.62, 0, 46), (-.09, -230, 40), (-.7, 40, 46)]
+    bars = [(*x, 1.0) for x in strokes] + [(0, 9e4, 1, 0)] * 14
+    return s.shader("cancel", word="cancels", bar=bars, n=done, size=(1190, 455), slip=at(n, 0, 0, 40))
 
 
 def undo(s, n):
-    back = [None, None, None, None, (cancel, 9), (cancel, 9), (cancel, 5), (cancel, 5), (quit_, 2), (quit_, 2), (exit_, 2)][min(n, 10)]
-    word = fit("undo", *(2 * x for x in FULL))
-    if back is None:
-        return s.layers([stack("undo", [R, W, K, K], step=(at(n, 60, 40, 22, 14), 0), n=14, **word), solid("undo", K, grow=16, **word), ink("undo", [W, R], **word)], ground=W)
-    return s.shader("rewind", word="undo", src=back[0](s, back[1]), size=(1180, 600), tear=at(n - 4, 60, 60, 40, 40, 80, 80, 30), run=(n // 2) * .37, trail=at(n - 4, 0, 10, 18, 25, 31, 36, 40), a=W, b=[R, K][n > 7])
+    """Nearly black; what was tried flies back along the way it came."""
+    back = min(max(n - 3, 0), 7)
+    pics, rects, looks = [cancel(s, 9 - back), quit_(s, 9 - back), exit_(s, 9 - back)], [], []
+    for i in range(3):
+        for j in range(3):
+            t = (i * 3 + j) / 9 + back * .055
+            z = 1.25 - .95 * t
+            rects.append((1150 - 2500 * t, -520 + 190 * sin(t * 7) + 60 * i, 430 * z, 250 * z))
+            looks.append((i, .35 - 1.1 * t, 1, 2 if j else i % 2))
+    ground = windows(s, s.layers([], ground=K), rects[::-1], looks[::-1], pics, NAMES[2::-1])
+    return s.shader("rewind", word="undo", src=ground, size=(1090, 560), tear=0, run=0, trail=at(n, 60, 40, 22, 14, 10, 14, 18, 22, 26, 30, 34), a=K, b=[R, W][n > 6])
 
 
 def halt(s, n):
-    return s.shader("halt", word="halt", skid=at(n, 900, 170, 0), lean=at(n, .5, -.22, 0), size=FULL)
+    """Nearly red."""
+    return s.shader("halt", word="halt", skid=at(n, 700, 130, 0), lean=at(n, .5, -.22, 0), deep=at(n, 0, 60, 150), size=(1010, 500), at=(-150, -40))
 
 
 def gates(s, src, n):
-    return s.shader("gates", src=src, beams=at(n, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 5), shake=at(n, 0, 0, 0, 0, 0, 60, 60, 60, 60, 60, 0))
+    return s.shader("gates", src=src, beams=at(n, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3), shake=at(n, 0, 0, 0, 0, 0, 60, 0, 60, 0, 60, 0))
 
 
 def esc(s, n):
-    return s.shader("esc", word="esc", tall=at(n, 1.32, .50, .60, .56, .57, .92, .34, .44, .38, .24, .20), dent=at(n, 0, .5, .3, .36, .34, 0, .8, .55, .65, .9, .95),
-                    rows=11, run=n * .5, key=(850, 520), away=at(n, (0, 90), (0, 0), (40, 20), (40, 20), (40, 20), (0, 60), (-120, 40), (-90, 40), (-90, 40), (60, -50), (60, -50)), pitch=(700, 440))
+    return s.shader("esc", word="esc", tall=at(n, 1.32, .54, .64, .62, .61, .90, .44, .50, .48, .38, .36), dent=at(n, 0, .40, .32, .34, .34, .1, .50, .44, .46, .56, .58),
+                    rows=9, run=0, key=(900, 545), away=at(n, (0, 90), (0, 0), (40, 20), (40, 20), (40, 20), (0, 60), (-120, 40), (-90, 40), (-90, 40), (60, -50), (60, -50)), pitch=(700, 440))
 
 
 BUTTON = (-14, -10, 594)
@@ -86,7 +95,7 @@ BUTTON = (-14, -10, 594)
 
 def abort(s, n):
     return s.shader("abort", word="abort", button=BUTTON, down=at(n, 0, 1), flash=at(n, 0, 1, 0), shock=at(n, 0, 660, 860, 1100, 1500, 660, 900, 1300, 660, 900, 1400), force=at(n, 0, 120, 130, 120, 80, 120, 130, 100, 130, 140, 120),
-                    beam=at(n, 0, 0, .30, .36, .42, -.55, -.49, -.43, .75, .81, .87), wide=at(n, 0, 0, .28, .28, .28, .34, .34, .34, .42, .42), gap=64, run=n * .12, size=FULL)
+                    beam=at(n, 0, 0, .30, .33, .36, .39, .42, -.52, -.49, -.46, -.43), wide=at(n, 0, 0, .30, .30, .30, .30, .30, .38), gap=64, run=n * .12, size=FULL)
 
 
 # ---- what was tried stays open
@@ -94,15 +103,6 @@ def abort(s, n):
 NAMES = ["exit", "quit", "cancels", "undo", "halt", "esc", "abort"]
 TRIED = [exit_, quit_, cancel, undo, halt, esc, abort]
 HOLD = [2, 3, 6, 2, 7, 3, 5]  # the frame of each picture that is recognised in a small window
-# each new attempt has less room: what the window of attempt 1, 2, ... leaves free at the left, top, right and foot
-ROOM = [None, (110, 70, 0, 0), (110, 70, 150, 100), (250, 160, 150, 100), (250, 160, 300, 200), (390, 250, 300, 200), (390, 250, 440, 300)]
-
-
-def frame_of(k, z=1.0):
-    l, t, r, b = ROOM[k]
-    return (l - r) / 2 * (2 - z), (t - b) / 2 * (2 - z), (2560 - l - r) / 2 * z, (1440 - t - b) / 2 * z
-
-
 def windows(s, under, rects, looks, pictures, names, bar=54, edge=8):
     n = len(rects)
     pad = [(0, 0, 0, 0)] * (64 - n)
@@ -110,19 +110,29 @@ def windows(s, under, rects, looks, pictures, names, bar=54, edge=8):
     return s.shader("wins", under=under, rect=list(rects) + pad, look=list(looks) + pad, n=n, bar=bar, edge=edge, **named)
 
 
-AGAIN = [None, 2, 7, 5, 8, 3, 9]  # the EXIT sign at the very back goes on being tried, one door per drum
-
-
-def rim(s, under, k, n):
-    """Attempt k in its window, on top of all the windows before it."""
-    if not k:
+def leftovers(s, under, k, n):
+    """The attempts before number k, still open: more, bigger and more crooked every time, always in another place."""
+    if k == 0 or k == 3:  # UNDO makes them part of its own picture
         return under
-    pics = [TRIED[i](s, HOLD[i]) for i in range(1, k)] + [under]
-    z = at(n, 1.16, 1.0)
-    if k == 6:  # the button blows its own window open
-        z = at(n, 1.62, 1.0, 1.12, 1.18, 1.22, 1.30, 1.36, 1.40, 1.50, 1.56, 1.6)
-    rects = [frame_of(i) for i in range(1, k)] + [frame_of(k, z)]
-    return windows(s, exit_(s, AGAIN[k]), rects, [(i, 0, -1, i % 3) for i in range(k)], pics, NAMES[1:k + 1], bar=66)
+    if k == 1:
+        rects, looks = [(45, 35, 1235 * at(n, 1.16, 1.0), 685 * at(n, 1.16, 1.0))], [(1, 0, -1, 0)]
+        return windows(s, exit_(s, 2), rects, looks, [under, under], ["quit", "quit"], bar=66)
+    pics, d = [TRIED[i](s, HOLD[i]) for i in range(k)][-6:], k - min(k, 6)
+    if k == 2:    # two small ones, neat still, under the word
+        place = [(-880, 545, 290, .04), (900, -545, 290, -.05)]
+    elif k == 4:  # swept to the right by the brakes
+        push = at(n, -160, 40, 0)
+        place = [(1130, -560, 330, .22), (1240, -190, 350, -.16), (1080, 230, 330, .30), (1180, 560, 380, -.12)]
+        place = [(x + push, y, w, a) for x, y, w, a in place]
+    elif k == 5:  # they slide towards the shaft with every push
+        pull = at(n, 1.16, 1.0, 1.05, 1.04, 1.03, 1.10, .96, .99, .98, .93, .92)
+        place = [(-1050, -540, 400, -.30), (1090, -500, 430, .24), (-1120, 330, 400, .20), (1130, 480, 430, -.34), (-160, 690, 440, .07)]
+        place = [(x * pull, y * pull, w * pull, a) for x, y, w, a in place]
+    else:         # blown away by the button
+        out = at(n, 1.0, 1.06, 1.22, 1.42, 1.7, 9)
+        place = [(-1170, -650, 330, .40), (1170, -650, 340, -.32), (-1290, 40, 250, -.26), (1300, -60, 250, .38), (-1130, 690, 350, .18), (1150, 690, 350, -.22)]
+        place = [(x * out, y * out, w, a * out) for x, y, w, a in place]
+    return windows(s, under, [(x, y, w, w * .60) for x, y, w, _ in place], [(i, a, 1, (i + k) % 3) for i, (*_, a) in enumerate(place)], pics, NAMES[d:], bar=62)
 
 
 # ---- twice as fast
@@ -137,7 +147,7 @@ def close(s, n):
         t = i / 9
         rects.append((-760 + 2000 * abs((t * .8) % 2 - 1) - 260, 460 * sin(t * 2.3 + 1.2) + 40 * cos(t * 5), 420, 270))
         looks.append((i % 5, 0, 1, i % 3))
-    z = at(n, 1.0, .80, .72, .66, .62)
+    z = at(n, 1.0, .92, .88, .84, .80)
     rects.append((at(n, 0, -60, 90, -40, 30), at(n, 0, 40, -30, 30, -10), 1255 * z, 705 * z))
     looks.append((5, at(n, 0, -.03, .03, -.02, .02), 1, 0))
     return windows(s, pics[4], rects, looks, pics, ["exit", "quit", "cancels", "halt", "abort", "closes"], bar=74, edge=10)
@@ -165,7 +175,7 @@ def break_(s, n):
 
 
 def off(s, n):
-    return s.shader("switch", ff="ff", o="o", cells=[(1, 1), (1, 1), (2, 2), (5, 5), (5, 5)][min(n, 4)], tick=0, knob=0, seed=3)
+    return s.shader("switch", ff="ff", knob=at(n, 0, 0, .38, 1.0, .93), hit=at(n, 1, .15, .3, .9, .2), lit=n > 2)
 
 
 def shut(s, n):
@@ -199,5 +209,5 @@ CUTS = [frame_at(b) for b, *_ in SCENES[1:]]
 def draw(s, f):
     b, scene, k = next(x for x in reversed(SCENES) if f >= frame_at(x[0]))
     n = f - frame_at(b)
-    p = rim(s, scene(s, n), k, n)
+    p = leftovers(s, scene(s, n), k, n)
     return gates(s, p, n) if scene is halt and n > 4 else p

@@ -19,23 +19,19 @@ vec4 picture(vec2 p) {
     c = lay(c, NIGHT, loose && !sea ? hard(d - line, 1.) : edge(d - line)); c = lay(c, act == 1 ? (sea ? YELLOW : CREAM) : sea ? ROSE : YELLOW, loose && !sea ? hard(d, 1.) : edge(d)); if (!sea) c = lay(c, NIGHT, hard(d + 13., 1.) * hard(-d - 21., 1.));
     c = lay(c, CREAM, edge(abs(p.y - H) - 5.));
   } else {
-    vec2 q = p; float lens = max(0., 1. - pow(abs(p.x) / 1290., 2.)); float up = step(p.y, 0.);
-    q.y *= 1. + .05 * sin(q.x / 260. - n * .5) * swell; float gap = part * lens, y = abs(q.y) - gap; float slot = -y; y = max(y, 0.) * (1. + .12 * part / 100.);
-    y /= up > .5 ? 1.08 : .98; vec2 u = vec2(q.x, base - y + 0.) ; u.x += 18. * sin(u.x / 150. + n * .5); u /= big;  u.y += base * (1. - 1. / big);
-    float d = sd(word, u) * big; float body = d;
-    vec3 k = four_inks(max(d, 0.) / 330. - n * .05, VIOLET, NIGHT, PINK, hex(0x4A00D8));
-    c = k; c = lay(c, NIGHT, edge(d - 24.)); c = lay(c, YELLOW, edge(d)); c = lay(c, up > .5 ? ORANGE : PINK, edge(d + 16.) * stripes(-d / 34. - n * .1, .42));
-    c = lay(c, CREAM, edge(d + 8.) * edge(-d - 16.));
-    float t = gap > 1. ? abs(q.y) - gap : 1e3; c = lay(c, NIGHT, edge(max(t, abs(p.x) - 1290.)));
-  }
-  if (act == 3) {                                          // the lips call, and the call is lips
-    c = NIGHT;
-    for (int k = 5; k >= 0; k--) {
-      float K = float(k), e = k == 0 ? 0. : K + min(1., g / 11.) * 1.; float S = big * pow(1.36, e); vec2 q = p / S; float lens = max(0., 1. - pow(abs(q.x) / 1290., 2.));
-      float gap = part * lens * (1. + .5 * sin(K * 1.3 - g * .8)), y = abs(q.y) - gap; vec2 u = vec2(q.x + 18. * sin(q.x / 150. + n * .5), base - max(y, 0.) / 1.03); float d = sd(word, u);
-      vec3 ink = k == 0 ? YELLOW : k % 3 == 1 ? PINK : k % 3 == 2 ? ORANGE : YELLOW; float solid = min(d, y < 0. && abs(q.x) < 1290. ? y : 1e3);
-      float around = min(d, y < 0. ? y : 1e3); c = lay(c, k % 2 == 0 ? VIOLET : hex(0x3A00B8), edge((around - 60.) * S)); c = lay(c, NIGHT, edge((around - 26.) * S)); c = lay(c, ink, edge(d * S) * step(0., y)); c = lay(c, NIGHT, edge((d + 13.) * S) * edge((-d - 21.) * S) * step(0., y));
+    // the word goes under and its reflection stays; then the world hangs upside down and the letters of the reflection go out, one by one
+    if (act == 3) p.y = -p.y;
+    float H = act == 2 ? -60. : -400.; bool sea = p.y > H; float deep = p.y - H, wave = log(1. + max(deep, 0.) / 60.) * 13. - n * .5; vec2 q = p;
+    if (sea) { q.y = H - deep * (act == 2 ? .92 : .82); q.x += sin(wave + .6 * sin(p.x / 300.)) * rough * (.15 + deep / 620.); q.y += rough * .16 * cos(wave); }
+    vec2 S = vec2(0., H - sun); float r = length(q - S);
+    vec3 A = sea ? VIOLET : ORANGE, B = sea ? hex(0x4A00D8) : hex(0xFF8A00); c = lay(A, B, stripes((r - 480.) / 150. - n * .04, .5));
+    if (act == 2) { c = lay(c, NIGHT, edge(r - 400.)); c = lay(c, sea ? hex(0xC8008C) : PINK, edge(r - 380.)); }
+    vec2 u = q; if (!sea) u.y -= part; else { u.x -= big; u.x += 26. * sin(u.y / 240. + n * .3); } u.y += base - H; float d = sd(word, u);
+    if (sea || act == 2) {
+      int k = letter(word_cell, u); int order[7] = int[7](0, 3, 2, 4, 9, 1, 5); bool gone = sea && act == 3 && float(order[k]) < swell; vec3 under = c;
+      c = lay(c, NIGHT, edge(d - 22.) * (gone && swell > 6.5 ? 0. : 1.)); c = lay(c, gone ? under : sea ? YELLOW : CREAM, edge(d)); if (!gone) c = lay(c, NIGHT, edge(d + 13.) * edge(-d - 21.));
     }
+    c = lay(c, CREAM, edge(abs(p.y - H) - 5.));
   }
   return vec4(c, 1.);
 }

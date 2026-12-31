@@ -78,20 +78,24 @@ def that(s, b, n):
 
 
 def was(s, b, n):
-    """Teeth that saw through each other, then the slats turn over: on their back is the next word."""
+    """It stands there, then saws itself apart, then the slats turn over: on their back is the next word."""
     m = 0 if b < .33 else 1
-    front = s.layers([rings("was", [K, K, K, W] if m == 0 else [K, R], gap=[17, 30][m], phase=-.12 * n * m, hi=0, scale=.98)], ground=W)
+    front = s.layers([rings("was", [K, K, K, W] if m == 0 else [K, R], gap=[17, 30][m], phase=0, hi=0, scale=pick(n, 1.05, .97, .98))], ground=W)
     back = s.layers([ink("goodbye", [W, R], scale=.96)], ground=K)
     if b < .62:
-        return s.shader("flaps", front=front, back=back, rows=9, go=0, spread=0, tilt=0, slide=pick(n, 240, 36, 0, 80, -16, 0), edge1=R, edge2=K)
+        return s.shader("flaps", front=front, back=back, rows=9, go=0, spread=0, tilt=0, slide=pick(n, 0, 0, 0, 72, 52, 40), edge1=R, edge2=K)
     return s.shader("flaps", front=front, back=back, rows=9, go=ramp(b, .52, 1.02), spread=.8, tilt=0, slide=0, edge1=R, edge2=R)
 
 
 def goodbye(s, b, n):
-    """It waves and goes, and leaves its outline standing everywhere it has been, all the way to the vanishing point."""
-    k = pick(n, -1, 0, 2, 4, 6, 9, 12, 15, 18, 21, 24)
-    lit = 0 if b < .40 else 1 if b < .62 else 2
-    return s.shader("tunnel", word="goodbye", zoom=1.02 * 1.085 ** -k, ratio=1.085, count=max(3, k + 26), gone=k, flap=46, mid=(0, 0), to=(0, -70), face=W, dot_=R, trail=[[K, R, K, W], [K, W, K, R], [R, K, W, K]][lit])
+    """It leaves, but its tail is caught on the full stop. It pulls, the tail gets long and thin and lets go, and the full stop is left alone."""
+    when = pick(n, 0, 0, 0, .8, 1.7, 2.6, 3.6, 4.7, 5.6, 7, 9)
+    taut = pick(n, 0, 0, 0, .06, .25, .55, .85, 1.0, 1.0, .9, 1)
+    tip = pick(n - 8, 1150, -420, -4000)
+    drop = pick(n - 8, 0, -46, 30)
+    mid = s.table(np.load(HERE / "output-shapes/tail-middle.npy")[None])
+    return s.shader("leave", whole="goodbye", word="goodbye-word", tail="goodbye-tail", middle=mid, when=when, lag=1.1, taut=taut, twang=pick(n - 6, 0, 26, -20, 300, 0), tip=tip, size=pick(n, 1.10, .95, .96), shake=pick(n, -30, 14, 0),
+                    dot_=(1212, 26 + drop, 66), wall=R, hollow=K, line_=R, face=W, rim=K, pin=W)
 
 
 def why(s, b, n):
@@ -121,14 +125,18 @@ def still(s, b, n):
     return s.shader("rake", word="still", size=(z, z), at=(0, 0), gap=[44, 56, 40][k], run=n * .12 * [1, -1.4, 2][k] + k * 3, reach=[190, 150, 90][k], wild=[120, 380, 700][k], hatch_=[0, 0, .5][k], one=[K, K, K][k], two=W, dash=R, face=[W, R, R][k], cut=K)
 
 
+LIPS = [(-1241, -189, -911, 217), (-1012, -324, -668, 432), (-714, -487, -383, 535), (-482, -543, 53, 633), (20, -504, 264, 629), (225, -551, 748, 596), (623, -285, 942, 408), (937, -168, 1238, 271)]
+
+
 def talking(s, b, n):
-    """It chatters on the voice: one, then many, then one so near that only the slit is left. Whether that is a mouth is not said."""
+    """It parts on the voice; then its letters rattle up and down like keys; then it is so near that only the gap is left. Whether that is a mouth is not said."""
     k = 0 if b < .35 else 1 if b < .69 else 2
-    rows = [solid("poster:anton:TALKING?", W, scale=.085, tile=(236, 1e6, 0, 0), scroll=((-1) ** i * 31 * n * (1 + .3 * i), (i - 2) * 128)) for i in range(5)]
-    chat = s.layers(rows, ground=None)
     if k == 1:
         g = n - 4
-        return s.shader("jaw", word="talking", babble=chat, tiles=3, open_=110., half_=1240, sink=20, gap=110, run=n * .06, line_=14, size=(1.0, .84), at=(0, 0), one=K, two=W, face=R, dot_=W, deep=K, chat=K, pace=g * 1.35)
+        high = [500 + 150 * sin(1.9 * i + .8 * g + i * i) for i in range(8)]
+        return s.shader("keys", word="talking", at=LIPS, high=high, one=K, two=R, face=W, mark=W)
+    rows = [solid("poster:anton:TALKING?", W, scale=.085, tile=(236, 1e6, 0, 0), scroll=((-1) ** i * 31 * n * (1 + .3 * i), (i - 2) * 128)) for i in range(5)]
+    chat = s.layers(rows, ground=None)
     wide = pick(n, 0, 0, 100, 150) if k == 0 else pick(n - 7, 60, 190, 90, 260)
     z = 1.0 if k == 0 else pick(n - 7, 1.12, 1.16, 1.2, 1.3)
     return s.shader("jaw", word="talking", babble=chat, tiles=1, open_=wide, half_=1240 * z, sink=20, gap=60, run=n * .06, line_=0 if wide == 0 else 16, size=(z, z * .92), at=(0, 0), one=K, two=R, face=W, dot_=R, deep=K, chat=W, pace=0)

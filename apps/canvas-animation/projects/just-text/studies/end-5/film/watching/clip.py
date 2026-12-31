@@ -4,10 +4,10 @@
 163.5  WHAT IT'S LIKE       the hole becomes a peephole and the words lean into it
 164.0  TO, 164.5 ONLY       the O of TO is a spotlight; in it stands ONLY, tiny, and throws three long shadows of itself at us
 165.0  EXIST                a body of flesh as long as all of it is seen; then only where the gaze falls; the gaze shuts
-166.0  WHILE SOMEONE IS     the closed eyelid. 166.5 it flies up: WATCHING is the white of the eye and again the iris; it follows, blinks, is many, shuts
+166.0  WHILE SOMEONE IS     the closed eyelid. 166.5 it flies up: WATCHING is the white of the eye and again the iris; it looks away, comes back too close, and its pupil is the question mark
 168.0  IT'S ALMOST, 168.5 FUNNY    the letters are one laughing face; at 168.75 the same word is another, ugly one
 169.0  WHY AREN'T, 169.5 YOU, 170.0 LAUGHING?   knives; an O that stares; a laugh that will not stop
-171.0  THIS ISN'T ME (upper teeth) TALKING (lower teeth)   bites, chatters, opens on another mouth; 172 we go through it; 173 it bites the frame shut
+171.0  THIS ISN'T ME        teeth clenched and still, while below TALKING comes loose; 171.5 is a tongue; 172 is pressed through as slime; 172.5 runs away
 173.0  LET ME, 173.5 OUT, 174.0 OUT   the picture is a skin and is beaten from behind; 174.25 it tears, behind the tear is light and a door
 174.6  THERE IS NO DOOR     175 the door opens on wall, 175.5 the wall's door opens on wall, then pink
 """
@@ -105,25 +105,25 @@ def eye(s, b, f):
     n = f - frame_at(166)
     m = n - (frame_at(166.5) - frame_at(166))
     if m < 0:
-        o, low, look = at([0, 0, 0, 0, 0], n), at([900, 800, 790, 790, 640], n), (0, 0)
+        o, low, look = 0, at([900, 800, 790, 790, 640], n), (0, 0)
     else:
-        #        166.5 up ...              167 darts .................  167.5 many ................ shut
-        o = at([.62, 1.05, 1.0, 1.0, 1.0, .97, 1.02, 1.0, .30, 1.0, 1.04, 1.0, 1.0, 1.0, .5, .06], m)
+        #        166.5 up ............... 167 looks away, blink, away ........ 167.5 back at us, too close, and asks
+        o = at([.62, 1.05, 1.0, 1.0, 1.0, .97, 1.02, 1.0, .30, 1.0, 1.04, 1.0, 1.02, 1.0, 1.0, .0], m)
         low = at([300, 0], m)
-        look = at([(0, -20), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (-430, 40), (-470, 40), (-100, 60), (440, -50), (470, -50), (-1100, -560), (-300, 200), (500, 420), (900, -300), (900, 0)], m)
-    many = 1.0 if m < 11 else 3.0
-    late = m >= 11
+        look = at([(0, -20), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (-430, 40), (-470, 40), (-100, 60), (440, -50), (470, -50), (0, 0)], m)
+    near = at([1, 1, 1, 1, 1, 1, 1.42, 1.36, 1.2, 1.3, 1.34, 2.4, 3.2, 3.5, 3.6, 1.3], m) if m >= 0 else 1
     pal = dict(skin1=FLESH, skin2=SKIN, line_=RED, white_=W, iris1=GOLD, iris2=K, vein=RED, back=K)
     if 3 <= m < 6:
         pal |= dict(iris1=RED, skin1=GOLD)
     if m >= 6:
         pal |= dict(iris1=SICK)
-    if late:
-        pal |= dict(skin1=GOLD, skin2=FLESH, iris1=SICK if m % 2 else YELLOW)
-    R = at([250, 262, 270, 340, 330, 325, 262, 262, 262, 290, 290, 330], m)
-    P = R * at([.70, .56, .40, .80, .76, .72, .30, .30, .4, .62, .60, .5], m)
+    if m >= 15:
+        pal |= dict(skin1=GOLD)
+    R = at([250, 262, 270, 340, 330, 325, 262, 262, 262, 290, 290, 262], m)
+    P = R * at([.70, .56, .40, .80, .76, .72, .30, .30, .4, .62, .60, .60, .58, .57, .57], m)
     word = s.layers([solid("exist", RED, scale=.9)], ground=K)
-    return s.shader("eye", up="while", down="watching", ring="iris", seen=word, ball="eye", lower=low, open=o, spin=.12 * m, pupil=P, many=many, run=-.25 * n, veins=.25 + .06 * max(m, 0), near_=at([1, 1, 1, 1, 1, 1, 1.42, 1.36, 1.2, 1.3, 1.34, 1], m) if m >= 0 else 1, fade_seen=at([1, 1, 1, 1, 1, 1, 0], m), irisr=R, gaze=look, **pal)
+    return s.shader("eye", up="while", down="watching", ring="iris", seen=word, ball="eye", ask="poster:abril:?", asks=float(m >= 11), lower=low, open=o, near_=near, spin=.12 * m + (.35 * (m - 11) if m >= 11 else 0),
+                    pupil=P, run=-.25 * n, veins=.25 + .06 * min(max(m, 0), 11), fade_seen=at([1, 1, 1, 1, 1, 1, 0], m), irisr=R, gaze=look, **pal)
 
 
 # ---------------------------------------------------------------- IT'S ALMOST FUNNY. WHY AREN'T YOU LAUGHING?
@@ -180,30 +180,30 @@ def why(s, b, f):
 
 # ---------------------------------------------------------------- THIS ISN'T ME TALKING
 
-def jaws(s, gape, pal, n, deep=None, deepsize=0.0, tilt=0.0, slip=(0, 0), twist=2.0, bend=.45, hop=0.0, hopseed=0.0, size=1.0):
-    t1, t2, g1, g2, a, b = pal
-    return s.shader("teeth", up="upper", down="lower", gape=gape, bend=bend, hop=hop, hopseed=hopseed, run=.35 * n, tilt=tilt, twist=twist, slip=slip, tooth1=t1, tooth2=t2, gum1=g1, gum2=g2, ink_=K, throat1=a, throat2=b,
-                    deep=deep or s.last("nothing"), deepsize=deepsize if gape > 100 else 0, upat=(0, -264), downat=(0, 116), size=(size, .82 * size))
-
-
-PALS = [(W, W, RED, WINE, WINE, K), (FLESH, GOLD, SICK, "#2F6B00", K, "#1E4A00"), (W, SICK, PINK, RED, RED, K), (W, W, RED, WINE, GOLD, K)]
-
-
 def talking(s, b, f):
-    n = f - frame_at(171)
+    """THIS ISN'T ME never moves. TALKING comes loose; is a tongue; is pressed through as slime; runs off and leaves nothing."""
+    teeth = lambda below, drop=None: s.shader("teeth", up="upper", down="lower", below=below, rattle=float(drop is not None), drop=drop or [0] * 7, tooth=W, gum=RED, gum2=WINE, ink_=K)
+    lip = (0, -96)
+    if b < 171.5:
+        n = f - frame_at(171)
+        drop = at([[0] * 7, [0] * 7, [0, 190, 0, 0, 0, 150, 0], [0, 200, 0, 0, 0, 160, 0], [170, 60, 260, 0, 230, 0, 120], [180, 70, 270, 0, 240, 0, 130]], n)
+        return teeth(s.layers([], ground=K), drop)
     if b < 172:
-        gape = at([0, 0, 190, 0, 0, 230, 540, 560, 260, 300, 320], n)
-        slip = at([(0, 0), (0, 0), (-14, 0), (10, 0), (0, 0), (20, 0), (0, 0), (0, 0), (-24, 0), (24, 0), (0, 0)], n)
-        inner = jaws(s, at([80, 80, 60, 0, 0, 0, 0, 200, 40, 260, 0], n), PALS[1], n)
-        return jaws(s, gape, PALS[3 if b >= 171.5 else 0], n, inner, .20 + .012 * max(n - 5, 0), slip=slip, hop=at([0, 0, 40, 0, 0, 60, 0, 0, 150, 150, 150], n), hopseed=1.37 * (n if n < 8 else 8), tilt=at([0, 0, .01, -.01, 0, .02, 0, 0, -.02, .02, 0], n))
-    n = f - frame_at(172)
-    m = f - frame_at(172.5)
-    if m < 0:
-        z = at([.72, 1.0], n)
-        mouth = jaws(s, at([420, 440, 430, 60, 80], n), PALS[1], n, jaws(s, 0, PALS[2], n), .24, hopseed=n * 1.37, slip=(at([0, 16, 0, -20, 20], n), 0), hop=at([0, 40, 60, 130, 150], n))
-        return jaws(s, 1150, PALS[3], n + 11, mouth, z) if z < 1 else mouth
-    # the teeth come loose and hammer one by one, then the bite
-    return jaws(s, at([330, 300, 240, 210, 0, 0], m), PALS[2], n, hopseed=1.37 * (m // 2), hop=at([420, 380, 400, 340, 0, 0], m), tilt=at([.17, .15, -.15, -.13, 0, 0], m), size=at([1.22, 1.18, 1.16, 1.14, 1, 1], m), bend=.2, twist=5)
+        n = f - frame_at(171.5)
+        k = dict(pivot=(0, -398), pos=lip, stretch=at([(.80, .40), (1.0, .82), (1.0, .76), (1.0, .76), (1.0, .72)], n), skew=at([0, .0, -.42, -.36, .40], n))
+        return teeth(s.layers([rays(None, [K, WINE], count=30, centre=lip, region=0), stack("tongue", [K], step=(0, 9), n=5, **k), solid("tongue", K, grow=16, **k), ink("tongue", [FLESH, RED], **k)], ground=K))
+    if b < 172.5:
+        n = f - frame_at(172)
+        y = at([.98, .70, .72, .76, .82], n)
+        k = dict(pivot=(0, -430), pos=lip, stretch=(1.0, y))
+        return teeth(s.layers([rings("ooze", [RED, WINE], gap=46, phase=0, lo=0, **k), solid("ooze", K, grow=16, **k), ink("ooze", [SICK, W], **k), line("ooze", K, w=5, off=-16, **k)], ground=K))
+    n = f - frame_at(172.5)
+    z, x, y = at([(.42, -700, 230), (.62, -330, 270), (.70, -120, 250), (.80, 130, 230), (1.5, 1500, 260), (0, 0, 0)], n)
+    still = teeth(s.layers([rays(None, [WINE, K], count=22, centre=(-1500, 60), region=0)], ground=K))
+    if not z:
+        return still
+    k = dict(scale=z, pos=(x, y))
+    return s.over(still, s.layers([stack("escape", [K, RED], step=(-34, -5), n=9, per=1, **k), solid("escape", K, grow=16, **k), ink("escape", [GOLD, RED], **k)], ground=None))
 
 
 # ---------------------------------------------------------------- LET ME OUT. THERE IS NO DOOR.

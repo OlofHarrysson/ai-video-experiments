@@ -100,7 +100,7 @@ def control2(s, f):
         r = Random(n)
         a = 2.2 + .9 * n + r.random()
         p = s.shader("gauges", word="control", stretch=(1.0, 1.66), at=(0, 0), needle=[a, -a * 1.3], run=n * 20, slip=0, big=700 + 40 * n, warn=0, one=W, two=BLUE, ground=K, rule=DEEP, back="#0B4C80", hand=W)
-        return s.shader("slipped", src=p, cell=320, off=.10 + .11 * n, twist=.2 + .09 * n, seed=3, fall=0 if n < 6 else 40 * (n - 5), step_=4, under=K if n < 5 else "#0A5AA0", line_="#0C4A7A")
+        return s.shader("slipped", src=p, cell=320, reach=.34, off=.10 + .11 * n, twist=.16 + .05 * n, seed=3, fall=0 if n < 6 else 14 * (n - 5), step_=4, under="#0A5AA0", line_="#0C4A7A")
     n = f - F(111)
     e = .016 + .0045 * n
     copies = [(0, 0, 1, 0), (-3 * n, 2 * n, 1 + e, e * 1.5), (5 * n, -3 * n, 1 - .6 * e, -e * 1.9), (0, 0, 1, 0)]
@@ -119,7 +119,7 @@ def squeeze(s, f):
     w, h = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) if i else (b[0] * t, b[1] * t)
     word = "tight" if i < 2 else "tightb" if i < 4 else "im"
     dx = at([18, -10, 0], since) * (i > 0)
-    return s.shader("vice", word=word, jaw=(w, h, dx, 0), gap=[60, 60, 48, 40, 34][i], dent=0 if i > 3 else [20, 24, 26, 30][i] + 17 * since, run=n * .10, fat=0 if i < 4 else 6, duty=.5, face=W, back=K, one=BLUE, two=W if i > 1 else BLUE)
+    return s.shader("vice", word=word, jaw=(w, h, dx, 0), gap=[60, 60, 48, 40, 34][i], word_space=[(224, 250), (224, 250), (189, 270), (189, 270), (0, 0)][i], dent=0 if i > 3 else [20, 24, 26, 30][i] + 17 * since, run=n * .10, fat=0 if i < 4 else 6, duty=.5, face=W, back=K, one=BLUE, two=W if i > 1 else BLUE)
 
 
 def lock(s, f):
@@ -281,7 +281,8 @@ def you(s, f):
 
 def could(s, f):
     n = f - AH[1]
-    return standing(s, "could", [(0, 0, 0, 0)] * 5, depth=30, cam=(0, -330, -3300 + 60 * n), aim=(0, 330, 0), lens=1500, lamp=(0, -400 + 60 * n, 1500), power=voice(s), back=1, tones=6, reach=2300, ground=ICE)
+    reach = at([110, 230, 400, 620, 900, 1250, 1750, 2500, 3600, 5000], n)  # length of the shadows; they pass under us at 1200
+    return standing(s, "could", [(0, 0, 0, 0)] * 5, depth=30, cam=(0, -330, -3300 + 60 * n), aim=(0, 330, 0), lens=1500, lamp=(0, 690 - 1400 * (1500 + reach) / reach, 1500), power=voice(s), back=1, tones=6, reach=2300, ground=ICE)
 
 
 def stop(s, f):
@@ -292,7 +293,9 @@ def stop(s, f):
 def this(s, f):
     n, v = f - AH[3], voice(s)
     c = cols("this")[-1]
-    return s.shader("lamp", word="this", at=((c[0] + c[1]) / 2, (c[2] + c[3]) / 2), radius=(c[1] - c[0]) / 2 - 2, power=2.0 * v + .02, run=n * .03, one=RED, two="#FFD9D0", zoom=at([1.06, .97, .95, .94, .93, .92, .91, .90, .89, .88, .87], n))
+    out = [3, 5, 7, 8]  # the frames in which T, H, I and S go dark
+    left = sum(n < x for x in out) / 4
+    return s.shader("lamp", word="this", at=((c[0] + c[1]) / 2, (c[2] + c[3]) / 2), radius=(c[1] - c[0]) / 2 - 2, lit_=[1.0 if n < x else 0.0 for x in out], ambient=left, power=2.0 * (.15 + .85 * left) if left else .12, run=n * .03, one=RED, two="#FFD9D0", zoom=at([1.06, .97, .95, .94, .93, .92, .91, .90, .89, .88, .87], n))
 
 
 def why(s, f):

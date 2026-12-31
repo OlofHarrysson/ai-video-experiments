@@ -20,6 +20,7 @@ W, K = "#FFFFFF", "#000000"
 NIGHT, INDIGO, BLUE, LILAC, CYAN, LIME, YELLOW, PINK, RED, ORANGE, VIOLET = "#050A4A", "#1016A0", "#1F3BFF", "#B9B4FF", "#00D5FF", "#B8FF00", "#FFE100", "#FF1E8C", "#FF2A1F", "#FF7A00", "#7A1FFF"
 DEEP = [NIGHT, NIGHT, INDIGO, INDIGO, BLUE], [BLUE] * 4 + [NIGHT]
 SEA = [NIGHT, INDIGO, BLUE, CYAN, LIME], [BLUE, BLUE, NIGHT, BLUE, CYAN]
+WINE = "#8A0050"
 TIDE = [CYAN, CYAN, CYAN, W, W], [BLUE, BLUE, BLUE, CYAN, CYAN]
 ACID = [NIGHT, BLUE, LIME, LIME, YELLOW], [BLUE, NIGHT, YELLOW, YELLOW, ORANGE]
 
@@ -121,7 +122,7 @@ def pile(s, b, n):
     r = .50 if count < 5 else min(.50 + .05 * (count - 4), .86)
     h = np.array([r ** i for i in range(count)])
     h[0] *= (pick(fresh, .72, 1.12, 1.0) + .02 * fresh) if count < 5 else 1
-    floor = 720 - {1: 720, 2: 380, 3: 130}.get(count, 0)
+    floor = 720 - {1: pick(fresh, 720, 720, 700, 190, 330, 290), 2: 250, 3: 110}.get(count, 0)  # THAT'S stamps a second time, deeper
     h = h / h.sum() * (floor + 720)
     edge = np.concatenate([[0], np.cumsum(h)[:-1]]) - 720
     rows = np.zeros((60, 4), "f4")
@@ -129,14 +130,14 @@ def pile(s, b, n):
         rows[j] = edge[j], k, (k if i < 4 else (i * 5 + 1) % 6), 0
     rows[count:, 0] = 1e4
     under = stop(s, 152.99, 10) if count < 4 else s.layers([], ground=NIGHT)
-    sag = pick(fresh, 150, 70, -50, 60, -24, 0) if count < 5 else 60
+    sag = (pick(fresh, 150, 70, -30, 210, -90, 30) if count == 1 else pick(fresh, 150, 70, -50, 60, -24, 0)) if count < 5 else 60
     return s.shader("strata", w0="thats", w1="one", w2="more", w3="word", w4="one", w5="word", under=under, underTop=floor, rows=rows, n=count, sag=sag, tilt=pick(fresh, 60, -30, 14, 0) * (-1) ** count,
                     paper=[p for p, _ in INKS], ink=[i for _, i in INKS])
 
 
 # ---------------------------------------------------------------- nine million words
 
-SMALL = [("a", 156.49), ("of", 156.75), ("in", 157.0), ("at", 157.18), ("as", 157.36), ("by", 157.49), ("", 157.73)]
+SMALL = [("a", 156.49), ("poster:shrikhand:OF", 156.75), ("in", 157.0), ("at", 157.25), ("as", 157.49), ("by", 157.73)]
 
 
 def million(s, b, n):
@@ -158,18 +159,21 @@ def million(s, b, n):
         g = n - (frame_at(156.24) - frame_at(155))
         return mass.cloth(s, Picture, NIGHT, a="words", b="words", paper=SEA[0], ink=SEA[1], on=on, eye=(0, pick(g, -.55, -1.0, -1.2), .1 * g, pick(g, 5200, 3000, 1900)), look=(0, 300 - 500 * g, 0), look2=(0, -9000), thin=12, scaleA=2.6, scaleB=2.6, swell=pick(g, 120, 200, 260), **base)
     name, start = SMALL[k]
-    if not name:  # the weather
-        g = n - (frame_at(start) - frame_at(155))
-        return mass.cloth(s, Picture, NIGHT, a="mono:10:.", b="mono:10:.", paper=ACID[0], ink=ACID[1], on=on, eye=(.1 + .02 * g, pick(g, -1.30, -1.32, -1.34), .16 - .05 * g, 5200), look=(0, -9000 - 500 * g, -300), look2=(0, -17000),
-                          atA=(9e5, 0), atB=(9e5, 0), swell=pick(g, 700, 600, 560, 640), chop=1.5, spice=.02, spark=PINK, **{**base, "wavelength": 4200, "fog": 26000, "count": (700, 1500)})
     g = n - (frame_at(start) - frame_at(155))
     travel = -5200 * u
-    x = [0, 300, -250, 200, -100, 0][k]
-    view = [(0, -.42, .08, 3500), (.3, -.62, -.12, 3300), (-.22, -.45, .1, 3300), (.1, -.55, -.2, 3200), (-.2, -.45, .12, 3300), (0, -.5, 0, 3100)][k]
-    look = (x, travel - 420, -250)
-    return mass.cloth(s, Picture, NIGHT, a="mono:10:.", b=name, paper=[SEA, SEA, TIDE, TIDE, ACID, ACID][k][0], ink=[SEA, SEA, TIDE, TIDE, ACID, ACID][k][1],
-                      on=[(YELLOW, ORANGE), (PINK, RED), (RED, YELLOW), (YELLOW, ORANGE), (W, LILAC), (PINK, RED)][k], bands=[5, 5, 5, 5, 11, 11][k], eye=view, look=look, look2=(0, travel - 5000), atA=(9e5, 0), atB=(x, travel - 600 + 260 * g), scaleB=[1.05, 1.2, 1.2, 1.2, 1.1, .95][k], go=1, lift=pick(g, 560, 420, 260),
-                      swell=[260, 220, 240, 260, 230, 260][k], stand=[0, 0, .3, 0, .5, 0][k], **base)
+    if name == "by":  # and the weather to the horizon
+        sea = mass.cloth(s, Picture, NIGHT, a="mono:10:.", b="mono:10:.", paper=ACID[0], ink=ACID[1], on=on, eye=(.1 + .02 * g, pick(g, -1.30, -1.32, -1.34), .16 - .05 * g, 5200), look=(0, -9000 - 500 * g, -300), look2=(0, -17000),
+                         atA=(9e5, 0), atB=(9e5, 0), swell=pick(g, 700, 600, 560), chop=1.5, spice=.02, spark=PINK, **{**base, "wavelength": 4200, "fog": 26000, "count": (700, 1500)})
+    else:
+        view = [(0, -1.12, .06, 3400), (.35, -.8, -.14, 2600), (-.22, -.35, .1, 4200), (.1, -1.0, -.2, 2400), (-.2, -.6, .12, 3600)][k]
+        colours = [SEA, SEA, TIDE, TIDE, ACID][k]
+        sea = mass.cloth(s, Picture, NIGHT, a="mono:10:.", b="mono:10:.", paper=colours[0], ink=colours[1], on=on, bands=[5, 5, 5, 5, 3.4][k], eye=view, look=(0, travel - 420, -250), look2=(0, travel - 5000), atA=(9e5, 0), atB=(9e5, 0),
+                         swell=[300, 240, 260, 300, 330][k], **base)
+    # one clean little word, alone in it: how large, where, how tilted, its ink, the side it stands on
+    size, x, y, turn, colour, side = [(.17, -60, 60, 0, YELLOW, ORANGE), (.44, 560, -210, .22, PINK, WINE), (.24, -760, 330, 0, YELLOW, NIGHT), (.70, 260, 30, -.20, RED, NIGHT), (.30, -640, -260, .12, W, BLUE), (.20, 420, 60, 0, PINK, WINE)][k]
+    size *= pick(g, 1.25, 1.0)
+    at = dict(scale=size, pos=(x, y + 14 * g), rot=turn)
+    return s.over(sea, s.layers([solid(name, NIGHT, grow=26 / size, **at), stack(name, [side], step=(0, 5), n=int(26 * size) + 6, **at), solid(name, colour, **at)], ground=None))
 
 
 # ---------------------------------------------------------------- not one of them is the last
@@ -198,11 +202,37 @@ def cards(s, b, n):
     return s.shader("flap", old=old, next=new, t=t, crack=W)
 
 
+def letters(name, count):
+    """The box of every letter of a drawing."""
+    z = np.load(HERE / f"output-shapes/{name}.npz")
+    boxes = []
+    for k in range(count):
+        y, x = np.where((z["sil"] < 0) & (z["cell"] == k))
+        boxes.append((x.min() - 1280, y.min() - 720, x.max() - 1279, y.max() - 719, 1 << k))
+    return sorted(boxes)  # from left to right
+
+
+LETTERS = letters("last", 4)
+
+
 def last(s, b, n):
     if b < 160.5:
-        return s.shader("never", word="last", rays=.3 * n, run=pick(n, .35, .08, 0), ratio=.38, bend=0, arms=1, at=(1200, 0), one=[YELLOW, PINK, CYAN, LIME], two_=[PINK, W, BLUE, W], ground=NIGHT, ray=INDIGO)
+        return s.shader("never", word="last", rays=.3 * n, run=pick(n, .35, .08, 0), ratio=.38, at=(1200, 0), one=[YELLOW, PINK, CYAN, LIME], two_=[PINK, W, BLUE, W], ground=NIGHT, ray=INDIGO)
+    # the word cannot get past its end: after the last T comes another last T, and the word shrinks to make room
     g = n - 5
-    return s.shader("never", word="last", rays=.3 * n, run=-.16 * g, ratio=.42, bend=1, arms=3, at=(0, 0), one=[YELLOW, PINK, CYAN, LIME], two_=[PINK, W, BLUE, W], ground=NIGHT, ray=INDIGO)
+    tees = pick(g, 2, 3, 5, 7, 10, 14)
+    las = pick(g, .60, .52, .44, .38, .33, .29) * 2480
+    left = np.array([r_ ** (tees - 1 - i) for r_ in [pick(g, .8, .8, .84, .87, .90, .92)] for i in range(tees)])
+    widths = [*(las * np.array([.31, .37, .32])), *(left / left.sum() * (2480 - las))]
+    out, x = [], -1240
+    for i, w in enumerate(widths):
+        a, b_, c, d, bit = LETTERS[min(i, 3)]
+        newest = i == len(widths) - 1
+        colour = [PINK, YELLOW, PINK, YELLOW][i] if i < 4 else [CYAN, LIME, PINK, YELLOW][i % 4]
+        tall = 1370 if not newest else 1440
+        out.append(solid("last", W if newest else colour, cellBits=bit, pivot=((a + c) / 2, (b_ + d) / 2), pos=(x + w / 2, 0), stretch=((w - min(16, w * .12)) / (c - a), tall / (d - b_))))
+        x += w
+    return s.layers(out, ground=NIGHT)
 
 
 # ---------------------------------------------------------------- the search

@@ -1,7 +1,7 @@
 // The one great eye. The words are its lids: stretched between the edge of the frame and the lid, so shutting the eye makes them readable.
 uniform sampler2D up, down, up_ink, down_ink; uniform vec4 up_box, down_box;
-uniform sampler2D ring; uniform vec4 ring_box; uniform sampler2D seen, ball; uniform float lower, near_;
-uniform float open, spin, pupil, many, run, veins, fade_seen, irisr; uniform vec2 gaze; uniform vec3 skin1, skin2, line_, white_, iris1, iris2, vein, back;
+uniform sampler2D ring; uniform vec4 ring_box; uniform sampler2D seen, ball, ask; uniform float lower, near_;
+uniform float open, spin, pupil, asks, run, veins, fade_seen, irisr; uniform vec2 gaze; uniform vec3 skin1, skin2, line_, white_, iris1, iris2, vein, back;
 vec4 eye(vec2 p, vec2 look, float op, float f) {
   float x = clamp(p.x / 1330., -1., 1.), arch = pow(max(1. - x * x, 0.), .8);
   float bow = -46. * (1. - x * x) ;
@@ -41,14 +41,12 @@ vec4 eye(vec2 p, vec2 look, float op, float f) {
   c = lay(c, line_ * .25, soft(r - R - 26., px)); if (r < R) c = lay(c, i, 1.); c = lay(c, back, soft(abs(r - R) - 7., px)); c = lay(c, back, soft(r - P, px));
   c = lay(c, iris1, soft(abs(r - P - 14.) - 6., px)); c = lay(c, back, soft(abs(r - P - 4.) - 4., px));
   if (fade_seen > 0. && r < P) { vec2 m = v / (P * .92); float rr = length(m); m *= .6 + .4 * rr * rr; vec4 e = pic(seen, m * vec2(1280., 1280.)); c = lay(c, e.rgb, fade_seen * step(abs(m.y * 1280.), 719.) * soft(r - P * .9, px)); }
+  if (asks > 0. && r < P - 8.) {                    // the pupil has become the question
+    vec2 m = v / (P * .92) * 700.; float e = sd(ask, m); vec3 k = lay(iris1, iris1 * vec3(.45, .32, .3), stripes(e / 64. - run * 2., .5) * step(30., e)); c = lay(k, back, soft(e, px * 700. / P)); }
   // one hard highlight
-  vec2 l = v - vec2(-.36, -.42) * R; c = lay(c, white_, soft(length(l * vec2(1., 1.3)) - R * .13, px)); 
+  vec2 l = v - (asks > 0. ? vec2(-.62, -.50) : vec2(-.36, -.42)) * R; c = lay(c, white_, soft(length(l * vec2(1., 1.3)) - R * .13, px)); 
   return vec4(c, 1.);
 }
-vec4 picture(vec2 p) {
-  if (many < 1.5) return eye((p - gaze * .35 * step(1.01, near_)) / near_ + gaze * .35 * step(1.01, near_), gaze, open, px / near_);
-  vec2 s = D / many, id = floor(p / s + .5), q = (p - id * s) * many;            // a wall of them, all looking at one spot
-  if (mod(many, 2.) < .5) { id = floor(p / s); q = (p - (id + .5) * s) * many; }
-  vec2 to = gaze - p + q / many; vec2 look = to / max(length(to), 1.) * min(length(to) * 1.2, 330.) * vec2(1., .5);
-  float late = clamp(open * 1.0 , 0., 1.); return eye(q, look, late, px * many);
+vec4 picture(vec2 p) {                              // near_: how close it comes
+  vec2 follow = gaze * .35 * step(1.01, near_); return eye((p - follow) / near_ + follow, gaze, open, px / near_);
 }

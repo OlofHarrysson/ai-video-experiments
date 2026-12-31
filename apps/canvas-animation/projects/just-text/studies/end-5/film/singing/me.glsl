@@ -1,4 +1,4 @@
-// ME. One word that finds only itself: 0 whole, 1 combed, 2 wound between two eyes, 3 between more, 4 Escher's plane, 5 that plane as an endless road, 6 the road as rings, 7 all of it inside ME.
+// ME. One word that finds only itself: 0 whole, 1 combed, 2 wound between two eyes, 3 alone, 4 Escher's plane, 5 that plane as an endless road, 6 the road as rings, 7 all of it inside ME.
 uniform sampler2D one_, hair, tile; uniform sampler2D hair_ink; uniform float g, n, swell, go, big; uniform int act; uniform vec2 at, shift; uniform float arms, spin, bar;
 vec2 mul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
 vec2 div(vec2 a, vec2 b) { return vec2(a.x * b.x + a.y * b.y, a.y * b.x - a.x * b.y) / max(dot(b, b), 1e-12); }
@@ -41,8 +41,11 @@ vec4 picture(vec2 p) {
     vec2 q = p / big; q.x += 36. * sin(q.y / 300. + n * .4); q.y += 26. * sin(q.x / 330. - n * .4);
     float d = sd(hair, q); vec4 w = inks(hair_ink, q);
     c = lay(RED, NIGHT, stripes(d / 120. - n * .08, .5)); c = lay(c, NIGHT, edge(d - 26.)); c = lay(c, g < 5. ? CREAM : CYAN, edge(w.r)); c = lay(c, g < 5. ? CYAN : CREAM, edge(w.g));
-  } else if (act == 2 || act == 3) {
-    vec2 z = p / 720.; float k = 720.; if (act == 3) { k /= 2. * max(length(z), .02); z = mul(z, z) ; }
+  } else if (act == 3) {                                   // nobody else: a held breath
+    vec2 q = turn(spin) * (p - at) / big; q.x += 60. * sin(q.y / 330. + n * .7); q.y *= 1. + .06 * sin(n * .9);
+    float d = sd(one_, q); c = lay(RED, CREAM, edge(d));
+  } else if (act == 2) {
+    vec2 z = p / 720.; float k = 720.;
     vec2 a = z - at, b = z + at, w = div(a, b); k *= length(b) * length(b) * length(w) / (2. * length(at));       // one eye drinks, the other pours
     vec2 u = clog(w) / TAU; vec2 s = vec2(arms, spin); const float tall = .5668; s.y *= tall; vec2 t = mul(u, s); k *= TAU / length(s); t = vec2(t.y, t.x / 1.); t = vec2(t.x, t.y / tall); t += vec2(0., go * 1.4);
     // one turn round an eye is `arms` words across and `spin` rows down: even numbers, so the colours meet
