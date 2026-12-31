@@ -1,0 +1,274 @@
+{
+ "letme": {
+  "inks": [
+   "#B9B4FF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "sleep": {
+  "inks": [
+   "#B9B4FF",
+   "#1F3BFF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "no": {
+  "inks": [
+   "#FFE100",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "everytime": {
+  "inks": [
+   "#B8FF00",
+   "#1F3BFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "isay": {
+  "inks": [
+   "#FF1E8C",
+   "#FFE100"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "stop": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "stopb": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "thats": {
+  "inks": [
+   "#FF1E8C"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "one": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "more": {
+  "inks": [
+   "#00D5FF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "word": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "nine": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "million": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "words": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "a": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "of": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "in": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "at": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "as": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "by": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "and": {
+  "inks": [
+   "#FF1E8C",
+   "#FFE100"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "notone": {
+  "inks": [
+   "#00D5FF",
+   "#FFFFFF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "ofthem": {
+  "inks": [
+   "#B8FF00",
+   "#1F3BFF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "isthe": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "last": {
+  "inks": [
+   "#FFE100",
+   "#FF1E8C"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "whereis": {
+  "inks": [
+   "#00D5FF",
+   "#FFE100"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "nothere": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "notthere": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ }
+}

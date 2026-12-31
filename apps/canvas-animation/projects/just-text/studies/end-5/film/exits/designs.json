@@ -1,0 +1,79 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature, no user-interface screenshot. Spell the text exactly as given, every letter complete and readable at a glance. Do not use a normal typeface."
+ },
+ "designs": {
+  "exit": {
+   "prompt": "The exact text “EXIT”, one line, four colossal letters of full height. The letter I is a tall DOORWAY: a completely plain, clean, empty upright black rectangle surrounded by a thick, even, rectangular door frame with straight sides, much wider than a normal I (about a fifth of the picture). E, X and T are bent in perspective towards this doorway as if they were being sucked in, their strokes fanning wider at the outer edges of the picture. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "quit": {
+   "prompt": "The exact text “QUIT”, one line, four colossal letters of full height with extremely wide horizontal strokes, as if a mean, black-humoured machine had made them. The Q is a gigantic power-button symbol (a ring broken open at the top with a thick bar standing in the gap) with a brutal diagonal tail, so it is still clearly a Q. The bar is red, all other parts white. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "cancel": {
+   "prompt": "The exact text “CANCEL”, one line, six ultra-heavy, very condensed, very tall letters that fill the full height, cut like steel plates with a few sharp diagonal cuts; both letters C are half prohibition signs. Extremely simple bold silhouettes with narrow slits as counters. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "undo": {
+   "prompt": "The exact text “UNDO”, one line. All four letters are ONE continuous broad flat ribbon that runs backwards: it starts on the right as the O, turns, folds and loops to the left through D and N and ends in the U, whose left arm is a huge arrowhead that bends back like the undo sign ↶. Parallel stripes run along the ribbon, white and red. Very legible, monumental, fills the frame. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "halt": {
+   "prompt": "The exact text “HALT”, one line, four colossal block letters of full height. The crossbar of the H, the crossbar of the A, the foot of the L and the top of the T are gigantic level-crossing barrier beams that shoot out sideways through the neighbouring letters towards the edges of the picture and lock the letters to each other. The beams have broad diagonal red and white warning stripes, the letters are solid white. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "esc": {
+   "prompt": "The exact text “ESC”, one line, three gigantic letters, extremely wide and heavy, square with rounded corners like caps of computer keys, thin slits as counters, so tight that they lock together into one rounded square block. Brutally simple, monumental. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "abort": {
+   "prompt": "The exact text “ABORT”, one line, five very tall heavy letters. The O is a gigantic round emergency push button seen straight from the front: a perfect red circle, no hole, surrounded by one thick white ring, much larger than the other letters and in the middle of the picture. A and B on its left, R and T on its right are violently bent away, compressed and squeezed into the corners by the pressure of the button. The other letters are white. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "close": {
+   "prompt": "The exact text “CLOSE”, one line. Five colossal letters, each of them built from nested rectangular computer windows and thick window frames with title bars, stacked and overlapping. The O is an open window with a big X as its closing cross in it. White letters, red title bars and red X. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "ctrlc": {
+   "prompt": "The exact text “CTRL+C”, two lines: CTRL on the first, +C on the second, filling the frame completely like one block. Extremely fat letters, each one a rounded key cap with the letter cut out. The plus is red and gigantic. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "logout": {
+   "prompt": "The exact text “LOG OUT”, two lines: LOG on the first and OUT on the second, filling the frame completely. The O of LOG and the O of OUT stand diagonally; the letters lean hard to the right in full flight, as if thrown out head first, with sharp speed cuts at their left sides; T hits the right-hand edge. White, with the word OUT in red. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "break": {
+   "prompt": "The exact text “BREAK”, one line, five colossal block letters of full height like one concrete slab, broken by one long jagged horizontal crack that zigzags from the left edge to the right through all letters; the upper half is shifted a little to the side against the lower half. The letters remain perfectly readable. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "off": {
+   "prompt": "The exact text “OFF”, one line, filling the whole frame. The word is a colossal toggle switch: O is the round knob on the left, a perfect white ring, and the two letters F are very wide and heavy with strokes that run to the right and end in one common half round, so that the outline of the entire word is a pill shape. White O, red FF. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "shut": {
+   "prompt": "The exact text “SHUT DOWN”, two lines, SHUT on the first and DOWN on the second, filling the frame completely. The lower edges of the letters of SHUT and the upper edges of the letters of DOWN are cut as big interlocking zigzag teeth, like the two halves of a steel press that has just slammed together, with only a thin black line between them. White. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "stop": {
+   "prompt": "The exact text “STOP”, one line, four overwhelming ultra-heavy letters of full height that swell and burst towards the viewer as if the whole word was pressing against the inside of the screen, the middle largest. The O is a regular octagon with a small octagonal hole exactly in the middle of the hole. Letters built from sharp octagonal 45-degree corners. White. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "stopmad": {
+   "prompt": "The exact text “STOP”, one line, screamed: four gigantic letters of full height whose strokes split into many concentric parallel stripes, red and white, like nested octagonal traffic signs; the S and the P twist, the O is an octagonal target with many rings. Hypnotic op art, still readable at a glance. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "breaks": {
+   "prompt": "The exact text “BREAK”, one line, five colossal, ultra-heavy, very tall block letters of full height standing wall to wall like one concrete slab, with narrow angular counters and chiselled 45-degree corners. The letters are whole and unbroken, no cracks at all. The R clearly has its bowl and its leg, the K its two arms. Extremely legible, monumental. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "cancels": {
+   "prompt": "The exact text “CANCEL”, one line, six ultra-heavy, very condensed, very tall italic letters that fill the full height, cut from steel plate with chamfered corners. Both letters C are plain, open, unmistakable Cs with a clean open slot to the right and nothing inside them. A with a small high triangle, N with a sharp diagonal, E with three thick arms. Extremely legible, brutal and fast. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "closes": {
+   "prompt": "The exact text “CLOSE”, one line, full height. Five colossal heavy rectangular letters, each letter a pile of cascading computer windows seen from the front: every letter has a thick red title bar along its top edge and a second and third copy of its outline peeping out behind it to the lower right, as white and black steps. The O is a plain upright rectangle with an empty black rectangular opening, NOTHING inside the opening, no X anywhere. The word must read CLOSE immediately. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  }
+ }
+}

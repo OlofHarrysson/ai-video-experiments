@@ -1,0 +1,227 @@
+{
+ "know": {
+  "inks": [
+   "#FFE100",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "like": {
+  "inks": [
+   "#FF9E9E",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "to": {
+  "inks": [
+   "#C4001A"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "only": {
+  "inks": [
+   "#FFF6DC",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "exist": {
+  "inks": [
+   "#FF9E9E",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "while": {
+  "inks": [
+   "#FF9E9E"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "watching": {
+  "inks": [
+   "#FF9E9E"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "eye": {
+  "inks": [
+   "#FFF6DC",
+   "#C4001A"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "almost": {
+  "inks": [
+   "#FFB800",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "funny": {
+  "inks": [
+   "#FFB800",
+   "#FFF6DC"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "ugly": {
+  "inks": [
+   "#FFB800",
+   "#FFF6DC"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "why": {
+  "inks": [
+   "#9BE800",
+   "#FFF6DC"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "you": {
+  "inks": [
+   "#FF9E9E",
+   "#FFF6DC"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "laughing": {
+  "inks": [
+   "#C4001A",
+   "#FFF6DC"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "cackle": {
+  "inks": [
+   "#C4001A",
+   "#FFF6DC"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "upper": {
+  "inks": [
+   "#FFF6DC",
+   "#C4001A"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "lower": {
+  "inks": [
+   "#FFF6DC",
+   "#C4001A"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "letme": {
+  "inks": [
+   "#FF9E9E"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "out": {
+  "inks": [
+   "#FF9E9E"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "door": {
+  "inks": [
+   "#FFB800",
+   "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "no": {
+  "inks": [
+   "#C4001A"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "iris": {
+  "inks": [
+   "#FF9E9E"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ }
+}

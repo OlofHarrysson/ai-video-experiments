@@ -1,0 +1,119 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and instantly readable. Do not use a normal typeface."
+ },
+ "designs": {
+  "letme": {
+   "prompt": "The exact text “LET ME”, one line. A word that is exhausted and lying down: the five letters have fallen over sideways and lie flat on top of each other's shoulders like tired sleepers in one bed, extremely wide, low and heavy, their strokes sagging softly in the middle like mattresses, still clearly readable from left to right as LET ME. The whole word is a long low hill in the lower half of the frame, everything above it empty black. Flat inks, exactly these and no others: pale lilac #B9B4FF, on black.",
+   "takes": 4
+  },
+  "sleep": {
+   "prompt": "The exact text “SLEEP”, one word, one line. The word IS one gigantic closed eyelid that fills the frame: the five ultra-heavy, soft, drooping letters are squeezed and stretched to fill the exact shape of a closed upper eyelid (a wide dome above, one long smooth downward-bulging curve below where the lid is shut), and from the bottom of the letters, along that lower curve, long thick curved black-lash strokes grow downwards as extensions of the letters themselves. Heavy, slow, dream-like, surreal and very simple. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: pale lilac #B9B4FF and electric blue #1F3BFF, on black.",
+   "takes": 4
+  },
+  "no": {
+   "prompt": "The exact text “NO”, two gigantic letters, a scream that rips a sleeper awake: the pair together fills a wide almond shape with a torn, jagged, ragged outline, pointed at the far left and the far right, like a hole ripped open in the frame; the letters are cut from long splinters and sharp torn spikes, violent and simple. The O is a wide-open ragged ring with a big black empty hole. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100 and signal red #FF2A1F, on black.",
+   "takes": 4
+  },
+  "everytime": {
+   "prompt": "The exact text “EVERY TIME”, two lines, EVERY above TIME. Heavy lettering wound up like a clock spring: the end stroke of every letter runs on and wraps round the whole word as thick parallel bands that turn and turn round it, until the bands fill the entire frame; EVERY TIME itself stays clearly readable in the middle, larger and in the other ink than the bands. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: acid lime #B8FF00 and electric blue #1F3BFF, on black.",
+   "takes": 4
+  },
+  "isay": {
+   "prompt": "The exact text “I SAY”, one line. The lettering is a megaphone: a perfect wedge that starts at the far left as a tiny I and swells without a break into a colossal Y that leaves the frame at full height on the far right, top and bottom edge two straight lines opening to the right, each letter much larger than the one before, ultra heavy, hairline gaps. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: hot pink #FF1E8C and bright yellow #FFE100, on black.",
+   "takes": 4
+  },
+  "stop": {
+   "prompt": "The exact text “STOP”, one word on one line. Four ultra-heavy rectangular letters, all exactly the full height of the frame, that lock together into one solid rectangular block with perfectly straight outer edges on all four sides, only hairline black gaps between them, the counters just narrow slits and a small sharp eight-sided hole in the O; brutal, graphic, still readable when it is printed as small as a stamp. It must work as a tile that repeats without gaps. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 4
+  },
+  "stopb": {
+   "prompt": "The exact text “STOP”, one word set as two lines, ST above OP. Four ultra-heavy letters, each exactly a quarter of the frame, that fit together as a solid tile with straight outer edges and hairline black gaps; each letter built of thick concentric inline stripes in two inks, like a warning sign that echoes; readable even when tiny. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "thats": {
+   "prompt": "The exact text “THAT'S”, one word on one line, with its apostrophe. Fat, cheerful, brutal wood-type slab lettering. The word is one brick: a single extremely wide and low bar that runs across the middle of the frame from the left edge to the right edge, about six times as wide as it is high, with perfectly straight, horizontal top and bottom edges; everything above and below it is black. Flat inks, exactly these and no others: hot pink #FF1E8C, on black.",
+   "takes": 3
+  },
+  "one": {
+   "prompt": "The exact text “ONE”, one word on one line, three hugely stretched ultra-wide letters, round and smooth like tyres. The word is one brick: a single extremely wide and low bar that runs across the middle of the frame from the left edge to the right edge, about six times as wide as it is high, with perfectly straight, horizontal top and bottom edges; everything above and below it is black. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "more": {
+   "prompt": "The exact text “MORE”, one word on one line, ultra-wide letters made of stepped, terraced blocks. The word is one brick: a single extremely wide and low bar that runs across the middle of the frame from the left edge to the right edge, about six times as wide as it is high, with perfectly straight, horizontal top and bottom edges; everything above and below it is black. Flat inks, exactly these and no others: cyan #00D5FF, on black.",
+   "takes": 3
+  },
+  "word": {
+   "prompt": "The exact text “WORD”, one word on one line, ultra-wide, sharp, wedge-shaped, chiselled letters. The word is one brick: a single extremely wide and low bar that runs across the middle of the frame from the left edge to the right edge, about six times as wide as it is high, with perfectly straight, horizontal top and bottom edges; everything above and below it is black. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "nine": {
+   "prompt": "The exact text “NINE”, one word on one line. Four monumental letters with very thick strokes and small counters, seen from high above like a city plan or a giant geoglyph: simple bold silhouettes with character, slightly swelling, full frame height. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "million": {
+   "prompt": "The exact text “MILLION”, one word on one line. Seven monumental, tall, very heavy letters with thick strokes and small counters, a dense wall like a crowd seen from far above, the three verticals of ILLI clearly different from each other and clearly readable: the I's have wide flaring serifs, the L's have long feet. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 4
+  },
+  "words": {
+   "prompt": "The exact text “WORDS”, one word on one line. Five monumental very heavy letters, simple bold silhouettes, their tops and feet moving in one long ocean wave from left to right, full frame height. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "a": {
+   "prompt": "The single letter “A”, colossal, the only thing in the frame, custom-drawn, eccentric and beautiful: ultra-heavy, wide enough to nearly touch all four edges of the 16:9 frame. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 2
+  },
+  "of": {
+   "prompt": "The exact text “OF”, two colossal letters that swallow each other: the F stands with its foot in the O. Eccentric, beautiful, ultra-heavy. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 2
+  },
+  "in": {
+   "prompt": "The exact text “IN”, two colossal letters: the I is pushed deep into the N like a key into a lock. Ultra-heavy, geometric. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 2
+  },
+  "at": {
+   "prompt": "The exact text “AT”, two colossal letters, the slope of the A carries the bar of the T. Ultra-heavy, sharp. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 2
+  },
+  "as": {
+   "prompt": "The exact text “AS”, two colossal letters, fluid, the S coils round the leg of the A like a snake. Ultra-heavy. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 2
+  },
+  "by": {
+   "prompt": "The exact text “BY”, two colossal letters, bubbly fat B with a Y growing out of its back. Ultra-heavy. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 2
+  },
+  "and": {
+   "prompt": "The exact text “AND”, three letters. A linked chain: the letters grip each other like the links of one heavy endless chain, the first and the last letter reaching out of the frame left and right to grip the next. Bold, readable at a glance. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: hot pink #FF1E8C and bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "notone": {
+   "prompt": "The exact text “NOT ONE”, two lines, NOT above ONE. Crossed out by itself: the T of NOT stretches its long crossbar and stem right across the word ONE below, slicing it, so NOT strikes ONE through. Dense, aggressive, elegant. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: cyan #00D5FF and pure white #FFFFFF, on black.",
+   "takes": 4
+  },
+  "ofthem": {
+   "prompt": "The exact text “OF THEM”, two lines, a smaller OF above a gigantic THEM. A crowd: the letters of THEM stand pressed together shoulder to shoulder and each letter is drawn again and again behind itself as ever smaller rows of the same letters up to the horizon, so THEM is an endless army of letters. No people, only letters. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: acid lime #B8FF00 and electric blue #1F3BFF, on black.",
+   "takes": 4
+  },
+  "isthe": {
+   "prompt": "The exact text “IS THE”, two lines, IS above THE. Short, blunt, impatient: gigantic extra-black letters that nearly burst the frame, their counters pinched to thin slits, one diagonal cut through all of them. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "last": {
+   "prompt": "The exact text “LAST”, one word on one line. Four colossal ultra-heavy letters with a proud, final, ceremonial look, like the last title card of a film gone mad: sharp flared serifs, extreme thick strokes, all letters exactly equally high, straight top and bottom edge. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100 and hot pink #FF1E8C, on black.",
+   "takes": 4
+  },
+  "whereis": {
+   "prompt": "The exact text “WHERE IS IT?”, three lines, WHERE / IS / IT? The question mark is gigantic, two lines high, and it is a searching magnifying glass: its bowl is an almost closed big thick ring with a large round empty black opening, and its dot sits below it. The other letters are restless, stretched tall and thin and heavy as if they stand on their toes to look round, leaning in different directions, tightly fitted round the question mark. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: cyan #00D5FF and bright yellow #FFE100, on black.",
+   "takes": 4
+  },
+  "nothere": {
+   "prompt": "The exact text “NOT HERE”, two lines, NOT above HERE. The letters flee: ultra-heavy black-ink lettering that is pushed away and bent round a large empty perfect circle near the right edge of the frame, all letters bulging and squeezed towards the left by it, like iron filings round a magnet. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 4
+  },
+  "notthere": {
+   "prompt": "The exact text “NOT THERE”, two lines, NOT above THERE. Ultra-heavy lettering bent round a large empty perfect circle in the exact middle of the frame: NOT arches over the circle from the left edge to the right edge, THERE curves under it from the left edge to the right edge, together they fill the whole rest of the frame. The lettering fills the 16:9 frame edge to edge with only a small margin. Flat inks, exactly these and no others: bright yellow #FFE100, on black.",
+   "takes": 4
+  }
+ }
+}

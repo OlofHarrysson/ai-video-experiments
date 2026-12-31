@@ -1,0 +1,128 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable at one glance. Do not use a normal typeface.",
+  "char": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. The attached image shows the correct characters set in a plain font: keep exactly the same characters, the same number of strokes, the same stroke order, crossings and gaps, so that a native reader sees no mistake; change only the shape and violence of the strokes. Do not copy its colours or its plain letterforms. Add no other characters."
+ },
+ "designs": {
+  "dead-end": {
+   "prompt": "The exact text “DEAD END”, two lines DEAD / END. The letters have driven at full speed into a wall at the right edge of the frame: at the left they are wide and calm, towards the right they are crumpled like a car, folded into zigzags and pressed ever thinner, yet still readable. The folded sides are in the second ink. Flat inks, exactly these and no others: bright yellow #FFE100 and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "end-it": {
+   "prompt": "The exact text “END IT”, one line. The I is a gigantic butcher's blade that has just come down through the word from the top edge to the bottom edge, and everything beside it, E, N, D and T, is split by the blow and jumps apart in heavy wedges. The blade I in one ink, the other letters in the other. Flat inks, exactly these and no others: cyan #00D5FF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "trapped": {
+   "prompt": "The exact text “TRAPPED”, one word. The seven letters are crammed into a rectangular box that is far too small: bent, folded, squashed like contortionists, elbows and knees of the strokes pressing flat against all four edges of the frame, no space left between them. They stay readable from left to right. Flat inks, exactly these and no others: hot pink #FF1E8C and pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "too-loud": {
+   "prompt": "The exact text “TOO LOUD”, two lines TOO / LOUD. The three letters O are enormous loudspeaker cones made of concentric rings; the other letters are blown away from them by the sound, bent, their edges shaking in sharp zigzags. Flat inks, exactly these and no others: orange #FF7A00 and pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "let-go": {
+   "prompt": "The exact text “LET GO”, two lines LET / GO. LET sits heavy at the top edge; the G and the O are falling: thick sticky strings of ink still stretch from the feet of L, E and T down to them, getting thin in the middle, one already torn. All one ink for the letters and strings, the second only for the round inside of the O. Flat inks, exactly these and no others: bright yellow #FFE100 and electric blue #1F3BFF, on black.",
+   "takes": 3
+  },
+  "upside": {
+   "prompt": "The exact text “UPSIDE DOWN”, two lines UPSIDE / DOWN, fat psychedelic letters which hang from the top edge like bats: each letter is heavy at the top and hangs by its feet, dense, interlocking. Both lines the right way up and readable. Flat inks, exactly these and no others: hot pink #FF1E8C and bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "wrong": {
+   "prompt": "The exact text “WRONG”, one word, five colossal letters put together the wrong way from cut-out pieces: the pieces of each letter are swapped, shifted, one is upside down, one mirrored, joints do not meet, edges overlap, like a badly mended vase, but the word can still be read. Pieces alternate between the two inks. Flat inks, exactly these and no others: acid green #B8FF00 and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "inside-out": {
+   "prompt": "The exact text “INSIDE OUT”, two lines INSIDE / OUT. The letters are turned inside out like a glove: letters D, O have no holes, their round counters have popped out and hang outside the letter like balls on a stalk; seams, stitches and lining are on the outside of all strokes. Surreal, readable. Flat inks, exactly these and no others: orange #FF7A00 and cyan #00D5FF, on black.",
+   "takes": 3
+  },
+  "slipping": {
+   "prompt": "The exact text “SLIPPING”, one word that loses its footing: eight very heavy letters, the first still upright at the upper left, each next one tilting more and sliding down, the last ones skidding flat along the bottom edge at the right, long skid marks behind their feet in the second ink. Fills the whole frame. Flat inks, exactly these and no others: pure white #FFFFFF and electric blue #1F3BFF, on black.",
+   "takes": 3
+  },
+  "lost-it": {
+   "prompt": "The exact text “LOST IT”, one line written by a single thick thread in connected capitals which starts orderly at the left with L, O, S, T and then loses its mind: the last I and T burst into a furious scribble that loops over the whole right part of the frame. The letters LOST IT stay readable, thick strokes in one ink, the scribble in the other. Flat inks, exactly these and no others: hot pink #FF1E8C and pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "scream": {
+   "prompt": "The exact text “SCREAM”, one word of six colossal letters. A scream from the middle of the word tears it open: letters stretched to top and bottom edge, waists pulled thin, the counters of R, E, A torn into long shrieking vertical ovals, the edges vibrating in sharp waves outwards. No faces, no teeth. Flat inks, exactly these and no others: signal red #FF2A1F and bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "snap": {
+   "prompt": "The exact text “SNAP”, one word of four gigantic letters that was one thick, tightly stretched elastic band and has just snapped in the middle between N and A: both torn ends whip back in curls towards the left and the right edge, dragging the letters, a jagged gap in the middle. Flat inks, exactly these and no others: bright yellow #FFE100 and hot pink #FF1E8C, on black.",
+   "takes": 3
+  },
+  "shu": {
+   "prompt": "The single Japanese character 終, one gigantic character that fills the frame, drawn as an open mouth of a predator: every stroke is a fang or a claw, thick at the root and ending in a razor point, the strokes of the left half and right half bite into each other. Terrifying, elegant, black-metal precision. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 4,
+   "style": "char",
+   "refs": [
+    "output-refs/shu.png"
+   ]
+  },
+  "shu-brush": {
+   "prompt": "The single Japanese character 終, one gigantic character, painted in one furious attack with a broom full of ink: dry, split, ragged stroke ends, splinters, runs to every edge of the frame. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/shu.png"
+   ]
+  },
+  "tei": {
+   "prompt": "The single character 停, one gigantic character that fills the frame, built like a brutal machine: thick slabs braking against each other, each stroke ending in hard diagonal cuts, tiny gaps. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/tei.png"
+   ]
+  },
+  "tasukete": {
+   "prompt": "The exact Japanese text 助けて, three gigantic characters side by side, a cry for help: heavy strokes that stretch upwards and bend like bodies under water reaching for the surface, swelling and tapering, wild, tight together. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/tasukete.png"
+   ]
+  },
+  "tomaranai": {
+   "prompt": "The exact Japanese text 止まらない, five characters on one line at full speed to the right: strongly slanted, very heavy, each stroke ending at the left in long speed splinters, the last stroke of い shooting out of the frame. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/tomaranai.png"
+   ]
+  },
+  "kie": {
+   "prompt": "The exact Japanese text 消えたくない, six characters on one line filling the full height of the frame, very tall, heavy and desperate, carved like a woodcut with a knife, rough triangular cuts along the edges. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/kie.png"
+   ]
+  },
+  "kowai": {
+   "prompt": "The exact Japanese text 怖い, two gigantic characters scratched by a shaking hand: jagged, trembling, spiky strokes with broken points, like a horror manga title. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/kowai.png"
+   ]
+  },
+  "kyumei": {
+   "prompt": "The exact text 救命 with an exclamation mark, 救命!, gigantic slanted wedge-shaped characters that burst towards us, thick at the bottom, comic-book violence. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/kyumei.png"
+   ]
+  },
+  "buyao": {
+   "prompt": "The exact text 不要 with an exclamation mark, 不要!, gigantic characters hacked with an axe out of black: every stroke a sharp splinter, no curves at all. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3,
+   "style": "char",
+   "refs": [
+    "output-refs/buyao.png"
+   ]
+  }
+ }
+}
