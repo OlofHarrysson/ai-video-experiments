@@ -150,6 +150,49 @@
    "prompt": "The exact text “THERE IS NO DOOR” in three lines, THERE, IS NO, DOOR: every letter is a colossal block of masonry, together they fill the whole frame from edge to edge as one wall without a gap, only narrow white joints; blocks by turns blue, green and black, letters white. The last O of DOOR is a door knob: one perfect pure red disc on a black plate with a keyhole. Nothing else in the picture is red.",
    "style": "plates",
    "takes": 4
+  },
+  "know-pipe": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “DO YOU KNOW”, three lines of equal height that fill the frame from the top edge to the bottom edge: DO, below it YOU, below it KNOW. Colossal, extremely heavy, simple solid black block letters, tightly packed. The three O’s stand EXACTLY one below the other in one vertical column, so that they look like three pieces of one pipe seen from above; all three O’s are the same size, perfectly round thick black rings, each around a perfectly round white hole. The letters left and right of them are stretched as wide as needed so that the block fills the frame from edge to edge. Ground: flat green. No red, no blue, no eyes, no face."
+  },
+  "someone-slats": {
+   "style": "plates",
+   "takes": 3,
+   "prompt": "The exact text “WHILE SOMEONE IS” as a window blind seen exactly from the front. The blind fills the whole frame: exactly three gigantic horizontal slats one below the other, each as wide as the frame and almost a third of its height, flat blue, with a straight black slit between them. On every slat one word in colossal heavy white letters that fill the slat completely from the left edge to the right edge and from its top to its bottom: on the first WHILE, on the second SOMEONE, on the third IS. Every letter stays inside its own slat. Nothing else: no window, no cord, no hands, no eye. Slits: pure black."
+  },
+  "eye-lid": {
+   "style": "plates",
+   "takes": 5,
+   "prompt": "One single gigantic human eye, torn wide open, fills the whole frame from the left edge to the right edge and almost from the top edge to the bottom edge, and stares straight at us. The eyeball is one huge flat white almond-shaped area. The upper lid is one heavy blue band that follows the curve of the opening; from it a crown of long, thick, pointed black lashes shoots out to the top edge. The LOWER lid is lettering: the exact text “WATCHING?” in one line from the left corner of the eye to the right corner, colossal, very heavy black capital letters; the feet of all the letters melt together into one thick black line that is the rim of the lower lid and follows its curve; the letters are small in the corners and grow tall towards the middle, and their tops stand free against the white of the eye. The upper half of the white is completely empty: NO iris, NO pupil. Below the lower lid a few short black lashes. Ground: flat green. No red."
+  },
+  "almost-plank": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “IT'S ALMOST”, in ONE single line. The whole line is one long, absolutely straight, heavy plank that hovers horizontally in the frame, like the board on which an acrobat balances: a thick solid black beam, and on top of it, grown together with it, the letters in colossal heavy white block capitals with a black side, standing tightly next to each other like acrobats, all on the same straight line. The plank reaches almost from the left to the right edge, with a little free ground at both ends, and it lies in the middle of the height of the frame; the lower third of the frame is completely empty. Ground: flat red. No ball, no person, nothing else."
+  },
+  "why-mic": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “WHY AREN'T”. In the middle of the frame stands the microphone of a comedian on its stand, seen from the front: a slim black stand comes from the bottom edge, on it a short thick black microphone that points straight up at us, its round head is one perfectly round red disc exactly in the middle of the frame, a fifth of the frame high. Out of this disc two gigantic beams of sound burst to the left and to the right edge, getting wider: in the left beam the word WHY, in the right beam the word AREN'T, in colossal heavy white capitals that grow with the beam and fill it completely, small near the microphone, as high as the frame at the edges. Beams: flat green. Ground between them: flat blue. No hand, no person."
+  },
+  "you-mic": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “YOU”, one line, three colossal characters that fill the frame from edge to edge and from top to bottom. The Y on the left and the U on the right are extremely heavy white capitals. The O in the middle is the head of a microphone which is held straight into our face: one perfectly round flat red disc, as high as two thirds of the frame, in a thick black ring, and behind and below it, foreshortened, the black body of the microphone, whose cable runs down to the bottom edge. Y, disc and U read at once as YOU. Ground: flat green. A few hard flat blue shapes behind the microphone. No hand, no person, no eye."
+  },
+  "laugh-ing": {
+   "style": "plates",
+   "takes": 4,
+   "refs": [
+    "output-plates/laughing-teeth.png"
+   ],
+   "prompt": "Redraw the attached picture, a set of wind-up joke teeth, in the same flat style and the same colours, bigger and even simpler, with ONE change: the upper row now has exactly FIVE huge white teeth with the black letters L, A, U, G, H and the lower row has exactly FOUR huge white teeth with the black letters I, N, G and a question mark, so that it reads “LAUGH” above and “ING?” below, together the exact text “LAUGHING?”. All teeth stand in straight rows, the two rows meet in one straight horizontal line in the middle of the frame, upper and lower jaw are clearly separate. Gums and feet red, the ground flat green, black between the teeth. On the right the axle of the key, without the key."
+  },
+  "this-keys": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “THIS ISN'T ME TALKING” in ONE single line from the left edge to the right edge of the frame. Extremely tall, extremely narrow, heavy white capital letters, all of exactly the same height, eight tenths of the frame, with flat straight tops and flat straight feet on two perfectly straight horizontal lines, standing side by side like the keys of a piano with hairline black gaps between the letters; between the four words there is a clear black gap as wide as half a letter. Dead simple, monumental, every letter readable at the first glance. White on pure black. No other colour, nothing else in the picture."
   }
  }
 }

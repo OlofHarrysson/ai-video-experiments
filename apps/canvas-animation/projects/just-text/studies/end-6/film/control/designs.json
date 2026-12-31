@@ -146,6 +146,11 @@
    "prompt": "The exact text “CONTROL”, one line. A gigantic white hand from the bottom edge juggles: the seven colossal black letters fly in one high arc from the left edge over the top of the frame to the right edge, each turned a little more than the one before, in reading order C O N T R O L from left to right, the last one is about to be dropped. Everything huge, the letters nearly touch each other. Ground: flat blue.",
    "style": "plates",
    "takes": 3
+  },
+  "in-slot": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “IN”, two colossal letters that fill the frame from top to bottom, on the front of a coin machine, seen exactly from the front. The I on the left is a tall, heavy, white steel plate in the form of the letter I with one long, narrow, perfectly straight vertical black coin slot exactly in its middle. The N on the right is an extremely heavy letter made of flat green glass in a thick black frame, like a lamp that is switched off. Four big flat screws in the corners of the machine. Front of the machine: flat blue. No red, no coin, no hand, no other text."
   }
  }
 }

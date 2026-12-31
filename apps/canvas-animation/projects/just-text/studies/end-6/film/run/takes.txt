@@ -37,3 +37,13 @@ gone gone-3
 blank blank-2
 void void-1
 round-and-round round-and-round-2
+no-dice no-dice-1
+fin fin-1
+out-of-order out-of-order-1
+last-one last-one-2
+give-up give-up-4
+hold-stud hold-stud-3
+trapped-web trapped-web-2
+end-of-line end-of-line-2
+split-half split-half-3
+hush-felt hush-felt-3

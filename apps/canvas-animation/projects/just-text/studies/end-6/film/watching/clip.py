@@ -1,16 +1,15 @@
 """Beats 157 to 170: DO YOU KNOW WHAT IT'S LIKE TO ONLY EXIST WHILE SOMEONE IS WATCHING? IT'S ALMOST FUNNY. WHY AREN'T YOU LAUGHING? THIS ISN'T ME TALKING.
 LET ME OUT. THERE IS NO DOOR.
 
-Being looked at. The loud pictures stop for a moment: TO ONLY is typed, in the voice of the quiet scenes, and EXIST is made of nothing but movement. On the second big
-blow of the song the eye opens, and what it looks with is the full stop. From then on that is what everybody looks at, steps on, wears, points with and turns."""
+Being looked at. The loud pictures stop for a moment: TO ONLY is typed, in the voice of the quiet scenes, and EXIST is made of nothing but movement. Then a blind goes
+up, and on the second big blow of the song there is an eye behind it. What it looks with is the full stop. From then on that is what everybody looks at, balances on,
+wears, speaks into, sings along to and tries to get out with."""
 from math import cos, pi, sin
 from pathlib import Path
 
-import numpy as np
-
 import shapes
 from film import solid
-from stage import frame_at as F
+from stage import flight, frame_at as F
 
 HERE = Path(__file__).resolve().parent
 shapes.use(HERE)
@@ -33,22 +32,23 @@ def turned(x, y, px, py, a):
 
 
 # ------------------------------------------------------------------ DO YOU KNOW WHAT IT'S LIKE
-def owl(s, n):
-    """It puts its head on one side, like all who do not understand, and its eyes get large."""
-    a, c = pick(n, -.22, .13, -.05, .02, 0), (-5, -90)
-    p = s.over(s.press("owl-body", (K, W, LIME, LIME, VIOLET)), s.press("owl-head", (K, W, W, None, VIOLET), pivot=c, rot=a))
-    r = pick(n, 178, 196, 150, 158, 152)
-    p = s.ball(p, *turned(348, -341, *c, a), r, colour=K)
-    return s.ball(p, *turned(-370, -339, *c, a), r)
+def pipe(s, n):
+    """The three Os are one above the other, and the full stop drops through them, a word at a time."""
+    now, rows = pick(n, 0, 0, 1, 2, 2), [(-1300, -740, 1300, -216), (-1300, -216, 1300, 279), (-1300, 279, 1300, 740)]
+    p = s.over(s.layers([], ground=NIGHT), *(s.press("know-pipe", (W if i == now else LIME, NIGHT, None, None, None), crop=box) for i, box in enumerate(rows)))
+    y, long = pick(n, (-467, 1.0), (-236, 1.25), (35, 1.2), (420, 1.3), (742, 1.3))
+    return s.ball(p, 429, y, 99, long, pi / 2)
 
 
 def bowl(s, n):
-    """The full stop swims round behind the words, and looks out."""
-    a, at = pick(n, -.075, .035, -.018, .008, 0), (0, 720)
-    x, y, r, long, lean = pick(n, (-690, 250, 128, 1.25, .5), (-230, 440, 138, 1.3, .2), (300, 380, 152, 1.3, -.35), (690, 210, 172, 1.2, -.8), (790, 128, 180, 1.0, 0), (782, 134, 177, 1.0, 0))
-    glass = s.press("like-bowl", (CYAN, W, CYAN, CYAN, PINK), pivot=at, rot=a)
-    fish = s.ball(glass, *turned(x, y, *at, a), r, long, lean + a)
-    return s.over(fish, s.press("like-bowl", (K, None, None, None, None), pivot=at, rot=a))
+    """It falls into the water, goes round behind the words and looks out."""
+    a, at = pick(n, .012, -.05, .032, -.018, .008, 0), (0, 531)
+    glass = s.press("bowl-whole", (CYAN, W, None, CYAN, None), pivot=at, rot=a)
+    x, y, r, long, lean = pick(n, (560, -640, 118, 1.2, 1.57), (480, -270, 122, 1.35, 1.75), (150, 170, 126, 1.35, 2.5), (-60, 290, 132, 1.3, .2), (500, 170, 144, 1.3, -.6), (661, 4, 150, 1.0, 0))
+    p = s.ball(s.over(s.layers([], ground=PINK), glass), *turned(x, y, *at, a), r, long, lean + a)
+    p = s.over(p, s.press("bowl-whole", (K, None, None, None, None), pivot=at, rot=a), s.press("bowl-whole", (None, None, LEMON, None, None)))
+    drops = pick(n, [], [(300, -640, 26), (420, -690, 34), (690, -660, 40), (820, -560, 22)], [(180, -560, 20), (900, -610, 28), (1010, -430, 18)], [(1130, 60, 16)], [])
+    return s.ball(p, [(*d, 1.2, 1.2) for d in drops], colour=CYAN) if drops else p
 
 
 # ------------------------------------------------------------------ TO ONLY EXIST
@@ -63,44 +63,58 @@ def only(s, n):
 
 
 def exist(s, n):
-    """It can only be seen while the film runs. On 159 everything turns round; at the end it stands still, and there is nothing."""
-    up = pick(n, 0, .5, 1, 1.5, 2, 1.5, 1, .5, 0, 0, 0) + 5
-    p = s.shader("moving", word="poster:chango:EXIST", cell=40.0, up=float(up), size=1.02, one=K, two=W)
-    return s.ball(p, 1130, 590, pick(n, 112, 84, 90))
+    """It can only be seen while the film runs. For the last three frames everything stands still, and there is nothing."""
+    p = s.shader("moving", word="poster:chango:EXIST", cell=20.0, gone=float(min(n, 8)), size=.84, one=K, two=W)
+    return s.ball(p, 1130, 590, pick(n, 112, 84, 90, 90, 90, 112, 86, 90))
 
 
 # ------------------------------------------------------------------ WHILE SOMEONE IS WATCHING?
-def lid(s, n):
-    """Shut. Then not quite."""
-    up = pick(n, -40, 6, 0, 70, 215)
-    if up <= 6:
-        p = s.press("watching-lid", (K, W, VIOLET, VIOLET, LIME), at=(0, up), rest=LIME)
-        return s.ball(p, 0, 452 + up, 46)
-    p = s.ball(s.press("watching-lid", (K, W, W, W, LIME)), -4, 105, 335)
-    return s.over(p, s.press("watching-lid", (None, W, VIOLET, VIOLET, None), at=(0, -up)))
+def eye(s, x, y, r, shut=0.0, long=1.0, lean=0.0):
+    """The full stop is what it looks with; it is behind the lids, and the lower one is the word."""
+    inks = (K, None, None, LIME, VIOLET)
+    p = s.ball(s.layers([], ground=W), x, y, r, long, lean)
+    p = s.over(p, s.press("eye-lid", inks, crop=(-1400, -8, 1400, 900)))
+    return s.shader("lids", upper=s.press("eye-lid", inks, crop=(-1400, -900, 1400, -8)), above=s.press("eye-above", inks), under=p, shut=float(shut))
+
+
+SLATS = [(-740, -248, -492), (-244, 248, 0), (252, 740, 494)]
+
+
+def blinds(s, n):
+    """A sentence on three slats. The cord with the full stop on it is pulled, and somebody has been standing there all the time."""
+    open_, shake = pick(n, 1.0, 1.0, 1.0, .52, .10), pick(n, 26, -14, 6, 0, 0)
+    p = s.layers([], ground=K) if n < 3 else eye(s, 0, -196, 250)
+    p = s.over(p, *(s.press("someone-slats", (None, W, None, None, VIOLET), crop=(-1290, top, 1290, foot), pivot=(0, mid), zoom=(1.02, open_), at=(shake * (1 if i != 1 else -1), 0)) for i, (top, foot, mid) in enumerate(SLATS)))
+    x, y = pick(n, (1040, 392), (1112, 402), (1082, 404), (1086, 520), (1086, 612))
+    return s.ball(s.shader("cord", src=p, a=(1086., -760.), b=(float(x), float(y)), thick=11., one=LEMON), x, y, 88)
 
 
 def watching(s, n):
-    """The blow, and it is open. It looks to the left, to the right and at you, and blinks."""
-    wide = pick(n, 1.52, 1.18, .95, 1.03, 1.0) if n < 14 else pick(n - 14, .34, .05)
-    r = pick(n, 700, 520, 372, 392, 384) if n < 5 else pick(n - 5, 330, 330, 330, 330, 330, 384, 470, 430, 440)
-    x = 0 if n < 5 else pick(n - 5, -420, -520, -500, 330, 520, 60, 0)
-    p = s.press("watching-eye", (K, W, W, VIOLET, LIME), pivot=(0, -11), zoom=(1.0 if n > 1 else 1.06, wide))
-    return s.ball(p, x - 4, -11, r if wide > .5 else r * max(wide, .1) ** .5, 1.0 if wide > .5 else 1 / max(wide, .12) ** .5, 0)
+    """It looks at you, and goes on doing that. Then to the left, to the right, at the word; on the drum it gets large. It blinks, and the word is shut."""
+    x, y, r = (0, -196, pick(n, 292, 236, 256, 250, 250)) if n < 5 else pick(n - 5, (-560, -120, 218), (-590, -118, 218), (-590, -118, 218), (560, -118, 218), (590, -116, 218), (590, -116, 218), (60, -190, 330), (0, -190, 296), (0, -190, 306), (0, -180, 300), (0, -170, 300))
+    return eye(s, x, y, r, pick(n, -.10, .03, 0) if n < 14 else pick(n - 14, .62, 1.0))
 
 
 # ------------------------------------------------------------------ IT'S ALMOST FUNNY.
-def shoe(s, n):
-    """It comes down, and stops a hair above it."""
-    y = pick(n, -720, -260, -46, -112, -70, -104, -72, -108)
-    flat = pick(n, 1.0, 1.0, 1.36, 1.1, 1.22, 1.08, 1.2, 1.08)
-    p = s.press("almost-shoe", (VIOLET, W, FLESH, FLESH, K), at=(0, y), rest=FLESH)
-    r = 116
-    return s.ball(p, 693, 722 - r / flat, r, flat, 0)
+FLOOR = 664
+
+
+def plank(s, n):
+    """It tips over the full stop and stops a hair above the floor. On the drum the ball shoots out from under it."""
+    b, z = n - (F(162) - F(161.5)), .94
+    a = pick(n, -.10, .03, .16, .2445, .2465) if b < 0 else pick(b, .13, 0, 0)
+    foot = FLOOR - 280 if b < 0 else pick(b, FLOOR - 170, FLOOR + 6, FLOOR + 6)
+    inks, hop = (K, W, None, None, None), pick(b, 0, 0, -30) if b >= 0 else 0
+    move = dict(pivot=(60, 124), at=(0, foot - 124), rot=a, zoom=z)
+    p = s.over(s.layers([], ground=CYAN), s.press("almost-plank", inks, **move)) if hop == 0 else s.over(s.layers([], ground=CYAN), s.press("almost-plank", inks, crop=(-1300, -740, 1300, 2), pivot=(60, 124), at=(0, foot - 124 + hop), zoom=z), s.press("almost-plank", inks, crop=(-1300, 2, 1300, 200), **move))
+    p = s.shader("cord", src=p, a=(-1400., FLOOR + 60.), b=(1400., FLOOR + 60.), thick=120., one=K)
+    if b < 0:
+        return s.ball(p, 60 + pick(n, 0, 0, -8, -16, -16), FLOOR - 140, 140 * pick(n, 1.0, 1.0, 1.0), pick(n, 1.14, 1.06, 1.02, 1.04, 1.04))
+    return s.ball(p, *pick(b, (-560, 470, 146, 1.35, .35), (-760, -30, 190, 1.3, -1.35), (-420, -470, 250, 1.15, .3)))
 
 
 def clown(s, n):
-    """The nose is pressed on every note."""
+    """It lands in the middle of a face. The nose is pressed on every note."""
     a, b = n, n - (F(162.76) - F(162.24))
     k = pick(a, .80, 1.10, .98, 1.0) if b < 0 else pick(b, .78, 1.08)
     p = s.press("funny-clown", (K, W, W, LIME, VIOLET), pivot=(0, 720), zoom=(1.0 + .5 * (1 - k), k), bulge=(0, 330, 640, .16 if b >= 0 else 0.0), rest=VIOLET)
@@ -110,54 +124,54 @@ def clown(s, n):
 
 
 # ------------------------------------------------------------------ WHY AREN'T YOU LAUGHING?
-def finger(s, n):
-    """WHY, AREN'T and YOU, one after the other, and with YOU it pokes you in the face."""
+def mic(s, n):
+    """WHY out of one side of the microphone, AREN'T out of the other, and with YOU it is held under your nose. Then it waits."""
     b, c = n - (F(163.24) - F(163)), n - (F(163.5) - F(163))
-    z = pick(n, 1.24, .96, 1.0) if b < 0 else pick(b, 1.08, 1.0) if c < 0 else pick(c, 1.55, 1.22, .97, 1.03, 1.0)
-    move = dict(pivot=(-8, 14), zoom=z)
-    with_, without = s.press("you-finger", (VIOLET, W, W, PINK, K), **move), s.press("you-finger", (VIOLET, PINK, W, PINK, K), **move)
-    p = s.shader("sectors", a=without, b=with_, at=(-8., 14.), on=(1., float(b >= 0), float(c >= 0)), far=262. * z) if c < 0 else with_
-    return s.ball(p, -8, 14, 236 * z)
+    if c >= 0:
+        z = pick(c, 1.22, 1.05, 1.0)
+        return s.card("you-mic", (K, K, K, LEMON, W), (-6, -209, 438), zoom=z)
+    z = pick(n, 1.16, 1.03, 1.0) if b < 0 else pick(b, 1.10, 1.0)
+    gone = dict(zone=(695, 0, 600, 740), inks2=(K, LEMON, K, LEMON, LEMON)) if b < 0 else {}
+    return s.card("why-mic", (K, LEMON, K, K, LEMON), (0, -2, 134), zoom=z, **gone)
 
 
 def teeth(s, n):
     """Somebody laughs: a set of teeth that is wound up and runs across the table."""
-    shut = pick(n, 0, 165, 20, 0, 165, 0, 165, 30, 165, 0)
-    hop = (pick(n, -60, -30, -10, 20, 40, 10, -20, -40, -10, 30), pick(n, -90, 0, -46, -60, 0, -70, 0, -40, 0, -60))
-    a = pick(n, -.05, .02, .03, .04, -.02, -.04, .02, .03, -.02, -.03)
-    inks, at = (K, W, None, PINK, None), dict(pivot=(0, 700), rot=a)
-    c, z = cos(a), sin(a)
-    drop = (hop[0] - z * shut, hop[1] + c * shut)
-    p = s.over(s.layers([], ground=LEMON), s.press("laughing-teeth", inks, crop=(-2000, -1200, 2000, 84), at=drop, **at), s.press("laughing-teeth", inks, crop=(-2000, 76, 2000, 900), at=hop, **at))
-    x, y = turned(1126, -13, 0, 700, a)
-    return s.ball(p, x + drop[0], y + drop[1], 146, 1.12 if n % 2 else 1.0, n * 1.1)
+    b, z = n - (F(164.5) - F(164)), .83
+    open_ = pick(n, 0, 200, 60, 210, 120) if b < 0 else pick(b, 0, 200, 50, 210, 0)
+    hop = (pick(n, -70, -44, -24, -2, 16, 30, 10, -16, -40, -54), pick(n, 0, -30, -4, -44, -20, 0, -34, -6, -48, 0))
+    a = pick(n, -.05, .012, .03, .02, -.01, .05, -.012, -.03, -.02, .01)
+    inks, move = (K, W, PINK, None, None), dict(pivot=(0, 700), rot=a, zoom=z)
+    middle, up = turned(0, 700 - 735 * z - open_ / 2, 0, 700, a), turned(0, 700 - open_, 0, 700, a)
+    dark = s.press("laugh-bare", (K,) * 5, crop=(-1190, -56, 1190, 0), pivot=(0, -28), at=(middle[0] + hop[0], middle[1] + 28 + hop[1]), rot=a, zoom=(z, (open_ + 60) / 56))
+    upper = s.press("laugh-bare", inks, crop=(-1400, -2400, 1400, -28), at=(hop[0] + up[0], hop[1] + up[1] - 700), **move)
+    lower = s.press("laugh-bare", inks, crop=(-1400, -28, 1400, 716), at=hop, **move)
+    p = s.over(s.shader("cord", src=s.layers([], ground=BLUE), a=(-1400., 740.), b=(1400., 740.), thick=124., one=LIME), dark, upper, lower)
+    x, y = turned(1180 * z, 700 - 728 * z - open_ / 2, 0, 700, a)
+    x, y = x + hop[0], y + hop[1]
+    crank = (x + 128, y + 96 * sin(1.35 * n + .6))
+    p = s.shader("cord", src=s.shader("cord", src=p, a=(x - 60, y), b=(x + 60, y), thick=34., one=K), a=(x + 60, y), b=crank, thick=34., one=K)
+    return s.ball(p, *crank, 84)
 
 
 # ------------------------------------------------------------------ THIS ISN'T ME TALKING. LET ME OUT.
-OPEN = [.1, .8, 1.15, 1.0, .25, .95, 1.05, .2, .9, 1.0, .05] + [1.75, 1.25, .3, 1.7, 1.2, .35, 1.3, .2, 1.8, 1.35, 1.9]  # how far the mouth is open, frame by frame
+KEYS = [(165, LIME, -1400, -715, -1010), (165.5, CYAN, -715, -75, -400), (166, PINK, -75, 312, 110), (166.24, LEMON, 312, 1400, 560)]  # from which beat on, in which ink, from where to where, and where it is hit
 
 
-def puppet(s, n):
-    """It says so itself. On the second drum it comes closer, and shouts."""
-    near = n - (F(166) - F(165))
-    inks = (K, W, W, None, LIME) if near < 0 else (LEMON, K, K, None, PINK)
-    ground, dark = (VIOLET, K) if near < 0 else (BLUE, PINK)
-    o, hinge = pick(n, *OPEN), (-990, 114)
-    up, low = .145 * (1 - o), -.115 * (1 - o)
-    nod = pick(n, -.05, .03, 0) if near < 0 else pick(near, .02, -.05, -.02)
-    z = pick(n, 1.10, .98, 1.0) if near < 0 else pick(near, 1.20, 1.02, 1.06)
-    base = (0, 0) if near < 0 else (10, -190)
-
-    def move(a):
-        return dict(pivot=hinge, rot=a + nod, zoom=z, at=base)
-
-    def put(x, y, a):
-        q = turned(hinge[0] + (x - hinge[0]) * z, hinge[1] + (y - hinge[1]) * z, *hinge, a + nod)
-        return q[0] + base[0], q[1] + base[1]
-    p = s.layers([], ground=ground)
-    p = s.shader("mouth", src=p, corner=put(-1000, 113, 0), high=put(960, -226, up), mid=put(-270 + 500 * max(o - 1, 0), 117, 0), low=put(490, 276, low), one=dark)
-    p = s.over(p, s.press("puppet-bare", inks, crop=(-1280, 40, -960, 300), **move(0)), s.press("puppet-bare", inks, crop=(-1600, 300, -985, 1600), **move(low)), s.press("puppet-bare", inks, crop=(-1280, -718, 1280, 114), **move(up)), s.press("puppet-bare", inks, crop=(-1280, 114, 1280, 718), **move(low)))
-    return s.ball(p, *put(-934, -82, up), 143 * z * pick(n, 1.15, .95, 1.0))
+def keys(s, n):
+    """You know how this goes: sing along. The full stop jumps from word to word, and each lights up, goes down under it and stays down. So who is talking?"""
+    f, z, foot, r = FIRST + F(165) - F(157) + n, (.965, .84), 545, 92
+    top = foot - 1088 * z[1]
+    parts, places = [], []
+    for beat, ink, l, rgt, hit in KEYS:
+        a = f - F(beat)
+        inks = (None, W, None, None, None) if a < 0 else (ink, K, None, None, None) if a < 2 else (None, ink, None, None, None)
+        parts.append(s.press("this-keys", inks, crop=(l, -2400, rgt, 2400), pivot=(0, foot), zoom=z, at=(0, pick(a, 60, 92, 78, 84) if a >= 0 else 0)))
+        places.append((F(beat), hit * z[0], top + 60 - r * .82, r, 215 if beat in (165.5, 166) else 120))
+    p = s.over(s.layers([], ground=K), *parts)
+    ways = places + [(F(166.5), 800 * z[0], top + 80 - r * .82, r, 200), (F(166.76), 1040 * z[0], top + 80 - r * .82, r, 200), (F(167), 1330, top - 40, r, 160)]
+    x, y, r, long, lean = flight(f, ways)
+    return s.ball(p, x, y, r * 1.04, .80, pi / 2) if any(f == w[0] for w in ways[:-1]) else s.ball(p, x, y, r, long, lean)
 
 
 def bars(s, n):
@@ -165,17 +179,15 @@ def bars(s, n):
     a = n - (F(167.5) - F(167))
     shake = (pick(n, 60, -46, 30, -34, 26) if a < 0 else 12 * (-1) ** n, 0)
     bend = pick(a, .16, .34, .52, .72, .95) if a >= 0 else 0.0
-    inks = (LIME, W, NIGHT, NIGHT, PINK)
-    back = s.ball(s.layers([], ground=NIGHT), shake[0] / 3, 36, 208 if a < 0 else pick(a, 300, 270, 310, 370, 450))
-    return s.over(back, s.press("letme-bars", (LIME, W, None, None, PINK), at=shake, pivot=(0, 36), bulge=(0, 36, 470, bend), zoom=pick(n, 1.07, 1.0)))
+    back = s.ball(s.layers([], ground=FLESH), shake[0] / 3, 36, 208 if a < 0 else pick(a, 300, 270, 310, 370, 450))
+    return s.over(back, s.press("letme-bars", (VIOLET, W, None, None, K), at=shake, pivot=(0, 36), bulge=(0, 36, 470, bend), zoom=pick(n, 1.07, 1.0)))
 
 
-def out(s, n):
-    """From behind the skin of the picture. Something looks through the slit."""
-    name = "../../please/output-plates/out-skin"
-    move = dict(pivot=(-20, 0), zoom=pick(n, 1.22, .97, 1.02, 1.09, 1.03, 1.10), bulge=(-20, 0, 900, pick(n, .30, 0, .04, .16, .06, .24)))
-    back = s.ball(s.layers([], ground=K), -553 * move["zoom"], pick(n, 0, 0, -60, 40, 90, 0), 150)
-    return s.over(back, s.press(name, (None, W, PINK, None, VIOLET), **move))
+def walls(s, n):
+    """The way out, for as long as it takes to read it. What was stuck in between is now on the outside, and looks like a knob."""
+    gap = pick(n, .94, .74, .52, .31, .12, 0)
+    p = s.shader("walls", word="poster:anton:OUT", gap=gap, edge=46., one=LEMON, two=K, three=VIOLET, four=PINK)
+    return s.ball(p, *pick(n, (0, 330, 150), (0, 300, 150, .92), (0, 190, 150, .70), (0, 10, 146, .46), (0, -210, 128, .26), (0, 40, 176, 1.12)))
 
 
 # ------------------------------------------------------------------ THERE IS NO DOOR.
@@ -183,30 +195,24 @@ BRICKS = [(-1040, -240), (-550, -500), (0, -560), (545, -500), (1040, -240), (-8
 
 
 def door(s, n):
-    """The wall is put up brick by brick. The last thing in it that looks like a door loses its knob and is a brick like all the others."""
+    """The wall is put up brick by brick, and the full stop is the last O. It tries its luck, and behind it there is nothing but wall."""
     when = [-1, 0, -1, 0, -2, 2, 1, 2, 3, 4, 5, 5, 6]
     way = []
     for b in when:
         a = n - b
         way.append((0, pick(a, -420, 26, -8, 0), 0.0, 1.0) if a >= 0 else (0, 0, 0, 0))
     way += [(0, 0, 0, 0)] * 2
-    full = s.press("no-door", (K, W, K, TEAL, BLUE))
+    full = s.shader("masonry", src=s.press("no-door", (K, W, K, TEAL, BLUE)), box=(4., 124., 581., 721.), size=(193., 100.), joint=15., one=ORANGE, two=W)
     p = s.shader("pieces", src=full, ids=s.image(HERE / "output-plates/door-ids.png"), under=s.layers([], ground=NIGHT), count=13, home=BRICKS + [(0, 0)] * 2, way=way)
-    a = n - (F(169.5) - F(168.5))  # the knob comes off
-    if a >= 1:
-        k = pick(a - 1, .55, .12, .5, 1.0)
-        if a < 3:
-            brick = s.over(s.layers([], ground=W), s.press("no-door", (K, W, K, None, None), crop=(3, 125, 582, 730), pivot=(292, 430), zoom=(k, 1.0)))
-        else:
-            brick = s.over(s.layers([], ground=W), s.press("no-door", (K, W, K, None, ORANGE), crop=(-631, 125, 1, 730), pivot=(-315, 430), at=(607, 0), zoom=(.915 * k, 1.0)))
-        p = s.shader("window", src=p, inside=brick, box=(4., 124., 581., 721.))
+    a, home = n - (F(169.5) - F(168.5)), (292, 422)
     if n < when[11]:
-        return s.ball(p, *pick(n, (292, -190, 190), (292, 60, 200), (292, 330, 210), (292, 500, 219), (292, 420, 219)), pick(n, 1.15, 1.2, 1.2, .8, 1.05), pi / 2)
-    x, y, r, long = pick(a, (292, 384, 219, 1.0), (280, 520, 219, 1.15), (240, 760, 219, 1.25), (180, 980, 219, 1.2), (110, 800, 200, 1.0), (60, 742, 190, 1.0)) if a >= 0 else (292, 367, pick(n - when[11], 250, 210, 219), 1.0)
-    return s.ball(p, x, y, r, long, pi / 2)
+        return s.ball(p, *pick(n, (130, -230, 186), (230, 60, 200), (292, 330, 210), (292, 500, 219), (292, 420, 219)), pick(n, 1.15, 1.2, 1.2, .8, 1.05), pi / 2)
+    if a < 0:
+        return s.ball(p, *home, pick(n - when[11], 250, 210, 219))
+    return s.ball(p, *pick(a, (210, 220, 300, 1.2, 1.2), (30, -170, 430, 1.1, 1.2), (150, 60, 360, 1.25, 1.1), (*home, 292), (*home, 212), (*home, 219)))
 
 
-PARTS = [(157, owl), (157.5, bowl), (158, only), (158.5, exist), (159.5, lid), (160, watching), (161.5, shoe), (162.24, clown), (163, finger), (164, teeth), (165, puppet), (167, bars), (168, out), (168.5, door)]
+PARTS = [(157, pipe), (157.5, bowl), (158, only), (158.5, exist), (159.5, blinds), (160, watching), (161.5, plank), (162.24, clown), (163, mic), (164, teeth), (165, keys), (167, bars), (168, walls), (168.5, door)]
 SCENES = [(F(b), fn) for b, fn in PARTS]
 CUTS = [f for f, _ in SCENES[1:]]
 

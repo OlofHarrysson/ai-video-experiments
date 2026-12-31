@@ -138,6 +138,11 @@
    "prompt": "One single gigantic Japanese character, exactly 終, stretched wide so that it reaches from edge to edge of the 16:9 frame. A painter has slapped it on a wall with a broom dipped in tar, in ten blows: every one of its eleven strokes is enormously thick, fast and clearly separate from its neighbours, with a narrow white gap wherever two strokes do not cross; the ends of the strokes break into a few long dry streaks with hard edges, a few flung drops. All strokes are flat black on a flat white ground, except the very last one, the lowest of the two short strokes at the bottom right: it is a big perfect round disc in pure red. Nothing green, nothing blue, no seal, no signature. The character is correct in every stroke.",
    "style": "plates",
    "takes": 4
+  },
+  "let-me-out": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact Korean text “나가게 해줘” in two lines, 나가게 above and 해줘 below: five colossal, extremely heavy, simple Hangul syllable blocks in white that fill the frame from edge to edge, spelled exactly like that. At the far right, instead of a frame edge, one tall narrow open door through which flat green light falls in, and one single hard green beam of it lies across the floor below the letters. Ground: pure black. Nothing else, no bars, no person. The circle of the ㅎ is a perfectly round ring."
   }
  }
 }

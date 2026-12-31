@@ -46,8 +46,10 @@ def dead_end(s, n):
 
 
 def game_over(s, n):
-    """The king falls. The sun stays where it is."""
-    return card(s, n, "game-over", (K, W, RED, BLUE, CYAN), (0, -78, 0), z=pick(n, 1.22, 1.12, 1.03, 1.0), rot=pick(n, -.42, -.20, .05, -.02, 0))
+    """The first game of all. GAME is the upper bat, OVER the lower one, and it comes too late by the width of one square."""
+    inks, late = (None, CYAN, None, None, None), pick(n, -210, -140, -70, 0, 0)
+    p = s.over(s.layers([], ground=K), s.press("game-pong", inks, crop=(-1280, -720, 1280, 0), at=(0, pick(n, -24, 0))), s.press("game-pong", inks, crop=(-1280, 0, 1280, 720), at=(late, 0)))
+    return s.ball(p, *pick(n, (921, -132, 90, .8, pi / 2), (983, 22, 90), (1045, 172, 90), (1118, 350, 90), (1196, 540, 90)))
 
 
 def end_it(s, n):
@@ -75,11 +77,8 @@ def lights_out(s, n):
 
 
 def upside_down(s, n):
-    """The poster itself turns over, and says the same."""
-    a = pi * pick(n, 0, 0, .10, .62, 1.03, 1.0)
-    x, y = 134, 424
-    p = s.press("upside-down", (K, W, K, ORANGE, BLUE), rot=a, zoom=pick(n, 1.07, 1.0, 1.0, 1.05, 1.0))
-    return s.ball(p, x * cos(a) - y * sin(a), x * sin(a) + y * cos(a), 100)
+    """A playing card is turned round, and says the same."""
+    return s.card("upside-down", (K, W, K, ORANGE, BLUE), (134, 424, 100), pivot=(0, 0), rot=pi * pick(n, 0, 0, .46, 1.0, 1.0), zoom=pick(n, 1.05, 1.0, .60, 1.05, 1.0), rest=PINK)
 
 
 # ------------------------------------------------------------------ a quarter each: name, inks of the black, white, red, green and blue plate, the dot, and
@@ -117,7 +116,7 @@ STORM = [
     ("burst", (K, PINK, RED, LEMON, K), (-10, 99, DOT), dict(z=(1.0, 1.22, 1.5), most=1.12)),
     ("make-it-end", (K, W, VIOLET, VIOLET, LIME), (-9, 10, DOT), dict(z=(1.0, 1.08, 1.16))),
     ("snap", (K, W, CYAN, K, K), (-122, 6, DOT + 20), dict(rot=(.10, -.03, 0))),
-    ("blank", (ICE, W, W, W, W), (-60, -122, DOT), dict(most=1.10)),
+    ("blank", ((BLUE, W, W, W, W), (W, W, W, W, W), (W, W, W, W, W)), (-60, -122, DOT), dict(most=1.10)),
 ]
 
 
@@ -125,7 +124,7 @@ def poster(name, inks, dot, moves, still):
     def fn(s, n):
         now = {k: v[min(n, 2)] if isinstance(v, tuple) and len(v) == 3 else v for k, v in moves.items()}
         hop = now.pop("hop", (0, 0))
-        return card(s, n, name, inks, dot, to=(0, 0) if still else None, hop=hop, **now)
+        return card(s, n, name, inks[min(n, 2)] if isinstance(inks[0], tuple) else inks, dot, to=(0, 0) if still else None, hop=hop, **now)
     return fn
 
 
@@ -136,18 +135,22 @@ def void(s, n):
 
 
 # ------------------------------------------------------------------ FULL STOP.
+# how it becomes three, frame by frame: where the dots are and how large, and how long the neck between them is. The first division is on the drum, the second on the next note
+DIVIDE = {-1: ([(0, 62)], 1), 0: ([(0, 80)], 1), 1: ([(-8, 72), (66, 72)], 60), 2: ([(-6, 64), (184, 64)], 150), 3: ([(0, 62), (286, 62)], 150),
+          4: ([(0, 62), (258, 72), (334, 72)], 60), 5: ([(0, 62), (262, 64), (452, 64)], 150), 6: ([(0, 62), (268, 62), (558, 62)], 150), 7: ([(0, 62), (270, 62), (540, 62)], 1)}
+
+
 def full_stop(s, n):
     """Silence round it. It has not moved, and now it turns out to be the full stop of the words. Then it is three, and somebody is still typing."""
-    word, pulse, two, three, typing = (F(b) - F(182) for b in (182.25, 182.75, 183, 183.25, 183.5))
+    word, pulse, typing = (F(b) - F(182) for b in (182.25, 182.75, 183.5))
     left, top, right, foot = -1190, -640, -112, DOT
     drop = pick(n - word, 1.10, 1.03, 1.0)
     text = solid("poster:anton:FULL STOP", W, scale=1.0, stretch=((right - left) / 2460, (foot - top) * drop / 1360), pos=((left + right) / 2, foot - (foot - top) * drop / 2), rot=0)
     p = s.layers([text] if word <= n < typing else [], ground=K)
-    r = DOT * (pick(n - pulse, 1.35, 1.12, 1.0) if n >= pulse else 1)
-    dots = [(0, 0, r, 1.0, 0)] + [(STEP * i, 0, DOT * pick(n - at, 1.5, 1.0), 1.0, 0) for i, at in ((1, two), (2, three)) if n >= at]
     if n >= typing:
-        dots = [(x, y - pick(n - typing - i + 1, 0, 105, 60, 0), r, 1.0, 0) for i, (x, y, r, *_) in enumerate(dots)]
-    return s.ball(p, dots)
+        return s.ball(p, [(STEP * i, -pick(n - typing - i + 1, 0, 105, 60, 0), DOT, 1.0, 0) for i in range(3)])
+    dots, neck = DIVIDE[min(max(n - pulse, -1), 7)]
+    return s.shader("cells", src=p, at=[(x, 0, r) for x, r in dots] + [(0, 0, 0)] * (3 - len(dots)), n=len(dots), neck=float(neck), one=RED)
 
 
 SCENES = [(F(170 + i / 2), fn) for i, fn in enumerate((dead_end, game_over, end_it, whos_there, too_loud, not_me, lights_out, upside_down))]

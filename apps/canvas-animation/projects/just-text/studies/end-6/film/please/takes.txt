@@ -20,3 +20,6 @@ why-sling why-sling-1
 isnt-that isnt-that-2
 gave-gift gave-gift-2
 answer-box answer-box-2
+no-bell no-bell-1
+somebody-floor somebody-floor-1
+everything-line everything-line-4

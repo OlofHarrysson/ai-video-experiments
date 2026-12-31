@@ -208,6 +208,56 @@
    "prompt": "The exact text “ROUND AND ROUND”: the lettering itself is a carousel seen from straight above: the words run in one thick heavy ring of white letters around the middle, a second smaller ring of black letters runs the other way round inside it, everything seems to spin; the two rings touch the top and the bottom edge of the frame. In the exact middle: one flat red dot. Ground: flat blue with eight broad green wedges.",
    "style": "plates",
    "takes": 3
+  },
+  "split-half": {
+   "style": "plates",
+   "takes": 3,
+   "prompt": "The exact text “SPLIT”, one line of five colossal, extremely heavy, dead straight, simple block letters that fill the frame from edge to edge and nearly from top to bottom, flat green on a pure black ground. The L stands exactly in the middle of the frame, its stem left of the middle, its foot pointing to the right, and the space above its foot is wide, open and empty. Nothing else in the picture."
+  },
+  "fin": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “FIN”, three colossal letters. A flat calm sea seen from the side: the lower third of the frame is one flat blue area with a straight horizon. The I is the gigantic, black, sharply pointed, bent back fin of a shark that cuts through the water in the middle of the frame, twice as heavy as the other letters and still readable as the letter I because it has a small straight serif where it meets the water; left of it a heavy white F, right of it a heavy white N, both half sunk into the water. A single white line of wake. The water in front of the fin is empty. Sky: flat red. Iconic, elegant, dangerous, as simple as a flag."
+  },
+  "last-one": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “LAST ONE”. A gigantic gumball machine seen exactly from the front fills the frame: a huge round glass globe with a thick white rim, wider than the frame is high, completely empty inside; on the glass in two lines, LAST and ONE, colossal heavy black letters that fill the globe. Below it the heavy blue foot of the machine with a small black chute in the middle right, in which there is room for one ball. Inside of the globe: flat green. Ground: flat red. No balls at all."
+  },
+  "out-of-order": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “OUT OF ORDER”, in two lines: OUT OF above, ORDER below. Every letter stands alone on its own square wooden printing block, like the big type of an old poster printer, seen exactly from the front: the blocks are plain flat squares of exactly the same size, standing side by side without gaps in two perfectly straight rows, five blocks in the lower row, that fill the frame from edge to edge; the letters are colossal, extremely heavy, simple block capitals that nearly fill their block. Blocks by turns black with a white letter, white with a black letter and blue with a white letter. The space between the two words of the first row is a plain empty block. Ground: flat green."
+  },
+  "no-dice": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “NO DICE”. One enormous die, a cube seen in isometric view from slightly above, fills the frame from the top edge to the bottom edge; three of its faces can be seen. On the left face, which is black, the word NO in colossal white letters that follow the slant of the face and fill it; on the top face, which is blue, the word DICE in colossal white letters that follow its perspective and fill it; the right face is plain white and shows exactly one single pip in its middle: one big perfectly round red disc. The edges of the cube are straight and sharp, the corners slightly rounded. Ground: flat green."
+  },
+  "give-up": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “GIVE UP”. One gigantic white flag of surrender fills almost the whole frame and waves in two big heavy folds; on it in colossal, extremely heavy black letters the two words, GIVE above and UP below, which bend with the folds of the cloth and fill the flag from edge to edge. The folds are one hard flat blue shadow shape each. The flag hangs on its right side on a thin vertical line, but draw NO pole and no rope, only the cloth. Around it flat red ground, a broad strip of it stays free at the right edge."
+  },
+  "hush-felt": {
+   "style": "plates",
+   "takes": 3,
+   "prompt": "The exact text “HUSH”, one line of four colossal, extremely fat, soft, round white letters like thick felt, that fill the frame from edge to edge and from top to bottom with hairline black gaps, counters only narrow slits. Perfectly symmetrical between top and bottom where the letters allow it, all of the same height. Pure white on pure black, no other colour, nothing else in the picture."
+  },
+  "hold-stud": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “HOLD ON”. Two wide straps of cloth, seen from the front, come from the left edge and from the right edge of the frame, each more than half as high as the frame; they overlap only a little exactly in the middle of the frame, and there one single perfectly round press stud holds them together: a big flat red disc with a thin white ring. The straps are pulled apart with all force: hard flat folds run from the stud to all sides, the cloth begins to tear at the edges. On the left strap, which is black, the word HOLD in colossal heavy white letters; on the right strap, which is white, the word ON in colossal heavy black letters. Ground above and below: flat green. Folds: blue. No hands."
+  },
+  "trapped-web": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “TRAPPED”, one line of seven colossal heavy green letters across the middle of the frame, from edge to edge, caught in a gigantic spider’s web: a few very thick white threads run from the exact middle of the frame to all edges and corners, joined by a few thick sagging threads; the letters stick to the threads and are pulled a little out of line by them, but every letter is complete and stands in front of the threads. The middle letter P has a perfectly round hole, exactly in the middle of the frame. No spider, no fly. Ground: pure black."
+  },
+  "end-of-line": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “END OF LINE” drawn as the map of an underground railway: a few very thick lines of equal width, white, green, blue and red, with round corners and bends of only 45 and 90 degrees, run in from the edges of the frame and are themselves the letters: END, OF, LINE, in three lines that fill the frame, big, heavy and readable at one glance. A few stations as white rings. One of the lines comes to its end in the middle of the frame in one big perfectly round white ring. Ground: pure black."
   }
  }
 }

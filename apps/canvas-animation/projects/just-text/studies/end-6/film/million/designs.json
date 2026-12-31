@@ -160,6 +160,11 @@
    "prompt": "The exact text “NINE” in one line, colossal, letters cut from thousands of closely packed lines of print seen from far away (rows of short black dashes), on flat white; the shapes of the letters are the places where the rows are blue. Nothing red.",
    "style": "plates",
    "takes": 4
+  },
+  "is-the": {
+   "style": "plates",
+   "takes": 3,
+   "prompt": "The exact text “IS THE”, one single line, small: the two words stand in the left half of the frame a little above the middle, only a tenth of the frame high, in very heavy, simple, wide, friendly black capitals; all the rest of the frame is completely empty flat green. An enormous amount of empty space. Nothing else."
   }
  }
 }

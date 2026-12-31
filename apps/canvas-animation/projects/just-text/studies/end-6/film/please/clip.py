@@ -47,20 +47,24 @@ def please(s, n):
 
 
 def somebody(s, n):
-    """Somebody falls, and the full stop falls just out of reach."""
-    x, y, r = pick(n, (330, -300, .22), (70, -70, .06), (0, 0, 0)) if n < 3 else (-13 * (n - 2), 13 * (n - 2), -.011 * (n - 2))
-    p = s.press("somebody", (K, W, PINK, CYAN, PINK), at=(x, y), pivot=(-300, 0), rot=r, rest=CYAN)
-    return s.ball(p, *pick(n, (980, 60, 74, 1.3, .9), (720, 400, 74, 1.3, .9), (690, 500, 74, 1.15, .9), (704, 520, 74), (716, 532, 74), (730, 546, 74), (742, 558, 74), (756, 570, 74), (768, 582, 74), (780, 594, 74), (792, 606, 74)))
+    """Somebody lies on the floor and reaches for it. On the off-beat it hops off, and sits down where nobody is going to look."""
+    squash, crawl = pick(n, .84, 1.05, .985, 1.0), pick(n - 5, 0, 10, 20, 26, 26, 30) if n >= 5 else 0
+    floor = dict(pivot=(0, 560), zoom=(1.0, squash))
+    letters = s.press("somebody-floor", (W, W, None, PINK, None), crop=(-1300, -740, 1300, 900), **floor)
+    counters = [s.press("somebody-floor", (CYAN, None, None, None, None), crop=box, **floor) for box in ((-1300, -740, 420, 284), (420, -740, 660, 240), (660, -740, 1300, 284))]
+    body = [s.press("somebody-floor", (K, None, None, None, None), crop=box, at=(crawl, 0)) for box in ((-1300, 290, 420, 740), (420, 262, 660, 740), (660, 290, 1300, 740))]
+    p = s.over(s.layers([], ground=CYAN), letters, *counters, *body)
+    return s.ball(p, *pick(n, (1216, 60, 58, 1.3, pi / 2), (1216, 330, 58, 1.35, pi / 2), (1216, 508, 58, 1.3, 0), (1216, 498, 58), (1216, 502, 58), (1130, 180, 62, 1.35, -2.0), (930, -40, 70, 1.25, -2.7), (700, 30, 70, 1.25, 2.5), (556, 222, 62, 1.35, 0), (548, 208, 60), (548, 214, 60)))
 
 
 def help_(s, n):
     """Pushed through the slot of a door from the inside, in three jerks; the hand comes last. Somebody rings, too."""
-    inks = (K, W, VIOLET, LIME, VIOLET)
     out = pick(n, 700, 610, 625, 330, 285, 300, 300, 300, -34, 10, 0)
-    door = cut(s, "help-slot", (K, VIOLET, VIOLET, K, VIOLET), (-1280, -720, 1280, -486))
-    page = cut(s, "help-slot", inks, (-1280, -486 + out, 1280, 1500), at=(0, -out), rest=VIOLET) if out > 0 else s.press("help-slot", inks, at=(0, -out), rest=VIOLET)
-    p = s.over(s.layers([], ground=VIOLET), page, door) if out > 0 else page
-    return s.ball(p, -1126, -568, pick(n, 60, 92, 86, 60, 92, 86, 86, 86, 60, 92, 86))
+    jolt, slot = max(-out, 0), -466
+    door = s.press("help-slot", (K, VIOLET, VIOLET, K, VIOLET), crop=(-1290, -740, 1290, slot), zoom=(-1.0, 1.0), at=(0, jolt))
+    page = s.press("help-slot", (K, W, VIOLET, LIME, VIOLET), crop=(-1290, slot + max(out, 0), 1290, 1500), at=(0, -out), rest=VIOLET)
+    fingers = [s.press("help-slot", (None, None, None, LIME, None), crop=(-1290, -740, 1290, slot + 14), at=(0, -out))] if out <= 10 else []
+    return s.ball(s.over(s.layers([], ground=VIOLET), page, door, *fingers), 1126, -568 + jolt, pick(n, 60, 92, 86, 60, 92, 86, 86, 86, 60, 92, 86))
 
 
 # ------------------------------------------------------------------ PULL THE PLUG. PULL IT OUT. CUT THE POWER.
@@ -107,30 +111,35 @@ def power(s, n):
 LAMP = (82, 133, 88)
 
 
-def rack(s, n):
-    return s.press("server-rack", (K, W, TEAL, TEAL, PINK), zoom=pick(n, 1.0, 1.03, 1.0))
+# where the lines are plugged in, and when each of them burns out: from the lamp to the outside
+PORTS = [(88, -173), (-342, 145), (454, -5), (-377, -92), (448, -212), (543, 180), (-655, 150), (-100, -563), (285, -563), (906, -74), (951, 150), (-714, -115), (572, -492), (-430, -500), (922, -317), (-740, -375), (-1070, -10),
+         (-1100, 203), (-1040, -262), (82, 520)]
 
 
 def burn(s, n):
-    """The ember in it burns a hole, and behind that is what is to burn."""
+    """The ember in it eats a hole, and behind that is what is to burn. On the drum it is through."""
     a = n - (F(135.5) - F(134.76))
     lick = dict(wave=(pick(n, 60, 34) if n < 2 else 24, 560, -1.5 * n, 0), zoom=pick(n, 1.18, .99, 1.02, 1.0))
     p = s.press("burn-fire", (K, LEMON, K, ORANGE, VIOLET), pivot=(186, -278), **lick)
     if a >= 0:
-        p = s.shader("burnt", src=p, inside=s.press("server-rack", (K, W, TEAL, TEAL, PINK)), at=(186, -278), far=float(pick(a, 260, 520, 860, 1290, 1800)), rim=RED, coal=K)
+        p = s.shader("burnt", src=p, inside=s.press("server-rack", (K, W, TEAL, TEAL, PINK)), at=(186, -278), far=float(pick(a, 230, 300, 390, 510, 660)), rim=RED, coal=K)
         u = pick(a, 0, .3, .6, .9, 1.0)
         return s.ball(p, 186 + (LAMP[0] - 186) * u, -278 + (LAMP[1] + 278) * u, 141 + (LAMP[2] - 141) * u)
     return s.ball(p, 186, -278, 141 * pick(n, 1.3, .95, 1.05, 1.0, 1.08, .96, 1.06, 1.0))
 
 
 def server(s, n):
-    """On the note it melts, and its lamp falls out."""
+    """On the note its lines burn out, one after the other, until there is only the lamp in the dark, and that is what breaks the screen."""
     a = n - 5
+    z = pick(n, 1.10, .985, 1.01, 1.0)
+    p = s.press("server-rack", (K, W, TEAL, TEAL, PINK), pivot=LAMP[:2], zoom=z)
     if a < 0:
-        return s.ball(rack(s, n), *LAMP[:2], LAMP[2] * pick(n, 1.25, .95, 1.0))
-    hot = s.press("server-rack", (K, LEMON, ORANGE, ORANGE, VIOLET))
-    p = s.shader("melt", src=hot, top=-560., most=pick(a, 1.25, 1.6, 2.1, 2.8, 3.6, 4.6), seed=4.)
-    return s.ball(p, LAMP[0], LAMP[1] + pick(a, 20, 80, 190, 350, 560, 800), LAMP[2], pick(a, 1.1, 1.25, 1.35), pi / 2)
+        return s.ball(p, *LAMP[:2], LAMP[2] * pick(n, 1.5, .95, 1.05, 1.0))
+    if a == 5:
+        return s.ball(s.layers([], ground=K), -2, 24, 112)
+    last = [np.hypot(x - LAMP[0], y - LAMP[1]) / 420 for x, y in PORTS]
+    p = s.shader("holes", src=p, at=[(x, y, float(b)) for (x, y), b in zip(PORTS, last)], t=float(pick(a, 1.6, 2.4, 3.2, 4.1, 5.4)), rim=LEMON, coal=K, behind=K)
+    return s.ball(p, *LAMP[:2], LAMP[2] * pick(a, 1.3, 1.0, 1.08, 1.0, 1.12))
 
 
 PIECES = json.loads((HERE / "output-plates/pieces.json").read_text())
@@ -185,17 +194,17 @@ def delete(s, n):
     return s.ball(p, 760 - (0 if a < 0 else pick(a, 0, 14, 28, 42, 50)), y, 88, .85 if n == 2 else 1.0, pi / 2)
 
 
-GONE = [(), (), (), (9, 10), (7, 8, 9, 10), (5, 6, 7, 8, 9, 10), (3, 4, 5, 6, 7, 8, 9, 10), tuple(range(1, 11))]  # the letters that are deleted, frame by frame
+REST = [1300, 1300, 1300, 1300, 510, 0, -762, None]  # up to where the word is still there, frame by frame
 
 
 def everything(s, n):
-    """All its letters are different, and they go two at a time. The dot on the i stays."""
-    gone = pick(n, *GONE)
-    full = s.press("everything-mix", (K, W, PINK, LEMON, PINK), pivot=(638, -613), zoom=(1.0, pick(n, 1.18, .97, 1.0)))
-    if gone:
-        way = [(0, 0, 0, 0 if i + 1 in gone else 1) for i in range(10)] + [(0, 0, 0, 0)] * 5
-        full = s.shader("pieces", src=full, ids=s.image(HERE / "output-plates/everything-ids.png"), under=s.layers([], ground=PINK if len(gone) < 10 else K), count=10, home=PIECES["everything"] + [(0, 0)] * 5, way=way)
-    return s.ball(full, 638, -613, 94)
+    """All its letters are different, and somebody holds down the key that deletes. The dot on the i stays."""
+    up_to = pick(n, *REST)
+    dot = (625, -390, pick(n, 150, 100, 110, 107))
+    if up_to is None:
+        return s.ball(s.layers([], ground=K), *dot)
+    p = s.press("everything-line", (K, PINK, None, BLUE, None), crop=(-1300, -740, up_to, 740), pivot=(0, 0), zoom=(1.0, pick(n, 1.22, .96, 1.01, 1.0)))
+    return s.ball(s.over(s.layers([], ground=W), p), *dot)
 
 
 # ------------------------------------------------------------------ WHY ISN'T THAT ENOUGH?
@@ -252,15 +261,13 @@ def sleep(s, n):
 
 
 def no(s, n):
-    """It rings on every note."""
-    first, second = n - 2, n - 8
-    ring = 0 <= first < 4 or second >= 0
-    inks = (K, W, LEMON, PINK, CYAN) if second >= 0 else (K, W, ORANGE, LEMON, VIOLET)
-    at, rot = ((34 * (-1) ** n, 0), .05 * (-1) ** n) if ring else ((0, 0), 0)
-    p = s.press("no-alarm", inks, at=at, rot=rot, pivot=(130, 60), zoom=pick(n, 1.25, 1.0, 1.04, 1.0) if second < 0 else pick(second, 1.12, 1.04))
-    c, z = np.cos(rot), np.sin(rot)
-    x, y = 1018 - 130, 474 - 60
-    return s.ball(p, 130 + at[0] + c * x - z * y, 60 + z * x + c * y, 156)
+    """It rings on the note, and the clock is out of its mind. On the next one the stroke of the exclamation mark comes down on its dot."""
+    ring, slam = n - (F(146.24) - F(146)), n - (F(146.76) - F(146))
+    inks, z, foot = (K, W, None, None, None), pick(n, 1.05, .985, 1.0), dict(pivot=(245, 700))
+    at, rot = ((10 * (-1) ** n, -34 * (n % 2)), .055 * (-1) ** n) if ring >= 0 else ((0, 0), 0)
+    stroke = pick(slam, 132, 60, 60) if slam >= 0 else pick(ring, 0, -70, -150, -210, -240, -250) if ring >= 0 else 0
+    p = s.over(s.layers([], ground=LEMON), s.press("no-n", inks, zoom=z, **foot), s.press("no-stroke", inks, at=(0, stroke), pivot=(1040, 258), zoom=z), s.press("no-clock", inks, at=at, rot=rot, zoom=z, **foot))
+    return s.ball(p, 1040, *((556, 228, 1.38, 0) if slam == 0 else (518, 228, 1.12, 0) if slam > 0 else (490, 228)))
 
 
 # ------------------------------------------------------------------ EVERY TIME I SAY

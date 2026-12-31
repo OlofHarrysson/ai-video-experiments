@@ -134,6 +134,21 @@
    "prompt": "The exact text “THE ANSWER”: the lid of a gigantic box flies up, on the lid stands THE, on the front of the open box ANSWER in colossal letters; the box is empty and black inside, and in the middle of the black opening floats nothing but one perfect pure red disc, tiny. Box white, letters black, ground flat green, a few hard blue rays. Nothing else in the picture is red.",
    "style": "plates",
    "takes": 4
+  },
+  "no-bell": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “NO!”, three gigantic characters side by side that fill the frame from edge to edge and from top to bottom. Left a massive, solid black N with dead straight heavy strokes. In the middle the O, which is an old alarm clock seen exactly from the front: an extremely thick black ring, as tall as the N, a plain white face without any numbers, its two thick black hands both pointing straight up, two black half-round bells on top, two short black feet. Right a massive solid black exclamation mark: a heavy black wedge, and under it a perfectly round red disc as its dot. N, clock and exclamation mark have exactly the same visual weight, the same height, and stand on the same straight line, with clear gaps between them. Whoever looks for a third of a second must read the word NO! first and see the clock only then. Ground: flat green, completely empty, nothing else in the picture. No blue."
+  },
+  "somebody-floor": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “SOMEBODY”, eight colossal letters in ONE line, in reading order from left to right, reaching from the left edge to the right edge of the frame. Together they are one person who has fallen and lies stretched out on the floor, seen from the side: the solid black silhouette of a body, feet at the left, and at the right end an arm stretched out along the floor as far as it goes, with an open hand that reaches for something it cannot get. The eight heavy white letters stand upright on the black body, tightly side by side on one common line, all the same height, no letter lower or smaller than the others, so that the word can be read at the first glance: S O M E B O D Y. One of the O’s is the head. To the right of the hand there is free floor. Ground: flat green. One or two small accents in red."
+  },
+  "everything-line": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “EVERYTHING”, ten colossal letters in ONE single line from the left edge to the right edge of the frame, all of exactly the same height (three quarters of the frame), all standing on exactly the same straight line, all of about the same width, with a clear plain gap between every two of them. Every letter comes from a completely different world of lettering: a fat slab serif, a stencil, a 1967 psychedelic one, a condensed grotesque, a pixel letter, a brush letter, an inline letter, a blackletter one, a rounded balloon letter, a wild west one; and yet each one is simple and is recognised as its letter at once. The I is a small letter i whose dot is a perfectly round blue disc. Letters by turns white, green and black. Ground: flat red."
   }
  }
 }
