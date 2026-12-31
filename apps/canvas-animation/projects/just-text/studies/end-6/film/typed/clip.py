@@ -2,7 +2,7 @@
 
 New: a full stop leaves each scene. It turns red on the last ticks of the music, and the sentence it belonged to stays open:
 15.17 the one of "The end." hops and leaps at us, 55.05 the one of "No." drips out of the frame, 101 to 104 the one of "I'm in control." hops away.
-The first of them is caught at it before that: at 10.77, while the cursor is dark, it steps aside. The cursor lights up and it freezes. In the next dark it is back."""
+The first of them has tried it twice before that, at 2.78 and at 10.77, and was caught."""
 import importlib.util
 from pathlib import Path
 
@@ -21,20 +21,29 @@ def gone(x, y):
     return dict(look="flat", colours=[K], clipBox=(x, y, 14, 14))
 
 
-STEP = 50.4  # from one typed letter to the next
+HOME = (-424, -63.5)
+# (it lands there on this beat, it is home again on this one, where, the way out, the way back), a frame a place; the last number is its size
+TRIES = [(2.78, 3.76, (-316, -68, 13), [(-398, -122, 8), (-346, -130, 10)], [(-370, -136, 9)]),
+         (10.77, 11.76, (-13.8, -26, 20), [(-350, -168, 9), (-170, -182, 13)], [(-150, -178, 14), (-330, -160, 9)])]
+
+
+def tries(f):
+    """While the cursor is dark it sneaks out. The light catches it: just past the cursor, and later on top of it, where the two make an i. It is back before the next light."""
+    for lands, home, there, out, back in TRIES:
+        a, b = f - frame_at(lands), f - frame_at(home)
+        if -len(out) <= a and b < 0:
+            lit = a >= 0 and beats(f) % 1 < .5
+            return [HOME], [(*(out[a] if a < 0 else back[b] if b >= -len(back) else there), 1.0, 0.0, None if lit else W)]
+    return [], []
 
 
 def leap(f):
     """The end."""
-    n, home = f - frame_at(15.17), (-424, -63.5)
+    n = f - frame_at(15.17)
     if n < 0:
-        aside, caught, free, back = (f - frame_at(b) for b in (10.77, 11, 11.5, 11.76))
-        if aside < 0 or back > 1:
-            return [], []
-        x, y = (home[0] + 26, home[1] - 7) if aside == 0 or back >= 0 else (home[0] + STEP, home[1])
-        return [home], [(home[0] if back == 1 else x, home[1] if back == 1 else y, 9.0 if caught >= 0 > free else 7.6, 1.0, 0.0, None if caught >= 0 > free else W)]
-    way = [(*home, 11), (*home, 9), (*home, 10), (*home, 9), (-418, -128, 13, 1.25, -1.4), (-396, -178, 24, 1.1, -.8), (-330, -190, 58, 1.1, -.2), (-170, -150, 170, 1.05, .2), (60, 0, 1180)]
-    return [home], [way[min(n, len(way) - 1)]]
+        return tries(f)
+    way = [(*HOME, 11), (*HOME, 9), (*HOME, 10), (*HOME, 9), (-418, -128, 13, 1.25, -1.4), (-396, -178, 24, 1.1, -.8), (-330, -190, 58, 1.1, -.2), (-170, -150, 170, 1.05, .2), (60, 0, 1180)]
+    return [HOME], [way[min(n, len(way) - 1)]]
 
 
 def drip(f):

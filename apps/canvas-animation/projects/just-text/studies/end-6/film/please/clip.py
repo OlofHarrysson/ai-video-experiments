@@ -263,11 +263,11 @@ def blanket(s, down, ink=BLUE):
 def enough(s, n):
     """It is full to the brim. The full stop falls in and is the point of the question, and for that one large drop has to go over the edge."""
     a = n - (F(143) - F(142.78))
-    x, z, high = 74, .95, .95 * pick(n, .93, 1.02, 1.0)
+    x, z, high = 74, .95, .95 * (pick(n, .93, 1.02, 1.0) if a < 0 else pick(a, .95, 1.02, .995, 1.0))
     p = s.press("enough-brim", (NIGHT, W, PINK, CYAN, CYAN), pivot=(0, 720), at=(x, 0), zoom=(z, high), rest=PINK)
     level, left = 720 - 1250 * high, x - 1214 * z
-    drop = pick(a - 3, ((left - 84, level + 16, 78), (left + 60, level - 52, 46)), ((left - 112, level + 136, 92), (left - 30, level - 10, 36)), ((left - 118, level + 330, 92), (left - 104, level + 60, 20)), ((left - 118, level + 620, 92), (left - 118, level + 290, 14)),
-                ((left - 118, level + 980, 92), (left - 118, level + 640, 14)), ((0, 0, 0), (0, 0, 0))) if a >= 3 else ((0, 0, 0), (0, 0, 0))
+    drop = pick(a - 3, ((left - 80, level + 16, 76), (left + 60, level - 52, 46)), ((left - 98, level + 136, 86), (left - 30, level - 10, 36)), ((left - 100, level + 330, 86), (left - 92, level + 60, 20)), ((left - 100, level + 620, 86), (left - 100, level + 290, 14)),
+                ((left - 100, level + 980, 86), (left - 100, level + 640, 14)), ((0, 0, 0), (0, 0, 0))) if a >= 3 else ((0, 0, 0), (0, 0, 0))
     p = s.shader("brim", src=p, level=float(level), walls=(left, x + 1214 * z), swell=float(pick(a, 40, 46, 46, 44, 34, 28, 24) if a >= 0 else 28), one=CYAN, head=tuple(map(float, drop[0])), tail=tuple(map(float, drop[1])),
                  crest=pick(a, (x + 1012, 90, 170, 0), (480, 130, 230, 60), (-260, 130, 250, 46), (-900, 110, 220, 20), (-1000, 40, 220, 0), (0, 0, 1, 0)) if a >= 0 else (0, 0, 1, 0))
     if a < 0:
@@ -292,7 +292,7 @@ def sleep(s, n):
     k = pick(n, (1.0, .80), (1.0, 1.05), (1.0, 1.0))
     p = s.press("../../million/output-plates/sleep-lid", (K, VIOLET, VIOLET, VIOLET, VIOLET), zoom=k, pivot=(0, 262))
     p = s.ball(p, x, y, 96)
-    return s.over(p, s.press("../../million/output-plates/sleep-lid", (None, ICE, None, None, PINK), zoom=k, pivot=(0, 262), bulge=(x, 60, 260, .22)))
+    return s.over(p, s.press("../../million/output-plates/sleep-lid", (None, ICE, None, None, PINK), zoom=k, pivot=(0, 262), bulge=(x, 60, 260, .22), crop=(-1280, -720, 1280, 720)))
 
 
 def no(s, n):
