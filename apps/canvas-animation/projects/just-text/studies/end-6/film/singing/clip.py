@@ -72,7 +72,7 @@ def shadow(s, n):
 def wall(s, n):
     """CAN runs at the T, and all that comes of it is an apostrophe."""
     a = ago(s, 58.23)
-    push = pick(n, -350, -300, -270, -262) if a < 0 else pick(a, 26, -26, 12, -40, 16, -30, 12, -8)
+    push = pick(n, -300, -150) if a < 0 else pick(a, 26, -26, 12, -40, 16, -30, 12, -8)
     hit = 0 if a < 0 else pick(a, 40, -14, 16, 2, 14, 0, 8, 0)
     p = s.over(s.press("cant-wall", (TEAL, TEAL, TEAL, LEMON, TEAL), at=(hit, 0)), s.press("cant-wall", (PLUM, CREAM, None, None, None), crop=(-1280, -720, 760, 720), at=(push, 0)))
     x = 702 + (push if a < 0 else (push + hit) / 2)
@@ -233,26 +233,30 @@ def sword(s, n):
 
 # ---- OUT OF ME
 def hole(s, n):
-    """The full stop goes in at the mouth. On the note OUT opens round it, right through the head."""
+    """The sword goes in at the mouth and pushes the full stop down the throat. It is pulled out, the full stop runs back along the cut, and on the note the cut opens: OUT, right through the head."""
     a = ago(s, 73.51)
-    k = pick(n, 1.10, .99, 1.0) if a < 0 else pick(a, 1.12, .99, 1.02, 1.0)
-    p = s.press("out-head", (PLUM, LEMON, PLUM, PLUM if a < 0 else LEMON, PLUM), pivot=(-1280, 60), zoom=k)
-    x = pick(n, -1230, -1130, -1000, -850, -710) if a < 0 else -1280 + 583 * k
-    return s.ball(p, x, pick(n, 210, 190, 160, 130, 112) if a < 0 else 110, 82 if a < 0 else pick(a, 128, 92, 100), 1.2 if a < 0 else 1.0, 0)
+    k = pick(n, 1.05, .99, 1.0) if a < 0 else pick(a, 1.12, .99, 1.02, 1.0)
+    look = dict(pivot=(-1280, 60), zoom=k)
+    p = s.press("out-head", (PLUM, LEMON, PLUM, LEMON, PLUM), **look)
+    if a < 0:
+        p = s.shader("blade", src=s.press("out-head", (PLUM, LEMON, PLUM, PLUM, PLUM), **look), cut=p, line=118., open_=float(pick(n, 0, 0, 0, 0, 70, 260)), left=-1190., right=1020., slit=float(pick(n, 0, 0, 0, 22, 16, 10)),
+                     tip=float(pick(n, -330, 640, 940, -560, -3000)), wide=74., light_=LEMON, steel=CREAM, lip=PINK)
+        return s.ball(p, pick(n, -262, 716, 1026, 900, 210, -480), 118, 84, pick(n, 1.2, 1.2, .86, 1.0, 1.3, 1.25), 0)
+    return s.ball(p, -1280 + 583 * k, 110, pick(a, 128, 92, 100))
 
 
 def small(s, n):
     """A small word in the middle of nothing. What holds it together is pulled out of it, and snaps."""
-    a, b = ago(s, 74.24), ago(s, 74.49)
-    left, right = (pick(b, -300, -370, -400, -418, -430), pick(b, 620, 830, 930, 985, 1010)) if b >= 0 else (pick(a, -170, -180), pick(a, 290, 350)) if a >= 0 else (-132, 112)
+    a, b, big = ago(s, 74.24), ago(s, 74.49), pick(n, 1.6, .9, 1.0)
+    left, right = (pick(b, -300, -370, -400, -418, -430), pick(b, 620, 830, 930, 985, 1010)) if b >= 0 else (pick(a, -170, -180), pick(a, 290, 350)) if a >= 0 else (-146 * big, 128 * big)
     size, wide = .175, 0 if a < 0 else pick(b, 22, 15, 11, 8, 6) if b >= 0 else pick(a, 44, 34)
     torn = s.f == frame_at(75) - 1
     left, right = (-330, 1230) if torn else (left, right)
     pull = 0 if a < 0 else pick(a, .10, .06) if b < 0 else pick(b, .16, .10, .12)
     thread = [] if not wide else [bar(left + 60, 0, left + 190, -46, 9, CREAM), bar(right - 70, 0, right - 170, 40, 9, CREAM)] if torn else [bar(left + 110, 0, right - 90, 0, wide, CREAM)]
-    p = s.layers([*thread, solid("poster:chango:O", VIOLET, scale=size * pick(n, 1.6, .9, 1.0), stretch=(.76 + pull, 1 - pull), pos=(left, 0), rot=0),
-                  solid("poster:chango:F", VIOLET, scale=size * pick(n, 1.6, .9, 1.0), stretch=(.76 + pull, 1 - pull), pos=(right, 0), rot=.5 if torn else 0)], ground=PINK)
-    return s.ball(p, left + 16, 0, 24)
+    p = s.layers([*thread, solid("poster:chango:O", PLUM, scale=size * big, stretch=(.76 + pull, 1 - pull), pos=(left, 0), rot=0),
+                  solid("poster:chango:F", PLUM, scale=size * big, stretch=(.76 + pull, 1 - pull), pos=(right, 0), rot=.5 if torn else 0)], ground=PINK)
+    return s.ball(p, left + 25 * big, -4 * big, 47 * big, 1.12 + 1.5 * pull, 0)
 
 
 SPOUT = (790, 190)
@@ -318,9 +322,10 @@ WATER = dict(word="me", foot=640., size=(.90, .50), sky=LEMON, sea=TEAL, sea2="#
 
 
 def mirror(s, n):
-    """ME, and what the water makes of it. On the note the reflection moves, and ME does not."""
+    """ME, and what the water makes of it, with the full stop for a buoy. On the note the reflection moves, and ME does not."""
     a = ago(s, 80.76)
-    return s.shader("mewe", **WATER, look=(0, 0, 1, 1), drift=float(pick(a, 170, 120, 150) if a >= 0 else 0), tall=pick(n, .5, 1.08, .98, 1.0), ripple=26. - 2 * n, run=n * .9)
+    p = s.shader("mewe", **WATER, look=(0, 0, 1, 1), drift=float(pick(a, 170, 120, 150) if a >= 0 else 0), tall=pick(n, .5, 1.08, .98, 1.0), ripple=26. - 2 * n, run=n * .9)
+    return s.ball(p, 0, pick(n, 60, -34, 10, -16, 4, -10, -2) if a < 0 else pick(a, 18, -180, -400), 54, pick(a, .8, 1.25) if a >= 0 else 1.0, pi / 2)
 
 
 def turned(s, n):
