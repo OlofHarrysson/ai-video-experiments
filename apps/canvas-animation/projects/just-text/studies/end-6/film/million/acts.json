@@ -1,0 +1,14 @@
+{
+ "look": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. Surreal, iconic, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Heinz Edelmann, Tadanori Yokoo.",
+ "acts": {
+  "say-parrot": {
+   "from": "output-designs/say-parrot.png",
+   "takes": 2,
+   "keys": [
+    "the parrot shrieks: the beak is torn open as wide as it can go, the upper half thrown up and the lower half dropped, a pointed tongue in the black throat; every feather of the crest stands straight up; the neck is stretched tall and thin and the S with it. A and Y lean away to the right.",
+    "the shriek at its loudest: the head is thrown right back, the open beak points up, the green S bulges like a full lung, green feathers fan out behind the head; A and Y are blown over to the right like trees in a storm.",
+    "over: the beak is snapped shut, the head has sunk between the shoulders, the crest lies flat, the green S is squat and wide; A and Y have swung back and lean to the left, over the bird."
+   ]
+  }
+ }
+}

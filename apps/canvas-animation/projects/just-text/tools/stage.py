@@ -16,6 +16,7 @@ A clip is a Python file with FIRST and LAST (film frames), CUTS (frames where it
     s.paint(picture, k, w, r, g, b)  a picture drawn in pure black, white, red (#FF0000), green (#00FF00) and blue (#0000FF) gets those five inks
     s.press("name", inks, zoom=1.1, ...)  the same with the plates beside the clip, moved, bent, swirled or stretched: see tools/glsl/press.glsl
     s.card("name", inks, dot, ...)  the same, and full stops that belong to places in the drawing and go where it goes
+    s.actors("name", "k"), s.play(ground, [(actor, inks, pose), ...])   the letters of a drawing, cut out, each with a pose of its own: see tools/puppets.py
     s.ball(picture, x, y, r)        the full stop that runs through the film, flattened or stretched along an angle; or a list of them; flight(f, keys)
                                     gives its place and stretch on the way from one place to the next
     s.keep("trail", picture)        remember a Picture for the next frame; s.last("trail") is what was kept one frame ago (black after a cut)
@@ -31,6 +32,7 @@ from PIL import Image, ImageDraw
 
 import shapes
 from engine import ADD, TRIANGLE, linear
+from puppets import Puppets
 
 HERE = Path(__file__).resolve().parent
 SONG = json.loads((HERE.parent / "studies/end-5/song.json").read_text())
@@ -94,7 +96,7 @@ class Picture:
         self.buffer, self.texture = buffer, buffer.color_attachments[0]
 
 
-class Stage(shapes.Engine):
+class Stage(Puppets, shapes.Engine):
     def __init__(self, width=1920, height=1080, supersample=2, here=None):
         super().__init__(width, height, supersample)
         self.here = Path(here) if here else HERE
@@ -313,11 +315,17 @@ class Stage(shapes.Engine):
                 x = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
             elif not path.stem.endswith("-ids"):
                 x = cv2.GaussianBlur(x, (0, 0), 0.9)
-            t = self.gl.texture((x.shape[1], x.shape[0]), 4, np.dstack([x, np.ones(x.shape[:2])]).astype(np.float16).tobytes(), dtype="f2")
-            t.filter, t.repeat_x, t.repeat_y = (moderngl.LINEAR, moderngl.LINEAR), False, False
-            b = type("Still", (), {"color_attachments": [t]})()
-            self.images[path] = Picture(b)
+            self.still(path, x)
         return self.images[path]
+
+    def still(self, name, x):
+        """Keep the numbers (height, width, 3) as the picture `name`."""
+        t = self.gl.texture((x.shape[1], x.shape[0]), 4, np.dstack([x, np.ones(x.shape[:2])]).astype(np.float16).tobytes(), dtype="f2")
+        t.filter, t.repeat_x, t.repeat_y = (moderngl.LINEAR, moderngl.LINEAR), False, False
+        self.images[name] = Picture(type("Still", (), {"color_attachments": [t]})())
+
+    def picture(self, buffer):
+        return Picture(buffer)
 
     # ---- swarms
     def atlas(self, glyphs, face):

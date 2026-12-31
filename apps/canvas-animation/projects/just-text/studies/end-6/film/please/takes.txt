@@ -19,3 +19,7 @@ gave-box gave-box-2
 answer-sheet answer-sheet-3
 delete-strips delete-strips-4
 enough-brim enough-brim-1
+somebody-crawl-1 somebody-crawl-b1
+somebody-crawl-2 somebody-crawl-b2
+somebody-crawl-3 somebody-crawl-b3
+somebody-crawl-4 somebody-crawl-b4

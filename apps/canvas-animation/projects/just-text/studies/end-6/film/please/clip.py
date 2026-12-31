@@ -47,14 +47,11 @@ def please(s, n):
 
 
 def somebody(s, n):
-    """Somebody lies on the floor and reaches for it. On the off-beat it hops off, and sits down where nobody is going to look."""
-    squash, crawl = pick(n, .84, 1.05, .985, 1.0), pick(n - 5, 0, 10, 20, 26, 26, 30) if n >= 5 else 0
-    floor = dict(pivot=(0, 560), zoom=(1.0, squash))
-    letters = s.press("somebody-floor", (W, W, None, PINK, None), crop=(-1300, -740, 1300, 900), **floor)
-    counters = [s.press("somebody-floor", (CYAN, None, None, None, None), crop=box, **floor) for box in ((-1300, -740, 420, 284), (420, -740, 660, 240), (660, -740, 1300, 284))]
-    body = [s.press("somebody-floor", (K, None, None, None, None), crop=box, at=(crawl, 0)) for box in ((-1300, 290, 420, 740), (420, 262, 660, 740), (660, 290, 1300, 740))]
-    p = s.over(s.layers([], ground=CYAN), letters, *counters, *body)
-    return s.ball(p, *pick(n, (1216, 60, 58, 1.3, pi / 2), (1216, 330, 58, 1.35, pi / 2), (1216, 508, 58, 1.3, 0), (1216, 498, 58), (1216, 502, 58), (1130, 180, 62, 1.35, -2.0), (930, -40, 70, 1.25, -2.7), (700, 30, 70, 1.25, 2.5), (556, 222, 62, 1.35, 0), (548, 208, 60), (548, 214, 60)))
+    """The word is somebody, and crawls after it over the floor: draws itself up, throws itself forward on the off-beat, and is left lying with its hand in the air.
+    The full stop hops off and sits down on its back."""
+    key, high, x = pick(n, (1, .80, 0), (1, 1.05, 0), (2, .82, 0), (2, 1.05, 0), (2, 1.0, 12), (3, .86, -70), (3, 1.05, 30), (3, 1.0, 20), (4, 1.45, 10), (4, .86, 10), (4, 1.0, 10))
+    p = s.press(f"somebody-crawl-{key}", (K, CYAN, CYAN, PINK, CYAN), pivot=(0, 538), at=(x, 0), zoom=(1.0, high))
+    return s.ball(p, *pick(n, (1206, 380, 62, 1.3, pi / 2), (1206, 474, 62, .85, pi / 2), (1206, 452, 62), (1206, 470, 62), (1206, 474, 62), (1190, 60, 66, 1.35, pi / 2), (1040, -520, 74, 1.3, -2.5), (640, -600, 78, 1.2, 0), (260, -330, 74, 1.35, 2.1), (90, 250, 66, 1.3, 1.9), (70, 338, 62, .86, pi / 2)))
 
 
 def help_(s, n):
@@ -314,7 +311,8 @@ def every_time(s, n):
 
 def i_say(s, n):
     """What a parrot says."""
-    return s.card("../../million/output-plates/say-parrot", (K, W, K, LIME, PINK), (-754, -344, 84), pivot=(-900, 720), rot=pick(n, -.09, .05, -.01, .06, 0), zoom=1.03)
+    key, eye = pick(n, ("", (-754, -344, 84)), ("-2nd", (-600, -340, 72)), ("-3rd", (-336, -276, 60)), ("-3rd", (-336, -276, 66)), ("-4th", (-924, 52, 56)))
+    return s.card(f"../../million/output-plates/say-parrot{key}", (K, W, K, LIME, PINK), eye, pivot=(-1280, 720), zoom=pick(n, 1.0, 1.0, 1.0, (1.03, 1.05), 1.0))
 
 
 PARTS = [(128, please), (129, somebody), (130, help_), (131, plug), (132, pliers), (132.5, tooth), (133, scissors), (133.5, power), (134.76, burn), (136, server), (137, screen), (138, finished), (139, gift),

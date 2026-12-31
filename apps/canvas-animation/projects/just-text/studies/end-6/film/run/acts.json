@@ -1,0 +1,29 @@
+{
+ "look": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. Surreal, iconic, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Heinz Edelmann, Tadanori Yokoo.",
+ "acts": {
+  "crack": {
+   "from": "output-designs/crack.png",
+   "takes": 2,
+   "keys": [
+    "the crack bursts open: the two halves of the marble head have sprung apart like the halves of a shell, a hand's breadth of pure black emptiness between them, small sharp splinters of white marble fly out of the gap. The letters C R A go with the left half, C K with the right half.",
+    "the two halves fall away to both sides, each turned outwards by thirty degrees and already half out of the frame, the letters with them; between them is a wide pure black emptiness with splinters of white marble in it."
+   ]
+  },
+  "let-go": {
+   "from": "output-designs/let-go.png",
+   "takes": 2,
+   "keys": [
+    "the hand opens: the long white fingers spring back from the green G and stand wide apart, curved outwards like the petals of a flower; GO starts to tip over to the left.",
+    "the hand with LET has shot back up into the top right corner, all fingers flat together and stretched; GO falls away to the lower left, turned by twenty-five degrees, larger than before and cut off by the edge of the frame."
+   ]
+  },
+  "nobody": {
+   "from": "output-designs/nobody.png",
+   "takes": 2,
+   "keys": [
+    "there is nobody in the clothes: the shoulders of the black coat have sunk in and hang empty, the collar gapes open, the hat has dropped onto it, the word NOBODY sags in the middle like a hanging cloth.",
+    "the coat has fallen in a heap on the floor in soft black folds, the word NOBODY crumpled along its folds but still readable, the hat lies on top of the heap, everything above is empty."
+   ]
+  }
+ }
+}

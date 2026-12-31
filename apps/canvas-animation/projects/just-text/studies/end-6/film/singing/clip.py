@@ -69,14 +69,23 @@ def shadow(s, n):
     return s.over(ground, s.layers([bar(x, y + 4, x, y - up, 58, PLUM), bar(x - 66, y - up, x + 66, y - up, 40, PLUM), bar(x - 74, y - 12, x + 74, y - 12, 40, PLUM)], ground=None))
 
 
+# where C, A and N of that drawing are cut apart; each keeps the shadow on its left
+WALL = [[(-1280, -1320), (-306, -1320), (-306, -720), (-730, 140), (-878, 584), (-1026, 720), (-1026, 1280), (-1280, 1280)],
+        [(-300, -1320), (-300, -720), (-724, 140), (-872, 584), (-1020, 720), (-1020, 1280), (-206, 1280), (-206, 720), (-164, 140), (114, -720), (114, -1320)],
+        [(120, -1320), (120, -720), (-158, 140), (-200, 720), (-200, 1280), (320, 1280), (640, -290), (570, -360), (636, -640), (640, -1320)]]
+
+
 def wall(s, n):
-    """CAN runs at the T, and all that comes of it is an apostrophe."""
-    a = ago(s, 58.23)
-    push = pick(n, -300, -150) if a < 0 else pick(a, 26, -26, 12, -40, 16, -30, 12, -8)
-    hit = 0 if a < 0 else pick(a, 40, -14, 16, 2, 14, 0, 8, 0)
-    p = s.over(s.press("cant-wall", (TEAL, TEAL, TEAL, LEMON, TEAL), at=(hit, 0)), s.press("cant-wall", (PLUM, CREAM, None, None, None), crop=(-1280, -720, 760, 720), at=(push, 0)))
-    x = 702 + (push if a < 0 else (push + hit) / 2)
-    return s.ball(p, x, -398, 120, 1.0 if a < 0 else pick(a, 1.45, 1.20, 1.32, 1.08, 1.32, 1.12, 1.28), pi / 2)
+    """CAN runs at the T, one letter into the back of the other, and all that comes of it is an apostrophe."""
+    cast = s.actors("cant-wall", "kw", cut=WALL, beyond=500)
+    ground = s.press("cant-wall", (TEAL, TEAL, TEAL, LEMON, TEAL), at=(pick(n, 0, 0, 0, 44, -16, 30, -6, 22, 0, 10, 0), 0))
+    # how far each still is from its place, how wide it is and how it leans, frame by frame: N is there first, then A, then C
+    runs = [[(-260, 1.12, .20), (-90, 1.10, .24), (30, .78, -.16), (34, .72, -.12), (-30, 1.02, .05), (24, .80, -.10), (0, .92, 0), (20, .84, -.06), (0, .96, 0), (8, .92, 0), (0, 1, 0)],
+            [(-620, 1.14, .20), (-330, 1.14, .24), (-120, 1.10, .24), (110, .74, -.16), (20, .96, .04), (90, .74, -.14), (30, .92, 0), (50, .84, -.06), (10, .96, 0), (16, .92, 0), (0, 1, 0)],
+            [(-1100, 1.16, .20), (-760, 1.16, .24), (-430, 1.14, .24), (-110, 1.10, .24), (190, .72, -.18), (60, .92, .05), (150, .74, -.14), (60, .92, 0), (40, .90, -.03), (24, .94, 0), (0, 1, 0)]]
+    pose = [(k, (PLUM, CREAM, None, None, None), dict(pivot=(k.box[2], 760), at=(run[min(n, 10)][0], 0), zoom=(run[min(n, 10)][1], 1.0), lean=run[min(n, 10)][2] * .5)) for k, run in zip(cast[::-1], runs)]
+    push = runs[0][min(n, 10)][0]
+    return s.ball(s.play(ground, pose[::-1]), 702 + min(push, 40) * .8, -398, 120, 1.0 if n < 2 else pick(n - 2, 1.45, 1.5, 1.15, 1.4, 1.2, 1.35, 1.12, 1.28), pi / 2)
 
 
 def knot(s, n):

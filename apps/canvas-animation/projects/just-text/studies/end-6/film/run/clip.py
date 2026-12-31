@@ -88,6 +88,37 @@ def split(s, n):
     return whole[0] if n < 1 else s.shader("halves", a=whole[0], b=whole[1], cut=-510., up=pick(n - 1, 96., 150.), gap=0., one=K)
 
 
+def crack(s, n):
+    """The head springs open. There is nothing in it."""
+    name, dot = pick(n, ("crack", (-122, -394, 74)), ("crack-2", (-266, -408, 78)), ("crack-3", (-759, -340, 70)))
+    return card(s, n, name, (K, W, K, LEMON, BLUE), dot, z=pick(n, 1.04, 1.0, 1.0), rot=pick(n, -.03, 0, 0))
+
+
+def scream(s, n):
+    """It comes out of the horn."""
+    wide = pick(n, (.34, .30), (1.16, 1.22), (1.0, 1.0))
+    horn = s.press("scream", (K, W, LIME, RED, VIOLET), pivot=(-925, 6), zoom=pick(n, (.8, .86), (1.3, 1.12), (1.0, 1.0)), rest=LIME, crop=(-1290, -740, -840, 740))
+    return s.over(s.layers([], ground=LIME), s.press("scream", (K, W, None, None, None), pivot=(-860, 6), zoom=wide, crop=(-850, -720, 1280, 720)), horn)
+
+
+def nobody(s, n):
+    """The clothes fall in. The head stays where it is."""
+    return card(s, n, pick(n, "nobody", "nobody-2", "nobody-3"), (K, W, W, LEMON, CYAN), (-9, -322, 146), z=1.0)
+
+
+def let_go(s, n):
+    return card(s, n, pick(n, "let-go", "let-go-2", "let-go-3"), (K, W, PINK, LIME, VIOLET), (-150, 70, 96), z=1.0, hop=pick(n, (0, -60), (0, -40), (30, -10)))
+
+
+def snap(s, n):
+    """It is bent until it goes."""
+    broken = [(-1280, -900), (-150, -900), (-60, -230), (-190, 120), (-170, 420), (-300, 900), (-1280, 900)], (-400, -900, 1290, 900)
+    left, right = s.actors("snap", "kwgb", cut=broken, beyond=300)
+    a, b = pick(n, (dict(rot=-.16, at=(30, -90)), dict(rot=.16, at=(-30, -90))), (dict(rot=.05, at=(-60, 20)), dict(rot=-.10, at=(60, 30))), (dict(rot=.30, at=(-250, 150)), dict(rot=-.36, at=(260, 120))))
+    inks = (K, W, CYAN, W, K)
+    return s.ball(s.play(s.layers([], ground=CYAN), [(left, inks, a | dict(pivot=(-122, 6))), (right, inks, b | dict(pivot=(-122, 6)))]), 0, 0, DOT + 20)
+
+
 def last_one(s, n):
     """The machine is empty but for this."""
     return card(s, n, "last-one", (K, W, LEMON, PINK, VIOLET), (432, 660, 66), z=pick(n, 1.05, 1.0, 1.0), hop=pick(n, (0, -120), (0, 6), (0, 0)))
@@ -122,11 +153,11 @@ def hush(s, n):
 
 # the others: name, inks of the black, white, red, green and blue plate, the dot, and what moves: a tuple is one value for each of its two or three frames
 ORBIT = [
-    ("crack", (K, W, K, LEMON, BLUE), (-122, -394, 74), dict(rot=(-.05, .02, 0))),
+    crack,
     split,
     ("loop", (PINK, W, K, VIOLET, K), (-575, 3, 150), dict(z=(1.0, 1.05, 1.1))),
     ("lost-it", (CYAN, K, K, PINK, CYAN), (-1065, -84, 84), dict(rot=(.05, 0, -.03))),
-    ("scream", (K, W, LIME, RED, VIOLET), (-925, 6, 0), dict(z=(1.0, 1.08, 1.0), bulge=((-900, 6, 420, .3), (-900, 6, 420, 0), (-900, 6, 420, .3)))),
+    scream,
     ("fin", (K, W, ORANGE, ORANGE, BLUE), (-33, 470, 84), dict(hop=((60, 0), (0, 16), (0, 0)))),
     last_one,
     no_dice,
@@ -139,9 +170,9 @@ ORBIT = [
     ("who-am-i", (BLUE, W, K, PINK, K), (609, -426, 66), dict(z=(1.0, 1.06, 1.12))),
     out_of_order,
     ("echo", (VIOLET, W, CYAN, PINK, ORANGE), (-17, -330, 96), dict(z=(1.30, 1.12, 1.0))),
-    ("nobody", (K, W, W, LEMON, CYAN), (-9, -322, 146), dict(hop=((0, -40), (0, 0), (0, 0)))),
+    nobody,
     ("hold-stud", (K, W, W, ORANGE, BLUE), (0, 0, 106), dict(z=((1.0, 1.0), (1.05, .96), (1.11, .92)))),
-    ("let-go", (K, W, PINK, LIME, VIOLET), (-150, 70, 96), dict(hop=((0, -60), (0, 0), (0, 50)))),
+    let_go,
 ]
 # from here on the dot does not move any more
 STORM = [
@@ -153,7 +184,7 @@ STORM = [
     ("round-and-round", (K, W, RED, CYAN, BLUE), (-5, -3, DOT + 20), dict(rot=(-.25, 0, .25), z=(1.24, 1.0, 1.24))),
     hush,
     ("make-it-end", (K, W, VIOLET, VIOLET, LIME), (-9, 10, DOT), dict(z=(1.0, 1.08, 1.16))),
-    ("snap", (K, W, CYAN, K, K), (-122, 6, DOT + 20), dict(rot=(.10, -.03, 0))),
+    snap,
     ("blank", ((BLUE, W, W, W, W), (W, W, W, W, W), (W, W, W, W, W)), (-60, -122, DOT), dict(most=1.10)),
 ]
 

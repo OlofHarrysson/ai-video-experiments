@@ -1,0 +1,15 @@
+{
+ "look": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. Surreal, iconic, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Heinz Edelmann, Tadanori Yokoo.",
+ "acts": {
+  "somebody-crawl": {
+   "takes": 2,
+   "scene": "a human being made of nothing but the eight letters of the word SOMEBODY crawls over the floor from left to right, seen exactly from the side, so large that it reaches from one side of the panel to the other. Read from left to right, from the soles of the feet to the fingertips, the letters ARE the body: S the feet and shins, O the knees, M the thighs and hips, E the belly, B the chest, O the head, D the shoulder and upper arm, Y the forearm with an open hand of spread fingers that reaches for the right edge. The letters always stand in this order and can be read as SOMEBODY at one glance in every panel; they are fat, heavy, soft as flesh, 1967 concert poster lettering, and lock into one body with hairline gaps. The body is pure black, the plain wall behind it pure white, the floor a plain pure green band along the bottom. No red anywhere.",
+   "keys": [
+    "flat on the floor, exhausted, the arm stretched out along the ground as far as it goes.",
+    "the back arches up high like a caterpillar, the knees are drawn up under the belly, the hand claws into the floor.",
+    "the whole body throws itself forward and up: chest and head raised high, the arm flung up and out to the right, fingers spread.",
+    "collapsed: everything has fallen flat and wide, squashed by its own weight, only the hand still stands up from the floor with spread fingers."
+   ]
+  }
+ }
+}

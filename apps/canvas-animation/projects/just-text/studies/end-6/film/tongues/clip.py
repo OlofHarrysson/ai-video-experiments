@@ -38,8 +38,7 @@ POSTERS = [
     (186.25, "jiuming", (K, W, W, W, BLUE), [(810, -540, 64)], dict(wave=((26, 700, 0, 1), (18, 700, 2, 1), (10, 700, 4, 1)))),
     (186.50, "tasukete", (VIOLET, W, RED, LEMON, LEMON), [(1200, -590, 62)], dict(pivot=(1200, -590), rot=(-.045, -.015, .02, .045, .03, 0), z=1.08)),
     (187.00, "dare", (K, W, K, LIME, LIME), [(535, 520, 205)], dict(z=(1.10, 1.0, 1.0))),
-    (187.25, "museowo", (K, W, ORANGE, ORANGE, K), [(-152, 288, 78)], dict(at=((60, -40), (0, 0), (-20, 14)))),
-    (187.50, "let-me-out", (K, W, VIOLET, LEMON, K), [(-730, 460, 122)], dict(pivot=(1130, 100), z=(1.10, 1.0, 1.0))),
+    (187.60, "let-me-out", (K, W, VIOLET, LEMON, K), [(-730, 460, 122)], dict(pivot=(1130, 100), z=(1.10, 1.0, 1.0))),
     (188.50, "kowai", (K, W, W, W, LEMON), [(-1056, 221, 58, 1.5, pi / 2)], dict(z=((1.0, 1.0), (1.0, 1.06), (1.0, 1.12)))),
     (188.75, "buyao", (K, W, CYAN, LEMON, K), [(1129, 569, 142)], dict(pivot=(1125, 565), z=(1.0, 1.08, 1.14))),
     (189.00, "eid", (K, RED, W, W, K), [(0, 0, 0)], dict(rot=(.12, -.03, 0), z=1.06)),
@@ -80,6 +79,12 @@ def will_not_stop(s, n):
     return s.over(s.ball(p, x, 52 + .459 * x, 180), s.press("tomaranai", (None, W, None, None, None), at=(pick(n, -150, -90, -40, 0, 30, 60), 0), zoom=1.10))
 
 
+def museowo(s, n):
+    """무서워. The claw closes, and what it wanted has slipped out."""
+    p = s.press(pick(n, "museowo", "museowo-2", "museowo-3"), (K, W, ORANGE, ORANGE, K))
+    return s.ball(p, *pick(n, (-152, 288, 78), (-277, -62, 64), (-1010, 330, 92, 1.3, 2.6)))
+
+
 def three_ends(s, n):
     """The end in Korean, in Japanese, in Chinese, and it cannot decide under which question mark it belongs."""
     p = s.press("three-ends", (K, W, K, W, K), zone=(-10, 0, 425, 720), inks2=(K, W, K, K, K))
@@ -102,7 +107,7 @@ def end(s, n):
     return s.ball(p, *flight(F(190) + n, [(F(190) - 1, 0, 600, 135), (F(191), *HOME, 900)]))
 
 
-SCENES = sorted([(F(b), poster(*rest)) for b, *rest in POSTERS] + [(F(187.75), cannot_stop), (F(188), will_not_stop), (F(189.75), three_ends), (F(190), end)], key=lambda c: c[0])
+SCENES = sorted([(F(b), poster(*rest)) for b, *rest in POSTERS] + [(F(187.25), museowo), (F(187.75), cannot_stop), (F(188), will_not_stop), (F(189.75), three_ends), (F(190), end)], key=lambda c: c[0])
 CUTS = [f for f, _ in SCENES[1:]]
 
 

@@ -42,3 +42,9 @@ uv run --script tools/check.py out.mp4                                          
 - **Ask the critic about the audience, not the craft.** "Where would you lean in, where would you drift?" found what mattered: the answer that nobody received, an opening whose first sign of life came after five seconds.
 - **The word first.** Every picture that failed was one where the object won and the word lost.
 - **Hold something still.** The strongest moments are the ones that stop: the lone dot on the drum, THE ANSWER. for four frames, FULL STOP.
+
+## Making pictures move more
+
+- `tools/grid.py` makes a page of all pictures, numbered and in slow motion, to mark the dull ones.
+- `tools/acts.py` has the key drawings of an action drawn (orders in a section's `acts.json`): as edits of a drawing that exists (the parrot of I SAY, CRACK, NOBODY, 무서워) or as a new sheet of four or six poses (SOMEBODY). Extreme poses work; ask for them in so many words.
+- `s.actors` and `s.play` (`tools/puppets.py`) cut the letters out of a drawing and give each its own pose (SNAP, CAN'T).

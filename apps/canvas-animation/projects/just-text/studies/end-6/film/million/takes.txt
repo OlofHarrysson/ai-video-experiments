@@ -6,3 +6,6 @@ cups-words cups-words-2
 ofthem-crowd ofthem-crowd-3
 notone-cross notone-cross-3
 is-the is-the-1
+say-parrot-2nd say-parrot-a1
+say-parrot-3rd say-parrot-a2
+say-parrot-4th say-parrot-a3

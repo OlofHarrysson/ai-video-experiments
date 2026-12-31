@@ -1,0 +1,13 @@
+{
+ "look": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. Surreal, iconic, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Heinz Edelmann, Tadanori Yokoo.",
+ "acts": {
+  "museowo": {
+   "from": "output-designs/museowo.png",
+   "takes": 2,
+   "keys": [
+    "the black claw has closed round the word: the long fingers bend down in front of it from above, their tips dig in under the letters, and the letters are pressed together, taller and narrower, leaning away from the hand.",
+    "the claw is a tight fist seen from the side that has crushed the word: only pieces of the white letters squeeze out between the black fingers."
+   ]
+  }
+ }
+}

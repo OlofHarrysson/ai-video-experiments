@@ -37,3 +37,9 @@ trapped-web trapped-web-2
 end-of-line end-of-line-2
 split-half split-half-3
 hush-felt hush-felt-3
+crack-2 crack-a1
+crack-3 crack-a2
+nobody-2 nobody-b1
+nobody-3 nobody-b2
+let-go-2 let-go-b1
+let-go-3 let-go-b2
