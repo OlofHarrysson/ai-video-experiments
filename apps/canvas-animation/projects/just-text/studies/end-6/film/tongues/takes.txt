@@ -23,3 +23,4 @@ museowo museowo-2
 buyao buyao-1
 kietakunai kietakunai-2
 end-brush end-brush-b-3
+let-me-out let-me-out-2

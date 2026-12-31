@@ -81,39 +81,77 @@ def upside_down(s, n):
     return s.card("upside-down", (K, W, K, ORANGE, BLUE), (134, 424, 100), pivot=(0, 0), rot=pi * pick(n, 0, 0, .46, 1.0, 1.0), zoom=pick(n, 1.05, 1.0, .60, 1.05, 1.0), rest=PINK)
 
 
-# ------------------------------------------------------------------ a quarter each: name, inks of the black, white, red, green and blue plate, the dot, and
-# what moves: a tuple is one value for each of its two or three frames
+# ------------------------------------------------------------------ a quarter each
+def split(s, n):
+    """Cut through letter, frame and full stop. What is on the other side is the opposite."""
+    whole = [s.ball(s.press("split-half", (g, W, W, c, W)), -510, -190, 132) for g, c in ((BLUE, W), (W, BLUE))]
+    return whole[0] if n < 1 else s.shader("halves", a=whole[0], b=whole[1], cut=-510., up=pick(n - 1, 96., 150.), gap=0., one=K)
+
+
+def last_one(s, n):
+    """The machine is empty but for this."""
+    return card(s, n, "last-one", (K, W, LEMON, PINK, VIOLET), (432, 660, 66), z=pick(n, 1.05, 1.0, 1.0), hop=pick(n, (0, -120), (0, 6), (0, 0)))
+
+
+def no_dice(s, n):
+    """The only spot rolls off."""
+    return s.ball(s.press("no-dice", (K, W, W, LEMON, PINK), pivot=(0, 720), zoom=pick(n, 1.05, 1.0, 1.0), rest=LEMON), *pick(n, (645, 212, 340), (645, 212, 352), (1040, 520, 352, 1.12, .7)))
+
+
+def give_up(s, n):
+    """The white flag comes down the pole, and the knob stays where it is."""
+    p = s.shader("cord", src=s.layers([], ground=LIME), a=(842., -560.), b=(842., 800.), thick=26., one=K)
+    p = s.over(p, s.press("give-up", (K, W, None, None, CYAN), crop=(-1290, -740, 836, 740), at=(0, pick(n, 0, 96, 250)), pivot=(842, 720), zoom=.80, rot=pick(n, 0, -.015, .02)))
+    return s.ball(p, 842, -560, 104)
+
+
+def out_of_order(s, n):
+    """Two of its tiles have changed places, and one is missing."""
+    inks, rows = (K, W, CYAN, CYAN, PINK), [(-1290, -740, 1290, -2), (-1290, -4, -650, 740), (218, -4, 1290, 740)]
+    r, d = pick(n, (0, 0), (200, -120), (434, 0)), pick(n, (0, 0), (-200, 90), (-434, 0))
+    p = s.over(s.layers([], ground=CYAN), *(s.press("out-of-order", inks, crop=box) for box in rows), s.press("out-of-order", inks, crop=(-216, 0, 218, 476), at=d), s.press("out-of-order", inks, crop=(-650, 0, -216, 476), at=r))
+    return s.ball(p, 212, -236, pick(n, 176, 160, 166))
+
+
+def hush(s, n):
+    """Two pads of felt are laid on it."""
+    d = pick(n, 190, 12)
+    p = s.over(s.layers([], ground=K), s.press("hush-felt", (None, W, None, None, None), crop=(-1290, -740, 1290, 0), at=(0, -d)), s.press("hush-felt", (None, W, None, None, None), crop=(-1290, 0, 1290, 740), at=(0, d)))
+    return s.ball(p, 0, 0, 190) if n < 1 else s.ball(p, 0, 0, 190, 14.0, 0)
+
+
+# the others: name, inks of the black, white, red, green and blue plate, the dot, and what moves: a tuple is one value for each of its two or three frames
 ORBIT = [
     ("crack", (K, W, K, LEMON, BLUE), (-122, -394, 74), dict(rot=(-.05, .02, 0))),
-    ("split", (K, W, BLUE, PINK, LEMON), (-515, -76, 100), dict(z=(1.16, 1.0, 1.0))),
+    split,
     ("loop", (PINK, W, K, VIOLET, K), (-575, 3, 150), dict(z=(1.0, 1.05, 1.1))),
     ("lost-it", (CYAN, K, K, PINK, CYAN), (-1065, -84, 84), dict(rot=(.05, 0, -.03))),
     ("scream", (K, W, LIME, RED, VIOLET), (-925, 6, 0), dict(z=(1.0, 1.08, 1.0), bulge=((-900, 6, 420, .3), (-900, 6, 420, 0), (-900, 6, 420, .3)))),
-    ("no-more", (K, PINK, K, W, RED), (-33, 456, 0), dict(bulge=((-33, 456, 420, -.25), (-33, 456, 420, 0), (-33, 456, 420, .1)))),
-    ("melt", (BLUE, LEMON, RED, VIOLET, K), (268, 600, 0), dict(z=((1.0, .90), (1.0, 1.0), (1.0, 1.05)))),
-    ("slipping", (LIME, K, VIOLET, W, VIOLET), (321, 482, 104), dict(rot=(-.07, 0, .05), z=(1.08, 1.04, 1.06))),
+    ("fin", (K, W, ORANGE, ORANGE, BLUE), (-33, 470, 84), dict(hop=((60, 0), (0, 16), (0, 0)))),
+    last_one,
+    no_dice,
     ("gone", (BLUE, CYAN, K, K, K), (640, 640, 74), dict(z=(1.12, 1.0, 1.0))),
-    ("tilt", (K, VIOLET, PINK, K, LEMON), (800, 440, 104), dict(rot=(-.12, -.02, .04), z=(1.10, 1.03, 1.05))),
     ("fall", (PINK, BLUE, W, LEMON, K), (815, 176, 104), dict(hop=((-210, -330), (-90, -190), (0, 0)))),
     ("sink", (K, W, PINK, CYAN, BLUE), (1090, -60, 112), dict(rot=(-.05, 0, .04), z=(1.08, 1.0, 1.05))),
     ("burnt-out", (K, LIME, RED, VIOLET, K), (1002, -406, 74), {}),
     ("skip", (K, W, ORANGE, RED, CYAN), (1011, -461, 0), dict(rot=(.12, -.05, 0), z=(1.12, 1.05, 1.0))),
+    give_up,
     ("who-am-i", (BLUE, W, K, PINK, K), (609, -426, 66), dict(z=(1.0, 1.06, 1.12))),
-    ("hush", (K, W, RED, K, PINK), (330, -565, 0), {}),
+    out_of_order,
     ("echo", (VIOLET, W, CYAN, PINK, ORANGE), (-17, -330, 96), dict(z=(1.30, 1.12, 1.0))),
     ("nobody", (K, W, W, LEMON, CYAN), (-9, -322, 146), dict(hop=((0, -40), (0, 0), (0, 0)))),
-    ("hold-on", (K, ORANGE, K, K, CYAN), (-61, -150, 84), dict(rot=(-.035, .03, -.02), z=1.06)),
+    ("hold-stud", (K, W, W, ORANGE, BLUE), (0, 0, 106), dict(z=((1.0, 1.0), (1.05, .96), (1.11, .92)))),
     ("let-go", (K, W, PINK, LIME, VIOLET), (-150, 70, 96), dict(hop=((0, -60), (0, 0), (0, 50)))),
 ]
 # from here on the dot does not move any more
 STORM = [
     ("stuck", (K, LEMON, K, K, BLUE), (-9, -20, 152), dict(rot=(-.05, .04, 0), z=(1.08, 1.04, 1.0))),
     ("wrong", (W, W, PINK, K, K), (-9, -21, 212), dict(z=(1.12, 1.0, 1.0))),
-    ("inside-out", (K, W, K, BLUE, LIME), (204, 3, 88), dict(z=(.94, .88, .86), most=1.0)),
+    ("end-of-line", (K, W, PINK, LEMON, CYAN), (-32, 25, 150), dict(z=(1.0, 1.0, 1.0))),
     ("too-late", (K, W, VIOLET, PINK, LEMON), (-9, 17, DOT), dict(rot=(-.10, .05, 0))),
-    ("trapped", (K, ORANGE, K, W, W), (0, 52, 84, 1.12, 0), dict(z=((1.0, 1.25), (1.0, .94), (1.0, 1.0)))),
+    ("trapped-web", (K, W, K, ORANGE, K), (0, 0, 94), dict(rot=(-.05, .04, -.02), z=(1.06, 1.0, 1.03))),
     ("round-and-round", (K, W, RED, CYAN, BLUE), (-5, -3, DOT + 20), dict(rot=(-.25, 0, .25), z=(1.24, 1.0, 1.24))),
-    ("burst", (K, PINK, RED, LEMON, K), (-10, 99, DOT), dict(z=(1.0, 1.22, 1.5), most=1.12)),
+    hush,
     ("make-it-end", (K, W, VIOLET, VIOLET, LIME), (-9, 10, DOT), dict(z=(1.0, 1.08, 1.16))),
     ("snap", (K, W, CYAN, K, K), (-122, 6, DOT + 20), dict(rot=(.10, -.03, 0))),
     ("blank", ((BLUE, W, W, W, W), (W, W, W, W, W), (W, W, W, W, W)), (-60, -122, DOT), dict(most=1.10)),
@@ -154,7 +192,7 @@ def full_stop(s, n):
 
 
 SCENES = [(F(170 + i / 2), fn) for i, fn in enumerate((dead_end, game_over, end_it, whos_there, too_loud, not_me, lights_out, upside_down))]
-SCENES += [(F(174 + i / 4), poster(*c, i >= len(ORBIT))) for i, c in enumerate(ORBIT + STORM)]
+SCENES += [(F(174 + i / 4), c if callable(c) else poster(*c, i >= len(ORBIT))) for i, c in enumerate(ORBIT + STORM)]
 SCENES += [(F(181.5), void), (F(182), full_stop)]
 CUTS = [f for f, _ in SCENES[1:]]
 
