@@ -7,6 +7,8 @@ uniform vec4 swirl, swirl2;                            // x, y, reach, turns in 
 uniform vec4 dial;                                     // x, y, radius, turns: a disc of the drawing turns like a knob
 uniform vec4 bulge, bulge2;                            // x, y, reach, how much bigger the middle gets (below 0: smaller)
 uniform vec4 wave; uniform vec2 from;                  // how far, length, phase, 0 rows slide sideways or 1 columns slide up and down; it begins at height from.x and is full at from.y
+uniform vec4 crop;                                     // left, top, right and bottom of the part that is printed, when right is more than left; the rest is see-through
+uniform float see[5];                                  // 1: this plate (black, white, red, green, blue) is not printed but see-through
 uniform vec4 rest;                                     // the ink round the drawing when w is 1; else its edge goes on for ever
 uniform vec4 pull;                                     // right of x everything is stretched so many times, and gets thinner round height z by w
 vec2 blown(vec2 q, vec4 b) { vec2 v = q - b.xy; return b.w == 0. ? q : b.xy + v / (1. + b.w * exp(-dot(v, v) / (b.z * b.z))); }
@@ -25,5 +27,9 @@ vec4 picture(vec2 p) {
   vec3 o = in_ ? k2 * K + w2 * W + r2 * S.r + g2 * S.g + b2 * S.b : k_ * K + w_ * W + r_ * S.r + g_ * S.g + b_ * S.b;
   o /= all;
   if (rest.w > 0.) { vec2 e = abs(q) - .5 * D; o = mix(o, rest.rgb, clamp(max(e.x, e.y) / max(size, 1e-4) + .5, 0., 1.)); }
-  return vec4(o, 1.);
+  float a = 1. - (see[0] * K + see[1] * W + see[2] * S.r + see[3] * S.g + see[4] * S.b) / all;
+  if (crop.z > crop.x) { vec2 e = max(crop.xy - q, q - crop.zw); a *= clamp(.5 - max(e.x, e.y) / max(size, 1e-4), 0., 1.); }
+  if (a < 1.) { vec3 c = (in_ ? k2 : k_) * K * (1. - see[0]) + (in_ ? w2 : w_) * W * (1. - see[1]) + (in_ ? r2 : r_) * S.r * (1. - see[2]) + (in_ ? g2 : g_) * S.g * (1. - see[3]) + (in_ ? b2 : b_) * S.b * (1. - see[4]);
+    float ink = K * (1. - see[0]) + W * (1. - see[1]) + S.r * (1. - see[2]) + S.g * (1. - see[3]) + S.b * (1. - see[4]); o = c / max(ink, 1e-3) * a; }
+  return vec4(o, a);
 }

@@ -247,14 +247,17 @@ class Stage(shapes.Engine):
     def paint(self, picture, k="#000000", w="#FFFFFF", r="#FF2A1F", g="#FF2A1F", b="#1F3BFF"):
         return self.shader("paint", src=picture, k_=k, w_=w, r_=r, g_=g, b_=b)
 
-    def press(self, name, inks, zone=(0, 0, 0, 0), inks2=None, rest=None, **move):
-        """Print output-plates/NAME.png in five inks (black, white, red, green, blue); inks2 are used inside `zone`, `rest` is the ink round the drawing.
+    def press(self, name, inks, zone=(0, 0, 0, 0), inks2=None, rest=None, crop=(0, 0, 0, 0), **move):
+        """Print output-plates/NAME.png in five inks (black, white, red, green, blue); inks2 are used inside `zone`, `rest` is the ink round the drawing. An ink that
+        is None is see-through, and so is all outside `crop` (left, top, right, bottom): lay such pictures over others with s.over.
         The moves are those of press.glsl; zoom may be one number."""
+        see = [float(c is None) for c in inks]
+        inks, inks2 = [c or "#000000" for c in inks], [c or "#000000" for c in inks2 or inks]
         v = dict(at=(0, 0), pivot=(0, 0), zoom=(1, 1), rot=0.0, dial=(0, 0, 0, 0), swirl=(0, 0, 1, 0), swirl2=(0, 0, 1, 0), bulge=(0, 0, 1, 0), bulge2=(0, 0, 1, 0), wave=(0, 1, 0, 0), pull=(0, 0, 0, 0)) | move
         v["from"] = v.pop("grows", (0, 0))
         v["zoom"] = v["zoom"] if isinstance(v["zoom"], tuple) else (v["zoom"],) * 2
-        v |= dict(zip(("k_", "w_", "r_", "g_", "b_"), inks)) | dict(zip(("k2", "w2", "r2", "g2", "b2"), inks2 or inks))
-        return self.shader("press", src=self.image(self.here / f"output-plates/{name}.png"), zone=zone, rest=(*linear(rest)[:3], 1) if rest else (0, 0, 0, 0), **v)
+        v |= dict(zip(("k_", "w_", "r_", "g_", "b_"), inks)) | dict(zip(("k2", "w2", "r2", "g2", "b2"), inks2))
+        return self.shader("press", src=self.image(self.here / f"output-plates/{name}.png"), zone=zone, crop=crop, see=see, rest=(*linear(rest)[:3], 1) if rest else (0, 0, 0, 0), **v)
 
     def ball(self, picture, x, y=0, r=0, long=1.0, lean=0.0, colour="#FF2A1F", rim="#000000", wide=0.0):
         """x may be a list of (x, y, r, long, lean); it is `long` times as long in the direction `lean` (y points down)."""
@@ -288,11 +291,13 @@ class Stage(shapes.Engine):
         self.gl.disable(moderngl.BLEND)
 
     def image(self, path):
-        """A painted picture. Black stays black; use its brightness as a mask in a shader if it needs to be see-through."""
+        """A painted picture. Black stays black; use its brightness as a mask in a shader if it needs to be see-through. What lies in a folder called output-plates
+        says how much of each ink there is at a place, so its numbers are not turned into light."""
         path = Path(path)
         if path not in self.images:
             x = cv2.cvtColor(cv2.imread(str(path)), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
-            x = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
+            if path.parent.name != "output-plates":
+                x = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
             t = self.gl.texture((x.shape[1], x.shape[0]), 4, np.dstack([x, np.ones(x.shape[:2])]).astype(np.float16).tobytes(), dtype="f2")
             t.filter, t.repeat_x, t.repeat_y = (moderngl.LINEAR, moderngl.LINEAR), False, False
             b = type("Still", (), {"color_attachments": [t]})()

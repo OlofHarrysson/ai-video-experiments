@@ -37,12 +37,20 @@ def bar(x1, y1, x2, y2, w, c):
 
 
 # ---- I CAN'T STOP
-def howl(s, n):
-    """It gets up and howls; the howl winds out of it on both sides."""
-    a = ago(s, 56.74)
-    inks = (PLUM, CREAM, VIOLET, ORANGE, RED) if a < 0 else (PLUM, LEMON, PINK, VIOLET, RED)
-    return s.press("i-howl", inks, pivot=(0, 720), zoom=(pick(n, 1.3, .96, 1.0), pick(n, .60, 1.10, .96, 1.0) if a < 0 else pick(a, 1.08, 1.02, 1.04)),
-                   swirl=(-823, 84, -345, -.06 * n), swirl2=(823, 84, -345, .06 * n), bulge=(0, -270, 260, 0 if a < 0 else pick(a, .45, .25, .3)))
+VOICE = []
+
+
+def throat(s, n):
+    """The full stop falls into an open throat, and is its tongue. Then the voice comes out, and on the note everything has its colour."""
+    a, out = ago(s, 56.74), pick(n, 0, 0, 0, .10, .26, .48, .78)
+    move = dict(pivot=(-703, 720), zoom=(pick(n, 1.18, 1.0, 1.05, .98, 1.0), pick(n, .80, 1.04, .94, 1.02, 1.0)))
+    if a >= 0:
+        return s.press("i-throat", (PLUM, LEMON, RED, VIOLET, PINK), **move, bulge=(-703, -200, 330, pick(a, .42, .30)))
+    p = s.press("i-quiet", (PLUM, CREAM, PLUM if n < 2 else RED, VIOLET, VIOLET), **move)
+    if out:
+        VOICE[:] = VOICE or [s.table(np.load(HERE / "output-plates/i-voice.npy"))]
+        p = s.over(p, s.shader("spread", src=s.press("i-throat", (None, None, None, ORANGE, None), **move), way=VOICE[0], done=out))
+    return s.ball(p, -703, pick(n, -430, -60), 104, 1.28, pi / 2) if n < 2 else p
 
 
 FOOT = (5, -203)
@@ -61,35 +69,42 @@ def shadow(s, n):
     return s.over(ground, s.layers([bar(x, y + 4, x, y - up, 58, PLUM), bar(x - 66, y - up, x + 66, y - up, 40, PLUM), bar(x - 74, y - 12, x + 74, y - 12, 40, PLUM)], ground=None))
 
 
-def jacket(s, n):
-    """Belted up. The belts are pulled on the note, and pulled again."""
+def wall(s, n):
+    """CAN runs at the T, and all that comes of it is an apostrophe."""
     a = ago(s, 58.23)
-    tight = pick(n, .16, .05, .08) if a < 0 else pick(a, -.10, -.40, -.30, -.33, -.32, -.46, -.42, -.43)
-    return s.press("cant-jacket", (LEMON, CREAM, TEAL, RED, PLUM), at=(0 if a < 0 else pick(a, 22, -18, 12, -6, 0), 0), zoom=pick(n, 1.14, .97, 1.0), bulge=(0, 0, 640, tight))
+    push = pick(n, -350, -300, -270, -262) if a < 0 else pick(a, 26, -26, 12, -40, 16, -30, 12, -8)
+    hit = 0 if a < 0 else pick(a, 40, -14, 16, 2, 14, 0, 8, 0)
+    p = s.over(s.press("cant-wall", (TEAL, TEAL, TEAL, LEMON, TEAL), at=(hit, 0)), s.press("cant-wall", (PLUM, CREAM, None, None, None), crop=(-1280, -720, 760, 720), at=(push, 0)))
+    x = 702 + (push if a < 0 else (push + hit) / 2)
+    return s.ball(p, x, -398, 120, 1.0 if a < 0 else pick(a, 1.45, 1.20, 1.32, 1.08, 1.32, 1.12, 1.28), pi / 2)
 
 
 def knot(s, n):
     """The same word, tied up in itself. On the note somebody pulls both ends."""
     a = ago(s, 59.48)
     if a < 0:
-        return s.press("cant-knot", (PLUM, VIOLET, LEMON, RED, LEMON), zoom=pick(n, 1.14, .97, 1.0))
-    return s.press("cant-knot", (PLUM, VIOLET, LEMON, RED, LEMON), zoom=(pick(a, 1.12, 1.06, 1.08), pick(a, .84, .92, .90)), bulge=(40, 120, 420, pick(a, -.42, -.30, -.34)), rot=pick(a, .03, -.02, .012, 0))
+        return s.press("cant-knot", (LEMON, VIOLET, LEMON, RED, LEMON), zoom=pick(n, 1.14, .97, 1.0))
+    return s.press("cant-knot", (LEMON, VIOLET, LEMON, RED, LEMON), zoom=(pick(a, 1.12, 1.06, 1.08), pick(a, .84, .92, .90)), bulge=(40, 120, 420, pick(a, -.42, -.30, -.34)), rot=pick(a, .03, -.02, .012, 0))
 
 
 def dam(s, n):
-    """A dam with holes in it. On the note the water comes through."""
+    """A dam, and the full stop is the plug in it. On the note it gives way."""
     a = ago(s, 60.74)
-    hard = a >= 0
-    return s.press("stop-dam", (LEMON, CREAM, RED, CYAN if not hard else CREAM, BLUE), at=(0, pick(n, -160, 24, -8, 0) if not hard else pick(a, 34, 22, 30)), zoom=1.06 if hard else 1.0,
-                   wave=(pick(a, 70, 96, 120) if hard else 24, 300, -1.2 * n, 0), grows=(60, 420))
+    if a < 0:
+        p = s.press("stop-dam", (LEMON, CREAM, LEMON, BLUE, BLUE), at=(0, pick(n, -160, 24, -8, 0)), wave=(18, 300, -1.2 * n, 0), grows=(60, 420))
+        return s.ball(p, 256 + pick(n, 0, 0, 0, 0, 7, -7, 8, -8), pick(n, -240, -66, -98, -90), 136, 1.0 + .05 * (n % 2), pi / 2)
+    p = s.press("stop-dam", (LEMON, CREAM, LEMON, CYAN, BLUE), at=(0, pick(a, 34, 22, 30)), zoom=1.06, wave=(pick(a, 70, 100, 130), 300, -1.2 * n, 0), grows=(60, 420))
+    return s.ball(p, pick(a, 300, 440, 700), pick(a, 60, 300, 640), pick(a, 200, 330, 520), 1.18, 1.0)
 
 
 def thumb(s, n):
-    """Somebody presses the O. Twice."""
+    """Somebody presses the O. Once."""
     a = ago(s, 61.49)
-    lift = pick(n, 560, 150, -30, 0) if a < 0 else pick(a, 210, -34, -8, 0)
-    hop = pick(n, 0, 0, 90, 34, -14, 0) if a < 0 else pick(a, 0, 74, 30, -10, 0)
-    return s.shader("thumb", src=s.image(HERE / "output-plates/stop-thumb.png"), k_=PLUM, w_=CREAM, r_=PINK, g_=LEMON, b_=ORANGE, eye_=RED, lift=float(lift), hop=float(hop))
+    lift = pick(n, 560, 490, 470, 470, 300, 110) if a < 0 else pick(a, -40, -10, 0)
+    hop = 0 if a < 0 else pick(a, 0, 110, 60, 0)
+    p = s.press("stop-letters", (RED, CREAM, ORANGE, ORANGE, ORANGE), at=(0, -hop), rest=ORANGE)
+    p = s.shader("thumb", src=p, face=CREAM, inner=PLUM, rim=ORANGE, lift=float(lift))
+    return s.over(p, s.press("stop-thumb", (None, None, PINK, LEMON, None), at=(0, -lift)))
 
 
 def drain(s, n):
@@ -105,63 +120,71 @@ def drain(s, n):
 
 
 def hand(s, n):
-    """Out of the dark, straight at us."""
+    """Out of the dark, straight at us, with the full stop in it. On the note it stops, and so does everything."""
     a = ago(s, 63.49)
     if a < 0:
-        side = PLUM if n == 0 else VIOLET
-        return s.press("stop-hand", (PLUM, LEMON, PLUM if n == 0 else PINK, side, PLUM), pivot=(-40, 60), zoom=pick(n, .30, .80, 1.12, .98, 1.0))
-    return s.press("stop-hand", (PLUM, CREAM, VIOLET, ORANGE, PINK), pivot=(-60, -60), zoom=pick(a, 1.46, 1.30, 1.34, 1.37, 1.40), rot=pick(a, -.05, .03, 0))
+        side, z = PLUM if n == 0 else VIOLET, pick(n, .30, .80, 1.12, .98, 1.02, 1.08)
+        p = s.press("stop-hand", (PLUM, LEMON, PLUM if n == 0 else PINK, side, PLUM), pivot=(-40, 60), zoom=z)
+    else:
+        z = .95
+        p = s.press("stop-hand", (PINK, CREAM, PLUM, PLUM, PLUM), pivot=(-40, 60), zoom=z)
+    return s.ball(p, -40 + 448 * z, 60 - 250 * z, 104 * z)
 
 
 # ---- SOMEONE
 DARK = "#4B2380"
 
 
-FLATS = [(-1250, -893), (-893, -543), (-543, -135), (-135, 210), (210, 560), (560, 925), (925, 1280)]  # from where to where the lights of each letter reach
-
-
 def house(s, n):
-    """A block of flats at night, every window lit. The full stop hops over the roof and looks for somebody; the flat under it answers."""
+    """A block of flats at night, every window lit. On the note they all go dark but one."""
     a = ago(s, 64.74)
-    x, up = -1330 + 262 * n, pick(n, 640, 70, -26, 0)
-    l, r = next(((l, r) for l, r in FLATS if l <= x < r), (5000, 5001))
-    p = s.press("someone-house", (PLUM, DARK if a == 0 else LEMON, PLUM, CREAM, VIOLET), at=(0, up), zone=((l + r) / 2, 0, (r - l) / 2, 3000), inks2=(PLUM, PINK, PLUM, CREAM, VIOLET))
-    return s.ball(p, x, -566 + up - pick(n % 4, 0, 56, 74, 50), 92, 1.16, 0)
+    at = (0, pick(n, 90, -18, 0))
+    if a < 0:
+        return s.ball(s.press("someone-house", (PLUM, LEMON, PLUM, CREAM, VIOLET), at=at), 384, pick(n, 130, 22, 40), 34)
+    p = s.press("someone-house", (PLUM, DARK, PLUM, CREAM, "#38106B"), zone=(384, 100, 178, 610), inks2=(PLUM, LEMON, PLUM, CREAM, "#38106B"), at=at)
+    return s.ball(p, 384, pick(a, 70, 20, 40), pick(a, 60, 48, 52))
 
 
-def phone(s, n):
-    """Somebody calls. It rings on the note."""
+def cord(s, n):
+    """Somebody calls. The line ends in the air; on the note the plug swings and knocks the full stop away."""
     a = ago(s, 65.49)
-    ring = a >= 0
-    return s.press("someone-phone", (PLUM, CREAM, TEAL, LEMON, PINK), at=((-1) ** n * 26 if ring else 0, 0), rot=(-1) ** n * .03 if ring else pick(n, -.10, .03, 0), zoom=1.05 if ring else pick(n, 1.2, .97, 1.0))
+    inks = (PLUM, CREAM, LEMON, LEMON, TEAL)
+    at = (0, pick(n, 90, -20, 6, 0)) if a < 0 else ((-1) ** n * pick(a, 26, 20, 14, 10, 8), 0)
+    swing = pick(n, .12, -.05, -.09, -.05, 0, .04) if a < 0 else pick(a, .56, .34, .02, -.12, -.05, .06)
+    p = s.press("someone-cord", inks, zone=(1160, 250, 125, 480), inks2=(PLUM,) * 5, at=at)
+    p = s.over(p, s.press("someone-cord", (None,) + inks[1:], crop=(1040, -236, 1280, 720), pivot=(1236, -230), at=at, rot=swing))
+    x = 640 if a < 0 else pick(a, 520, 160, -220, -600, -980)
+    return s.ball(p, x, 626 if a < 0 else pick(a, 600, 560, 606, 626), 88, 1.0 if a < 0 else pick(a, 1.35, 1.25, 1.12, 1.0), 0)
 
 
 def shore(s, n):
+    """SOMEONE goes under; what the water shows does not, and swims away. A buoy comes up."""
     a = ago(s, 66.23)
     under = pick(a, 60, 260, 520, 760, 900) if a >= 0 else 0
     b = ago(s, 66.49)
     off = pick(b, 24, 90, 170, 260, 370) if b >= 0 else 0
-    return s.shader("shore", word="someone", n=float(n), under=float(under), off=float(off), sun=pick(n, 250, 120, 90, 80, 60, 40, 20, 0, -30, -60, -90), rough=30. + 3 * n, base=90., sky=ORANGE, sea=VIOLET, sea2="#4A00A8", sun_=RED, glow=PINK, face=CREAM, twin=LEMON, dark=PLUM)
+    p = s.shader("shore", word="someone", n=float(n), under=float(under), off=float(off), sun=-4000, rough=30. + 3 * n, base=90., sky=ORANGE, sea=VIOLET, sea2="#4A00A8", sun_=RED, glow=PINK, face=CREAM, twin=LEMON, dark=PLUM)
+    return s.ball(p, -40, pick(b, -60, -190, -130, -86, -104), 88, pick(b, 1.2, 1.1, 1.0), pi / 2) if b >= 0 else p
 
 
 def alone(s, n):
-    """The house again. SOME goes to sleep. ONE stays up, and then its lights go out one by one."""
+    """SOME have turned their backs. ONE comes out of the row, straight at us and past, and there is a place empty."""
     a = ago(s, 67.48)
-    near = n >= 2
-    left, right = 212, 1275
-    if a >= 0:
-        right = pick(a, 925, 925, 560, 560, 212, 212)
-    lit = (1000, 0, 3000, 3000) if n == 0 else ((left + right) / 2, 0, max((right - left) / 2, .01), 3000)
-    k = pick(n - 2, 2.05, 2.24, 2.18) if near else 1.0
-    p = s.press("someone-house", (PLUM, DARK, PLUM, PLUM, VIOLET), zone=lit, inks2=(PLUM, LEMON, PLUM, PLUM, VIOLET), pivot=(740, 0), at=(-740, 0) if near else (0, 0), zoom=(k, pick(n - 2, 1.6, 1.42, 1.46) if near else 1.0))
-    return p
+    p = s.press("some-backs", (PLUM, CREAM, LEMON, TEAL, LEMON), at=(0, pick(n, 60, -14, 0)))
+    if a > 3:
+        return p
+    x, z = (860, (.34, .98)) if a < 0 else pick(a, (790, (.46, 1.10)), (640, (.72, 1.42)), (400, (1.15, 2.0)), (60, (2.1, 3.4)))
+    step = 0 if a < 0 else pick(a, 0, 40, 120, 300)
+    p = s.over(p, s.press("one-coat", (PLUM, LEMON, LEMON, None, PLUM), pivot=(0, 720), at=(x, step + (pick(n, 60, -14, 0) if a < 0 else 0)), zoom=z))
+    return s.ball(p, x, 720 + step - 1290 * z[1], 74 if a < 0 else pick(a, 90, 120, 170, 260))
 
 
 # ---- TAKE THE WORDS
 def take(s, n):
     a = ago(s, 68.74)
     shut = pick(a, .5, .36, .40) if a >= 0 else 0
-    return s.press("take-hand", (PLUM, CREAM, PINK, LEMON, TEAL), at=(pick(n, -1100, -170, 46, 0) if a < 0 else pick(a, -70, -130, -200), 0), bulge=(1060, 0, 330, -shut))
+    p = s.press("take-hand", (PLUM, CREAM, PINK, LEMON, TEAL), at=(pick(n, -1100, -170, 46, 0) if a < 0 else pick(a, -70, -130, -200), 0), bulge=(1060, 0, 330, -shut))
+    return s.ball(p, *pick(a, (640, -330, 104), (250, -640, 112)), 1.25, .7) if a >= 0 else p
 
 
 def tongue(s, n):
@@ -175,10 +198,13 @@ def tongue(s, n):
 
 
 def scarf(s, n):
-    """Pulled out of a mouth like a conjurer's scarves, one tug on every note."""
+    """Pulled out of a mouth like a conjurer's scarves: it hangs, and on the notes it is snapped straight."""
     a, b = ago(s, 70.24), ago(s, 70.49)
-    f = pick(b, 1.66, 1.50, 1.54, 1.60, 1.70, 1.85) if b >= 0 else pick(a, 1.32, 1.20) if a >= 0 else pick(n, .60, 1.05, .98)
-    return s.press("words-scarf", (PLUM, PINK, LEMON, TEAL, VIOLET), pull=(-1170, f, -110, (f - 1) * .22 if f > 1 else 0))
+    f = pick(b, 1.02, .985, 1.0) if b >= 0 else pick(a, .93, .90) if a >= 0 else pick(n, .60, .84, .80)
+    sway = pick(b, 34, -24, 16, -10, 6, 0) if b >= 0 else pick(a, 70, 84) if a >= 0 else pick(n, 60, 110, 100)
+    p = s.press("words-scarf", (PLUM, PINK, LEMON, TEAL, VIOLET), pull=(-1170, f, -110, (f - 1) * .3), wave=(sway, 2900, -.55, 1))
+    x = -1170 + 857 * f
+    return s.ball(p, x, 176 - sway * sin(-313 / 2900 * 2 * pi - .55), 50, 1.3, pi / 2)
 
 
 STRIP = "poster:chango:WORDSWORDSWORDS"
@@ -191,9 +217,10 @@ def strip(s, n):
     wide, home = 2.86, -20 - 2.86 * (LETTERS[4][0] + LETTERS[8][1]) / 2  # five letters fill the frame
     x = home + (pick(n, 2500, 1750, 1050, 500, 120) if a < 0 else 0)
     size = dict(stretch=(wide, pick(n, .80, .74) if a < 0 else pick(a, .94, .82, .86)))
+    spot = (x + wide * (LETTERS[6][0] + LETTERS[6][1]) / 2 + 36, -20, 56, 1.6, pi / 2)
     if a < 0:
-        return s.layers([solid(STRIP, ORANGE, pos=(x, 0), **size)], ground=PLUM)
-    return s.layers([solid(STRIP, DARK, cellBits=0b111111000001111, pos=(x, 0), **size), solid(STRIP, LEMON, cellBits=0b111110000, pos=(x, 0), **size)], ground=PLUM)
+        return s.ball(s.layers([solid(STRIP, ORANGE, pos=(x, 0), **size)], ground=PLUM), *spot)
+    return s.ball(s.layers([solid(STRIP, DARK, cellBits=0b111111000001111, pos=(x, 0), **size), solid(STRIP, LEMON, cellBits=0b111110000, pos=(x, 0), **size)], ground=PLUM), *spot)
 
 
 def sword(s, n):
@@ -205,17 +232,27 @@ def sword(s, n):
 
 
 # ---- OUT OF ME
-def gum(s, n):
+def hole(s, n):
+    """The full stop goes in at the mouth. On the note OUT opens round it, right through the head."""
     a = ago(s, 73.51)
-    x, y = pick(n, (.74, 1.14), (1.06, .96), (.99, 1.0), (1.0, 1.0)) if a < 0 else pick(a, (1.30, .74), (1.20, .84), (1.24, .80), (1.28, .76), (1.34, .72))
-    return s.press("out-gum", (PLUM, PINK, VIOLET, LEMON, ORANGE), pivot=(-1220, -90), zoom=(x, y))
+    k = pick(n, 1.10, .99, 1.0) if a < 0 else pick(a, 1.12, .99, 1.02, 1.0)
+    p = s.press("out-head", (PLUM, LEMON, PLUM, PLUM if a < 0 else LEMON, PLUM), pivot=(-1280, 60), zoom=k)
+    x = pick(n, -1230, -1130, -1000, -850, -710) if a < 0 else -1280 + 583 * k
+    return s.ball(p, x, pick(n, 210, 190, 160, 130, 112) if a < 0 else 110, 82 if a < 0 else pick(a, 128, 92, 100), 1.2 if a < 0 else 1.0, 0)
 
 
-def arm(s, n):
-    """An arm comes out of the O. Two pulls."""
+def small(s, n):
+    """A small word in the middle of nothing. What holds it together is pulled out of it, and snaps."""
     a, b = ago(s, 74.24), ago(s, 74.49)
-    k = pick(b, 1.0, .82, .86, .9, .95) if b >= 0 else pick(a, .5, .36, .40) if a >= 0 else 0
-    return s.press("of-arm", (PLUM, CREAM, VIOLET, LEMON, PINK), pivot=(-1280, 300), at=(-200 * k, 60 * k), rot=-.10 * k, zoom=((pick(n, .42, 1.10, .98, 1.0) if a < 0 else 1.0) + .16 * k, (pick(n, 1.2, .97, 1.0) if a < 0 else 1.0) + .10 * k))
+    left, right = (pick(b, -300, -370, -400, -418, -430), pick(b, 620, 830, 930, 985, 1010)) if b >= 0 else (pick(a, -170, -180), pick(a, 290, 350)) if a >= 0 else (-132, 112)
+    size, wide = .175, 0 if a < 0 else pick(b, 22, 15, 11, 8, 6) if b >= 0 else pick(a, 44, 34)
+    torn = s.f == frame_at(75) - 1
+    left, right = (-330, 1230) if torn else (left, right)
+    pull = 0 if a < 0 else pick(a, .10, .06) if b < 0 else pick(b, .16, .10, .12)
+    thread = [] if not wide else [bar(left + 60, 0, left + 190, -46, 9, CREAM), bar(right - 70, 0, right - 170, 40, 9, CREAM)] if torn else [bar(left + 110, 0, right - 90, 0, wide, CREAM)]
+    p = s.layers([*thread, solid("poster:chango:O", VIOLET, scale=size * pick(n, 1.6, .9, 1.0), stretch=(.76 + pull, 1 - pull), pos=(left, 0), rot=0),
+                  solid("poster:chango:F", VIOLET, scale=size * pick(n, 1.6, .9, 1.0), stretch=(.76 + pull, 1 - pull), pos=(right, 0), rot=.5 if torn else 0)], ground=PINK)
+    return s.ball(p, left + 16, 0, 24)
 
 
 SPOUT = (790, 190)
@@ -234,27 +271,39 @@ def tap(s, n):
 
 
 def full(s, n):
-    """ME is full of words. Then they fall out."""
+    """ME is full of words. Then they fall out, the last one with its full stop."""
     rows, high, g = [], 236, max(0, n - 3)
     for i in range(7):
         t = max(0.0, g - (6 - i) * .22)
         rows.append(solid("poster:chango:WORDS", PLUM, scale=.17, tile=(476, 1e6, 0, 0), scroll=((-1) ** i * 34 * n + 190 * i, (i - 3) * high + 104 * t * t)))
-    words = s.layers(rows if n < 8 else [], ground=CREAM if n < 8 else LEMON)
+    words = s.layers(rows if n < 7 else [], ground=CREAM if n < 8 else LEMON)
     z = pick(n, 1.14, .96, 1.0) if n < 8 else pick(n - 8, .92, 1.03, 1.0)
-    return s.shader("fill", word="me", src=words, ground=PINK if n < 8 else VIOLET, rim=PLUM, wide=30., zoom=(1.02 * z, 1.02 * z))
+    p = s.shader("fill", word="me", src=words, ground=PINK if n < 8 else VIOLET, rim=PLUM, wide=30., zoom=(1.02 * z, 1.02 * z))
+    if n < 7:
+        return p
+    x, y, turn = pick(n - 7, (1040, 560, .85), (1085, 690, 1.25), (1110, 900, 1.45), (1110, 1300, 1.5))
+    p = s.over(p, s.layers([solid("poster:chango:WORDS", PLUM if n < 8 else CREAM, scale=.20, pos=(x, y), rot=turn)], ground=None))
+    return s.ball(p, *pick(n - 7, (930, 400, 46), (960, 440, 52), (985, 540, 56), (1000, 690, 60)))
 
 
-def peel(s, n):
+def skin(s, n):
+    """What is left of ME is blown up, held shut by the full stop. On the note it flies off, and there is only the skin."""
     a = ago(s, 77.49)
     if a < 0:
-        return s.press("me-peel", (PLUM, CREAM if n % 4 < 2 else ORANGE, ORANGE if n % 4 < 2 else CREAM, LEMON, TEAL), zoom=pick(n, 1.14, .97, 1.0))
-    return s.press("me-peel-b", (PLUM, CREAM, ORANGE, LEMON, VIOLET), zoom=pick(a, 1.12, .98, 1.0), wave=(16, 900, 1.2 * n, 1))
+        k = pick(n, .84, .96, 1.0, 1.03, 1.06)
+        p = s.press("me-balloon", (PLUM, CREAM, TEAL, TEAL, ORANGE), pivot=(0, 640), zoom=(k, k), bulge=(0, 60, 1500, pick(n, -.10, 0, .03, .07, .12)))
+        return s.ball(p, 575 * k, 640 - 10 * k, 76)
+    p = s.press("me-flat", (VIOLET, CREAM, LEMON, LEMON, ORANGE), pivot=(0, -340), zoom=(pick(a, 1.10, .97, 1.0), pick(a, 1.20, .86, 1.05, .98, 1.0)), wave=(pick(a, 40, 26, 16, 10, 8), 1100, 1.5 * n, 1), grows=(-340, 700))
+    return s.ball(p, *pick(a, (690, 470), (900, 610), (1060, 652), (1150, 640), (1190, 652)), 66, pick(a, 1.35, 1.15, 1.0), .6)
 
 
 def between(s, n):
+    """ME, any number of times. The full stop is in the eye of it and grows, and swallows all but one."""
     a = ago(s, 78.24)
     g = n * .055 + (0 if a < 0 else pick(a, .10, .16, .20, .23, .25))
-    return s.shader("between", tile="me-tile-b", at=(.9, 0.), arms=4., spin=2., go=g + 1.3, ink=[CREAM, PLUM, LEMON, PINK], under=[PINK, ORANGE, PLUM, CREAM])
+    p = s.shader("between", tile="me-tile-b", at=(.9, 0.), arms=4., spin=2., go=g + 1.3, ink=[CREAM, PLUM, LEMON, PINK], under=[PINK, ORANGE, PLUM, CREAM])
+    p = s.ball(p, -648, 0, pick(n, 30, 34, 38, 44, 52, 62, 76, 110, 210, 520, 1250))
+    return s.over(p, s.layers([solid("me", CREAM, scale=.17, pos=(-760, 90), rot=.3)], ground=None)) if n > 7 else p
 
 
 def field(s, n):
@@ -275,22 +324,27 @@ def mirror(s, n):
 
 
 def turned(s, n):
-    """The eye dives after it: there is only WE. On the note the water stands still."""
+    """The eye dives after it: there is only WE. On the note WE is turned round, and it was ME."""
     a = ago(s, 81.49)
-    close = pick(n, .35, .92, 1.05, .98, 1.0) if a < 0 else pick(a, 1.10, .99, 1.02)
-    look = (pick(n, 60, 0), 362 * min(close, 1), 1 + .08 * close, 1 + .93 * close)
-    colours = WATER if a < 0 else WATER | dict(sea=PINK, sea2=PINK, we=PLUM)
-    return s.shader("mewe", **colours, look=look, drift=0., tall=1.0, ripple=pick(n, 30, 24, 20, 17, 14, 12) if a < 0 else 0., run=9 + n * .9)
+    if a < 0:
+        close = pick(n, .35, .92, 1.05, .98, 1.0)
+        p = s.shader("mewe", **WATER, look=(pick(n, 60, 0), 362 * min(close, 1), 1 + .08 * close, 1 + .93 * close), drift=0., tall=1.0, ripple=pick(n, 30, 24, 20, 17, 14, 12), run=9 + n * .9)
+        return s.ball(p, 0, pick(n, -560, -610, -640), 60)
+    p = s.shader("flip", word="me", high=float(pick(a, -.45, .22, .84, 1.05, 1.0)), ground=PINK, ink=PLUM)
+    return s.ball(p, pick(a, 0, -300, -520, -560), pick(a, -640, -520, -400, -330), 84)
 
 
 ROW = 62.0
 
 
 def knit(s, n):
-    """It was knitted, and somebody has the thread."""
-    a, b = ago(s, 82.24), ago(s, 82.5)
-    level, upto = (pick(b, 330, 60, -210, -450, -660, -800), pick(b, -300, 700, -900, 400, -1000, -1280)) if b >= 0 else (pick(a, 620, 480), pick(a, 200, -800)) if a >= 0 else (720, 640)
-    return s.shader("knit", src=s.image(HERE / "output-plates/me-knit.png"), k_=PLUM, w_=CREAM, r_=TEAL, thread=CREAM, level=float(level), upto=float(upto), run=1.4 * n, slack=30. if a < 0 else 14., away=70.)
+    """It was knitted, and the full stop has the thread. Row by row; the last loop holds on for a moment."""
+    gone = pick(n, 0, 0, .55, 1.35, 2.7, 4.9, 8.2, 12.4, 17.3, 22.0, 22.0)
+    row, part = int(gone), gone - int(gone)
+    level, upto = (720 - 62 * row, 1280 - 2560 * part) if gone else (720, 640)
+    y = pick(n, 560, 566, 540, 470, 400, 330, 260, 190, 130, 80, 70)
+    p = s.shader("knit", src=s.image(HERE / "output-plates/me-knit.png"), k_=PLUM, w_=CREAM, r_=TEAL, thread=CREAM, level=float(level), upto=float(upto), run=1.4 * n, slack=30. if gone < 2 else 14., away=float(y))
+    return s.ball(p, 1190, y, 58 + 7 * n)
 
 
 def curve(points, count=160):
@@ -317,16 +371,19 @@ def level(left, right, y):
 
 
 def line(s, n):
-    """What is left is a thread. It still tries to write me; then it is pulled straight."""
+    """What is left is a thread. It still tries to write me; then it is pulled straight, and the full stop runs along it to where the typing goes on."""
     a = ago(s, 83.5)
     if a < 0:
         p = level(-1290, 1290, 70) + (SCRIPT - level(-1290, 1290, 70)) * pick(n, .55, 1.12, .96, 1.0)
+        spot = (560, pick(n, 150, 206, 186, 190), 46)
     else:
         p = level(-1290, 1290, CURSOR[1]) + (SCRIPT - level(-1290, 1290, 70)) * pick(a, .34, -.10, .04, 0) if a < 4 else level(CURSOR[0] - 260, CURSOR[0] + 260, CURSOR[1])
-    return s.shader("thread", seg=np.hstack([p[:-1], p[1:]]), count=len(p) - 1, wide=pick(a, 13, 9, 6, 4, 3) if a >= 0 else 13., ground=PLUM if a < 1 else K, ink=CREAM if a < 1 else W)
+        spot = pick(a, (380, -40, 42), (-60, -100, 38), (-460, -95, 34), (-700, -95, 28), (CURSOR[0], -95, 22))
+    picture = s.shader("thread", seg=np.hstack([p[:-1], p[1:]]), count=len(p) - 1, wide=pick(a, 13, 9, 6, 4, 3) if a >= 0 else 13., ground=PLUM, ink=CREAM)
+    return s.ball(picture, *spot)
 
 
-SCENES = [howl, shadow, jacket, knot, dam, thumb, drain, hand, house, phone, shore, alone, take, tongue, scarf, strip, sword, gum, arm, tap, full, peel, between, field, mirror, turned, knit, line]
+SCENES = [throat, shadow, wall, knot, dam, thumb, drain, hand, house, cord, shore, alone, take, tongue, scarf, strip, sword, hole, small, tap, full, skin, between, field, mirror, turned, knit, line]
 
 
 def draw(s, f):
