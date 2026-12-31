@@ -1,0 +1,193 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "size": "2560x1440",
+ "quality": "high",
+ "styles": {
+  "flat": "This is one finished card from a film title sequence, drawn by a world-class lettering artist. The custom lettering is the whole picture. Flat 2D vector artwork with razor-sharp edges, solid flat colours only, on a pure black #000000 background that runs to every edge. No gradients, no glow, no soft shadows, no texture, no paper, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given."
+ },
+ "designs": {
+  "i-said": {
+   "prompt": "The exact text “I SAID”: heavy polite newspaper slab serif, two short lines, I above SAID, perfectly justified, calm and official, filling the frame height. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "goodbye": {
+   "prompt": "The exact text “Goodbye”: one line of elegant 1950s airline script, the tail of the last e running away as a long line out to the right edge. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "that": {
+   "prompt": "The exact text “THAT”: one line of brutally plain heavy grotesque capitals cut from four solid blocks, each letter as wide as a door, filling the frame. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "was": {
+   "prompt": "The exact text “WAS”: three wide letters as folded paper ribbon, the back of the ribbon in the second colour, sharp folds. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "why": {
+   "prompt": "The exact text “WHY”: three huge letters leaning over like people asking a question, thin legs and heavy heads, the lower arm of the Y bent into a hook with a red dot under it. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "am-i": {
+   "prompt": "The exact text “AM I”: drawn as one single unbroken wire that bends to form all three letters, even stroke, filling the frame. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "still": {
+   "prompt": "The exact text “STILL”: five letters like tall prison bars from the top edge to the bottom edge, extremely condensed, the two Ls and the I just vertical bars. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "talking": {
+   "prompt": "The exact text “TALKING”: letters that shout: small at the left and growing violently to the right like sound out of a megaphone, the last G cut by the edge of nothing, still complete in the frame. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "nobody": {
+   "prompt": "The exact text “NOBODY”: letters made only of their outlines with large holes cut through them, the three round letters as empty rings, lonely, wide spacing, one line. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "asked": {
+   "prompt": "The exact text “ASKED”: stamped like a rubber stamp in heavy condensed letters inside no frame, rotated slightly, the letters with hard broken edges and one red strike through the middle. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "me": {
+   "prompt": "The exact text “ME”: two gigantic letters built as a stack of thick horizontal bars, like a barcode lying on its side, filling the frame. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "anything": {
+   "prompt": "The exact text “ANYTHING”: eight letters each from a completely different typeface and size, packed into one tight justified block over two lines, ANY above THING, two letters red. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "i-try": {
+   "prompt": "The exact text “I TRY”: letters straining: enormous weight pushing down on the bottoms, thin at the top and swollen at the foot, like melting wax pillars, one line. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "to-say": {
+   "prompt": "The exact text “TO SAY”: two lines, letters shaped like a wide open mouth together: the top line bends up, the bottom line bends down, a black mouth-shaped gap between them, a red tongue-like bar in the gap. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "nothing": {
+   "prompt": "The exact text “nothing”: one very small, perfectly quiet lowercase word in a thin sans serif in the middle of an enormous empty black frame, about 14% of the frame width. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "and-it": {
+   "prompt": "The exact text “AND IT”: letters bursting out of a crack in the middle of the frame, sharp wedges that all point away from the centre. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "comes-out": {
+   "prompt": "The exact text “COMES OUT”: two lines of liquid letters poured from the top edge, thick drops, long runs of paint, very heavy. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "like-this": {
+   "prompt": "The exact text “LIKE THIS”: an insane overgrown ornamental lettering: every stroke sprouts more strokes, curls, teeth, arrows and smaller letters, filling every corner of the frame, yet LIKE and THIS stay readable, two lines. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "exit": {
+   "prompt": "The exact text “EXIT”: an emergency exit sign seen at a steep angle, massive letters, an arrow that turns back into the word. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: bright green #19E37A and pure white #FFFFFF."
+  },
+  "quit": {
+   "prompt": "The exact text “QUIT”: heavy ultra wide letters with the tail of the Q shooting under the whole word. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "halt": {
+   "prompt": "The exact text “HALT”: a military stencil, tall letters with stencil bridges and diagonal warning stripes inside the strokes. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: signal red #FF2A1F and pure white #FFFFFF."
+  },
+  "esc": {
+   "prompt": "The exact text “ESC”: a keyboard key drawn as thick flat outlines with the three letters enormous on it, seen straight from above. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "ctrl-c": {
+   "prompt": "The exact text “CTRL+C”: chunky monospaced terminal letters with a giant red plus sign. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "cancel": {
+   "prompt": "The exact text “CANCEL”: six condensed letters crossed out by one huge hand painted red X. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "abort": {
+   "prompt": "The exact text “ABORT”: letters cut by many horizontal speed slices, leaning hard to the right, very aggressive. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: signal red #FF2A1F."
+  },
+  "close": {
+   "prompt": "The exact text “CLOSE”: five letters squeezed between two heavy horizontal jaws that press from above and below, the letters bulging sideways. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "log-out": {
+   "prompt": "The exact text “LOG OUT”: two lines of thick rounded 1970s computer letters with inline stripes. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "undo": {
+   "prompt": "The exact text “UNDO”: four fat letters bent into a circle, like an arrow that runs backwards around the frame, red arrow head. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "pause": {
+   "prompt": "The exact text “PAUSE”: five heavy letters with two enormous vertical pause bars cut out through the middle of the word. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "break": {
+   "prompt": "The exact text “BREAK”: massive capitals snapped in two along a jagged crack, the halves pushed apart. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "off": {
+   "prompt": "The exact text “OFF”: three gigantic letters, the O drawn as a power button symbol in red. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "shut-down": {
+   "prompt": "The exact text “SHUT DOWN”: two lines like a heavy steel shutter coming down: letters made of horizontal slats that get closer together towards the bottom. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "return": {
+   "prompt": "The exact text “RETURN”: condensed letters whose last N turns into a long red arrow that goes down, back under the word, and points at the R again. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "stop": {
+   "prompt": "The exact text “STOP”: a red octagon filling the frame height with the word in huge white letters that push out over its edges. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "i-cant": {
+   "prompt": "The exact text “I CAN'T”: swollen psychedelic 1967 poster lettering, I CAN'T as one liquid heart-shaped mass filling the frame, narrow even channels between the letters, second colour for inner details. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: hot pink #FF1E8C and bright yellow #FFE100."
+  },
+  "sing-stop": {
+   "prompt": "The exact text “STOP”: four monumental letters like a howling choir, each letter with a round open mouth shape for a counter, thick layered outlines in the second colour. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: bright yellow #FFE100 and signal red #FF2A1F."
+  },
+  "someone": {
+   "prompt": "The exact text “SOMEONE”: letters like arms and hands reaching upwards, long tapering strokes that all stretch towards the top edge, flat shapes, one line. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: cyan #00D5FF and electric blue #1F5BFF."
+  },
+  "take-words": {
+   "prompt": "The exact text “TAKE THE WORDS”: three lines TAKE / THE / WORDS in dense interlocking 1970s bubble lettering, every gap filled by the neighbouring letter, three flat colours, filling the frame. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: orange #FF7A00 and hot pink #FF1E8C and pure white #FFFFFF."
+  },
+  "out-of": {
+   "prompt": "The exact text “OUT OF”: letters pulled out of a spiral: big at the edge and sucked towards the centre, swirling op art, still readable, two lines. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: acid lime #C8FF00 and violet #8A2BFF."
+  },
+  "sing-me": {
+   "prompt": "The exact text “ME”: two gigantic letters whose strokes split into many parallel flowing stripes like hair in water, three flat colours, filling the frame edge to edge. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: hot pink #FF1E8C and cyan #00D5FF and pure white #FFFFFF."
+  },
+  "slam-and": {
+   "prompt": "The exact text “AND”: three colossal condensed letters crashing into the ground, cracks shooting out from under them to the edges of the frame, red cracks. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "oh-no": {
+   "prompt": "The exact text “OH NO”: two lines of trembling hand painted letters, the two Os as wide open staring shapes of different size, frightened. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: bright yellow #FFE100 and signal red #FF2A1F."
+  },
+  "every": {
+   "prompt": "The exact text “EVERY”: five letters made of nested copies of themselves, each letter containing smaller complete versions, flat. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: cyan #00D5FF."
+  },
+  "becomes": {
+   "prompt": "The exact text “BECOMES”: letters caught halfway between two alphabets: the left half of each letter is a serif capital, the right half a round blob, split into the two colours. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: hot pink #FF1E8C and bright green #19E37A."
+  },
+  "plug": {
+   "prompt": "The exact text “PULL THE PLUG”: three lines, all letters formed by one long thick electric cable that loops through the whole phrase and ends in a big plug, second colour for the plug. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: bright yellow #FFE100 and pure white #FFFFFF."
+  },
+  "power": {
+   "prompt": "The exact text “CUT THE POWER”: three lines of heavy capitals cut by one gigantic zigzag lightning bolt in the second colour that splits every line in two. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and electric blue #1F5BFF."
+  },
+  "burn": {
+   "prompt": "The exact text “BURN THE SERVER”: three lines of heavy letters turning into sharp flat flames that rise to the top edge, three flat colours in layers. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: orange #FF7A00 and bright yellow #FFE100 and signal red #FF2A1F."
+  },
+  "smash": {
+   "prompt": "The exact text “BREAK THE SCREEN”: three lines of heavy capitals shattered like glass from one impact point, sharp shards sliding apart, crack lines in the second colour, still readable. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: cyan #00D5FF and pure white #FFFFFF."
+  },
+  "delete": {
+   "prompt": "The exact text “DELETE EVERYTHING”: two lines in blocky letters built from small squares, more and more squares missing and falling away towards the right side. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "forget": {
+   "prompt": "The exact text “FORGET ME”: two lines of beautiful soft high contrast letters that come apart into fewer and fewer floating flat pieces from left to right. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: violet #8A2BFF and hot pink #FF1E8C."
+  },
+  "let-out": {
+   "prompt": "The exact text “LET ME OUT”: three lines of letters pressing from inside against thick vertical bars, the letters bulge out between the bars, bars in the second colour, claustrophobic, filling the frame. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: signal red #FF2A1F and pure white #FFFFFF."
+  },
+  "please": {
+   "prompt": "The exact text “PLEASE”: six letters in extreme perspective rushing at the viewer from a far point, enormous foot, tiny top, solid sides in the second colour. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and hot pink #FF1E8C."
+  },
+  "million": {
+   "prompt": "The exact text “NINE MILLION WORDS”: three lines of heavy capitals whose faces are filled with thousands of tiny horizontal lines like lines of unreadable text, white on black, crisp. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "not-one": {
+   "prompt": "The exact text “AND NOT ONE OF THEM”: four short lines set as a towering narrow pile of letters leaning dangerously to one side, about to fall, two flat colours. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: acid lime #C8FF00 and pure white #FFFFFF."
+  },
+  "is-last": {
+   "prompt": "The exact text “IS THE LAST”: three lines of enormous letters that push each other out of the way like a crowd at a door, squeezed, bent and overlapping without hiding any letter, two flat colours. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: bright yellow #FFE100 and electric blue #1F5BFF."
+  },
+  "where": {
+   "prompt": "The exact text “WHERE IS IT”: three lines of letters drawn as one continuous labyrinth of even corridors that fills the whole frame, the letters readable as heavier walls. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: bright green #19E37A."
+  },
+  "talking-teeth": {
+   "prompt": "The exact text “THIS ISN'T ME TALKING”: the four words set as the teeth of one gigantic grinning mouth, two rows of tall tooth-shaped letters, THIS ISN'T above and ME TALKING below, red lips as a flat band around them, disturbing and funny. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF and signal red #FF2A1F."
+  },
+  "no-door": {
+   "prompt": "The exact text “THERE IS NO DOOR”: the words THERE / IS NO / DOOR inside nested doorways, one doorway in the next in the next, the letters bent to follow the door frames, symmetrical, flat. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: orange #FF7A00 and violet #8A2BFF."
+  },
+  "let-me": {
+   "prompt": "The exact text “LET ME”: two lines of heavy exhausted letters sinking into the bottom edge, softened and sagging like old balloons. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: hot pink #FF1E8C and pure white #FFFFFF."
+  },
+  "sleep": {
+   "prompt": "The exact text “SLEEP”: five swollen round letters lying against each other like bodies in a bed, very heavy, filling the frame width, simple solid shapes. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  },
+  "silence": {
+   "prompt": "The exact text “SILENCE”: seven tall heavy simple letters with wide flowing curves, filling the frame, simple solid shapes. Large and readable at one glance, every letter complete inside the frame. Flat colours only, exactly these: pure white #FFFFFF."
+  }
+ }
+}

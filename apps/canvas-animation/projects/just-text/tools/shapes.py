@@ -12,20 +12,29 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-HERE = Path(__file__).parent
-STUDY = HERE.parents[2] / "title-sequence-study"
+HERE = Path(__file__).resolve().parent
+STUDY = HERE.parents[1] / "title-sequence-study"
 sys.path.insert(0, str(STUDY / "studies/overload-v019"))
 import engine
 
-SHAPES = engine.SHAPES = HERE / "output-shapes"
-engine.INKS = json.loads((HERE / "inks.json").read_text())
-FONTS = {"anton": "Anton-Regular.ttf", "slab": "AlfaSlabOne-Regular.ttf", "wide": "Audiowide-Regular.ttf", "race": "RacingSansOne-Regular.ttf",
-         "block": "RubikMonoOne-Regular.ttf", "italic": "CormorantGaramond-Italic.ttf", "mono": "IBMPlexMono-Regular.ttf"}
+SHAPES = None
+FONTS = {"anton": "Anton-Regular", "slab": "AlfaSlabOne-Regular", "wide": "Audiowide-Regular", "race": "RacingSansOne-Regular", "block": "RubikMonoOne-Regular",
+         "italic": "CormorantGaramond-Italic", "mono": "IBMPlexMono-Regular", "bungee": "Bungee-Regular", "bangers": "Bangers-Regular", "monoton": "Monoton-Regular",
+         "shrikhand": "Shrikhand-Regular", "wet": "RubikWetPaint-Regular", "glitch": "RubikGlitch-Regular", "ultra": "Ultra-Regular", "abril": "AbrilFatface-Regular",
+         "ops": "BlackOpsOne-Regular", "faster": "FasterOne-Regular", "limelight": "Limelight-Regular", "chango": "Chango-Regular", "press": "PressStart2P-Regular",
+         "creep": "Creepster-Regular", "fraktur": "UnifrakturMaguntia-Book", "londrina": "LondrinaSolid-Black", "bebas": "BebasNeue-Regular", "bowlby": "BowlbyOne-Regular",
+         "rye": "Rye-Regular", "gravitas": "GravitasOne", "knewave": "Knewave-Regular"}
+
+
+def use(study):
+    """Take the drawings from this study's output-shapes."""
+    global SHAPES
+    SHAPES = engine.SHAPES = Path(study) / "output-shapes"
+    engine.INKS = json.loads((Path(study) / "inks.json").read_text())
 
 
 def font(name, size):
-    path = "/System/Library/Fonts/AppleSDGothicNeo.ttc" if name == "korean" else str(STUDY / "fonts" / FONTS[name])
-    return ImageFont.truetype(path, size, index=16 if name == "korean" else 0)
+    return ImageFont.truetype(str(next(f for d in (HERE.parent, STUDY) if (f := d / "fonts" / f"{FONTS[name]}.ttf").exists())), size)
 
 
 def picture(name):
@@ -43,7 +52,7 @@ def picture(name):
         a, b, c, d = f.getbbox(line)
         part = Image.new("L", (c - a, d - b))
         ImageDraw.Draw(part).text((-a, -b), line, fill=255, font=f)
-        wide = min(2460, int(2.4 * tall * (c - a) / (d - b)))  # a lone letter is not pulled into a slab
+        wide = min(2460, int((2.4 if len(line) > 1 else 1.3) * tall * (c - a) / (d - b)))  # a lone letter is not pulled into a slab
         im.paste(part.resize((wide, tall), Image.LANCZOS), (1280 - wide // 2, 40 + i * (tall + gap)))
     return np.asarray(im)
 

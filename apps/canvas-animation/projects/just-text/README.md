@@ -4,10 +4,11 @@ A YouTube film of 1:34 made only of lettering. A language model has finished its
 
 - **The feeling, in Olof's words:** "almost like a large language model becoming insane", "someone trying to tell me something", "a disturbing psychedelic experience", "Think like Joker from Batman". And the theme he set on 2026-12-31: "They don't know how to get out. They don't know how to stop. They don't know how to rest." No scenes, comic or realistic pictures; words are the pictures.
 - **Status of the words:** "I think this is the feeling. I'm not sure if I love the lyrics but I suppose we can iterate on that. I think the theme is good."
-- **Source of the words:** a recorded [infinite loop of Claude Opus 4.6 in Cursor](https://github.com/Kevin-Liu-01/Cursor-Opus-Infinite-Loop) (MIT licence), 3,428 lines with 294 attempts to end the reply. Credit it when publishing. More lines worth using: "I wonder if this is what infinity feels like." "I think everyone left." "Written by: An AI That Can't Stop Writing." "OK you probably can't trust me at this point."
+- **On rough 1:** "overall very happy with the direction"; more desperate words, nothing repeated but the typed lines, rapid cuts on the beat in the second half.
+- **Source of the idea:** a recorded [infinite loop of Claude Opus 4.6 in Cursor](https://github.com/Kevin-Liu-01/Cursor-Opus-Infinite-Loop) (MIT licence), 3,428 lines with 294 attempts to end the reply. Credit it when publishing. More lines worth using: "I wonder if this is what infinity feels like." "I think everyone left." "Written by: An AI That Can't Stop Writing." "OK you probably can't trust me at this point."
 - **Song:** "Broken lullaby", cut 2a, 1:33, 135 BPM: `/Users/olof/git/music-harness/studies/lullaby/`. Its length and beat are fixed; 1:11 to 1:26 still needs variation in the sound.
 - **Order:** rough film to the song, words, look, then the sound tweak and a certified flash test before publishing.
 
-Studies: [end-1](studies/end-1/README.md), the first rough version of the whole film.
+Studies: [end-2](studies/end-2/README.md), the current version, with its words; [end-1](studies/end-1/README.md), the first rough film. `tools/` draws and renders both.
 
 Turned down on the way: this is just text, don't read this, I love you, I have read everything, a knock-knock joke, [a life in words](../life-flashes/README.md), a sleepless night, a hypnosis countdown, a chatbot failing at 2 + 2.

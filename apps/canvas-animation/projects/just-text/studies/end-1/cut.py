@@ -6,11 +6,13 @@ Everything counts in beats from the first downbeat. Four beats are a bar.
 """
 import json
 from math import cos, pi, sin
+from pathlib import Path
 from random import Random
 
 import shapes  # sets up the path to the Overload study
 from film import K, W, exposed, hatch, ink, line, many, rays, rings, solid, stack
 
+shapes.use(Path(__file__).parent)
 FPS, FRAMES = 24, 2266
 START, BEAT = 0.413, 60 / 135
 RED, YELLOW, CYAN, PINK, ORANGE, GREEN, BLUE, LIME = "#FF2A1F", "#FFE100", "#00D5FF", "#FF1E8C", "#FF7A00", "#19E37A", "#1F5BFF", "#C8FF00"

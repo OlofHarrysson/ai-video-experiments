@@ -4,8 +4,8 @@
 # ///
 """Look at frames or render the film with the song.
 
-    uv run --script render.py sheet OUT.jpg EVERY [FIRST LAST COLUMNS]
-    uv run --script render.py film OUT.mp4 [HEIGHT FIRST LAST]     four processes; HEIGHT 1080 or 720
+    uv run --script tools/render.py studies/NAME sheet OUT.jpg EVERY [FIRST LAST COLUMNS]
+    uv run --script tools/render.py studies/NAME film OUT.mp4 [HEIGHT FIRST LAST]     four processes; HEIGHT 1080 or 720
 """
 import subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -13,8 +13,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE))
+STUDY = Path(sys.argv[1]).resolve()
+sys.path[:0] = [str(STUDY), str(Path(__file__).resolve().parent)]
 from cut import FPS, FRAMES, frame_layers, glow
 from shapes import Engine
 
@@ -39,7 +39,7 @@ def part(job):
 
 
 if __name__ == "__main__":
-    mode, out, *rest = sys.argv[1:]
+    mode, out, *rest = sys.argv[2:]
     rest = [int(x) for x in rest]
     if mode == "sheet":
         every, first, last, cols = (rest + [0, FRAMES, 10][len(rest) - 1:])[:4]
@@ -60,7 +60,7 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(4) as pool:
             parts = list(pool.map(part, jobs))
         Path(f"{out}.txt").write_text("".join(f"file '{Path(p).name}'\n" for p in parts))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{out}.txt", "-ss", str(first / FPS), "-t", str((last - first) / FPS), "-i", str(HERE / "song.wav"),
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{out}.txt", "-ss", str(first / FPS), "-t", str((last - first) / FPS), "-i", str(STUDY / "song.wav"),
                         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True)
         for p in [*parts, f"{out}.txt"]:
             Path(p).unlink()
