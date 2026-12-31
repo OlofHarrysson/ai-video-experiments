@@ -615,3 +615,12 @@ On [The End](../apps/canvas-animation/projects/just-text/README.md), a 1:35 film
 - **Flashing:** he likes it.
 - **Way of working:** eight parallel agents "kind of did the same thing [...] that's not good". He wants the assistant to make the film alone, with Astra to review, come with ideas and brainstorm, and take as long as it needs: "I don't want a 9 out of 10. I want a 10 out of a 10 movie."
 - **Version 3, preview:** "I think it looks good. Please carry on and let me know when you're ready." His verdict on the [finished film](../apps/canvas-animation/projects/just-text/studies/end-6/README.md) is open.
+
+### 2027-01-01, The End: marks on the grid of version 3
+
+By number in the grid of `tools/grid.py`. Too simple or boring: 2, 3, 7, 8, 9, 14, 16, 17; dislikes 20; 19 named without a verdict. Likes (dictated, partly ambiguous): 4, 12, 29, 43, 52, 61, 77, 79–82, 86, 95, 112, 115, 123, 124 ("because it's so different"), 129, 139, 160, 181, 190, 195, 196.
+
+- "a lot of these are very simple, I guess, one- or two-color simple SVGs"; wants "more layers with more different textures or different kinds of pencil strokes and sometimes more interesting animation", with the 8-second clip as the measure.
+- Likes "the red dot going through the story". Finds the story hard to follow: the text should be readable until some point in the video, but not in the manic end.
+- Asks for patterns and a plan before anything is built.
+- Assistant's reading, not confirmed: amount of movement does not separate liked from disliked pictures; fine line work, light, a material or a clear link between word and picture does. All disliked ones are in the first 17 seconds.
