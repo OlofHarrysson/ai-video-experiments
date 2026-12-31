@@ -130,12 +130,16 @@ def wheel(s, n):
     return s.press("im-wheel", (K, W, RED, RED, BLUE), at=(x, 0), dial=(-14, -5, 736, turn), zoom=pick(n, 1.44, 1.14, 1.20))
 
 
-def knob(s, n):
-    """Turned up, far too far."""
+def slot(s, n):
+    """IN takes coins. The full stop goes into the I, edge first; on the note the N lights up, and it comes rolling down through it."""
     a = ago(s, 109.5)
-    turn = 0 if a < 0 else pick(a, .13, .10, .22, .19, .34)
-    ray = ICE if a < 0 else K
-    return s.press("in-knob", (K, ray, RED, BLUE, BLUE if a < 0 else NAVY), zone=(-8, 0, 719, -1), inks2=(K, W, RED, W, BLUE), dial=(-8, 0, 719, turn), zoom=pick(n, 1.18, .97, 1.0) if a < 0 else pick(a, 1.10, 1.03, 1.06))
+    inks = (K, W, RED, NAVY, DEEP) if a < 0 else (K, W, RED, W, BLUE)
+    p = s.press("in-slot", inks, at=(0, 0 if a < 0 else pick(a, 22, -9, 0)), zoom=pick(n, 1.06, .985, 1.0) if a < 0 else pick(a, 1.035, .995, 1.0), rest=inks[4])
+    if a < 0:
+        turned, high = pick(n, (0, 1), (.62, 1), (1.12, 1), (pi / 2, 1), (pi / 2, .56))
+        return s.shader("coin", src=p, at=(-681., -2.), r=452., turned=float(turned), thick=72., high=float(high), one=RED, mill=K)
+    y = pick(a, -500, -330, -60, 260, 500, 484)
+    return s.ball(p, 163 + (y + 339) / 1.266, y, 150)
 
 
 def skid(s, n):
@@ -345,7 +349,7 @@ def stopit(s, f):
     return player(s, p, f) if left > 3 else s.ball(p, here(f), LINE, pick(3 - left, 420, 1300, 3200))
 
 
-SCENES = [compasses, terrace, gauges, gears, wheel, knob, skid, springs, tin, bottle, vault, locked, cage, whose, limp, strings]
+SCENES = [compasses, terrace, gauges, gears, wheel, slot, skid, springs, tin, bottle, vault, locked, cage, whose, limp, strings]
 VOICES = [you, could, stop, this, why, dont, mirror, stopit]
 
 

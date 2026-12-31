@@ -32,7 +32,7 @@ POSTERS = [
     (184.75, "geuman", (K, W, CYAN, PINK, CYAN), [(385, -282, 118)], dict(at=((70, 0), (-20, 0), (0, 0)))),
     (185.00, "e-kkeut-d", (LIME, K, PINK, VIOLET, LIME), [(925, 120, 150)], dict(z=((1.0, 1.18), (1.0, .97), (1.0, 1.0)))),
     (185.25, "konets", (K, W, RED, BLUE, LEMON), [(-615, 215, 0)], dict(at=((-110, 30), (0, 0), (60, -16)), z=1.10)),
-    (185.50, "owari", (K, W, LEMON, CYAN, BLUE), [(180, 320, 84)], dict(swirl=((180, 320, 520, -.10), (180, 320, 520, 0), (180, 320, 520, .08)), z=1.10)),
+    (185.50, "owari", (K, W, ORANGE, CYAN, BLUE), [(180, 320, 84)], dict(swirl=((180, 320, 520, -.10), (180, 320, 520, 0), (180, 320, 520, .08)), z=1.10)),
     (185.75, "wan", (K, W, RED, PINK, VIOLET), [(-15, 540, 0)], dict(z=(1.0, 1.06, 1.1))),
     (186.00, "deguchi", (K, W, LEMON, K, CYAN), [(835, 545, 172)], dict(z=(1.12, 1.0, 1.0))),
     (186.25, "jiuming", (K, W, W, W, BLUE), [(810, -540, 64)], dict(wave=((26, 700, 0, 1), (18, 700, 2, 1), (10, 700, 4, 1)))),
@@ -40,7 +40,6 @@ POSTERS = [
     (187.00, "dare", (K, W, K, LIME, LIME), [(535, 520, 205)], dict(z=(1.10, 1.0, 1.0))),
     (187.25, "museowo", (K, W, ORANGE, ORANGE, K), [(-152, 288, 78)], dict(at=((60, -40), (0, 0), (-20, 14)))),
     (187.50, "let-me-out", (K, W, VIOLET, LEMON, K), [(-730, 460, 122)], dict(pivot=(1130, 100), z=(1.10, 1.0, 1.0))),
-    (188.00, "tomaranai", (K, W, PINK, PINK, PINK), [(-565, 285, 66), (405, 265, 66)], dict(at=((-150, 0), (-90, 0), (-40, 0), (0, 0), (30, 0), (60, 0)), z=1.10)),
     (188.50, "kowai", (K, W, W, W, LEMON), [(-1056, 221, 58, 1.5, pi / 2)], dict(z=((1.0, 1.0), (1.0, 1.06), (1.0, 1.12)))),
     (188.75, "buyao", (K, W, CYAN, LEMON, K), [(1129, 569, 142)], dict(pivot=(1125, 565), z=(1.0, 1.08, 1.14))),
     (189.00, "eid", (K, RED, W, W, K), [(0, 0, 0)], dict(rot=(.12, -.03, 0), z=1.06)),
@@ -74,6 +73,13 @@ def cannot_stop(s, n):
     return s.ball(p, x - 632, 792, 190, colour=CYAN)
 
 
+def will_not_stop(s, n):
+    """止まらない. The full stop rolls down the slope behind the letters."""
+    p = s.shader("cord", src=s.layers([], ground=PINK), a=(-1700., 52. - 1700 * .459), b=(1700., 52. + 1700 * .459), thick=402., one=K)
+    x = pick(n, -1010, -600, -190, 260, 730, 1190)
+    return s.over(s.ball(p, x, 52 + .459 * x, 180), s.press("tomaranai", (None, W, None, None, None), at=(pick(n, -150, -90, -40, 0, 30, 60), 0), zoom=1.10))
+
+
 def three_ends(s, n):
     """The end in Korean, in Japanese, in Chinese, and it cannot decide under which question mark it belongs."""
     p = s.press("three-ends", (K, W, K, W, K), zone=(-10, 0, 425, 720), inks2=(K, W, K, K, K))
@@ -96,7 +102,7 @@ def end(s, n):
     return s.ball(p, *flight(F(190) + n, [(F(190) - 1, 0, 600, 135), (F(191), *HOME, 900)]))
 
 
-SCENES = sorted([(F(b), poster(*rest)) for b, *rest in POSTERS] + [(F(187.75), cannot_stop), (F(189.75), three_ends), (F(190), end)], key=lambda c: c[0])
+SCENES = sorted([(F(b), poster(*rest)) for b, *rest in POSTERS] + [(F(187.75), cannot_stop), (F(188), will_not_stop), (F(189.75), three_ends), (F(190), end)], key=lambda c: c[0])
 CUTS = [f for f, _ in SCENES[1:]]
 
 

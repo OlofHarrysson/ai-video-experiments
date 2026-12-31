@@ -38,7 +38,7 @@ def stops(s, n):
     """Every time it was said, once more. Then, on the note, all of them at once."""
     if n < 5:
         return s.image(WALL / f"stop-{pick(n, 0, 0, 1, 2, 4)}.png")
-    return field(s, pick(n - 5, 2, 2, 4, 4, 8, 8), pick(n - 5, 0, 3, 1, 5, 2, 4))
+    return field(s, pick(n - 5, 2, 2, 3, 3, 4, 4), pick(n - 5, 0, 3, 1, 5, 2, 4))
 
 
 def stack(s, n):
@@ -48,7 +48,7 @@ def stack(s, n):
     sag = pick(n - (0, 2, 5, 8)[k], 70, -16, 6)
     names, grounds, inks = ["thats", "one", "more", "word"], [LEMON, PINK, CYAN, VIOLET], [K, W, BLUE, LEMON]
     order = list(range(k, -1, -1)) + [0] * (3 - k)
-    p = s.shader("bands", field=field(s, 8, 4), n=k + 1, edge=np.array([*edges, *[720] * (4 - k)], "f4"), bend=np.array([sag * .8 ** i for i in range(5)], "f4"), seam=K,
+    p = s.shader("bands", field=field(s, 4, 4), n=k + 1, edge=np.array([*edges, *[720] * (4 - k)], "f4"), bend=np.array([sag * .8 ** i for i in range(5)], "f4"), seam=K,
                  ground=[grounds[i] for i in order], ink=[inks[i] for i in order], **dict(zip(("one", "two", "three", "four"), [names[i] for i in order])))
     x, y, r = [(778, -118, 92), (-802, -2, 104), (-99, -1, 128), (-167, 30, 100)][k]
     high = edges[0] + 720 + sag * (1 - (x / 1280) ** 2)
@@ -68,7 +68,7 @@ def wall(s):
 
 
 ALL = json.loads((WALL / "wall.json").read_text())
-AWAY = [1500, 940, 853, 92, 69, 64, 62.5, 61, 52, 42, 37.5, 36.5, 35.8, 35.2, 22, 17, 16, 15.4, 14.8, 9, 5, 3]  # how wide one picture is, frame by frame
+AWAY = [1500, 940, 853, 92, 69, 64, 62.5, 61, 52, 42, 37.5, 36.5, 35.8, 35.2, 17.6, 15.7, 15.4, 15.4, 15.4, 15.4, 5]  # how wide one picture is, frame by frame
 
 
 def glyph(c, h):
@@ -101,18 +101,33 @@ def letters(s, word, high, gap=2):
     return s.images[word]
 
 
+def tones(s):
+    """The five letters of WORDS in five colours, for the pictures of the wall they are made of."""
+    if "tones" not in s.images:
+        n, lab, stat, mid = cv2.connectedComponentsWithStats((np.load(HERE / "output-shapes/words.npz")["sil"] < -3).astype("u1"))
+        big = sorted((i for i in range(1, n) if stat[i, 4] > 20000), key=lambda i: mid[i][0])
+        assert len(big) == 5, len(big)
+        out = np.zeros((*lab.shape, 3), "f4")
+        for i, c in zip(big, (PINK, LEMON, CYAN, LIME, ORANGE)):
+            out[cv2.dilate((lab == i).astype("u1"), np.ones((9, 9))) > 0] = [(int(c[k:k + 2], 16) / 255) ** 2.2 for k in (1, 3, 5)]
+        s.images["tones"] = s.table(out)
+    return s.images["tones"]
+
+
 def millions(s, n):
-    """From one picture to nine million of them, in jumps on the notes: NINE at .26, MILLION at .75, WORDS at 1.25."""
+    """From one picture to nine million of them, in jumps on the notes: NINE at .26, MILLION at .75, WORDS at 1.25. In the end they are one dot."""
+    if n > 20:
+        return s.ball(s.layers([], ground="#07021F"), 0, 0, 17)
     cell = pick(n, *AWAY)
     if n < 8:
         (word, wide), high, deep = letters(s, "NINE", 33), "#2A16B8", "#0A0330"
     elif n < 14:
         (word, wide), high, deep = letters(s, "MILLION", 52), "#7A0A9A", "#22043C"
     else:
-        word, wide, high, deep = "words", 150, "#007A6C", "#00332E"
-    p = s.shader("wall", wall=wall(s), mid=stack(s, 9), word=word, cell=float(cell), wide=float(wide), count=float(ALL["count"]), light_=float(ALL["light"]), rows=float(ALL["rows"]),
-                 written=float(n >= 3), seed=0. if n < 8 else 7. if n < 14 else 3., deep=deep, high=high)
-    return s.ball(p, -167 * cell / 2560, -315 * cell / 2560, max(100 * cell / 2560, pick(n - 3, 26, 22, 20) if n < 14 else 14))
+        word, wide, high, deep = "words", 150, "#1A0B70", "#07021F"
+    p = s.shader("wall", wall=wall(s), mid=stack(s, 9), word=word, tone=tones(s), toned=float(n > 13), cell=float(cell), wide=float(wide), count=float(ALL["count"]), light_=float(ALL["light"]),
+                 rows=float(ALL["rows"]), written=float(n >= 3), seed=0. if n < 8 else 7. if n < 14 else 3., deep=deep, high=high)
+    return s.ball(p, -167 * cell / 2560, -315 * cell / 2560, max(100 * cell / 2560, pick(n - 3, 26, 22, 20) if n < 14 else 17))
 
 
 # ------------------------------------------------------------------ AND NOT ONE OF THEM IS THE LAST.
@@ -161,10 +176,9 @@ def of_them(s, n):
 
 
 def is_the(s, n):
-    """It drops onto the lowest step."""
-    y, long = pick(n, (-60, 1.2), (408, .82), (310, 1.06), (396, .94), (396, 1.0))
-    p = s.press("isthe-stairs", (NIGHT, W, CYAN, CYAN, PINK), pivot=(0, 720), zoom=pick(n, (1.0, 1.08), (1.0, .965), (1.0, 1.01), (1.0, 1.0)))
-    return s.ball(p, 1008, y, 153, long, pi / 2)
+    """A small line in an empty room, with a full stop behind it. That was too early: it hops off again."""
+    p = s.press("is-the", (NIGHT, W, RED, CYAN, CYAN), rest=CYAN)
+    return s.ball(p, *pick(n, (28, -24, 44), (28, 0, 44, .66, pi / 2), (6, -190, 74, 1.3, 1.45), (-60, -400, 118, 1.2, 1.4), (-130, -600, 176, 1.12, 1.35)))
 
 
 T1 = (30, 639)  # the foot of the first T
