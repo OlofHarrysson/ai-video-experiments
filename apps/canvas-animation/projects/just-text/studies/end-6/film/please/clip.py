@@ -1,318 +1,286 @@
-"""PLEASE to ENOUGH?, beats 128 to 148: the three contest films recut into one, with a new end. p- shapes and shaders come from `print`, o- from `object`, l- from `liquid`; the rest is new."""
-import sys
-from math import cos, pi, sin
-from pathlib import Path
-from types import SimpleNamespace
+"""Beats 128 to 148, full speed: PLEASE to I SAY. A new poster on every drum, and on the notes of the synth it gives way: something is pulled, cut, burnt or broken.
 
-import moderngl
+The full stop is what they are all about: held up in the praying hands, the bell of the door, the pivot of the scissors, the lamp that stays on, the ember, the
+stone that breaks the screen, the cherry, all there is in the box. DELETE EVERYTHING deletes everything but it."""
+import json
+from math import pi, sin
+from pathlib import Path
+
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
 import shapes
-import film
-from engine import TRIANGLE
-from film import fit, ink, line, rays, rings, solid, stack
-from glass import fly
-from stage import HERE as TOOLS, Picture, frame_at as F
+from stage import flight, frame_at as F
 
+HERE = Path(__file__).resolve().parent
 shapes.use(HERE)
-film.SHAPES = HERE / "output-shapes"
 FIRST, LAST = F(128), F(148)
 
-W, K, CREAM = "#FFFFFF", "#000000", "#FFF4DC"
-PINK, YELLOW, RED, BLUE, CYAN, ORANGE, VIOLET, LIME = "#FF1E8C", "#FFE100", "#FF2A1F", "#1F3BFF", "#00D5FF", "#FF7A00", "#7A1FFF", "#B8FF00"
-NIGHT, PLUM, WINE, NAVY = "#14003A", "#3A0068", "#5A0018", "#050A4A"
-SEA = "#1A62FF"
-DEEP = "#050A4A"  # the blue the section ends in
+W, K, RED, NIGHT = "#FFFFFF", "#050009", "#FF2A1F", "#0E0547"
+BLUE, LEMON, LIME, PINK, CYAN, VIOLET, ORANGE, TEAL, ICE = "#2010FF", "#FFE800", "#ACFF00", "#FF1EA8", "#00DCFF", "#6500CC", "#FF8A00", "#00C2A8", "#CFE3FF"
 
 
 def light(f):
     return dict(bloom=0.0, grain=0.012)
 
 
-def at(values, n):
+def pick(n, *values):
     return values[min(max(n, 0), len(values) - 1)]
 
 
-def play(s, name, **values):
-    """A shader of this folder; the first letter of its name says whose shared code goes in front."""
-    if name not in s.programs:
-        shared = HERE / f"common-{name[0]}.glsl"
-        code = "\n".join([(TOOLS / "glsl/stage.glsl").read_text(), shared.read_text() if name[1] == "-" and shared.exists() else "", "#line 1", (HERE / f"{name}.glsl").read_text(),
-                          "void main() { stage_out = picture(gl_FragCoord.xy * px - .5 * D); }\n"])
-        p = s.gl.program(vertex_shader=TRIANGLE, fragment_shader=code)
-        s.programs[name] = p, s.gl.simple_vertex_array(p, s.gl.buffer(np.array([-1, -1, 3, -1, -1, 3], "f4")), "p")
-    known = set(s.programs[name][0])
-    return s.shader(name, **{k: v for k, v in values.items() if {k, f"{k}_ink", f"{k}_cell"} & known})
+def cut(s, name, inks, box, **move):
+    """Part of a drawing; the rest is see-through."""
+    return s.press(name, inks, crop=box, **move)
 
 
-def solo(s, name, cam=(0, 0, -1500), aim=(0, 0, 0), lens=1500, roll=0, shift=(0, 0), **k):
-    return play(s, name, cam=cam, aim=aim, lens=lens, roll=roll, shift=shift, **k)
+ALL = (-1280, -720, 1280, 720)
 
 
-def spans(name):
-    z = np.load(HERE / f"output-shapes/{name}.npz")
-    out = []
-    for k in range(int(z["cell"].max()) + 1):
-        x = np.where((z["cell"] == k) & (z["sil"] < 0))[1]
-        out.append((float(x.min()) - 1286, float(x.max()) - 1274))
-    return out
-
-
-# ---- PLEASE
-def beg(s, n):
-    """It bursts out of the red the last section ends in; then the plates of the print jump apart."""
-    if n < 5:
-        z = at([.80, .90, .92], n)
-        return s.layers([rings("p-beg", [RED, NIGHT, WINE, NIGHT], gap=34, phase=-.12 * n, hi=at([64, 330, 5000], n), scale=z), solid("p-beg", NIGHT, grow=16, scale=z), ink("p-beg", [YELLOW, PINK], scale=z)], ground=RED)
-    k = at([58, 44, 42, 41, 40, 39], n - 5)
-    return play(s, "p-slip", word="p-beg", one=(-k, -k * .4), two=(k, k * .5), size=(.92, .92), turnd=.0007 * k, dots=64, run=n * .05, paper=BLUE, screen_="#0A1E9C", ink1=PINK, ink2=YELLOW, white=W, key=NIGHT)
-
-
-GATE = (0, -473, 483, 407)
-
-
-def gate(s, n):
-    """Through the A, in two lunges."""
-    u = at([.04, .13, .15, .16, .17, .74, .86, .90, .92, .93, .94], n)
-    zoom = (1 / .30) ** u
-    picture = play(s, "p-gate", word="p-please", gate=GATE, zoom=zoom, inner=.30, gap=30, run=n * .10, tilt=at([.06, .02, 0], n % 5), face=[W, YELLOW, PINK, CYAN] if n < 5 else [W, PINK, CYAN, YELLOW], faces=0.0, ring=[NIGHT, PINK, NIGHT, VIOLET] if n < 5 else [VIOLET, NIGHT, PINK, NIGHT])
-    if n < 10:
-        return picture
-    return play(s, "doorway", old=picture, new_=somebody(s, 3), gate=GATE, zoom=2.1, rim=NIGHT)
-
-
-# ---- SOMEBODY HELP
-MOUTH = (474, 0)
+# ------------------------------------------------------------------ PLEASE. SOMEBODY HELP.
+def please(s, n):
+    """Held up like an offering, and on the note begged for on the knees."""
+    a = n - 5
+    tremble = (5 * (-1) ** n, 0)
+    if a < 0:
+        return s.card("please-hands", (K, PINK, LEMON, LEMON, BLUE), (0, -649, 72), at=tremble if n > 1 else (0, 0), zoom=pick(n, 1.30, .97, 1.02, 1.0))
+    low = pick(a, .80, .90, .87, .88)
+    return s.card("please-hands", (K, LEMON, PINK, PINK, VIOLET), (0, -649, 72 / low), pivot=(0, 720), at=tremble, zoom=(1.0, low), off=(0, pick(a, -120, -70, 0)))
 
 
 def somebody(s, n):
-    if n < 5:
-        z = dict(scale=at([1.22, 1.0, .985, .99, 1.0], n))
-        return s.layers([rays(None, [RED, WINE, ORANGE, WINE], count=36, phase=n * .08, twist=.5, centre=MOUTH, region=0), stack("p-somebody", [K, WINE], step=(-7, 9), n=16, per=8, **z), solid("p-somebody", K, grow=14, **z), ink("p-somebody", [YELLOW, RED], **z)], ground=RED)
-    g = n - 5
-    z, h, c = at([1.80, 1.92, 1.98, 5.2, 5.7, 6.1], g), at([.215, .225, .23, .82, .88, .90], g), at([.85, .97, 1], g)
-    pos = (MOUTH[0] * (1 - c), 0)
-    return s.layers([rays(None, [WINE, K], count=24, phase=n * .1, twist=2.0, centre=pos, region=0), stack("p-help", [CYAN, K, BLUE, K], zoom=.965, n=44, centre=(pos[0], 40), per=2, scale=h, pos=pos), solid("p-help", W, scale=h, pos=pos),
-                     ink("p-somebody", [YELLOW, RED], scale=z, pivot=MOUTH, pos=pos)], ground=K)
+    """Somebody falls, and the full stop falls just out of reach."""
+    x, y, r = pick(n, (330, -300, .22), (70, -70, .06), (0, 0, 0)) if n < 3 else (-13 * (n - 2), 13 * (n - 2), -.011 * (n - 2))
+    p = s.press("somebody", (K, W, PINK, CYAN, PINK), at=(x, y), pivot=(-300, 0), rot=r, rest=CYAN)
+    return s.ball(p, *pick(n, (980, 60, 74, 1.3, .9), (720, 400, 74, 1.3, .9), (690, 500, 74, 1.15, .9), (704, 520, 74), (716, 532, 74), (730, 546, 74), (742, 558, 74), (756, 570, 74), (768, 582, 74), (780, 594, 74), (792, 606, 74)))
 
 
-def drown(s, n):
-    late = n >= 5
-    reach = at([1.06, .97, .96], n)
-    level = at([590, 540, 530, 520, 510, 200, 130, 110, -170, -560], n)
-    return play(s, "p-drown", word="p-help", level=level, swell=40, gap=46, relief=46, run=n * .08, sink=360 * (1 - reach) + (30 if late else 0), size=(.95, .95 * reach),
-                sky1=PINK if late else RED, sky2=VIOLET if late else "#B00030", sea1=NAVY, sea2=SEA, dry=W, wet=W, foam=W)
+def help_(s, n):
+    """Pushed through the slot of a door from the inside, in three jerks; the hand comes last. Somebody rings, too."""
+    inks = (K, W, VIOLET, LIME, VIOLET)
+    out = pick(n, 700, 610, 625, 330, 285, 300, 300, 300, -34, 10, 0)
+    door = cut(s, "help-slot", (K, VIOLET, VIOLET, K, VIOLET), (-1280, -720, 1280, -486))
+    page = cut(s, "help-slot", inks, (-1280, -486 + out, 1280, 1500), at=(0, -out), rest=VIOLET) if out > 0 else s.press("help-slot", inks, at=(0, -out), rest=VIOLET)
+    p = s.over(s.layers([], ground=VIOLET), page, door) if out > 0 else page
+    return s.ball(p, -1126, -568, pick(n, 60, 92, 86, 60, 92, 86, 86, 86, 60, 92, 86))
 
 
-# ---- PULL THE PLUG, PULL IT OUT
-HOLE = (-497, 443)
-
-
+# ------------------------------------------------------------------ PULL THE PLUG. PULL IT OUT. CUT THE POWER.
 def plug(s, n):
-    return play(s, "l-plug", word="l-plug", gum="l-out", g=n + (1.0 if n else 0.0), act=0, bass=0.0, drain=float(at([0, 0, 0, 0, 0, 0, 0, 0, 150, 520, 1150], n)), h=0.0, hole=HOLE, sea1=SEA, sea2=NAVY)
+    """It sits in the wall; on the off-beat it is out, and what was holding it is in the socket."""
+    a = n - 5
+    up = pick(n, -118, -104, -116, -98, -110) if a < 0 else pick(a, 46, -10, 8, 0)
+    plugged, wall = s.press("pull-plug", (None, K, VIOLET, None, None), at=(0, up)), cut(s, "pull-plug", (PINK, PINK, PINK, PINK if a < 0 else W, PINK), (-1280, -720, 1280, -528))
+    p = s.over(s.layers([], ground=LIME), *((plugged, wall) if a < 0 else (wall, plugged)))
+    return s.ball(p, 242, pick(a, -560, -640, -628, -636, -630), pick(a, 120, 92, 84)) if a >= 0 else s.ball(p, 242, -532 + pick(n, 40, 26, 30, 18, 24), 34)
 
 
-def gum(s, n):
-    return play(s, "l-plug", word="l-plug", gum="l-out", g=float(n), act=1 if n < 6 else 2, bass=0.0, drain=0.0, h=float(at([0, 0, 0, 0, 0, 0, 70, 130, 230, 390, 650], n)), hole=HOLE, sea1=VIOLET, sea2=NIGHT)
+def pliers(s, n):
+    f = pick(n, .84, .92, .97, 1.0, 1.05, 1.10)
+    p = s.press("pull-pliers", (K, W, ORANGE, BLUE, K), pull=(-1280, f, 0, 0), at=(0, 8 * (-1) ** n))
+    return s.ball(p, -1280 + 2300 * f, 8 * (-1) ** n, 152)
 
 
-# ---- CUT THE POWER
-def out(s, n):
-    return play(s, "p-pushed", word="p-out", at=(-20, -30), eye=(0, 520), size=at([.84, .95, .965], n), depth=.035, twist=at([.012, .003, .001, .001], n), run=-n * .4, per=3, count=90, inline_=34, rot=0,
-                face=VIOLET, line=LIME, side=[LIME, NIGHT, W, NIGHT], ground1=PINK, ground2=RED, rays=22, rayrun=n * .05)
+def tooth(s, n):
+    """OUT it comes, root and all."""
+    y, r = pick(n, (330, 0), (-70, .05), (26, -.05), (0, .02), (8, -.02))
+    p = s.over(s.layers([], ground=PINK), s.press("out-tooth", (None, W, None, CYAN, None), at=(0, y), pivot=(0, 600), rot=r), cut(s, "out-tooth", (VIOLET, VIOLET, None, None, None), (-1280, 612, 1280, 720)))
+    return s.ball(p, *pick(n, (-15, 640, 60), (-15, 250, 66, 1.3, pi / 2), (-15, 430, 70, 1.35, pi / 2), (-15, 590, 74, 1.35, pi / 2), (-15, 640, 86, 1.5, 0)))
 
 
-def cut(s, n):
-    """One pair of scissors that turns round its screw."""
-    a, screw = at([.34, .20, .04, 0, 0, 0], n), (536, -351)
-    turned = lambda r: dict(pivot=screw, pos=(screw[0] * .96, screw[1] * .96), scale=.96, rot=r)
-    return s.layers([rings("p-cut", [CYAN, NAVY, CYAN, BLUE], gap=40, phase=-n * .06, lo=0), *(ink("p-cut", [x, y], grow=(20, 20), **turned(t)) for t, x, y in ((-a, NAVY, None), (a, None, NAVY))), ink("p-cut", [None, W], **turned(a)), ink("p-cut", [RED, None], **turned(-a))], ground=CYAN)
-
-
-NONE = (0, 9e4, 0, 0)
-
-
-def out_cut(s, n):
-    if n < 3:
-        return out(s, n)
-    if n < 5:
-        k = [40, 300][n - 3]
-        return play(s, "p-slabs", src=out(s, 3), under=cut(s, 0), cuts=np.array([(-.26, 40, k * .8, k), *[NONE] * 5], "f4"), n=1, edge=16, blade=W)
-    return cut(s, n - 5)
+def scissors(s, n):
+    """The word is the scissors, and the full stop is what they turn on."""
+    a, away = pick(n, .0, .15, .17, .0, .0), pick(n, 0, 0, 0, 0, 34)
+    inks, px = (LEMON, K, LEMON, PINK, BLUE), (565, 0)
+    top, low = cut(s, "cut-scissors", inks, (-1280, -720, 1280, 1), pivot=px, rot=a, at=(-away, -away / 3), rest=LEMON), cut(s, "cut-scissors", inks, (-1280, 1, 1280, 720), pivot=px, rot=-a, at=(away, away / 3), rest=LEMON)
+    return s.ball(s.over(s.layers([], ground=LEMON), top, low), 565, 4, 80)
 
 
 def power(s, n):
-    if n < 5:
-        new = s.layers([rings("p-power", [BLUE, NAVY, YELLOW, NAVY], gap=30, phase=-n * .3, lo=0), solid("p-power", NAVY, grow=14), ink("p-power", [W, RED] if n == 1 else [YELLOW, RED])], ground=NAVY)
-        return new if n else play(s, "p-slabs", src=cut(s, 9), under=new, cuts=np.array([(-.26, -20, -330, 330), (1.1, 200, 330, 200), *[NONE] * 4], "f4"), n=2, edge=16, blade=YELLOW)
-    g = n - 5
-    return solo(s, "o-city", word="o-power", pane="poster:anton:POWER", one="#FFE23A", two="#FF2E9A", three=CYAN, four="#16002E", sky="#FF2E7E", floor_=690, thick=420, dark=at([0, 0, .35, .62, .82, 1], g), run=0, storeys=46, rows=4,
-                cam=(-620, 560, at([-1500, -1720, -1750], g)), aim=(20, -40, 0), lens=1420, roll=at([.05, .01, 0], g))
+    """All the lights of a city. Then only the one at the very top."""
+    a = n - (F(134.24) - F(133.5))
+    if a < 0:
+        beat = n - (F(134) - F(133.5))
+        return s.card("power-city", (PINK, W, PINK, LEMON if beat < 0 else W, K), (-4, -675, 46), pivot=(0, 720), at=(0, pick(n, 420, -24, 8, 0)), zoom=pick(beat, 1.05, 1.0) if beat >= 0 else 1.0, rest=PINK)
+    return s.card("power-city", (K, "#1D0C4C", K, "#1D0C4C", "#1D0C4C"), (-4, -675, pick(a, 120, 70, 46)), pivot=(0, 720))
 
 
-# ---- BURN THE SERVER
-FLAMES = [YELLOW, ORANGE, RED, WINE, NIGHT]
+# ------------------------------------------------------------------ BURN THE SERVER. BREAK THE SCREEN.
+LAMP = (82, 133, 88)
 
 
-def server(s, z=.96, lamps=CYAN):
-    return s.layers([dict(look="hatch", colours=[BLUE, NAVY], A=(48, 1, pi / 2, 0)), stack("p-server", [K, NAVY], step=(9, 9), n=14, per=7, scale=z), ink("p-server", [W, lamps], scale=z)], ground=BLUE)
+def rack(s, n):
+    return s.press("server-rack", (K, W, TEAL, TEAL, PINK), zoom=pick(n, 1.0, 1.03, 1.0))
 
 
 def burn(s, n):
-    page = play(s, "p-lick", word="p-burn", beat=s.beat * 1.4, size=(.94, .74 if n else .78), at=(0, 170), tall=at([680, 590, 560], n), wild=170, thin=46, bend=.25, line=20, flames=FLAMES if n else [W, YELLOW, ORANGE, RED, WINE], ground=NIGHT, ink1=RED, ink2=YELLOW, gap=K)
-    if n < 7:
-        return page
-    return play(s, "p-burnt", src=page, inside=server(s), next="p-server", heat=at([.16, .26, .38, .50], n - 7), size=560, rim=1.0, char_=K, ember=ORANGE, flame=W)
+    """The ember in it burns a hole, and behind that is what is to burn."""
+    a = n - (F(135.5) - F(134.76))
+    lick = dict(wave=(pick(n, 60, 34) if n < 2 else 24, 560, -1.5 * n, 0), zoom=pick(n, 1.18, .99, 1.02, 1.0))
+    p = s.press("burn-fire", (K, LEMON, K, ORANGE, VIOLET), pivot=(186, -278), **lick)
+    if a >= 0:
+        p = s.shader("burnt", src=p, inside=s.press("server-rack", (K, W, TEAL, TEAL, PINK)), at=(186, -278), far=float(pick(a, 260, 520, 860, 1290, 1800)), rim=RED, coal=K)
+        u = pick(a, 0, .3, .6, .9, 1.0)
+        return s.ball(p, 186 + (LAMP[0] - 186) * u, -278 + (LAMP[1] + 278) * u, 141 + (LAMP[2] - 141) * u)
+    return s.ball(p, 186, -278, 141 * pick(n, 1.3, .95, 1.05, 1.0, 1.08, .96, 1.06, 1.0))
 
 
-def racks(s, n):
-    if n < 5:
-        hot = s.layers([rings("p-server", [ORANGE, K, YELLOW, K, RED, K], gap=22, lo=0, phase=-n * .4)], ground=K)
-        z = at([1.03, .97, .96], n)
-        return play(s, "p-burnt", src=hot, inside=server(s, z, [CYAN, PINK, RED][n // 2]), next="p-server", heat=1.0, size=560, rim=.8, char_=K, ember=ORANGE, flame=YELLOW)
-    return play(s, "sag", word="p-server", size=(.96, .92), melt=at([.35, .75, .95, 1.1, 1.3], n - 5), hold=at([160, -60, -150, -190, -230], n - 5), ink1=CREAM, ink2=RED, wet=PINK, gap=NIGHT, ground1=ORANGE, ground2=YELLOW)
+def server(s, n):
+    """On the note it melts, and its lamp falls out."""
+    a = n - 5
+    if a < 0:
+        return s.ball(rack(s, n), *LAMP[:2], LAMP[2] * pick(n, 1.25, .95, 1.0))
+    hot = s.press("server-rack", (K, LEMON, ORANGE, ORANGE, VIOLET))
+    p = s.shader("melt", src=hot, top=-560., most=pick(a, 1.25, 1.6, 2.1, 2.8, 3.6, 4.6), seed=4.)
+    return s.ball(p, LAMP[0], LAMP[1] + pick(a, 20, 80, 190, 350, 560, 800), LAMP[2], pick(a, 1.1, 1.25, 1.35), pi / 2)
 
 
-# ---- BREAK THE SCREEN
-def texture(s, name, make):
-    if name not in s.images:
-        a = make().astype("f4")
-        t = s.gl.texture((a.shape[1], a.shape[0]), a.shape[2], a.tobytes(), dtype="f4")
-        t.filter, t.repeat_x, t.repeat_y = (moderngl.LINEAR, moderngl.LINEAR), False, False
-        s.images[name] = Picture(SimpleNamespace(color_attachments=[t]))
-    return s.images[name]
+PIECES = json.loads((HERE / "output-plates/pieces.json").read_text())
+SPIN = [.5, -.4, .55, -.35, .6, -.5, .4, -.6, .45, -.9, .8, -1.0]
 
 
 def screen(s, n):
-    z = at([1.08, .98, .97], n)
-    whole = s.layers([dict(look="hatch", colours=[NAVY, BLUE], A=(24, .5, pi / 2, n * .22)), solid("p-screen", K, grow=18, scale=z), ink("p-screen", [W, CYAN], scale=z)], ground=NAVY)
-    if n < 5:
-        return whole
-    pane = np.load(HERE / "output-shapes/cells.npz")
-    mid = [tuple(map(float, m)) for m in pane["mid"]]
-    held = [s.layers([ink(d, c)], ground=g) for d, c, g in (("p-beg", [PINK, YELLOW], NIGHT), ("p-help", [W], RED), ("l-plug", [YELLOW], NAVY), ("p-cut", [RED, W], NAVY), ("p-out", [NIGHT, None], YELLOW), ("p-power", [YELLOW, W], VIOLET))]
-    return play(s, "p-shards", cells=texture(s, "cells", lambda: pane["cells"]), zero=whole, **{f"w{i}": p for i, p in enumerate(held)}, behind=s.layers([], ground=K), mid=np.array(mid + [(0., 0., 0., 0.)] * (64 - len(mid)), "f4"), n=len(mid),
-                burst=0, open_=at([6, 4, 4, 7, 7, 7], n - 5), mixed=at([.15, .3, .42, .6, .72, .85], n - 5), spin=3.4, crack=W, side=NIGHT)
+    """A blue one. It is hit, holds for five frames and comes down."""
+    a = n - 4
+    glass = s.press("break-screen", (K, W, BLUE, LEMON, BLUE), pivot=(-2, 24), zoom=pick(n, 1.14, .985, 1.01, 1.0), rot=pick(n, .03, -.012, .006, 0))
+    if a < 0:
+        return s.ball(glass, -2, 24, pick(n, 420, 230, 180, 166))
+    far, way = pick(a, .05, .16, .34, .62, 1.0, 1.4), []
+    for (x, y), spin in zip(PIECES["break"], SPIN):
+        d = np.hypot(x + 2, y - 24)
+        way.append(((x + 2) / d * 900 * far + 120 * far * spin, (y - 24) / d * 620 * far + 700 * far * far, spin * far * 1.5, 1 + .25 * far))
+    p = s.shader("pieces", src=glass, ids=s.image(HERE / "output-plates/break-ids.png"), under=s.layers([], ground=K), count=12, home=PIECES["break"] + [(0, 0)] * 3, way=way + [(0, 0, 0, 0)] * 3)
+    return s.ball(p, -2, 24, 166)
 
 
-# ---- I WAS FINISHED: noon, evening, night
+# ------------------------------------------------------------------ I WAS FINISHED. I GAVE YOU THE ANSWER.
 def finished(s, n):
-    b, high = s.beat, [80.0] * 32
-    look = dict(one="#FFF6EC", two="#1238FF", sun=(-.8, -.5, -.6))
-    if b >= 140:
-        g = n - (F(140) - F(139))
-        look = dict(one="#FFB000" if g < 5 else "#FF4A6E", two="#5A12C8" if g < 5 else "#3A0A9E", sun=(.9, -.25, -.62 + .02 * g) if g < 5 else (.9, -.30, at([-.24, -.20, -.18, -.17, -.16], g - 5)), shift=(70 + 5 * g, 0))
-    if b >= 141:
-        g = n - (F(141) - F(139))
-        look = dict(one="#2A2BE0", two="#0A0750", sun=(-.5, -.8, -.5))
-        for i in range(16):
-            high[i] = 60 - 3000 * max(0, at([.02, .05, .10, .16, .23, .32, .42, .56, .72, .9, 1.1], g) - ((i * 5) % 12) / 16) ** 1.2
-    p = solo(s, "o-plaster", word="o-finished", high=high, three=RED, four="#4A0010", stage=0.0, run=0, cam=(0, 0, -1720), lens=1500, **look)
-    if b < 140:
-        pane = s.last("pane") if n else screen(s, 10)
-        s.keep("pane", pane)
-        p = fly(s, p, pane, at([.20, .36, .50, .63, .76, .89, 1.02, 1.15, 1.28, 1.4, 1.6], n), hit=(330, 30))
-    return p
+    """Knife, plate, and the last cherry rolls up to be the full stop. It does not stay."""
+    out = n - 8
+    p = s.press("finished-plate", (K, W, W, PINK, VIOLET), at=(pick(n, 1100, 210, -36, 10, 0), 0), rest=PINK)
+    if n < 1:
+        return s.ball(p, 1230, 372, 105)
+    x, y = pick(n - 1, (1330, 372), (1190, 372), (1098, 372), (1116, 372), (1110, 372)) if out < 0 else pick(out, (1150, 300), (1215, 390), (1262, 590))
+    return s.ball(p, x, y, 105, pick(n - 3, .86, 1.04, 1.0) if 3 <= n < 6 else 1.15 if out >= 0 else 1.0, 0 if out < 0 else 1.1)
 
 
-# ---- I GAVE YOU THE ANSWER: one block
+def gift(s, n):
+    return s.card("gave-gift", (K, LEMON, LIME, LIME, VIOLET), (-5, -563, 156), pivot=(0, 720), zoom=pick(n, (.95, 1.07), (1.04, .90), (.99, 1.02), (1.0, 1.0)))
+
+
 def answer(s, n):
-    colours = dict(word="o-gave", other="o-answer", one="#FF2E8A", two="#00B8FF", three="#FFF6EC", four="#0B0014", wall_="#FFE100", dusk="#FF9A00", run=n * .12)
-    turned = n - (F(143) - F(142))
-    a, cut_ = at([-84, -89, -90], n), at([700, 120, 0, 0, 0, 150, 40, 0], n)
-    if turned >= -2:
-        a, cut_ = at([-102, -128, -186, -181, -180], turned + 2), at([90, 420, 130, 0], turned + 2)
-    if turned < 5:
-        a *= pi / 180
-        return solo(s, "o-twoway", cam=(5600 * cos(a), -260, 5600 * sin(a)), lens=at([3900, 3600, 3500, 3515, 3530, 3545, 3560, 3575, 3590], n if turned < 0 else turned), room=1700, ground=760, slice=cut_, corner=0, **colours)
-    k = turned - 5
-    return solo(s, "o-twoway", cam=(-9200, -2400, -9200), aim=(1500, 100, 1500), lens=at([5000, 4600, 4640, 4700, 4780], k), room=4500, ground=1500, slice=at([0, 0, 0, 60, 160], k), corner=1, **colours)
+    """The box is open, and there it is."""
+    p = s.press("answer-box", (K, LEMON, K, VIOLET, LIME), pivot=(0, 720), zoom=pick(n, (1.05, .74), (.97, 1.10), (1.01, .98), (1.0, 1.0)))
+    return s.ball(p, 0, *pick(n, (-430, 150), (-250, 96), (-20, 40), (-52, 30), (-32, 30), (-40, 30)))
 
 
-# ---- DELETE EVERYTHING
-OLD = ["please", "somebody", "plug", "out", "cut", "burn", "break", "finished", "answer", "delete"]
-
-
-def everything(s, n, keep=10, g=None):
-    left, right = zip(*spans("l-everything"))
-    w = np.array(right[:keep]) - np.array(left[:keep])
-    edges = -1250 + np.concatenate([[0], np.cumsum(w / w.sum() * 2500)])
-    pad = [0.0] * (10 - keep)
-    return play(s, "l-everything", all_="l-everything", **{f"w{i}": f"l-{o}" for i, o in enumerate(OLD)}, g=float(n if g is None else g), n=keep, left_=left, right_=right, **{"from": [*edges[:-1], *pad], "to": [*edges[1:], *pad]})
-
-
+# ------------------------------------------------------------------ DELETE EVERYTHING.
 def delete(s, n):
-    if n < 6:
-        return play(s, "erase", word="p-delete", old=answer(s, 99), under=everything(s, 1), spread=at([4, 34, 80, 200, 700, 3000], n), eaten=at([0, 0, 0, 0, 0, .45], n), ground=K, one=RED, two=PINK, cursor=W)
-    if n < 11:
-        return everything(s, n - 5)
-    keep = at([5, 5, 3, 3, 1], n - 11)
-    return everything(s, n - 5, keep=keep)
+    """The word goes through a shredder. The full stop is too round for it."""
+    a = n - 5
+    inks, down = (K, W, TEAL, TEAL, TEAL), pick(n, -520, 26, -8, 0) if a < 0 else pick(a, 60, 170, 300, 440, 590)
+    top = cut(s, "delete-shredder", inks, (-1280, -720, 1280, min(-10, -10 - down)), at=(0, down))
+    shreds = s.press("delete-shredder", (K, W, PINK, TEAL, VIOLET), crop=(-1280, 20, 1280, 720), wave=(pick(a, 60, 30, 26, 24), 700, -1.4 * n, 0), grows=(0, 500), pivot=(0, 20), zoom=(1.0, pick(a, .55, .92, 1.0))) if a >= 0 else None
+    bar = cut(s, "delete-shredder", (K, K, K, K, K), (-1280, -14, 1280, 22), at=(0, 5 * (-1) ** n if a >= 0 else 0))
+    p = s.over(*[x for x in (s.layers([], ground=TEAL if a < 0 else VIOLET), cut(s, "delete-shredder", (TEAL,) * 5, (-1280, -720, 1280, 0)), top, shreds, bar) if x])
+    y = pick(n, -560, -300, -104, -96, -104) if a < 0 else pick(a, -260, -330, -290, -170, -104)
+    return s.ball(p, 760 - (0 if a < 0 else pick(a, 0, 14, 28, 42, 50)), y, 88, .85 if n == 2 else 1.0, pi / 2)
 
 
-# ---- WHY ISN'T THAT ENOUGH?
-def cards(seed=8):
-    """Where the cards of the heap lie, from the bottom up."""
-    r = np.random.default_rng(seed)
-    spots = [(x + (row % 2) * 170 + r.uniform(-40, 40), 600 - row * 235 + r.uniform(-40, 40)) for row in range(7) for x in np.linspace(-1200, 1080, 8)]
-    return np.array([(x, y, r.uniform(-.5, .5), r.uniform(.23, .28)) for x, y in spots], "f4")
+GONE = [(), (), (), (9, 10), (7, 8, 9, 10), (5, 6, 7, 8, 9, 10), (3, 4, 5, 6, 7, 8, 9, 10), tuple(range(1, 11))]  # the letters that are deleted, frame by frame
 
 
-SEEN = [([ink("p-beg", [PINK, YELLOW])], WINE), ([ink("p-somebody", [YELLOW, RED])], K), ([solid("p-help", RED)], W), ([solid("l-plug", YELLOW)], BLUE), ([solid("p-server", NIGHT)], LIME), ([ink("p-power", [CYAN, W])], VIOLET), ([solid("p-out", PINK)], NIGHT)]
+def everything(s, n):
+    """All its letters are different, and they go two at a time. The dot on the i stays."""
+    gone = pick(n, *GONE)
+    full = s.press("everything-mix", (K, W, PINK, LEMON, PINK), pivot=(638, -613), zoom=(1.0, pick(n, 1.18, .97, 1.0)))
+    if gone:
+        way = [(0, 0, 0, 0 if i + 1 in gone else 1) for i in range(10)] + [(0, 0, 0, 0)] * 5
+        full = s.shader("pieces", src=full, ids=s.image(HERE / "output-plates/everything-ids.png"), under=s.layers([], ground=PINK if len(gone) < 10 else K), count=10, home=PIECES["everything"] + [(0, 0)] * 5, way=way)
+    return s.ball(full, 638, -613, 94)
 
 
-def heap(s, moved, word="enough-fat", kind=None, size=1.0):
-    full, kinds = np.zeros((60, 4), "f4"), np.zeros(60, "f4")
-    full[:len(moved)] = moved
-    if kind is not None:
-        kinds[:len(kind)] = kind
-    return play(s, "heap", card=full, n=len(moved), sorted=float(kind is None), kind=kinds, word=word, size=size, rim=W, **{f"w{i}": s.layers(l, ground=g) for i, (l, g) in enumerate(SEEN)})
-
-
-ASK = dict(at=(0, 0), gap=120, ground1=ORANGE, ground2="#FF5A00", line=NIGHT, empty=NIGHT)
-
-
+# ------------------------------------------------------------------ WHY ISN'T THAT ENOUGH?
 def why(s, n):
-    """Three empty cups."""
-    z = at([1.08, .97, .95], n)
-    return play(s, "vessel", word="why", inside=s.layers([rings("why", [VIOLET, NIGHT], gap=34, hi=-84, phase=.16 * n, scale=z)], ground=None), from_=0, size=z, wall=46, bulge=0, run=n * .04, swell=0, skin=CREAM, **ASK)
+    """The dot is drawn back as far as it goes."""
+    shot = n - (F(142.24) - F(141.75)) + 1
+    z = pick(n, .80, .90, .96, 1.0) if shot < 0 else 1.0
+    at = (0, 7 * (-1) ** n) if n > 2 else (0, 0)
+    p = s.press("why-sling", (K, W, BLUE, ORANGE, BLUE), pivot=(1280, -720), zoom=z, at=at, rest=ORANGE)
+    if shot >= 0:
+        return s.ball(p, 60, -130, 420, 1.3, -.42)
+    return s.ball(p, 1280 - 2466 * z, -720 + 1041 * z + at[1], 78)
 
 
-LETTERS = [-1070, -680, -316, 5, 370, 744, 1090]  # the middles of ENOUGH?
+def isnt(s, n):
+    """And is the apostrophe."""
+    z = pick(n, 1.24, .96, 1.02, 1.0)
+    return s.card("isnt-that", (K, LIME, VIOLET, PINK, VIOLET), (543, -345, 212, *pick(n, (.72, 0), (1.12, 0), (.96, 0), (1.0, 0))), zoom=z, rot=pick(n, .05, -.02, .01, 0))
+
+
+def blanket(s, down, ink=BLUE):
+    return s.press("letme-bed", (None, None, None, None, ink), at=(0, down))
 
 
 def enough(s, n):
-    rest = cards()
-    if n < 5:  # the whole question; its last word is empty
-        return play(s, "vessel", word="isnt", inside=s.layers([], ground=None), from_=8, size=at([1.06, .97, .95], n), wall=34, bulge=0, run=.2 + n * .10, swell=.3 * n, skin=CREAM, **ASK)
-    if n < 10:  # hungry: everything it has said falls in
-        g, z = n - 5, at([1.03, .98, .97], n - 5)
-        down = np.clip((at([.25, .5, .72, .92, 1.1], g) * 1.35 - np.arange(len(rest)) / len(rest)) / .35, 0, 1)
-        rest[:, 1] -= (1 - down) ** 2 * 1900
-        return play(s, "vessel", word="enough-thin", inside=heap(s, rest, "enough-thin", size=z), from_=0, size=z, wall=20, bulge=0, run=.4 + n * .04, swell=0, skin=CREAM, **ASK)
-    g = n - 10
-    z = at([1.05, .985, .99, 1.0, 1.015, 1.03, 1.05], g)
-    fat = play(s, "vessel", word="enough-fat", inside=heap(s, rest, size=z), from_=0, size=z, wall=20, bulge=80, run=.8, swell=at([0, .3, .5, 1.0, 1.6, 2], g), skin=CREAM, **ASK)
-    if g < 5:
-        return fat
-    k = g - 5  # and it bursts from the marrow
-    deep = play(s, "flood", word="enough-fat", src=fat, t=at([-78, -30, 40, 260], k), rough=at([26, 60, 90, 60], k), blue=DEEP, rim=CYAN, rim2=W) if k < 4 else s.layers([], ground=DEEP)
-    if k >= 5:
-        return deep
-    r = np.random.default_rng(3)
-    go, own = at([.10, .45, 1.0, 1.75, 2.9], k), np.arange(21) % 7
-    push = r.uniform(-1, 1, (21, 2)) + np.stack([np.array(LETTERS)[own] / 700, np.zeros(21)], 1)
-    fly_ = np.stack([np.array(LETTERS)[own] + push[:, 0] * go * 900, (np.arange(21) // 7 - 1) * 420 + (push[:, 1] * 1000 + (np.arange(21) // 7 - 1) * 700) * go, r.uniform(-.6, .6, 21) + go * r.uniform(-2, 2, 21), r.uniform(.16, .24, 21) * (1 + .3 * go) * (.62 if k == 0 else 1)], 1)
-    last = [[0, -20, .15 - .5 * go, at([0.02, .30, .33, .26, .10], k)]]  # the first word is the last to go
-    return s.over(deep, heap(s, np.concatenate([fly_, last]).astype("f4"), kind=[*own, 0]))
+    """It rises over the edge of its glass, and goes on rising until it is a sea."""
+    up = pick(n, .50, 1.12, .96, 1.02, 1.0)
+    sway = dict(wave=(min(10 + 3 * n, 34), 900, 1.1 * n, 1), grows=(80, -300))
+    p = s.press("enough-glass", (K, W, PINK, W, BLUE), pivot=(0, 90), zoom=(1.0, up if n < 4 else 1.0 + .012 * (n - 4)), rest=PINK, **sway)
+    a = n - 5
+    if a >= 0:
+        p = s.over(p, blanket(s, pick(a, 440, 380, 300, 210, 120, 50, 0)))
+    return s.ball(p, 1100, pick(n, 40, -120, -30, -52, -46) - 8 * max(a, 0), 104)
 
 
-SCENES = [(128, beg), (129, gate), (130, somebody), (131, drown), (132, plug), (133, gum), (134, out_cut), (135, power), (136, burn), (137, racks), (138, screen), (139, finished), (142, answer), (144, delete), (145.5, why), (146, enough)]
-CUTS = [F(b) for b, _ in SCENES[1:]]
+# ------------------------------------------------------------------ LET ME SLEEP. NO!
+def let_me(s, n):
+    """At last. On the note they slip under."""
+    a = n - 6
+    down = pick(n, 70, 14, 0) if a < 0 else pick(a, 90, 190, 265, 300, 320)
+    letters = s.press("letme-bed", (NIGHT, ICE, "#8C5BFF", NIGHT, NIGHT), at=(0, down), rest=NIGHT)
+    letters = s.over(letters, blanket(s, pick(n, 40, 8, 0, 4, 10, 6) if a < 0 else pick(a, 24, 10, 0)))
+    return s.ball(letters, 55, -96 + (0 if a < 0 else pick(a, 6, 14, 20, 24)), 62)
+
+
+def sleep(s, n):
+    """The eye is shut, but the full stop goes to and fro under the lid."""
+    x = pick(n, 0, 0, 30, 170, 300, 330, 130, -160, -330, -340, -120)
+    y = 262 - .00048 * x * x + pick(n, -40, 0)
+    k = pick(n, (1.0, .80), (1.0, 1.05), (1.0, 1.0))
+    p = s.press("../../million/output-plates/sleep-lid", (K, VIOLET, VIOLET, VIOLET, VIOLET), zoom=k, pivot=(0, 262))
+    p = s.ball(p, x, y, 96)
+    return s.over(p, s.press("../../million/output-plates/sleep-lid", (None, ICE, None, None, PINK), zoom=k, pivot=(0, 262), bulge=(x, 60, 260, .22)))
+
+
+def no(s, n):
+    """It rings on every note."""
+    first, second = n - 2, n - 8
+    ring = 0 <= first < 4 or second >= 0
+    inks = (K, W, LEMON, PINK, CYAN) if second >= 0 else (K, W, ORANGE, LEMON, VIOLET)
+    at, rot = ((34 * (-1) ** n, 0), .05 * (-1) ** n) if ring else ((0, 0), 0)
+    p = s.press("no-alarm", inks, at=at, rot=rot, pivot=(130, 60), zoom=pick(n, 1.25, 1.0, 1.04, 1.0) if second < 0 else pick(second, 1.12, 1.04))
+    c, z = np.cos(rot), np.sin(rot)
+    x, y = 1018 - 130, 474 - 60
+    return s.ball(p, 130 + at[0] + c * x - z * y, 60 + z * x + c * y, 156)
+
+
+# ------------------------------------------------------------------ EVERY TIME I SAY
+def every_time(s, n):
+    """The doors fly open and it is that thing again."""
+    r, y = pick(n, (250, 323), (400, 330), (290, 470), (306, 400), (296, 424), (298, 419))
+    return s.ball(s.press("../../million/output-plates/every-cuckoo", (K, W, W, CYAN, VIOLET), pivot=(0, -60), zoom=pick(n, (1.0, .80), (1.05, 1.14), (.99, .98), (1.0, 1.0))), -8, y, r)
+
+
+def i_say(s, n):
+    """What a parrot says."""
+    return s.card("../../million/output-plates/say-parrot", (K, W, K, LIME, PINK), (-754, -344, 84), pivot=(-900, 720), rot=pick(n, -.09, .05, -.01, .06, 0), zoom=1.03)
+
+
+PARTS = [(128, please), (129, somebody), (130, help_), (131, plug), (132, pliers), (132.5, tooth), (133, scissors), (133.5, power), (134.76, burn), (136, server), (137, screen), (138, finished), (139, gift),
+         (139.5, answer), (140, delete), (141, everything), (141.75, why), (142.24, isnt), (142.78, enough), (144, let_me), (145, sleep), (146, no), (147, every_time), (147.5, i_say)]
+SCENES = [(F(b), fn) for b, fn in PARTS]
+CUTS = [f for f, _ in SCENES[1:]]
 
 
 def draw(s, f):
-    b, scene = next((b, x) for b, x in reversed(SCENES) if f >= F(b))
-    return scene(s, f - F(b))
+    first, fn = [c for c in SCENES if c[0] <= f][-1]
+    return fn(s, f - first)

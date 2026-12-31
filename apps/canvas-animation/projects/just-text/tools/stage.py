@@ -15,6 +15,7 @@ A clip is a Python file with FIRST and LAST (film frames), CUTS (frames where it
     s.image("path.png")             a painted picture with all its colours
     s.paint(picture, k, w, r, g, b)  a picture drawn in pure black, white, red (#FF0000), green (#00FF00) and blue (#0000FF) gets those five inks
     s.press("name", inks, zoom=1.1, ...)  the same with the plates beside the clip, moved, bent, swirled or stretched: see tools/glsl/press.glsl
+    s.card("name", inks, dot, ...)  the same, and full stops that belong to places in the drawing and go where it goes
     s.ball(picture, x, y, r)        the full stop that runs through the film, flattened or stretched along an angle; or a list of them; flight(f, keys)
                                     gives its place and stretch on the way from one place to the next
     s.keep("trail", picture)        remember a Picture for the next frame; s.last("trail") is what was kept one frame ago (black after a cut)
@@ -258,6 +259,17 @@ class Stage(shapes.Engine):
         v["zoom"] = v["zoom"] if isinstance(v["zoom"], tuple) else (v["zoom"],) * 2
         v |= dict(zip(("k_", "w_", "r_", "g_", "b_"), inks)) | dict(zip(("k2", "w2", "r2", "g2", "b2"), inks2))
         return self.shader("press", src=self.image(self.here / f"output-plates/{name}.png"), zone=zone, crop=crop, see=see, rest=(*linear(rest)[:3], 1) if rest else (0, 0, 0, 0), **v)
+
+    def card(self, name, inks, dot=None, at=(0, 0), pivot=None, zoom=1.0, rot=0.0, off=(0, 0), **move):
+        """A drawing pushed, blown up and turned round `pivot` (else round its dot), with the full stop in it. dot: x, y, radius, how long, lean, as places in
+        the drawing, or a list of these; off: how far the full stops are from there on the screen."""
+        dots = [d for d in (dot if isinstance(dot, list) else [dot]) if d]
+        px, py = pivot or (dots[0][:2] if dots else (0, 0))
+        zx, zy = zoom if isinstance(zoom, tuple) else (zoom, zoom)
+        c, z = np.cos(rot), np.sin(rot)
+        p = self.press(name, inks, at=at, pivot=(px, py), zoom=(zx, zy), rot=rot, **move)
+        put = [(px + at[0] + off[0] + c * (x - px) * zx - z * (y - py) * zy, py + at[1] + off[1] + z * (x - px) * zx + c * (y - py) * zy, r * min(zx, zy), *(form or (1.0, 0.0))) for x, y, r, *form in dots]
+        return self.ball(p, put) if put else p
 
     def ball(self, picture, x, y=0, r=0, long=1.0, lean=0.0, colour="#FF2A1F", rim="#000000", wide=0.0):
         """x may be a list of (x, y, r, long, lean); it is `long` times as long in the direction `lean` (y points down)."""
