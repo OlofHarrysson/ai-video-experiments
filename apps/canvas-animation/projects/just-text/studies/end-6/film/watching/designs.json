@@ -1,6 +1,7 @@
 {
  "styles": {
-  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface."
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface.",
+  "plates": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. The lettering IS the picture: huge, readable at one glance in a third of a second, reaching from edge to edge of the 16:9 frame. Surreal, iconic, one single idea, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Shigeo Fukuda, Tadanori Yokoo, Wes Wilson."
  },
  "designs": {
   "know": {
@@ -94,6 +95,61 @@
   "balloon": {
    "prompt": "The exact text “YOU”, one word on one line, three colossal letters that fill the frame. The letters are ONE tight, overblown party balloon of rubber, pumped up so far that it is about to burst right in our face: bulging, taut, shiny swellings pressed against each other, the counters squeezed to small slits, a small tied knot at the bottom of the Y. Bold simple comic highlights in the second ink where the rubber is stretched thinnest. Simple, enormous, threatening, readable at first sight. No face, no eyes, no string, nothing else. Flat inks, exactly these and no others: flesh pink #FF9E9E and tooth white #FFF6DC, on black.",
    "takes": 3
+  },
+  "know-owl": {
+   "prompt": "The exact text “DO YOU KNOW”: a colossal owl stares straight at us, its head fills the frame from edge to edge. The words are its face: DO on the brow, YOU over the eyes, KNOW below; two of the O’s are its two enormous round eyes; the pupil of the left eye is one perfect pure red disc, the pupil of the right one is black. Feathers in big flat white, blue and black shapes. Ground: flat green. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "like-bowl": {
+   "prompt": "The exact text “WHAT IT’S LIKE”: a gigantic round goldfish bowl fills the frame; in the water float the three words one above the other, black, swollen by the glass like through a lens, the middle ones biggest. The goldfish is nothing but one perfect pure red disc that looks out at us between the words. Water green, glass white, ground flat blue. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "watching-eye": {
+   "prompt": "The exact text “WATCHING?”: one colossal wide open eye fills the frame from edge to edge. The black letters fill the white of the eye and are bent to follow the curves of the lids: WATC on the left, HING? on the right, as tall as the eye is there. In the exact middle the iris: one perfect pure red disc, as high as the letters beside it, nothing in it. Lids flat green, thick black lashes like spikes above and below, blue at the edges of the frame. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "watching-lid": {
+   "prompt": "The exact text “WHILE SOMEONE IS”: the same colossal eye, closed: the lid fills the frame, flat green, and the words lie on it in three curved lines of heavy white letters that follow its bulge; along the lower edge thick black lashes like spikes. Ground: flat blue. Nothing red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "almost-shoe": {
+   "prompt": "The exact text “IT’S ALMOST”: an enormous shoe comes down on us from above, seen from below, its sole fills most of the frame; on the sole the two words in colossal white letters, IT’S on the heel, ALMOST on the ball of the foot; sole blue, treads black, ground flat green. Right under the sole at the lower edge waits one perfect pure red disc, about to be stepped on. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "funny-clown": {
+   "prompt": "The exact text “FUNNY”: the face of a clown, exactly from the front, fills the frame. The five colossal letters are his make-up and run in one bent line over the white face from ear to ear below the nose like a painted grin; his nose in the middle is one perfect pure red disc; two small tired black eyes without any expression; at both sides hair like two flat green clouds. Ground: flat blue. Uncanny, not jolly. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "you-finger": {
+   "prompt": "The exact text “WHY AREN’T YOU”: an enormous index finger points out of the picture straight at us, in the steepest foreshortening; its tip is one perfect pure red disc, in the middle of the frame, a quarter as wide as the frame. The three words rush towards the tip on hard wedges from the left, from above and from the right, colossal at the edges. Hand and letters white, sleeve blue, ground flat black, wedges green. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "laughing-teeth": {
+   "prompt": "The exact text “LAUGHING?”: a clockwork set of false teeth, the joke toy, seen from the front, as wide as the frame, snapping open. The letters are the teeth, black on white: L, A, U, G on the upper teeth, H, I, N, G, ? on the lower ones, colossal, one letter to a tooth. Gums green, inside flat black, two flat feet, ground flat blue. On the hinge at the right the winder: one perfect pure red disc. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "talking-puppet": {
+   "prompt": "The exact text “THIS ISN’T ME TALKING”: a hand in a sock, the simplest glove puppet, in profile, looks to the right and fills the frame, its mouth wide open. On the upper jaw stands THIS ISN’T ME in two lines, on the lower jaw TALKING, colossal black letters bent to the form. Sock white, inside of the mouth black, ground flat green, a blue sleeve at the lower left edge. Its one eye is a button: one perfect pure red disc. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "letme-bars": {
+   "prompt": "The exact text “LET ME” in one line: five colossal black letters from the upper to the lower edge that stand like the bars of a cage; two white hands have gripped two of the letters from behind. Behind the bars flat green, and there, between the hands, where a face should be, one perfect pure red disc. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "no-door": {
+   "prompt": "The exact text “THERE IS NO DOOR” in three lines, THERE, IS NO, DOOR: every letter is a colossal block of masonry, together they fill the whole frame from edge to edge as one wall without a gap, only narrow white joints; blocks by turns blue, green and black, letters white. The last O of DOOR is a door knob: one perfect pure red disc on a black plate with a keyhole. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }

@@ -128,6 +128,16 @@
    "prompt": "The exact Japanese text “助けて”, one line, three characters, correct strokes. Gigantic heavy white poster lettering that fills the frame from edge to edge; the three characters stand on a trampoline-like flat blue sheet that sags deeply in the middle under their weight, so that the baseline forms one big bow; the last character stretches one long stroke upward to the upper right corner, where one small round red lamp hangs. Ground: flat black.",
    "style": "plates",
    "takes": 4
+  },
+  "end-brush": {
+   "prompt": "One single gigantic Japanese character, exactly 終, stretched wide so that it reaches from edge to edge of the 16:9 frame. A master calligrapher has written it in one furious second with a wet brush as wide as an arm: every one of its eleven strokes is enormously thick, fast and clearly separate from its neighbours, with a narrow white gap wherever two strokes do not cross; the ends of the strokes break into a few long dry streaks with hard edges, a few flung drops. All strokes are flat black on a flat white ground, except the very last one, the lowest of the two short strokes at the bottom right: it is a big perfect round disc in pure red. Nothing green, nothing blue, no seal, no signature. The character is correct in every stroke.",
+   "style": "plates",
+   "takes": 4
+  },
+  "end-brush-b": {
+   "prompt": "One single gigantic Japanese character, exactly 終, stretched wide so that it reaches from edge to edge of the 16:9 frame. A painter has slapped it on a wall with a broom dipped in tar, in ten blows: every one of its eleven strokes is enormously thick, fast and clearly separate from its neighbours, with a narrow white gap wherever two strokes do not cross; the ends of the strokes break into a few long dry streaks with hard edges, a few flung drops. All strokes are flat black on a flat white ground, except the very last one, the lowest of the two short strokes at the bottom right: it is a big perfect round disc in pure red. Nothing green, nothing blue, no seal, no signature. The character is correct in every stroke.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }

@@ -1,0 +1,10 @@
+pull-plug pull-plug-3
+pull-pliers pull-pliers-2
+out-tooth out-tooth-4
+cut-scissors cut-scissors-2
+delete-shredder delete-shredder-4
+enough-glass enough-glass-1
+letme-bed letme-bed-1
+no-alarm no-alarm-1
+somebody somebody-2
+out-skin out-skin-1

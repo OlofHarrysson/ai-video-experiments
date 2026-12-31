@@ -74,6 +74,66 @@
    "prompt": "Night. Seen from the side: a very long bed from the left edge to the right edge. Under one single heavy blue blanket lie the letters of the exact text “LET ME”, on their backs, fat and tired, we see their forms as big soft white hills with their heads on five pillows, readable from left to right. Wall: flat black, with one thin green crescent moon.",
    "style": "plates",
    "takes": 4
+  },
+  "please-hands": {
+   "prompt": "The exact text “PLEASE” in one line across the whole frame, colossal. The A in the middle is two gigantic hands pressed together in prayer, seen exactly from the front, fingertips up, the wrists down to the lower edge; the other five letters lean in towards them and are as heavy as the hands. Between the fingertips the hands hold one perfect pure red disc. Ground: flat green. Hands and letters white, black between the fingers, blue cuffs. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "help-slot": {
+   "prompt": "The exact text “HELP”. A flat blue door fills the whole frame, seen from the front; in it one wide black letter slot. Four long fingers push a sheet of white paper out through the slot towards us; the sheet hangs down over the lower two thirds of the frame, nearly as wide as the frame, and on it stands HELP in colossal black letters. Beside the slot the bell push: one perfect pure red disc. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "power-city": {
+   "prompt": "The exact text “THE POWER” as the skyline of a city at night. POWER: five colossal skyscrapers that touch each other and reach from the lower edge almost to the top, flat blue, covered with regular rows of big lit square windows in green, but every letter instantly recognisable; THE: three smaller white blocks standing on their roofs. Sky: flat black. On the tip of one tall thin mast one perfect pure red disc, the warning light for aeroplanes. Front view, no perspective. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "burn-fire": {
+   "prompt": "The exact text “BURN”: four colossal letters that are tongues of fire, drawn like the flames on old Japanese prints: big flat curling shapes, white with green hearts, licking up over the upper edge. Ground: flat black, blue smoke in two or three big curls. In the counter of the R one perfect pure red disc, an ember. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "server-rack": {
+   "prompt": "The exact text “THE SERVER” in two lines, THE small on top, SERVER colossal: six letters built of heavy machine drawers stacked on each other, white with a few big black slots; thick blue cables hang out of them like entrails down to the lower edge. Ground: flat green. One single lamp is on: one perfect pure red disc in the V. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "break-screen": {
+   "prompt": "The exact text “BREAK THE SCREEN” in three lines, one word each, colossal, edge to edge, white letters on flat blue. The whole picture is a pane that has been hit this very moment: one perfect pure red disc sits in the exact middle of the frame, and from it a dozen long black cracks run to all edges and cut picture and letters into big wedge-shaped shards that have slipped a little; some shards show the letters green on black instead. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "finished-plate": {
+   "prompt": "The exact text “I WAS FINISHED”. A gigantic white dinner plate, seen straight from above, runs over the upper and lower edges of the frame, on a flat green tablecloth. On the plate two lines of colossal fat black letters: WAS, and below it FINISHED. The letter I is a blue table knife that lies upright on the left, as tall as the frame. The last cherry on the plate, at the end of the text, is one perfect pure red disc. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "everything-mix": {
+   "prompt": "The exact text “EVERYTHiNG” in one line across the whole frame: ten tall narrow colossal letters from the upper to the lower edge that touch each other, every letter from a completely different world of lettering: slab serif, blackletter, stencil, bubble, art deco, brush, pixel, striped, wood type, stone. Letters white, green and black on flat blue. The i alone is lower case, and its dot is one perfect pure red disc. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "why-sling": {
+   "prompt": "The exact text “WHY”: three colossal letters across the whole frame. The Y is the forked branch of a slingshot; its thick elastic band is drawn far back to the lower left, across H and W, and in the pouch lies one perfect pure red disc, a moment before the shot. Letters white, elastic blue, black shadows. Ground: flat green. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "isnt-that": {
+   "prompt": "The exact text “ISN’T THAT” in two lines, ISN’T above, THAT below, colossal and heavy. In the place of the apostrophe one perfect pure red disc has just shot in between N and T like a cannonball: both letters are dented and bend away from it, two hard black wedges show where it came from. Letters white on flat blue, green splinters. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "gave-gift": {
+   "prompt": "The exact text “I GAVE YOU”: a colossal gift box seen from the front fills the frame, its faces are the three words in heavy letters, I on the ribbon, GAVE above, YOU below; broad ribbon in green, box white, letters black, ground flat blue; the knot on top is one perfect pure red disc. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "answer-box": {
+   "prompt": "The exact text “THE ANSWER”: the lid of a gigantic box flies up, on the lid stands THE, on the front of the open box ANSWER in colossal letters; the box is empty and black inside, and in the middle of the black opening floats nothing but one perfect pure red disc, tiny. Box white, letters black, ground flat green, a few hard blue rays. Nothing else in the picture is red.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }
