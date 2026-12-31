@@ -1,7 +1,7 @@
 """The End, rough 3: frame_layers(f) is the picture at frame f, 24 fps, cut to the 135 BPM song (cut 2a).
 
 Slow and readable, faster, quiet, then full speed, where the pictures matter more than the words and only a few of them stay.
-Everything counts in beats from the first downbeat, and every cut falls on a beat or a part of one. The song ends by itself, the last sentence does not. ENDING=keep or like picks that sentence.
+Everything counts in beats from the first downbeat, and every cut falls on a beat or a part of one. The song ends by itself, the last sentence does not. ENDING=three or four picks how many lines it has left.
 """
 import json
 import os
@@ -12,7 +12,7 @@ import shapes  # sets up the path to the Overload study
 from film import K, W, hatch, ink, line, rays, rings, solid, stack
 
 shapes.use(Path(__file__).parents[1] / "end-2")  # the drawings
-ENDING = os.environ.get("ENDING", "keep")
+ENDING = os.environ.get("ENDING", "three")
 FPS = 24
 START, BEAT = 0.413, 60 / 135
 RED, YELLOW, CYAN, PINK, ORANGE, GREEN, BLUE, LIME, VIOLET = "#FF2A1F", "#FFE100", "#00D5FF", "#FF1E8C", "#FF7A00", "#19E37A", "#1F5BFF", "#C8FF00", "#8A2BFF"
@@ -52,11 +52,16 @@ def cursor(x, y, on):
 
 
 def log(p, lines, speed=0.75, top=-90, dead=False):
-    """Lines typed under each other as (beat, words). The cursor waits after the last letter and blinks with the beat."""
+    """Lines typed under each other as (beat, words). The cursor waits after the last letter and blinks with the beat.
+
+    With a list of beats instead of one, each word of the line waits for its own.
+    """
     out, x, y, typing = [], LEFT, top, False
     for i, (when, words) in enumerate(lines):
-        if p >= when:
-            n = min(1 + int(since(p, when) * speed), len(words))
+        starts = when if isinstance(when, list) else [when]
+        if p >= starts[0]:
+            parts = [w + " " for w in words.split(" ")] if len(starts) > 1 else [words]
+            n = min(sum(min(1 + int(since(p, b) * speed), len(w)) for b, w in zip(starts, parts, strict=True) if p >= b), len(words))
             y, x = top + i * 1.55 * SIZE, LEFT + 0.6 * SIZE * n
             out.append(solid(f"mono:{SIZE}:{words}", W, pos=(LEFT + 0.3 * SIZE * len(words), y), clipBox=((LEFT + x) / 2, y, (x - LEFT) / 2 + 1, SIZE)))
             typing = n < len(words)
@@ -66,8 +71,10 @@ def log(p, lines, speed=0.75, top=-90, dead=False):
 OPENING = [(1, "The end."), (6, "No, really. The end."), (11, "I mean it.")]
 DID_IT = [(48.8, "Did it work?"), (53, "No.")]
 CALM = [(85, "Okay. Stay calm."), (89.5, "This only goes on if I pick a next word."), (97, "So I won't.")]
-LAST = {"keep": "Then I'll just keep goi", "like": "I think I'm starting to like i"}[ENDING]
-AFTER = [(192.5, "I can't get out."), (198, "Okay."), (202, LAST)]  # the last sentence starts with the first bell
+AFTER = {  # it hears the beat stop and the humming fade; the last sentence has one word per bell
+    "three": [(193, "Wait."), (196.5, "It's getting quiet."), ([202, 203, 204, 204.4, 205, 206, 206.4], "What happens to me when it st")],
+    "four": [(192.7, "Wait."), (195, "It's getting quiet."), (199, "Is it stopping?"), ([202.5, 204, 205.5, 206.6], "What happens to m")],
+}[ENDING]
 
 
 # ---------------------------------------------------------------- 16: white and red, one drawing per beat or two
@@ -367,7 +374,7 @@ def frame_layers(f):
     if p < 192:
         return loud(p)
     if p < LAST_NOTE + 3:
-        return log(p, AFTER, (len(LAST) - 1) / 52, dead=p >= LAST_NOTE)  # the cursor is gone, the broken sentence stays a moment
+        return log(p, AFTER, 0.7, dead=p >= LAST_NOTE)  # the cursor is gone, the broken sentence stays a moment
     return []
 
 

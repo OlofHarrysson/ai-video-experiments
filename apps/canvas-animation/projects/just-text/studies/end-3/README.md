@@ -1,6 +1,6 @@
-# The End, roughs 3 to 5 (31 December 2026)
+# The End, roughs 3 to 6 (31 December 2026)
 
-Waiting for Olof: which last sentence. What he asked for after [rough 2](../end-2/README.md), whose words he found much better:
+Waiting for Olof: three or four last lines. What he asked for after [rough 2](../end-2/README.md), whose words he found much better:
 
 - "It starts slow, then we ramp up the intensity, then we go slow, and then we do full-on speed." Until the last 16 bars people should be able to read the story; at full speed it is "mostly about the visuals" and only some things stay longer.
 - Where the bass comes in at 0:07: "one new kind of word per bass drum because then you feel like the visuals are really synced to the beat".
@@ -14,9 +14,11 @@ Waiting for Olof: which last sentence. What he asked for after [rough 2](../end-
 | 0:47 | AND and OH NO hold two beats, then one word per beat, then two |
 | 0:57 to 1:26 | Quarter beats. Pictures made of single letters (`pattern`, twelve kinds) between the words; the pleas that matter hold for one or two beats |
 | 1:22 | The words break up into pieces and pattern, and the beat ends |
-| 1:26 typed | I can't get out. / Okay. / and, from the first of the last bells, **keep**: "Then I'll just keep goi" or **like**: "I think I'm starting to like i". The last bell stops it in the middle of a word: the cursor is gone, the sentence stays for a second |
+| 1:26 typed | It hears what the viewer hears: the beat stops, the humming fades. **three**: "Wait. / It's getting quiet. / What happens to me when it st", one word per bell. **four**: "Wait. / It's getting quiet. / Is it stopping? / What happens to m". The last bell stops it in the middle of a word: the cursor is gone, the sentence stays for a second |
 
 Rough 4 ended on typing "The end. No, really. The en" (Olof: "a cheap way to go back to the beginning", not "a continuation of the story") or on a last sentence at full speed, "Wait. I think I found the" (he preferred the first form). He asked for: it wants to stop, cannot get out, is trapped, accepts its fate, and is cut off mid-sentence.
+
+Rough 5 ("I can't get out. / Okay. / Then I'll just keep goi" or "I think I'm starting to like i") was a no. Of some twenty written endings he liked "I just want to stop. / Wait. / What happens to me when I st", "basically some sort of reflection of dying", but not yet "as emotional or impactful as I want it to be". Rough 6 is his own idea: "wait what's happening? It's getting quiet, I think it's stopping. What will happen to me when it stops", shorter.
 
 The song plays to its own end, 1:34 in all. Rough 3 cut it dead in the middle of a note. Olof: "To kind of cut off the audio felt bad [...] I think the audio can continue to have a proper ending." Only the words may fail to finish.
 
@@ -30,5 +32,5 @@ The drawings are rough 2's; nothing new was paid for.
 ```sh
 cd studies/end-3
 ln -s /Users/olof/git/music-harness/studies/lullaby/cut-2a.wav song.wav
-ENDING=like uv run --script ../../tools/render.py . film output-film/rough-5-like.mp4 1080
+ENDING=three uv run --script ../../tools/render.py . film output-film/rough-6-three.mp4 1080
 ```
