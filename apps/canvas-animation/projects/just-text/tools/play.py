@@ -48,6 +48,19 @@ def run(job):
         s.end()
 
 
+def turn():
+    """At most four people look at sheets or frames at the same moment."""
+    while True:
+        for i in range(4):
+            f = open(f"/tmp/the-end-look-{i}.lock", "w")
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return f
+            except BlockingIOError:
+                f.close()
+        time.sleep(0.2)
+
+
 STAGES = {}
 
 
@@ -77,13 +90,14 @@ def piece(job):
 if __name__ == "__main__":
     mode, out, *rest = sys.argv[2:]
     rest, begun = [int(x) for x in rest], time.time()
+    place = turn() if mode != "film" else None
     if mode == "frame":
         f, height = (rest + [1080])[:2]
         Image.fromarray(still((segments(f, f + 1)[0], (height * 16 // 9, height), {f}))[0][1]).save(out)
     elif mode == "sheet":
         every, first, last, cols = (rest + [4, clip.FIRST, clip.LAST, 8][len(rest):])[:4]
         wanted = set(range(first, last, every))
-        with ProcessPoolExecutor(3) as pool:
+        with ProcessPoolExecutor(2) as pool:
             done = sorted((x for part in pool.map(still, [(g, (640, 360), wanted) for g in segments(first, last)]) for x in part), key=lambda x: x[0])
         sheet = Image.new("RGB", (cols * 484, -(-len(done) // cols) * 274), (80, 80, 80))
         for i, (f, x) in enumerate(done):

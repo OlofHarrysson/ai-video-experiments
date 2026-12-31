@@ -21,7 +21,7 @@ folder = Path(sys.argv[1])
 spec = json.loads((folder / "designs.json").read_text())
 takes_dir = folder / "output-takes"
 takes_dir.mkdir(exist_ok=True)
-SLOTS = 9  # drawings under way at once on this computer, for everyone together
+SLOTS = 12  # drawings under way at once on this computer, for everyone together
 env = {k: v for k, v in os.environ.items() if k not in ("OPENAI_API_KEY", "CODEX_API_KEY")}
 
 

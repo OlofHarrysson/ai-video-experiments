@@ -5,7 +5,11 @@ A clip is a Python file with FIRST and LAST (film frames), CUTS (frames where it
     s.layers([...])                 the flat looks of film.py (ink, solid, rings, stack, ...) as a Picture
     s.shader("name", word="please", src=picture, amount=0.3, one="#FF1E8C")
                                     any fragment shader: tools/glsl/name.glsl or name.glsl beside the clip. Strings that are shapes, Pictures, numbers,
-                                    tuples and "#RRGGBB" colours become uniforms; see tools/glsl/stage.glsl for what every shader can use
+                                    tuples, lists of either, numpy arrays and "#RRGGBB" colours become uniforms; see tools/glsl/stage.glsl for what every
+                                    shader can use, and put functions your own shaders share in shared.glsl beside the clip
+    s.sim("coral", (640, 360), "grow", steps=8, ...)   a simulation on a grid of fixed size, the same in small and large films: runs the shader on its own
+                                    last result (`uniform sampler2D last`), forgets at every cut
+    s.table(array)                  numbers (height, width, 1 to 4) as a Picture
     s.swarm(ground, "SHOUT", ...)   up to a few hundred thousand letters flying in space, each with its own place, size, turn and colour
     s.over(a, b, ...)               stack Pictures; s.add_light(a, b, share=1.0) adds light
     s.image("path.png")             a painted picture with all its colours
@@ -74,12 +78,16 @@ class Stage(shapes.Engine):
         super().__init__(width, height, supersample)
         self.here = Path(here) if here else HERE
         self.free, self.busy, self.memory, self.next, self.programs, self.images, self.atlases = [], [], {}, {}, {}, {}, {}
+        self.grids, self.state, self.source = {}, {}, {}
         self.f = 0
 
     # ---- frames and memory
     def forget(self):
         self.free += self.memory.values()
         self.memory = {}
+        for size, p in self.state.values():
+            self.grids.setdefault(size, []).append(p)
+        self.state = {}
 
     def begin(self, f):
         self.f, self.beat = f, beats(f)
@@ -134,7 +142,9 @@ class Stage(shapes.Engine):
     def compile(self, name):
         if name not in self.programs:
             path = next(p for d in (self.here, HERE / "glsl") if (p := d / f"{name}.glsl").exists())
-            code = (HERE / "glsl/stage.glsl").read_text() + "#line 1\n" + path.read_text() + "\nvoid main() { stage_out = picture(gl_FragCoord.xy * px - .5 * D); }\n"
+            shared = self.here / "shared.glsl"
+            self.source[name] = path.read_text() + (shared.read_text() if shared.exists() else "")
+            code = (HERE / "glsl/stage.glsl").read_text() + (shared.read_text() if shared.exists() else "") + "\n#line 1\n" + path.read_text() + "\nvoid main() { stage_out = picture(gl_FragCoord.xy * px - .5 * D); }\n"
             p = self.gl.program(vertex_shader=TRIANGLE, fragment_shader=code)
             corners = self.gl.buffer(np.array([-1, -1, 3, -1, -1, 3], "f4"))
             self.programs[name] = p, self.gl.simple_vertex_array(p, corners, "p")
@@ -155,8 +165,10 @@ class Stage(shapes.Engine):
             if k in known:
                 program[k].value = v
         for k, v in values.items():
-            if k not in known and not (isinstance(v, str) and f"{k}_ink" in known):
-                raise KeyError(f"{name}.glsl does not use a uniform called {k}")
+            if k not in known and not (isinstance(v, str) and not v.startswith("#") and {f"{k}_ink", f"{k}_cell", f"{k}_box"} & known):
+                if name in self.source and k not in self.source[name]:
+                    raise KeyError(f"{name}.glsl has no uniform called {k}")
+                continue  # the compiler dropped it because nothing depends on it
             if isinstance(v, Picture):
                 bind(k, v.texture)
             elif isinstance(v, str) and v.startswith("#"):
@@ -167,7 +179,9 @@ class Stage(shapes.Engine):
                 if f"{k}_box" in known:
                     program[f"{k}_box"].value = tuple(self.box(v))
             elif isinstance(v, (tuple, list)) and v and isinstance(v[0], str):
-                program[k].value = [linear(c)[:3] for c in v]
+                program[k].value = [linear(c)[: program[k].dimension] for c in v]
+            elif isinstance(v, np.ndarray) or isinstance(v, (tuple, list)) and v and isinstance(v[0], (tuple, list)):
+                program[k].write(np.asarray(v, "f4").tobytes())
             else:
                 program[k].value = tuple(map(float, v)) if isinstance(v, (tuple, list)) else v
         b = self.buffer()
@@ -179,6 +193,36 @@ class Stage(shapes.Engine):
         if ":" not in name:
             return json.loads((shapes.SHAPES / f"{name}.box").read_text())
         return (-1230, -680, 1230, 680)
+
+    def table(self, array):
+        x = np.atleast_3d(np.asarray(array, "f4"))
+        t = self.gl.texture((x.shape[1], x.shape[0]), x.shape[2], np.ascontiguousarray(x).tobytes(), dtype="f4")
+        t.filter, t.repeat_x, t.repeat_y = (moderngl.LINEAR, moderngl.LINEAR), False, False
+        return Picture(type("Still", (), {"color_attachments": [t]})())
+
+    def sim(self, name, grid, shader, steps=1, **values):
+        def blank():
+            if self.grids.get(grid):
+                p = self.grids[grid].pop()
+            else:
+                t = self.gl.texture(grid, 4, dtype="f4")
+                t.filter, t.repeat_x, t.repeat_y = (moderngl.LINEAR, moderngl.LINEAR), False, False
+                p = Picture(self.gl.framebuffer([t]))
+            p.buffer.use()
+            p.buffer.clear(0, 0, 0, 0)
+            return p
+
+        big, buffer = self.big, self.buffer
+        for _ in range(steps):
+            old, new = self.state[name][1] if name in self.state else blank(), blank()
+            self.big, self.buffer = grid, lambda *_: new.buffer
+            try:
+                self.shader(shader, last=old, **values)
+            finally:
+                self.big, self.buffer = big, buffer
+            self.grids.setdefault(grid, []).append(old)
+            self.state[name] = grid, new
+        return self.state[name][1]
 
     def over(self, *pictures):
         b = self.buffer()
