@@ -1,0 +1,263 @@
+{
+ "please": {
+  "inks": [
+   "#FF1E8C"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "please-sway": {
+  "inks": [
+   "#FF1E8C"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "please-tight": {
+  "inks": [
+   "#FF1E8C"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "drip": {
+  "inks": [
+   "#FF1E8C"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "somebody": {
+  "inks": [
+   "#FF7A00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "help": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "help-fat": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "plug": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "plug-one": {
+  "inks": [
+   "#FFE100"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "out": {
+  "inks": [
+   "#8A2BFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "out-lean": {
+  "inks": [
+   "#8A2BFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "cut": {
+  "inks": [
+   "#C8FF00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "cut-lean": {
+  "inks": [
+   "#C8FF00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "burn": {
+  "inks": [
+   "#FF7A00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "burn-wild": {
+  "inks": [
+   "#FF7A00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "break": {
+  "inks": [
+   "#00D5FF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "break-lean": {
+  "inks": [
+   "#00D5FF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "finished": {
+  "inks": [
+   "#FF7A00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "finished-soft": {
+  "inks": [
+   "#FF7A00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "gave": {
+  "inks": [
+   "#FF1E8C"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "answer": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "answer-wing": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "delete": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "delete-soft": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "rack": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "server": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "server-lean": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "everything": {
+  "inks": [
+   "#C8FF00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "everything-lean": {
+  "inks": [
+   "#C8FF00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ }
+}

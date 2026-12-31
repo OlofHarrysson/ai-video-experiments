@@ -1,0 +1,207 @@
+{
+ "please": {
+  "inks": [
+   "#FF1E8C",
+   "#FFFFFF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "beg": {
+  "inks": [
+   "#FF1E8C",
+   "#FFE100"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "somebody": {
+  "inks": [
+   "#FFE100",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "help": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true,
+  "border": 6
+ },
+ "plug": {
+  "inks": [
+   "#FFE100",
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "pull": {
+  "inks": [
+   "#B8FF00",
+   "#7A1FFF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "out": {
+  "inks": [
+   "#7A1FFF",
+   "#B8FF00"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "cut": {
+  "inks": [
+   "#FF2A1F",
+   "#00D5FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "power": {
+  "inks": [
+   "#FFE100",
+   "#1F3BFF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "burn": {
+  "inks": [
+   "#FF2A1F",
+   "#FFE100"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "server": {
+  "inks": [
+   "#FFFFFF",
+   "#00D5FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "screen": {
+  "inks": [
+   "#FFFFFF",
+   "#00D5FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "finished": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true,
+  "close": 3,
+  "border": 8
+ },
+ "gave": {
+  "inks": [
+   "#FF7A00",
+   "#7A1FFF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "answer": {
+  "inks": [
+   "#FF7A00",
+   "#FF1E8C"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "answer2": {
+  "inks": [
+   "#FF7A00",
+   "#FF1E8C"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "delete": {
+  "inks": [
+   "#FF2A1F",
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "plugpins": {
+  "source": "plug",
+  "inks": [
+   "#FFE100",
+   "#FFFFFF"
+  ],
+  "sil": [
+   1
+  ]
+ },
+ "everything": {
+  "inks": [
+   "#FFFFFF",
+   "#FF1E8C"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ }
+}

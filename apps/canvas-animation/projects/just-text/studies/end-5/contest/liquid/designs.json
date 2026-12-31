@@ -1,0 +1,71 @@
+{
+ "styles": {
+  "flat": "Hand-drawn custom lettering is the whole picture: flat 2D vector artwork with razor-sharp clean edges, solid flat colours only, on a pure black #000000 background that runs to every edge. The lettering is huge and fills the frame from edge to edge with only a narrow black margin; no letter is cut off. No gradients, no glow, no shadows, no texture, no 3D render, no border, no figures, faces, hands or objects, no extra words, no signature. Every letter must be instantly recognisable: the exact text is readable within a quarter of a second. Spell the text exactly as given."
+ },
+ "designs": {
+  "please": {
+   "prompt": "The exact text “PLEASE”, one line. San Francisco 1967 psychedelic poster lettering in which the letters swell like something begging: they bulge towards each other until the black gaps between them are thin, even, winding channels, so the space between the letters is as beautifully shaped as the letters. The six letters together fill the entire rectangle of the frame. Only colour: hot pink #FF1E8C.",
+   "takes": 3
+  },
+  "please-drip": {
+   "prompt": "The exact text “PLEASE”, one line, very tall letters which fill the frame. The letters are melting while they plead: heavy smooth tops, and from every bottom edge long elegant drips of different lengths with round ends, run down to the bottom edge of the frame. The three horizontal arms of both E's are drawn out like tongues. Only colour: hot pink #FF1E8C.",
+   "takes": 3
+  },
+  "somebody": {
+   "prompt": "The exact text “SOMEBODY”, one line. Eight living, muscular, fat liquid letters that lean on, squeeze and climb over each other like bodies in a crowded lift, art-nouveau psychedelic poster lettering, the outline of the entire word is one big swelling lens: tallest in the middle, lowest at the ends. Thin even black channels between letters. Only colour: orange #FF7A00.",
+   "takes": 3
+  },
+  "help": {
+   "prompt": "The exact text “HELP”, one line. Four enormous letters drawn like a scream: thin waists, flaring ends that spread like wide open mouths towards the top and bottom edges of the frame, extreme contrast between thick and thin, curved like taut muscle, 1960s psychedelic. Fills the whole frame. Only colour: white #FFFFFF.",
+   "takes": 3
+  },
+  "pull-plug": {
+   "prompt": "The exact text “PULL THE PLUG” on three lines, PULL / THE / PLUG. The heavy liquid letters are caught in a whirlpool: all three lines bend and are drawn in towards one round black drain hole, which is also the counter (the inner hole) of the letter P of PLUG or the bowl of the G. Letters stay upright enough to read at once. Only colour: bright yellow #FFE100.",
+   "takes": 3
+  },
+  "pull-out": {
+   "prompt": "The exact text “PULL IT OUT” on two lines, PULL IT / OUT. Letters made of chewing gum being pulled: fat blobs at the top and the bottom of each letter and long thin stretched necks between them, sticky strands spanning from the upper line to the lower line, the counters stretched into long teardrops. Only colour: violet #8A2BFF.",
+   "takes": 3
+  },
+  "cut-power": {
+   "prompt": "The exact text “CUT THE POWER” on three lines, CUT / THE / POWER, very heavy. Two clean parallel diagonal cuts run through the entire block of lettering from edge to edge, and the pieces along the cuts have slid sideways by a small amount, and thick liquid drips stretch across the gaps like syrup. Still readable at once. Only colour: electric lime #C8FF00.",
+   "takes": 3
+  },
+  "burn": {
+   "prompt": "The exact text “BURN”, one line. Four letters built from flowing flame tongues in the manner of the 1960s San Francisco flame alphabet: heavy rounded bases, all strokes sway upwards and end in curling points that lick to the top edge of the frame, the black space between them also forms flames. No separate flames around the letters: the letters are the fire. Only colour: orange #FF7A00.",
+   "takes": 3
+  },
+  "server": {
+   "prompt": "The exact text “SERVER”, one line, spanning the full width. Extremely wide heavy slabs with thin horizontal slots cut through each letter like the ventilation slots of a machine, and the lower half of each letter is softening and sagging like hot wax. Only colour: white #FFFFFF.",
+   "takes": 3
+  },
+  "break-screen": {
+   "prompt": "The exact text “BREAK THE SCREEN” on three lines BREAK / THE / SCREEN filling a television-shaped rounded rectangle completely. The letters are the shards of a shattered pane: angular, sharp pieces, all cracks radiate from one point of impact inside the letter A of BREAK, the cracks are the black space between and inside the letters. Readable at once. Only colour: cyan #00D5FF.",
+   "takes": 3
+  },
+  "finished": {
+   "prompt": "The exact text “I WAS FINISHED” on two lines, I WAS small and centred above, FINISHED enormous below. Calm, perfect, complete, monumental: extremely heavy smooth letters with tiny counters and tight even spacing, 1970s photo-lettering, like a sealed vault. Plain strong letterforms, no ornaments. Fills the frame. Only colour: orange #FF7A00.",
+   "takes": 3
+  },
+  "gave": {
+   "prompt": "The exact text “I GAVE YOU THE” on two lines, I GAVE / YOU THE. Psychedelic 1960s poster lettering that fills the entire rectangle, swelling wavy letters, thin even black channels. Only colour: hot pink #FF1E8C.",
+   "takes": 3
+  },
+  "answer": {
+   "prompt": "The exact text “ANSWER”, one line. A flower of lettering: six swelling letters which open like petals from the middle, taller at the outside, art-nouveau psychedelic poster letterforms with thick bulbous terminals, thin even black channels between them, fills the frame. Only colour: white #FFFFFF.",
+   "takes": 3
+  },
+  "delete": {
+   "prompt": "The exact text “DELETE”, one line. Six colossal greedy letters: each is a fat simple mass with narrow openings like jaws, the three E's bite into the neighbouring letters like combs or teeth, black channels thin and even, fills the frame to all four edges. Only colour: white #FFFFFF.",
+   "takes": 3
+  },
+  "everything": {
+   "prompt": "The exact text “EVERYTHING”, one line. Ten very tall, squeezed, wobbling liquid letters of uneven width, packed like organs in a body, tops and bottoms filling the frame from top edge to bottom edge, thin even black channels. Only colour: electric lime #C8FF00.",
+   "takes": 3
+  },
+  "the-server": {
+   "prompt": "The exact text “THE SERVER” on two lines, THE / SERVER, both lines as wide as the frame, THE lower in height, SERVER tall. Extremely heavy machine letters stacked like the units of a metal rack, with a few thin horizontal ventilation slots, while everything softens in the heat: straight and exact at the top, sagging and swelling like hot wax towards the bottom, long fat drips with round ends under SERVER. Only colour: white #FFFFFF.",
+   "takes": 3
+  }
+ }
+}

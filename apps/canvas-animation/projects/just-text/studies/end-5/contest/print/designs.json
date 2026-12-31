@@ -1,0 +1,75 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface."
+ },
+ "designs": {
+  "please": {
+   "prompt": "The exact text “PLEASE”, one word on one line. A gate you beg in front of: the A stands in the middle, gigantic and full height, a cathedral portal with a very large, clean, empty triangular opening as its counter (black, nothing inside it). P, L, E on its left and S, E on its right are bent, stretched and squeezed in perspective towards the A like the walls of a nave, each stroke fanning towards the opening. Flat inks, exactly these and no others: hot pink #FF1E8C and pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "beg": {
+   "prompt": "The exact text “PLEASE”. The six letters are begging: ultra heavy letters down on their knees, bodies bent forward, their upper arms and serifs stretched up into clasped, praying, reaching hands with fingers. One line, letters pressed together like a crowd. Flat inks, exactly these and no others: hot pink #FF1E8C and bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "somebody": {
+   "prompt": "The exact text “SOMEBODY”, one line of eight very tall, very heavy letters. Both letters O are wide open screaming mouths: thick lips, two rows of teeth, a tongue, and a large black throat. The other letters are bent away by the force of the scream. Flat inks, exactly these and no others: bright yellow #FFE100 and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "help": {
+   "prompt": "The exact text “HELP”, four colossal letters on one line, drowning: heavy simple bodies, the tops of the strokes stretch up into desperate hands with spread fingers that grab at the top edge of the frame, the feet pulled down long. Flat inks, exactly these and no others: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "plug": {
+   "prompt": "The exact text “PULL THE PLUG”, three lines: PULL / THE / PLUG. All letters are written by ONE single unbroken thick electric cable of constant thickness, like a one-line drawing: it enters from the left edge of the frame, writes every letter in round connected script-like capitals with loops and knots, runs from line to line, and ends in a big two-pin plug at the lower right. The cable is one colour, the plug the other. Flat inks, exactly these and no others: bright yellow #FFE100 and pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "pull": {
+   "prompt": "The exact text “PULL IT”, two words on one line. The letters are a rope in a tug of war: the L L are stretched absurdly long horizontally and lean back with their heels in the ground, P and U lean the other way, IT is being torn off at the right end, strokes thinning where they are about to snap. Flat inks, exactly these and no others: acid green #B8FF00 and violet #7A1FFF, on black.",
+   "takes": 3
+  },
+  "out": {
+   "prompt": "The exact text “OUT”, three colossal letters coming straight out of an electric wall socket towards us, extreme worm's eye perspective, the faces in one ink and the long sides that run back to a small vanishing point in the centre in the other ink as hard stripes. The letters fill the frame. Flat inks, exactly these and no others: acid green #B8FF00 and violet #7A1FFF, on black.",
+   "takes": 3
+  },
+  "cut": {
+   "prompt": "The exact text “CUT”, three gigantic letters that are one giant pair of scissors: the C is the handle rings, the U and T are formed by the blades which snap shut across the word. Everything cut clean through on one razor-straight diagonal, the two halves shifted against each other. Flat inks, exactly these and no others: cyan #00D5FF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "power": {
+   "prompt": "The exact text “THE POWER”, two lines: a small THE wedged into the top and a gigantic POWER, whose letters are built only from lightning bolts and zigzag wedges, interlocking like teeth, electric and violent, filling the frame. Flat inks, exactly these and no others: bright yellow #FFE100 and electric blue #1F3BFF, on black.",
+   "takes": 3
+  },
+  "burn": {
+   "prompt": "The exact text “BURN”, four colossal letters as a woodcut of a great fire: the strokes are licking, curling flames in the manner of a Japanese woodblock print, with bold carved inner flame lines, the tips of the flames reach the top of the frame. The letters stay clearly readable. Flat inks, exactly these and no others: signal red #FF2A1F and bright yellow #FFE100, on black.",
+   "takes": 3
+  },
+  "server": {
+   "prompt": "The exact text “THE SERVER”, two lines: THE small, SERVER gigantic. The letters are built as racks of computers: blocky square letters made of stacked horizontal rack units with slots, vents and rows of small square lamps, cables hanging between the letters. Strict, mechanical, dense. Flat inks, exactly these and no others: cyan #00D5FF and pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "screen": {
+   "prompt": "The exact text “BREAK THE SCREEN”, three lines BREAK / THE / SCREEN locked into one block that fills the frame. All letters are cut from the shards of one smashed glass pane: sharp triangular splinters radiating from one point of impact just off the centre, straight cracks running through all the lines, the splinters slightly shifted. Flat inks, exactly these and no others: pure white #FFFFFF and cyan #00D5FF, on black.",
+   "takes": 3
+  },
+  "finished": {
+   "prompt": "The exact text “I WAS FINISHED”, three lines I WAS / FINISHED locked in one block. The letters are the chequered flag at a finish line, waving: heavy letters bent in the waves of the cloth, the squares of the flag running across the letters and turning into the letters. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "gave": {
+   "prompt": "The exact text “I GAVE YOU”, three lines I / GAVE / YOU. The word is an offering: the letters form two huge cupped hands seen from the front, the fingers are the letters of GAVE and the palms hold up YOU; heavy, tightly fitted, psychedelic 1967 concert poster lettering. Flat inks, exactly these and no others: orange #FF7A00 and violet #7A1FFF, on black.",
+   "takes": 3
+  },
+  "answer": {
+   "prompt": "The exact text “THE ANSWER”, THE above ANSWER. A blazing holy sun: psychedelic 1967 concert poster lettering in which the letters swell and squeeze to fill the shape of a gigantic radiant eye completely, the letters are the iris and rays, only hairline gaps between them. Flat inks, exactly these and no others: orange #FF7A00 and hot pink #FF1E8C, on black.",
+   "takes": 3
+  },
+  "delete": {
+   "prompt": "The exact text “DELETE”, one line. Six enormous letters built of thick horizontal bars, like rows of a text screen, and a solid block cursor eating the word from the right: the rightmost letters are bitten into in steps, row by row, but still readable. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "everything": {
+   "prompt": "The exact text “EVERYTHING”, one line or two lines EVERY / THING. Ten heavy letters, each in a completely different, outrageous display style (fat face, pixel, blackletter, bubble, stencil, inline deco, wood type, zigzag, dots, liquid), jammed together without gaps to one solid wall that fills the frame. Flat inks, exactly these and no others: pure white #FFFFFF and hot pink #FF1E8C, on black.",
+   "takes": 3
+  }
+ }
+}

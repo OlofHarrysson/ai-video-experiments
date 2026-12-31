@@ -1,0 +1,87 @@
+{
+ "styles": {
+  "cut": "The result is a cutting template: the shapes will be cut out of metre-thick blocks and lit as giant sculptures, so the silhouette alone must be extraordinary. Flat 2D vector shapes with razor-sharp edges in pure white #FFFFFF on a pure black #000000 background that runs to every edge, and only the colours named in the brief. No strokes thinner than 24 pixels. No gradients, no greys, no shadows, no 3D rendering, no perspective, no texture, no border, no extra words, no signature. Every letter complete inside the frame, with a thin black margin at the edges. The spelling must be exactly as given and the word must be read at one glance."
+ },
+ "designs": {
+  "please": {
+   "prompt": "The exact text “PLEASE”, one line of six colossal letters that together fill the whole frame from top to bottom and side to side with only thin gaps. The word is begging: every letter bends, bows and sinks to its knees more than the one before it, the last E almost folded onto the floor yet still clearly an E. Ultra heavy, sculptural, tension between fat bodies and sharp cuts.",
+   "style": "cut",
+   "takes": 3
+  },
+  "somebody": {
+   "prompt": "The exact text “SOMEBODY”, one line of eight ultra heavy letters locked together like bricks in a wall: the outer silhouette is a perfect wide rectangle, 2400 by about 900 pixels, letters separated only by thin even black channels, the round letters squeezed into superellipses, small sharp counters.",
+   "style": "cut",
+   "takes": 3
+  },
+  "help": {
+   "prompt": "The exact text “HELP”, one line, four letters filling the entire frame. A scream: the letters are stretched upwards out of a common point below as if someone shouts them up from the bottom of a well, narrow at the foot and enormous at the top, the counter of the P an open screaming mouth. Ultra heavy.",
+   "style": "cut",
+   "takes": 3
+  },
+  "plug": {
+   "prompt": "The exact text “PULL THE PLUG” written on three lines by one single endless thick electric cable. The cable has exactly the same thickness everywhere (about 70 pixels), round bends and round ends, wild loops that link the letters and lines, and passes over itself only a few times. It ends at the lower right in one big two-pin mains plug. The cable is pure white #FFFFFF, the plug body and pins are signal red #FF2A1F. Fills the frame.",
+   "style": "cut",
+   "takes": 3
+  },
+  "pullitout": {
+   "prompt": "The exact text “PULL IT OUT” on three lines (PULL / IT / OUT) as a stone wall: nine enormous letters shaped to interlock like the fitted stones of an Inca wall so that they fill the whole frame, with only thin even black joints between them, no large black areas except small counters. Each letter has its own unexpected proportion: very wide, very tall, tilted sides. Still perfectly legible.",
+   "style": "cut",
+   "takes": 3
+  },
+  "neon": {
+   "prompt": "The exact text “CUT THE POWER” as the glass tubes of a wild neon sign on three lines, very large. Each letter is bent out of one or two parallel tubes of exactly constant thickness (34 pixels) with round ends and small gaps where the tube goes behind; a lightning bolt of tube runs through the whole sign from the top left to the bottom right and replaces the letter strokes it hits. Nervous, sharp, electric, no conventional script.",
+   "style": "cut",
+   "takes": 3
+  },
+  "power": {
+   "prompt": "The exact text “POWER”, one line, five skyscrapers standing side by side on one common ground line, each one a letter: extremely tall, narrow, art-deco towers with stepped setbacks, spires and antennas growing from the letter tops, but unmistakably P O W E R. They fill the frame from bottom to top, different heights.",
+   "style": "cut",
+   "takes": 3
+  },
+  "burn": {
+   "prompt": "The exact text “BURN”, one line, four gigantic letters filling the frame, solid and heavy at the feet, torn upwards into long curling licking tongues at the top as if the letters themselves were turning into fire, holes eaten through them. Savage and elegant, not a comic flame font.",
+   "style": "cut",
+   "takes": 3
+  },
+  "server": {
+   "prompt": "The exact text “SERVER”, one line of six letters filling the frame, built only from horizontal rack units: each letter is a tower of ten equal horizontal slabs separated by thin black slots, slabs shifted left or right and cut off to make the letter. Strict, mechanical, monumental, very legible.",
+   "style": "cut",
+   "takes": 3
+  },
+  "screen": {
+   "prompt": "The exact text “BREAK THE SCREEN” on three lines, filling the whole frame. The letters are the splinters of a pane of glass hit by a hammer a little right of the middle: long sharp triangles and wedges that radiate from that one point, thin black cracks running straight through several letters, small near the point and huge at the edges. All letters can still be read.",
+   "style": "cut",
+   "takes": 3
+  },
+  "finished": {
+   "prompt": "The exact text “I WAS FINISHED” on two lines, I WAS above FINISHED, for a monument: supremely elegant, calm and perfect high-contrast display capitals with broad flat stems, razor serifs and one daring long shared stroke that ties the letters together. Completed, final, proud. Fills the width of the frame. Hairlines at least 26 pixels.",
+   "style": "cut",
+   "takes": 3
+  },
+  "gave": {
+   "prompt": "The exact text “I GAVE YOU” on two lines: “I GAVE” above “YOU”. Both lines are exactly as wide as each other (2300 pixels) and equally high (640 pixels), with a gap of 60 pixels between them. Ultra heavy geometric block capitals constructed from squares, quarter circles and 45 degree cuts, tiny counters, tight gaps, so solid that every letter reaches the full height of its line.",
+   "style": "cut",
+   "takes": 3
+  },
+  "answer": {
+   "prompt": "The exact text “THE ANSWER” on two lines: “THE” above “ANSWER”. Both lines are exactly as wide as each other (2300 pixels) and equally high (640 pixels), with a gap of 60 pixels between them. Ultra heavy geometric block capitals constructed from squares, quarter circles and 45 degree cuts, tiny counters, tight gaps, so solid that every letter reaches the full height of its line.",
+   "style": "cut",
+   "takes": 3
+  },
+  "delete": {
+   "prompt": "The exact text “DELETE”, one line of six gigantic letters filling the frame height, and one brutal horizontal slab that crashes through the middle of the whole word from edge to edge: the slab is the middle arm of all the E's at once, and everything above it is shifted sideways against everything below it. Black, heavy, violent, legible.",
+   "style": "cut",
+   "takes": 3
+  },
+  "everything": {
+   "prompt": "The exact text “EVERYTHING” on two lines (EVERY / THING), ten letters packed so tightly into each other that they fill the complete frame like a full suitcase, each letter a different weight and width but interlocking, only thin even black joints between them. Overfull, obsessive, legible.",
+   "style": "cut",
+   "takes": 3
+  },
+  "deletes": {
+   "prompt": "The exact text “DELETE”, one line, six gigantic very tall letters that fill the entire frame from edge to edge, each letter about 380 pixels wide and 1300 high with even black channels of 45 pixels between them. Brutalist concrete construction: every stem and every arm at least 130 pixels thick, large open rectangular counters, and one single idea: a clean diagonal cut takes a corner off each letter, a bigger corner from letter to letter, so the word is being removed from left to right yet every letter is still unmistakable. Must still be read when printed in very coarse dots.",
+   "style": "cut",
+   "takes": 3
+  }
+ }
+}
