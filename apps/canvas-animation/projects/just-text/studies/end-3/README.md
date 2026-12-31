@@ -1,6 +1,6 @@
 # The End, roughs 3 to 10 (31 December 2026)
 
-Waiting for Olof: the last scene. What he asked for after [rough 2](../end-2/README.md), whose words he found much better:
+The last scene is approved ("the ending is good now"). It hangs on `DRUMS_END` in `cut.py`: change what comes before it, and it keeps its timing. Next: Olof goes through the whole script. What he asked for after [rough 2](../end-2/README.md), whose words he found much better:
 
 - "It starts slow, then we ramp up the intensity, then we go slow, and then we do full-on speed." Until the last 16 bars people should be able to read the story; at full speed it is "mostly about the visuals" and only some things stay longer.
 - Where the bass comes in at 0:07: "one new kind of word per bass drum because then you feel like the visuals are really synced to the beat".

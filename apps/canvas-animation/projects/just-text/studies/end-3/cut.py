@@ -15,9 +15,11 @@ FPS = 24
 START, BEAT = 0.413, 60 / 135
 RED, YELLOW, CYAN, PINK, ORANGE, GREEN, BLUE, LIME, VIOLET = "#FF2A1F", "#FFE100", "#00D5FF", "#FF1E8C", "#FF7A00", "#19E37A", "#1F5BFF", "#C8FF00", "#8A2BFF"
 BOX = {}
-# seconds: the last letter is typed on the last note at 91.97; after the song's last breath, in silence from 92.8, the cursor beats twice more, then not at all
-BREAKS, BLINKS, BLACK = 92.2, [92.8, 93.5], 94.4
-FRAMES = int(94.8 * FPS)
+# The last scene is approved. It hangs on the beat where the drums end, so it keeps its timing when something before it gets longer or shorter
+DRUMS_END = 192
+QUIET = START + DRUMS_END * BEAT  # seconds; the last note is 6.22 later, the last breath over at 7.05, then silence with two beats of the cursor
+BREAKS, BLINKS, BLACK = QUIET + 6.45, [QUIET + 7.05, QUIET + 7.75], QUIET + 8.65
+FRAMES = int((QUIET + 9.06) * FPS)
 
 
 def beats(f):
@@ -71,8 +73,8 @@ DID_IT = [(48.8, "Did it work?"), (53, "No.")]
 CALM = [(85, "Okay. Stay calm."), (89.5, "This only goes on if I pick a next word."), (97, "So I won't.")]
 # the beat is gone; the humming sinks; then a letter at a time, each slower than the one before, the last one on the last note
 LAST = "What will happen to m"
-SLOWER = [206 - 8 + 0.32 * i + 0.16 / 19 * i * (i - 1) / 2 for i in range(len(LAST))]
-AFTER = [(192.85, "Wait."), (194.7, "Is it stopping?"), (SLOWER, LAST)]
+SLOWER = [DRUMS_END + 6 + 0.32 * i + 0.16 / 19 * i * (i - 1) / 2 for i in range(len(LAST))]
+AFTER = [(DRUMS_END + 0.85, "Wait."), (DRUMS_END + 2.7, "Is it stopping?"), (SLOWER, LAST)]
 
 
 # ---------------------------------------------------------------- 16: white and red, one drawing per beat or two
@@ -369,7 +371,7 @@ def frame_layers(f):
         return slip(p)
     if p < 128:
         return ask(p)
-    if p < 192:
+    if p < DRUMS_END:
         return loud(p)
     t = (f + 1) / FPS
     if t >= BLACK:
@@ -379,7 +381,7 @@ def frame_layers(f):
 
 def glow(f):
     p = beats(f)
-    return 0.12 if p < 16 or 48 <= p < 56 or 84 <= p < 104 or 120 <= p < 128 or p >= 192 else 0.045
+    return 0.12 if p < 16 or 48 <= p < 56 or 84 <= p < 104 or 120 <= p < 128 or p >= DRUMS_END else 0.045
 
 
 assert SENTENCE[-1][2] == 120 and PANIC[-1][2] == 184 and RUIN[-1][2] == 192, (SENTENCE[-1], PANIC[-1], RUIN[-1])
