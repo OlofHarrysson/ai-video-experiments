@@ -61,6 +61,6 @@ if __name__ == "__main__":
             parts = list(pool.map(part, jobs))
         Path(f"{out}.txt").write_text("".join(f"file '{Path(p).name}'\n" for p in parts))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{out}.txt", "-ss", str(first / FPS), "-t", str((last - first) / FPS), "-i", str(STUDY / "song.wav"),
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True)
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"apad=whole_dur={(last - first) / FPS}", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True)
         for p in [*parts, f"{out}.txt"]:
             Path(p).unlink()
