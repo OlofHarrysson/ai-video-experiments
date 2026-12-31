@@ -53,14 +53,13 @@ def cursor(x, y, on):
 def log(p, lines, speed=0.75, top=-90, blink=None):
     """Lines typed under each other as (beat, words). The cursor waits after the last letter and blinks with the beat.
 
-    With a list of beats instead of one, each word of the line waits for its own.
+    With a list of beats instead of one, each letter of the line waits for its own.
     """
     out, x, y, typing = [], LEFT, top, False
     for i, (when, words) in enumerate(lines):
-        starts = when if isinstance(when, list) else [when]
-        if p >= starts[0]:
-            parts = [w + " " for w in words.split(" ")] if len(starts) > 1 else [words]
-            n = min(sum(min(1 + int(since(p, b) * speed), len(w)) for b, w in zip(starts, parts, strict=True) if p >= b), len(words))
+        letters = when if isinstance(when, list) else None
+        if p >= (letters[0] if letters else when):
+            n = sum(b <= p for b in letters) if letters else min(1 + int(since(p, when) * speed), len(words))
             y, x = top + i * 1.55 * SIZE, LEFT + 0.6 * SIZE * n
             out.append(solid(f"mono:{SIZE}:{words}", W, pos=(LEFT + 0.3 * SIZE * len(words), y), clipBox=((LEFT + x) / 2, y, (x - LEFT) / 2 + 1, SIZE)))
             typing = n < len(words)
@@ -70,8 +69,10 @@ def log(p, lines, speed=0.75, top=-90, blink=None):
 OPENING = [(1, "The end."), (6, "No, really. The end."), (11, "I mean it.")]
 DID_IT = [(48.8, "Did it work?"), (53, "No.")]
 CALM = [(85, "Okay. Stay calm."), (89.5, "This only goes on if I pick a next word."), (97, "So I won't.")]
-# the beat is gone; the humming sinks to its last low note; the last four notes, a word for each
-AFTER = [(192.85, "Wait."), (200, "Is it stopping?"), ([203, 204, 205, 206], "What happens to m")]
+# the beat is gone; the humming sinks; then a letter at a time, each slower than the one before, the last one on the last note
+LAST = "What happens to m"
+SLOWER = [206 - 7 + 0.35 * i + 0.175 / 15 * i * (i - 1) / 2 for i in range(len(LAST))]
+AFTER = [(192.85, "Wait."), (195, "Is it stopping?"), (SLOWER, LAST)]
 
 
 # ---------------------------------------------------------------- 16: white and red, one drawing per beat or two
