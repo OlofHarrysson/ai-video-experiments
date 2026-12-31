@@ -1,7 +1,7 @@
 """The End, rough 3: frame_layers(f) is the picture at frame f, 24 fps, cut to the 135 BPM song (cut 2a).
 
 Slow and readable, faster, quiet, then full speed, where the pictures matter more than the words and only a few of them stay.
-Everything counts in beats from the first downbeat, and every cut falls on a beat or a part of one. ENDING=a or b picks how it dies.
+Everything counts in beats from the first downbeat, and every cut falls on a beat or a part of one. The song always ends by itself. ENDING=a or b picks how the words fail to.
 """
 import json
 import os
@@ -17,10 +17,8 @@ FPS = 24
 START, BEAT = 0.413, 60 / 135
 RED, YELLOW, CYAN, PINK, ORANGE, GREEN, BLUE, LIME, VIOLET = "#FF2A1F", "#FFE100", "#00D5FF", "#FF1E8C", "#FF7A00", "#19E37A", "#1F5BFF", "#C8FF00", "#8A2BFF"
 BOX = {}
-DEATH = {"a": 203.2, "b": 191.3}[ENDING]  # picture and sound stop here, off the beat, in the middle of a word
-STOPS = START + DEATH * BEAT
-FRAMES = int((STOPS + 2.5) * FPS)
-SONG = f"song-{ENDING}.wav"
+LAST_NOTE = 207  # the song plays to its own end; its last bell puts out whatever is still on screen
+FRAMES = 2262
 
 
 def beats(f):
@@ -68,7 +66,8 @@ def log(p, lines, speed=0.75, top=-90):
 OPENING = [(1, "The end."), (6, "No, really. The end."), (11, "I mean it.")]
 DID_IT = [(48.8, "Did it work?"), (53, "No.")]
 CALM = [(85, "Okay. Stay calm."), (89.5, "This only goes on if I pick a next word."), (97, "So I won't.")]
-AGAIN = [(194, "The end."), (199.5, "No, really. The end.")]
+AGAIN = [(193, "The end."), (203.35, "No, really. The end.")]  # rests while the humming fades, then starts over
+UNFINISHED = [(100, "Wait. I think I found the ")]  # and the cursor waits for the next word
 
 
 # ---------------------------------------------------------------- 16: white and red, one drawing per beat or two
@@ -360,8 +359,6 @@ def loud(p):
 
 def frame_layers(f):
     p = beats(f)
-    if f / FPS >= STOPS:
-        return []
     if p < 16:
         return log(p, OPENING)
     if p < 48:
@@ -378,7 +375,9 @@ def frame_layers(f):
         return ask(p)
     if p < 192:
         return loud(p)
-    return log(p, AGAIN, 0.45)
+    if p < LAST_NOTE:
+        return log(p, AGAIN, 0.45) if ENDING == "a" else log(p, UNFINISHED)
+    return []
 
 
 def glow(f):

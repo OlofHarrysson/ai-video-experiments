@@ -6,6 +6,7 @@ A YouTube film of about 1:30 made only of lettering. A language model has finish
 - **Status of the words:** "I think this is the feeling. I'm not sure if I love the lyrics but I suppose we can iterate on that. I think the theme is good."
 - **On rough 1:** "overall very happy with the direction"; more desperate words, nothing repeated but the typed lines, rapid cuts on the beat in the second half.
 - **Pacing:** slow and readable, faster, quiet, then full speed, where the pictures matter more than the words. One new word per bass drum where the bass comes in.
+- **The song always plays to its own end;** only the words may break off.
 - **Source of the idea:** a recorded [infinite loop of Claude Opus 4.6 in Cursor](https://github.com/Kevin-Liu-01/Cursor-Opus-Infinite-Loop) (MIT licence), 3,428 lines with 294 attempts to end the reply. Credit it when publishing. More lines worth using: "I wonder if this is what infinity feels like." "I think everyone left." "Written by: An AI That Can't Stop Writing." "OK you probably can't trust me at this point."
 - **Song:** "Broken lullaby", cut 2a, 1:33, 135 BPM: `/Users/olof/git/music-harness/studies/lullaby/`. Its length and beat are fixed; 1:11 to 1:26 still needs variation in the sound.
 - **Order:** rough film to the song, words, look, then the sound tweak and a certified flash test before publishing.
