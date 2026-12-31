@@ -124,17 +124,6 @@
   ],
   "rows": true
  },
- "you": {
-  "inks": [
-   "#FF9E9E",
-   "#FFF6DC"
-  ],
-  "sil": [
-   0,
-   1
-  ],
-  "rows": true
- },
  "laughing": {
   "inks": [
    "#C4001A",
@@ -250,6 +239,17 @@
   "inks": [
    "#FFB800",
    "#C4001A"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "balloon": {
+  "inks": [
+   "#FF9E9E",
+   "#FFF6DC"
   ],
   "sil": [
    0,

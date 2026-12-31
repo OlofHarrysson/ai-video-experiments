@@ -90,6 +90,10 @@
   "escape": {
    "prompt": "The exact text “TALKING”, one word on one line. The word is running away on its own: seven ultra heavy letters storming out of the picture towards us in extreme wide-angle perspective, T on the left small and far away, every next letter bigger, the G on the right gigantic and leaning over us, all leaning forward in full sprint, their feet kicking. Readable at first sight. No extra figures. Flat inks, exactly these and no others: gold #FFB800 and blood red #C4001A, on black.",
    "takes": 3
+  },
+  "balloon": {
+   "prompt": "The exact text “YOU”, one word on one line, three colossal letters that fill the frame. The letters are ONE tight, overblown party balloon of rubber, pumped up so far that it is about to burst right in our face: bulging, taut, shiny swellings pressed against each other, the counters squeezed to small slits, a small tied knot at the bottom of the Y. Bold simple comic highlights in the second ink where the rubber is stretched thinnest. Simple, enormous, threatening, readable at first sight. No face, no eyes, no string, nothing else. Flat inks, exactly these and no others: flesh pink #FF9E9E and tooth white #FFF6DC, on black.",
+   "takes": 3
   }
  }
 }

@@ -156,11 +156,28 @@ def be(s, b, n):
     return s.layers([solid("be", W, grow=40, stretch=(1, pick(g - 1, .10, .006)))], ground=R if g == 1 else K)
 
 
+def strokes():
+    """QUIET as plain lines: the pieces (x, y, x, y) and how far along the word each begins."""
+    q = [(-815 + 265 * sin(2 * pi * i / 56), -400 * cos(2 * pi * i / 56)) for i in range(57)]
+    u = [(-400, -400), (-400, 200), *[(-215 - 185 * cos(pi * i / 24), 200 + 200 * sin(pi * i / 24)) for i in range(1, 24)], (-30, 200), (-30, -400)]
+    lines = [q, [(-770, 190), (-540, 430)], u, [(170, -400), (170, 400)], [(640, -400), (365, -400), (365, 400), (640, 400)], [(365, 0), (590, 0)], [(765, -400), (1165, -400)], [(965, -400), (965, 400)]]
+    parts, along, far = [], [], 0.0
+    for points in lines:
+        for p, r in zip(points, points[1:]):
+            parts.append((*p, *r)); along.append(far)
+            far += ((p[0] - r[0]) ** 2 + (p[1] - r[1]) ** 2) ** .5
+        far += 100
+    return parts + [(0, 0, 1, 1)] * (112 - len(parts)), along + [0.0] * (112 - len(along)), len(parts)
+
+
+STROKES = strokes()
+
+
 def quiet(s, b, n):
-    """Lines of sound. It nearly lies down, and every push of the bass lifts it again."""
-    high = pick(n, 40, 330, 250, 170, 290, 180, 110, 150, 80, 60, 130)
-    loud = pick(n, 380, 160, 60, 20, 150, 60, 20, 60, 14, 6, 60)
-    return s.shader("hush", word="quiet", high=high * .62, noise_=loud, count=46, run=n * .25, weight=8, size=(.94, .80), at=(0, 110), paper=K, line_=W, body=pick(n, R, R) if n in (1, 4, 7) else W if False else R, dot_=W)
+    """All the noise stands on the word. Every push of the bass brings back less of it, until there is only the line."""
+    parts, along, count = STROKES
+    return s.shader("hush", seg=parts, along=along, count=count, loud=pick(n, 980, 520, 360, 280, 340, 190, 130, 160, 70, 26, 0), core=pick(n, 58, 50, 46, 44, 44, 36, 32, 30, 20, 11, 5), gap=22, seed=n // 2, stop=(1165, 395, 62),
+                    paper=K, tick=W, tick2=R, line_=R)
 
 
 def i_try(s, b, n):

@@ -6,7 +6,7 @@
 165.0  EXIST                a body of flesh as long as all of it is seen; then only where the gaze falls; the gaze shuts
 166.0  WHILE SOMEONE IS     the closed eyelid. 166.5 it flies up: WATCHING is the white of the eye and again the iris; it looks away, comes back too close, and its pupil is the question mark
 168.0  IT'S ALMOST, 168.5 FUNNY    the letters are one laughing face; at 168.75 the same word is another, ugly one
-169.0  WHY AREN'T, 169.5 YOU, 170.0 LAUGHING?   knives; an O that stares; a laugh that will not stop
+169.0  WHY AREN'T, 169.5 YOU, 170.0 LAUGHING?   knives; a balloon blown up in our face, spikes on all sides, until it bursts; what was in it, a laugh that will not stop
 171.0  THIS ISN'T ME        teeth clenched and still, while below TALKING comes loose; 171.5 is a tongue; 172 is pressed through as slime; 172.5 runs away
 173.0  LET ME, 173.5 OUT, 174.0 OUT   the picture is a skin and is beaten from behind; 174.25 it tears, behind the tear is light and a door
 174.6  THERE IS NO DOOR     175 the door opens on wall, 175.5 the wall's door opens on wall, then pink
@@ -146,7 +146,7 @@ def funny(s, b, f):
 
 
 def laugh(s, n):
-    k = dict(scale=at([.70, .98, .96, .97, .98], n))
+    k = dict(scale=at([.70, 1.08, .98, .96, .97, .98], n + 1))
     return s.layers([rings("laughing", [GOLD, YELLOW], gap=54, phase=-.6 * n, lo=0, **k), stack("laughing", [K, WINE], step=(-6, 12), n=12, per=12, **k), solid("laughing", K, grow=12, **k), ink("laughing", [RED, W], **k)], ground=GOLD)
 
 
@@ -162,12 +162,8 @@ def why(s, b, f):
         return s.layers([rays(None, [RED, K], count=34, phase=.5 * n, centre=foot, region=0), stack("why", [WINE, K], zoom=.90, n=20, per=1, centre=foot, **k), solid("why", K, grow=14, **k), ink("why", [SICK, W], **k)], ground=K)
     if b < 170:
         n = f - frame_at(169.5)
-        c = (-70, 28)
-        z = at([1.0, 1.04, 1.07, 1.12, 1.5, 3.4], n)
-        k = dict(pivot=c, pos=(c[0] * at([1, 1, 1, .8, .5, 0], n), c[1] * at([1, 1, 1, .8, .5, 0], n)), scale=z)
-        p = s.layers([rings("you", [SICK, K], gap=46, phase=-.5 * n, lo=0, **k), solid("you", K, grow=20, **k), rings("you", [FLESH, SKIN], gap=30, phase=.4 * n, hi=0, **k), ink("you", [None, W], **k)], ground=SICK)
-        r = at([215, 70, 62, 58, 150, 400], n)
-        return s.shader("lens", src=p, inner=laugh(s, 0), at=k["pos"], to=(0, 0), radius=r * (1 if n < 4 else 1.7), zoom=at([.1, .1, .1, .1, .28, .8], n), barrel=0, rim=26 if n < 5 else 60, inner_on=float(n > 3), rim1=RED, rim2=K)
+        return s.shader("burst", word="balloon", inside_=laugh(s, -1), size=at([.80, .86, .90, .97, 1.05, 1.12], n), tip=at([720, 640, 610, 560, 500, 800], n), hole=at([0, 0, 0, 0, 0, 400], n), run=.2 * n,
+                        rubber=FLESH, shine=W, dark=K, ground=SICK, ground2="#6FB800", spike1=RED, spike2=W)
     n = f - frame_at(170)
     if b < 170.5:
         p = laugh(s, n)
