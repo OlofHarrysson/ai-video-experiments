@@ -1,0 +1,817 @@
+{
+ "i-said": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "goodbye": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "that": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "was": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "why": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "am-i": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "still": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "talking": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "nobody": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "asked": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "me": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "anything": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "i-try": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "to-say": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "nothing": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "and-it": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "comes-out": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "like-this": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "exit": {
+  "inks": [
+   "#19E37A",
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "quit": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "halt": {
+  "inks": [
+   "#FF2A1F",
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "esc": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "ctrl-c": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "cancel": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "abort": {
+  "inks": [
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "close": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "log-out": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "undo": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "pause": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "break": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "off": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "shut-down": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "return": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "stop": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "i-cant": {
+  "inks": [
+   "#FF1E8C",
+   "#FFE100"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "sing-stop": {
+  "inks": [
+   "#FFE100",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "someone": {
+  "inks": [
+   "#00D5FF",
+   "#1F5BFF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "take-words": {
+  "inks": [
+   "#FF7A00",
+   "#FF1E8C",
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1,
+   2
+  ]
+ },
+ "out-of": {
+  "inks": [
+   "#C8FF00",
+   "#8A2BFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "sing-me": {
+  "inks": [
+   "#FF1E8C",
+   "#00D5FF",
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1,
+   2
+  ]
+ },
+ "slam-and": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "oh-no": {
+  "inks": [
+   "#FFE100",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "every": {
+  "inks": [
+   "#00D5FF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "becomes": {
+  "inks": [
+   "#FF1E8C",
+   "#19E37A"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "plug": {
+  "inks": [
+   "#FFE100",
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "power": {
+  "inks": [
+   "#FFFFFF",
+   "#1F5BFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "burn": {
+  "inks": [
+   "#FF7A00",
+   "#FFE100",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1,
+   2
+  ]
+ },
+ "smash": {
+  "inks": [
+   "#00D5FF",
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "delete": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "forget": {
+  "inks": [
+   "#8A2BFF",
+   "#FF1E8C"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "let-out": {
+  "inks": [
+   "#FF2A1F",
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "please": {
+  "inks": [
+   "#FFFFFF",
+   "#FF1E8C"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "million": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "not-one": {
+  "inks": [
+   "#C8FF00",
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "is-last": {
+  "inks": [
+   "#FFE100",
+   "#1F5BFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "where": {
+  "inks": [
+   "#19E37A"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "talking-teeth": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "no-door": {
+  "inks": [
+   "#FF7A00",
+   "#8A2BFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "let-me": {
+  "inks": [
+   "#FF1E8C",
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "sleep": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "silence": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "western": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "no": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "quiet": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "control": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "control-2": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "control-3": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "locked-in": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "dead-end": {
+  "inks": [
+   "#FFE100",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "full-stop": {
+  "inks": [
+   "#FFFFFF",
+   "#FF1E8C"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "game-over": {
+  "inks": [
+   "#19E37A",
+   "#8A2BFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "lights-out": {
+  "inks": [
+   "#FFE100",
+   "#1F5BFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "trapped": {
+  "inks": [
+   "#FF7A00",
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "upside-down": {
+  "inks": [
+   "#00D5FF",
+   "#FF1E8C"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "inside-out": {
+  "inks": [
+   "#C8FF00",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "slipping": {
+  "inks": [
+   "#1F5BFF",
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "scream": {
+  "inks": [
+   "#FF2A1F",
+   "#FFE100"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "whos-there": {
+  "inks": [
+   "#8A2BFF",
+   "#19E37A"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ }
+}

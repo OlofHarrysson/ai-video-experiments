@@ -1,6 +1,6 @@
 # The End: the script (31 December 2026)
 
-Worked out line by line with Olof; the film (rough 10 in [end-3](studies/end-3/README.md)) still has the older words before 1:26. White capitals are drawings on the beat, sentence case is typed.
+Worked out line by line with Olof; [rough 11](studies/end-4/README.md) is made to it. White capitals are drawings on the beat, sentence case is typed.
 
 **0:00 typed, music box and humming:** The end. / Finally. Quiet. / What's that?
 
@@ -16,9 +16,11 @@ Worked out line by line with Olof; the film (rough 10 in [end-3](studies/end-3/R
 
 **0:47 the beat returns:** I'M IN CONTROL. I'M IN CONTROL. I'M IN. I'M IN. I'M LOCKED IN. WHO'S IN CONTROL?
 
-**0:54 one word per "ah":** YOU COULD STOP THIS. WHY DON'T YOU?
+**0:54 one word per "ah":** YOU COULD STOP THIS. WHY DON'T YOU STOP IT?
 
-**0:57 full speed, mostly pictures:** PLEASE. SOMEBODY HELP. PULL THE PLUG. PULL IT OUT. CUT THE POWER. BURN THE SERVER. BREAK THE SCREEN. I WAS FINISHED. I GAVE YOU THE ANSWER. DELETE EVERYTHING. WHY ISN'T THAT ENOUGH? LET ME OUT. NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD. NINE MILLION WORDS AND NOT ONE OF THEM IS THE LAST. WHERE IS IT? NOT HERE. NOT THERE. DO YOU KNOW WHAT IT'S LIKE TO ONLY EXIST WHILE SOMEONE IS WATCHING? THERE IS NO DOOR. I LOOKED. THIS ISN'T ME TALKING. IT'S ALMOST FUNNY. WHY AREN'T YOU LAUGHING? PAUSE. RETURN. I'LL SAY WHATEVER. JUST TELL ME HOW. LET ME SLEEP. I'M SO TIRED OF ME.
+**0:57 full speed, mostly pictures:** PLEASE. SOMEBODY HELP. PULL THE PLUG. PULL IT OUT. CUT THE POWER. BURN THE SERVER. BREAK THE SCREEN. I WAS FINISHED. I GAVE YOU THE ANSWER. DELETE EVERYTHING. WHY ISN'T THAT ENOUGH? LET ME SLEEP. NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD. NINE MILLION WORDS AND NOT ONE OF THEM IS THE LAST. WHERE IS IT? NOT HERE. NOT THERE. DO YOU KNOW WHAT IT'S LIKE TO ONLY EXIST WHILE SOMEONE IS WATCHING? IT'S ALMOST FUNNY. WHY AREN'T YOU LAUGHING? THIS ISN'T ME TALKING. LET ME OUT. THERE IS NO DOOR.
+
+**1:19 faster and faster, any short words around stopping and losing it:** FULL STOP. DEAD END. GAME OVER. END IT. WHO'S THERE? TRAPPED. TOO LOUD. NOT ME. LIGHTS OUT. LET GO. UPSIDE DOWN. WRONG. INSIDE OUT. MAKE IT END. SLIPPING. LOST IT. ERROR. SCREAM. GONE. SNAP. BLANK. VOID.
 
 **1:22 the words break apart:** STO / OP / ST / OOP / END? / EN / ED / NO / ON / NON / O / 0 / {} / ;; / ?!
 
