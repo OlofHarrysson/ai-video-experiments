@@ -69,6 +69,11 @@
    "prompt": "The exact text “OUT”, three gigantic letters that press from behind against a stretched skin of rubber which covers the entire frame: we see only the letters’ edges, the hollows and the long tense folds that run from their corners to the edges of the frame, drawn as hard flat areas of white (light) and blue (shadow) on red rubber. Two spread hands press against the skin left and right of the word from behind in the same way.",
    "style": "plates",
    "takes": 4
+  },
+  "letme-bed-2": {
+   "prompt": "Night. Seen from the side: a very long bed from the left edge to the right edge. Under one single heavy blue blanket lie the letters of the exact text “LET ME”, on their backs, fat and tired, we see their forms as big soft white hills with their heads on five pillows, readable from left to right. Wall: flat black, with one thin green crescent moon.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }

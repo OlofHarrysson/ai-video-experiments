@@ -151,6 +151,46 @@
    "prompt": "The exact text “ME”, one line, two gigantic letters which fill the frame, knitted: they consist of regular rows of big flat V-shaped stitches in white with narrow black gaps. At the lower right corner of the E the thread has come loose, the last rows are already gone, and one single long wavy white thread runs from there out of the frame at the right edge. Ground: flat red.",
    "style": "plates",
    "takes": 4
+  },
+  "i-throat": {
+   "prompt": "One colossal capital letter “I” stands at the left, its centre line exactly a quarter of the frame width from the left edge; it is white, as high as the whole frame, with heavy curved slabs at top and bottom, and in the upper half of its stem a gigantic open throat gapes: a tall black oval with a red tongue at its lower end. The letter is howling: out of that throat two enormous green curls of voice, broad ribbons that roll up into spirals like the voice in an Alphonse Mucha poster, sweep across the whole right part of the frame up to the right edge, one above, one below. Ground: one flat blue without anything in it. No other letter.",
+   "style": "plates",
+   "takes": 4
+  },
+  "out-hole": {
+   "prompt": "A gigantic human head in profile, looking to the left, fills the whole frame from top to bottom and is one single flat black silhouette without any inner drawing. Straight through that head, from cheek to the back of the head, the exact text “OUT” is cut out in enormous heavy letters, as if a sword had been pulled out and the wound were a word: through the letters we see the flat white ground behind the head. The O begins at the open lips. Three letters, one line, as large as the head allows, the inner island of the O stays black. Ground: flat white. Nothing else, only black and white.",
+   "style": "plates",
+   "takes": 4
+  },
+  "some-backs": {
+   "prompt": "Four huge heavy people stand shoulder to shoulder in one row, seen exactly from behind, all of them have turned their backs on us: identical flat black silhouettes in long coats and hats, cropped at the knees by the lower edge, filling the left two thirds of the frame. Across the four broad backs runs the exact text “SOME” in colossal white letters, one letter on each back, as high as the coats. To the right of them, on the last third of the frame, there is only empty ground: one person is missing. Ground: flat green.",
+   "style": "plates",
+   "takes": 4
+  },
+  "one-coat": {
+   "prompt": "One single person seen exactly from the front, in the exact middle of the frame, from head to foot, standing straight in a very wide long coat that reaches the ground like a bell: one flat white silhouette with a hat, the face is a plain flat black oval without eyes. On the coat, stacked on top of each other from collar to hem, the three colossal black letters of the exact text “ONE”: O on top, N in the middle, E at the bottom, each as wide as the coat. The figure is as high as the frame. Ground: one flat green, completely empty.",
+   "style": "plates",
+   "takes": 4
+  },
+  "someone-cord": {
+   "prompt": "The exact text “someone” written across the entire width of the frame as ONE unbroken line of joined-up handwriting, and that line is the coiled spiral cord of an old telephone: white, thick, with regular fat round loops along its length, all seven letters large and readable at once. At the left end the cord comes out of a big flat blue telephone receiver that lies upright at the left edge. At the right end the cord hangs down and stops: a red plug that is plugged into nothing. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "me-balloon": {
+   "prompt": "The exact text “ME” as two gigantic, tightly blown-up foil balloons that fill the frame edge to edge, fat, taut, with a few pinched folds at the seams, white with big hard-edged flat blue reflections; under each a short knot and a thin string that runs down out of the frame. Ground: flat green.",
+   "style": "plates",
+   "takes": 4
+  },
+  "me-flat": {
+   "prompt": "The same two foil balloons in the shape of the letters of the exact text “ME” an hour later: all the air has gone out of them. They hang limp, wrinkled, empty and much too long, like wet skins over one thin horizontal washing line that runs straight across the upper third of the frame from edge to edge; the letter M and the letter E sag and fold in the middle but remain readable at once, their feet almost touch the lower edge. White with hard-edged flat blue folds. Ground: flat black. Sad, monumental, simple.",
+   "style": "plates",
+   "takes": 4
+  },
+  "cant-wall": {
+   "prompt": "The exact text “CAN’T”, one line, filling the frame. The letters C, A and N are three colossal heavy white bodies that lean to the right at the same steep angle and push with all their weight. The T on the right is one tall, thick, perfectly upright green post that does not move a millimetre; its bar reaches to both sides. Between N and T, crushed in the gap, sits the apostrophe: one perfect round red ball. Ground: flat blue.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }

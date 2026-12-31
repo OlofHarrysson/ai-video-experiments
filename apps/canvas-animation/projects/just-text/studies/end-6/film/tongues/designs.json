@@ -123,6 +123,11 @@
    "prompt": "The exact Japanese text “消えたくない”, one line of colossal white characters on flat black, which somebody is just wiping away with a cloth: a broad diagonal swipe from the lower right has already turned the lower right parts of the characters into long flat blue and white smears, the rest still stands sharp. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
    "style": "plates",
    "takes": 3
+  },
+  "tasukete-2": {
+   "prompt": "The exact Japanese text “助けて”, one line, three characters, correct strokes. Gigantic heavy white poster lettering that fills the frame from edge to edge; the three characters stand on a trampoline-like flat blue sheet that sags deeply in the middle under their weight, so that the baseline forms one big bow; the last character stretches one long stroke upward to the upper right corner, where one small round red lamp hangs. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }

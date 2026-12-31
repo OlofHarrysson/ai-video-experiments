@@ -198,6 +198,16 @@
    "prompt": "The exact text “VOID”, one line of four colossal white letters. The O is a perfectly round, flat black hole, twice as high as the other letters, and it bends and sucks in the V, the I and the D from both sides, their edges are drawn out into long points towards it. Ground: flat blue with a few broad green rings that sag into the hole.",
    "style": "plates",
    "takes": 3
+  },
+  "dead-end-2": {
+   "prompt": "The exact text “DEAD END”. A narrow street in steep one-point perspective: the left row of houses is the word DEAD, the right row of houses is the word END, colossal letters as tall as the houses, getting smaller towards the middle; in the middle, where the street should go on, stands a flat blank wall in green. Letters white with black side walls. Street: flat black. Sky: flat blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "round-and-round": {
+   "prompt": "The exact text “ROUND AND ROUND”: the lettering itself is a carousel seen from straight above: the words run in one thick heavy ring of white letters around the middle, a second smaller ring of black letters runs the other way round inside it, everything seems to spin; the two rings touch the top and the bottom edge of the frame. In the exact middle: one flat red dot. Ground: flat blue with eight broad green wedges.",
+   "style": "plates",
+   "takes": 3
   }
  }
 }

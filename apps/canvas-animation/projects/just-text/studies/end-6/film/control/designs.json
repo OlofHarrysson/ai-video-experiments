@@ -92,11 +92,6 @@
    "style": "plates",
    "takes": 4
   },
-  "control-burst": {
-   "prompt": "The exact text “CONTROL”, one line, seven heavy white letters like the casing of a precision clock that has burst: out of the two round O’s shoot big flat coil springs, cog wheels, screws and clock hands in blue and green towards all edges, the letters are pushed apart and stand crooked, but remain readable at once. Ground: flat black.",
-   "style": "plates",
-   "takes": 4
-  },
   "imin-tin": {
    "prompt": "Seen from straight above: a gigantic open tin of sardines fills the frame, its lid is rolled back at the top edge around a key. In it, instead of fish, lie the letters of the exact text “I’M IN”, white, fat and smooth, squeezed side by side, head to foot, no room to move, readable from left to right. Oil: flat green. Tin: flat blue with a white rim. Ground: flat black.",
    "style": "plates",
@@ -141,6 +136,16 @@
    "prompt": "A white hand comes from the bottom edge and holds a big round hand mirror up to us, seen exactly from the front; its thick white frame carries the exact text “YOU” as heavy letters: Y on the left, U on the right of the mirror, and the round black mirror itself, as high as the frame, is the O. The glass is completely black and empty, only one flat blue glint. Ground: flat blue.",
    "style": "plates",
    "takes": 4
+  },
+  "control-springs": {
+   "prompt": "The exact text “CONTROL”, one line across the entire frame, letters as high as the frame allows. The seven heavy white letters were the parts of a precise wall clock and have come apart: every letter wobbles on the end of its own fat blue coil spring that comes up out of the bottom edge, each at another height and another angle, some lean on their neighbours, cog wheels and screws hover between them. Readable at once from left to right. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "control-juggle": {
+   "prompt": "The exact text “CONTROL”, one line. A gigantic white hand from the bottom edge juggles: the seven colossal black letters fly in one high arc from the left edge over the top of the frame to the right edge, each turned a little more than the one before, in reading order C O N T R O L from left to right, the last one is about to be dropped. Everything huge, the letters nearly touch each other. Ground: flat blue.",
+   "style": "plates",
+   "takes": 3
   }
  }
 }
