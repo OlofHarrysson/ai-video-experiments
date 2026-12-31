@@ -15,9 +15,9 @@ FPS = 24
 START, BEAT = 0.413, 60 / 135
 RED, YELLOW, CYAN, PINK, ORANGE, GREEN, BLUE, LIME, VIOLET = "#FF2A1F", "#FFE100", "#00D5FF", "#FF1E8C", "#FF7A00", "#19E37A", "#1F5BFF", "#C8FF00", "#8A2BFF"
 BOX = {}
-# seconds: the last letter is typed on the last note at 91.97; after the song's last breath, in silence from 92.8, the cursor beats on alone and slower, then not at all
-BREAKS, BLINKS, BLACK = 92.2, [92.9, 93.75, 94.9], 97.0
-FRAMES = int(97.8 * FPS)
+# seconds: the last letter is typed on the last note at 91.97; after the song's last breath, in silence from 92.8, the cursor beats twice more, then not at all
+BREAKS, BLINKS, BLACK = 92.2, [92.8, 93.5], 94.4
+FRAMES = int(94.8 * FPS)
 
 
 def beats(f):
@@ -70,9 +70,9 @@ OPENING = [(1, "The end."), (6, "No, really. The end."), (11, "I mean it.")]
 DID_IT = [(48.8, "Did it work?"), (53, "No.")]
 CALM = [(85, "Okay. Stay calm."), (89.5, "This only goes on if I pick a next word."), (97, "So I won't.")]
 # the beat is gone; the humming sinks; then a letter at a time, each slower than the one before, the last one on the last note
-LAST = "What happens to m"
-SLOWER = [206 - 7 + 0.35 * i + 0.175 / 15 * i * (i - 1) / 2 for i in range(len(LAST))]
-AFTER = [(192.85, "Wait."), (195, "Is it stopping?"), (SLOWER, LAST)]
+LAST = "What will happen to m"
+SLOWER = [206 - 8 + 0.32 * i + 0.16 / 19 * i * (i - 1) / 2 for i in range(len(LAST))]
+AFTER = [(192.85, "Wait."), (194.7, "Is it stopping?"), (SLOWER, LAST)]
 
 
 # ---------------------------------------------------------------- 16: white and red, one drawing per beat or two

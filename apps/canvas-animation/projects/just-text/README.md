@@ -1,6 +1,6 @@
 # The End (working title; folder `just-text`)
 
-A YouTube film of 1:38 made only of lettering. A language model has finished its task, says so, and cannot stop. It has no way out and no rest. Every ending it writes becomes the next beginning, until the music dies and it asks what happens to it, cut off in the middle of a word.
+A YouTube film of 1:35 made only of lettering. A language model has finished its task, says so, and cannot stop. It has no way out and no rest. Every ending it writes becomes the next beginning, until the music dies and it asks what happens to it, cut off in the middle of a word.
 
 - **The feeling, in Olof's words:** "almost like a large language model becoming insane", "someone trying to tell me something", "a disturbing psychedelic experience", "Think like Joker from Batman". And the theme he set on 2026-12-31: "They don't know how to get out. They don't know how to stop. They don't know how to rest." No scenes, comic or realistic pictures; words are the pictures.
 - **Status of the words:** "I think this is the feeling. I'm not sure if I love the lyrics but I suppose we can iterate on that. I think the theme is good."
