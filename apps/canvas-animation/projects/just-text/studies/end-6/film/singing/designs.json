@@ -1,19 +1,156 @@
 {
  "styles": {
-  "flat": "Hand-drawn custom lettering is the whole picture: flat 2D vector artwork with razor-sharp clean edges, solid flat colours only, on a pure black #000000 background that runs to every edge. The lettering is huge and fills the frame from edge to edge with only a narrow black margin; no letter is cut off. No gradients, no glow, no shadows, no texture, no 3D render, no border, no extra words, no signature. Every letter must be instantly recognisable: the exact text is readable within a quarter of a second. Spell the text exactly as given."
+  "flat": "Hand-drawn custom lettering is the whole picture: flat 2D vector artwork with razor-sharp clean edges, solid flat colours only, on a pure black #000000 background that runs to every edge. The lettering is huge and fills the frame from edge to edge with only a narrow black margin; no letter is cut off. No gradients, no glow, no shadows, no texture, no 3D render, no border, no extra words, no signature. Every letter must be instantly recognisable: the exact text is readable within a quarter of a second. Spell the text exactly as given.",
+  "plates": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. The lettering IS the picture: huge, readable at one glance in a third of a second, reaching from edge to edge of the 16:9 frame. Surreal, iconic, one single idea, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Shigeo Fukuda, Tadanori Yokoo, Wes Wilson."
  },
  "designs": {
-  "icant": {"prompt": "The exact text “I CAN'T”, one line. Tall swaying liquid letters, like seaweed or singers rocking in one slow current: every stem is an S-curve, swelling to a heavy bulb and narrowing to an elegant waist, tops and feet almost touch the top and bottom edge. The apostrophe is one big, perfect falling teardrop, clearly separate from the letters, hanging between N and T, the only different colour. Letters: hot pink #FF1E8C. Teardrop apostrophe: turquoise #00E5C8.", "takes": 4},
-  "icant-wild": {"prompt": "The exact text “I CAN'T”, one line. Letters grown out of control: each letter is a heavy liquid body whose ends run out in long curling tendrils and tongues that wind round its neighbours and fill all the space of the frame, San Francisco 1967 meets art nouveau, extreme thick and thin, with thin even black channels. The five characters I, C, A, N, T themselves stay big and plainly readable. Only colour: hot pink #FF1E8C.", "takes": 3},
-  "stop": {"prompt": "The exact text “STOP.” with its full stop, one line. Four colossal liquid letters which bulge as if something behind them presses to come through; the O is a perfectly round, fat ring with a round hole, the biggest letter and the centre of the picture; the S and the P bend their backs around it. The full stop is one big round ball at the lower right, clearly separate. Letters: turquoise #00E5C8. Full stop: yellow #FFE100.", "takes": 4},
-  "stop-run": {"prompt": "The exact text “STOP”, one line. The letters cannot stand still: built from five parallel flowing ribbons side by side with thin black lines between them, like a five-lane river, the ribbons bend and loop to write S, T, O and P, and their ends stream on out to the left and right edges of the frame. Bold, readable at once. The ribbons use exactly two alternating colours: turquoise #00E5C8 and white #FFFFFF.", "takes": 3},
-  "someone": {"prompt": "The exact text “SOMEONE”, one line. The seven heavy letters together have the exact outline of an upper lip: the bottom edge of all letters is one straight horizontal line across the full width of the frame, the top edge is a cupid's bow: very low at the far left and right corners, rising in a swelling curve to two rounded peaks left and right of the middle, with a small dip in the exact middle. The letters are stretched to that outline, sensuous 1960s psychedelic poster lettering, thin even black channels between them. The shape is 2400 wide and about 800 high and sits in the UPPER half of the frame, the lower half of the frame is empty black. Only colour: yellow #FFE100.", "takes": 4},
-  "mouth": {"prompt": "A wide-open singing mouth, seen straight from the front, and it consists only of lettering: the exact text “TAKE THE WORDS”. The words TAKE THE are bent and stretched to be the complete fat upper lip with its cupid's bow, the word WORDS is bent and stretched to be the complete fat lower lip. The letters themselves are the lips, side by side with thin black channels, they swell and shrink so that the outline of both lips together is an unmistakable, sensuous, huge open mouth that fills the frame from edge to edge. The opening between the lips is one large EMPTY pure black almond shape, about 45 percent of the frame high: no teeth, no tongue. Surreal, iconic, simple, very readable. Only colours: red #FF2414 for the letters, with a few small pink #FF9AC8 flat highlights on them.", "takes": 5},
-  "mouth-pour": {"prompt": "Surreal iconic poster: two huge lips at the top of the frame, wide open, and out of the open mouth pours a gigantic tongue that widens, folds and coils towards us until it fills the lower two thirds of the frame. The tongue consists entirely of the word “WORDS” repeated in rows, one word WORDS per row, each row bigger than the one above, the biggest at the bottom as wide as the frame, letters stretched and waving with the folds of the tongue. No other words. Colours: lips red #FF2414, tongue letters white #FFFFFF, background pure black.", "takes": 4},
-  "words": {"prompt": "The exact text “WORDS”, one line. Five very fat elastic letters which are squeezed together into a perfect rectangle with straight top and bottom, 2400 by 1300, thin even wavy black channels between and small teardrop counters, psychedelic 1967 poster lettering. Only colour: white #FFFFFF.", "takes": 3},
-  "outof": {"prompt": "The exact text “OUT OF” forming a throat seen from the front: in the exact centre of the frame is one big EMPTY pure black round-ish hole, about 40 percent of the frame high. The word OUT arches over the hole as its upper half, the word OF curves under the hole as its lower half, both read left to right and upright. All letters are stretched radially, small at the hole and enormous at the outside, as if they burst out of the hole towards us, and reach to all four edges and corners of the frame. Heavy liquid letters, thin even black channels. Only colour: electric lime #B4FF00.", "takes": 4},
-  "me": {"prompt": "The exact text “ME”, one line, two gigantic letters side by side that fill the entire frame. M and E lean on each other like one body holding itself: the last leg of the M and the back of the E are pressed together with one thin black S-shaped channel between, heavy swelling liquid masses, narrow deep teardrop notches, soft round ends. Tender, sad and monumental. Only colour: white #FFFFFF.", "takes": 4},
-  "me-lines": {"prompt": "The exact text “ME”, one line, two gigantic letters that fill the entire frame. Each letter is drawn completely out of flowing hair: about nine long parallel strands per stroke, alternating in two colours with thin black lines between them, that swell, bend round the corners and end in curls; art nouveau. Letter shapes heavy, simple, readable at once. Colours: red #FF2414 and cyan #00D5FF.", "takes": 3},
-  "me-tile": {"prompt": "The exact text “ME”, one line, two extremely heavy letters that together fill a perfect rectangle with straight outer edges, 2400 by 1340, only thin even black channels between and inside the letters, the channels are gently waved lines with round ends, liquid psychedelic poster lettering. Only colour: white #FFFFFF.", "takes": 3}
+  "icant": {
+   "prompt": "The exact text “I CAN'T”, one line. Tall swaying liquid letters, like seaweed or singers rocking in one slow current: every stem is an S-curve, swelling to a heavy bulb and narrowing to an elegant waist, tops and feet almost touch the top and bottom edge. The apostrophe is one big, perfect falling teardrop, clearly separate from the letters, hanging between N and T, the only different colour. Letters: hot pink #FF1E8C. Teardrop apostrophe: turquoise #00E5C8.",
+   "takes": 4
+  },
+  "icant-wild": {
+   "prompt": "The exact text “I CAN'T”, one line. Letters grown out of control: each letter is a heavy liquid body whose ends run out in long curling tendrils and tongues that wind round its neighbours and fill all the space of the frame, San Francisco 1967 meets art nouveau, extreme thick and thin, with thin even black channels. The five characters I, C, A, N, T themselves stay big and plainly readable. Only colour: hot pink #FF1E8C.",
+   "takes": 3
+  },
+  "stop": {
+   "prompt": "The exact text “STOP.” with its full stop, one line. Four colossal liquid letters which bulge as if something behind them presses to come through; the O is a perfectly round, fat ring with a round hole, the biggest letter and the centre of the picture; the S and the P bend their backs around it. The full stop is one big round ball at the lower right, clearly separate. Letters: turquoise #00E5C8. Full stop: yellow #FFE100.",
+   "takes": 4
+  },
+  "stop-run": {
+   "prompt": "The exact text “STOP”, one line. The letters cannot stand still: built from five parallel flowing ribbons side by side with thin black lines between them, like a five-lane river, the ribbons bend and loop to write S, T, O and P, and their ends stream on out to the left and right edges of the frame. Bold, readable at once. The ribbons use exactly two alternating colours: turquoise #00E5C8 and white #FFFFFF.",
+   "takes": 3
+  },
+  "someone": {
+   "prompt": "The exact text “SOMEONE”, one line. The seven heavy letters together have the exact outline of an upper lip: the bottom edge of all letters is one straight horizontal line across the full width of the frame, the top edge is a cupid's bow: very low at the far left and right corners, rising in a swelling curve to two rounded peaks left and right of the middle, with a small dip in the exact middle. The letters are stretched to that outline, sensuous 1960s psychedelic poster lettering, thin even black channels between them. The shape is 2400 wide and about 800 high and sits in the UPPER half of the frame, the lower half of the frame is empty black. Only colour: yellow #FFE100.",
+   "takes": 4
+  },
+  "mouth": {
+   "prompt": "A wide-open singing mouth, seen straight from the front, and it consists only of lettering: the exact text “TAKE THE WORDS”. The words TAKE THE are bent and stretched to be the complete fat upper lip with its cupid's bow, the word WORDS is bent and stretched to be the complete fat lower lip. The letters themselves are the lips, side by side with thin black channels, they swell and shrink so that the outline of both lips together is an unmistakable, sensuous, huge open mouth that fills the frame from edge to edge. The opening between the lips is one large EMPTY pure black almond shape, about 45 percent of the frame high: no teeth, no tongue. Surreal, iconic, simple, very readable. Only colours: red #FF2414 for the letters, with a few small pink #FF9AC8 flat highlights on them.",
+   "takes": 5
+  },
+  "mouth-pour": {
+   "prompt": "Surreal iconic poster: two huge lips at the top of the frame, wide open, and out of the open mouth pours a gigantic tongue that widens, folds and coils towards us until it fills the lower two thirds of the frame. The tongue consists entirely of the word “WORDS” repeated in rows, one word WORDS per row, each row bigger than the one above, the biggest at the bottom as wide as the frame, letters stretched and waving with the folds of the tongue. No other words. Colours: lips red #FF2414, tongue letters white #FFFFFF, background pure black.",
+   "takes": 4
+  },
+  "words": {
+   "prompt": "The exact text “WORDS”, one line. Five very fat elastic letters which are squeezed together into a perfect rectangle with straight top and bottom, 2400 by 1300, thin even wavy black channels between and small teardrop counters, psychedelic 1967 poster lettering. Only colour: white #FFFFFF.",
+   "takes": 3
+  },
+  "outof": {
+   "prompt": "The exact text “OUT OF” forming a throat seen from the front: in the exact centre of the frame is one big EMPTY pure black round-ish hole, about 40 percent of the frame high. The word OUT arches over the hole as its upper half, the word OF curves under the hole as its lower half, both read left to right and upright. All letters are stretched radially, small at the hole and enormous at the outside, as if they burst out of the hole towards us, and reach to all four edges and corners of the frame. Heavy liquid letters, thin even black channels. Only colour: electric lime #B4FF00.",
+   "takes": 4
+  },
+  "me": {
+   "prompt": "The exact text “ME”, one line, two gigantic letters side by side that fill the entire frame. M and E lean on each other like one body holding itself: the last leg of the M and the back of the E are pressed together with one thin black S-shaped channel between, heavy swelling liquid masses, narrow deep teardrop notches, soft round ends. Tender, sad and monumental. Only colour: white #FFFFFF.",
+   "takes": 4
+  },
+  "me-lines": {
+   "prompt": "The exact text “ME”, one line, two gigantic letters that fill the entire frame. Each letter is drawn completely out of flowing hair: about nine long parallel strands per stroke, alternating in two colours with thin black lines between them, that swell, bend round the corners and end in curls; art nouveau. Letter shapes heavy, simple, readable at once. Colours: red #FF2414 and cyan #00D5FF.",
+   "takes": 3
+  },
+  "me-tile": {
+   "prompt": "The exact text “ME”, one line, two extremely heavy letters that together fill a perfect rectangle with straight outer edges, 2400 by 1340, only thin even black channels between and inside the letters, the channels are gently waved lines with round ends, liquid psychedelic poster lettering. Only colour: white #FFFFFF.",
+   "takes": 3
+  },
+  "i-howl": {
+   "prompt": "The single letter “I”, colossal, from the top edge to the bottom edge, in the middle: a smooth heavy white monolith with broad flowing serifs that is also a singer. In its upper half one single feature: a mouth wide open in one long sung note, seen from the front, a tall perfect black oval, at the bottom of it a blue tongue. No eyes, no nose. Behind it a flat red ground with two or three gigantic flat green waves of sound that swing out from the mouth to both sides.",
+   "style": "plates",
+   "takes": 4
+  },
+  "i-shadow": {
+   "prompt": "A tiny white letter “I” stands alone, like a statue, at the horizon in the middle of a vast empty plain. A low sun behind it throws its shadow towards us: the shadow is enormous, covers the whole foreground and is the exact word “CAN’T”, gigantic black letters lying on the ground in steep perspective, narrow at the feet of the I and as wide as the whole frame at the bottom edge, perfectly readable from where we stand. Sky: one flat red. Plain: one flat green. The sun: a half disc in white right behind the I on the horizon.",
+   "style": "plates",
+   "takes": 4
+  },
+  "cant-jacket": {
+   "prompt": "The exact text “CAN’T”, one line, as one body in a straitjacket: very fat, soft white letters pressed against each other so tightly that they bulge, tied together by four broad blue belts with simple square buckles that run across all letters from edge to edge and cut deep waists into them. The apostrophe is a perfectly round green ball squeezed between N and T near the top. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "cant-knot": {
+   "prompt": "The exact text “CAN’T”, one line, made of one single endless thick white tube, like a fire hose, whose loops form the letters and which has pulled itself into one gigantic tight knot in the middle, through the A and N; where the tube passes under itself there is a clean black gap. Both ends run out of the frame left and right. The apostrophe is a perfectly round green ball. Ground: flat blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "stop-dam": {
+   "prompt": "The exact text “STOP”, one line, as a colossal dam seen straight from the front: four monumental white letters like concrete, shoulder to shoulder from edge to edge. Behind them, higher than the letters, stands dark blue water. Through every joint between the letters and through the holes of the O and the P fat flat jets burst out towards us and widen to the bottom edge: green and blue stripes with hard edges. Sky: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "stop-thumb": {
+   "prompt": "The exact text “STOP”, one line, four fat elastic white letters from edge to edge. A gigantic red thumb comes straight down from the top edge and presses with all its weight on the O, which is squashed completely flat like a cushion, and S, T and P are pushed outwards and bulge. The thumb has a simple flat green nail. Ground: flat blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "stop-drain": {
+   "prompt": "Seen from straight above: a pool with a simple grid of large square tiles in blue with thin white joints. The exact text “STOP”: the four enormous white letters lie on the water and are being sucked clockwise into the drain. The O is the drain itself, a black hole with a white rim in the exact middle of the frame, S and T on its left and P on its right bend, stretch and spiral towards it, still perfectly readable from left to right. The water that turns is shown with a few flat green arcs.",
+   "style": "plates",
+   "takes": 4
+  },
+  "stop-hand": {
+   "prompt": "One gigantic open hand held up against us, palm out, it says stop. The hand is cut from paper and consists only of the four letters of the exact text “STOP”: four tall condensed white letters standing side by side are the four fingers with rounded finger tips at different heights, they grow together into one white palm at the bottom edge, and a red thumb sticks out on the left. Ground: flat green, with one gigantic blue disc behind the hand.",
+   "style": "plates",
+   "takes": 4
+  },
+  "someone-house": {
+   "prompt": "Night. The black front of one long house from the left edge to the right edge, seen exactly from the front. In it one row of seven very tall windows in which the light is on. The light of each window has exactly the shape of one gigantic letter, together the exact text “SOMEONE”: seven condensed white glowing letters cut out of the black wall, as high as two thirds of the frame. Above the straight roof line a strip of flat blue night sky with one thin green crescent moon. At the bottom a strip of flat blue street, on which seven short white reflections of the windows lie.",
+   "style": "plates",
+   "takes": 4
+  },
+  "someone-phone": {
+   "prompt": "An old telephone receiver, big and solid red, hangs head down at the right edge, off the hook, and swings; nobody is there. Its cord is one single thick white curly line that comes from the left edge and spells the exact word “SOMEONE” in one continuous handwriting of fat loops across the entire frame, before it reaches the receiver. Ground: flat blue. The shadow of cord and receiver falls hard on the wall behind them: flat black, shifted down to the right.",
+   "style": "plates",
+   "takes": 4
+  },
+  "take-hand": {
+   "prompt": "A gigantic hand reaches in from the left edge, thumb and index finger as pincers. The hand is built from the four colossal letters of “TAKE” (white), interlocked like an armoured glove, readable from left to right: T and A are the wrist and the back of the hand, the K opens into the two finger tips, the E bends round. Between the two finger tips, at the right, it holds the small word “THE” in green, which it has just caught. The exact text is “TAKE THE”. Ground: flat red. Finger nails blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "words-tongue": {
+   "prompt": "A wide-open mouth seen straight from the front, so close that the lips touch all four edges of the frame: lips flat red, a row of white upper teeth, a black throat. A gigantic tongue in flat blue comes out towards us and fills the lower two thirds; on it, following its curve, in colossal white letters the exact text “WORDS”, getting bigger towards us.",
+   "style": "plates",
+   "takes": 4
+  },
+  "words-scarf": {
+   "prompt": "The trick of the magician with the endless scarf. At the left edge a face in profile, only a flat black silhouette, with its mouth open. Out of the mouth comes a chain of five huge silk handkerchiefs that are knotted together at their corners, it swings in one big wave through the entire frame to the right edge, where a white glove pulls at it. Each handkerchief is one gigantic letter, soft, folded and full of swing: W, O, R, D, S, the exact text “WORDS”, in turn white, green, blue, white, green. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "sword": {
+   "prompt": "The exact text “SWORD”, one line, five white letters that together are one gigantic sword lying horizontally from the left edge to the right edge: the S is the curled handle, a tall vertical bar between S and W is the cross guard, and W, O, R, D are the blade, engraved into each other, first tall, then lower and lower, until the D runs out into one needle-sharp point that touches the right edge. Along the blade one thin blue line of light. Ground: flat black above, flat red below, the border runs exactly along the edge of the sword.",
+   "style": "plates",
+   "takes": 4
+  },
+  "out-gum": {
+   "prompt": "A mouth at the left edge, only two full red lips in profile, slightly open. Out of it somebody pulls the exact text “OUT” like chewing gum: three gigantic white elastic letters, stretched longer and longer to the right, connected with each other and with the lips by long thin sagging strings, the T is torn at the right edge by two white-gloved finger tips. Ground: flat green. The hard flat shadow of the gum below it in blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "out-zip": {
+   "prompt": "One gigantic zip fastener runs from the left edge to the right edge, it has burst open in the middle like a mouth. Its teeth are a row of white hard blocks along both sides of the gap. Out of the black gap the three very fat green letters of the exact text “OUT” squeeze towards us, they are too big for the opening and overlap the teeth. The cloth above and below: flat red. The slider of the zip, at the right edge: blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "of-arm": {
+   "prompt": "The exact text “OF”, one line, two letters that fill the frame. The O is a round hole in a flat red wall, black inside with a thick white rim. Out of it reaches a long white arm in a tight sleeve which bends upwards and forms the letter F: the forearm is the stem of the F, the flat hand pointing to the right is its upper bar and the thumb is its shorter lower bar. Hard flat shadow of the arm on the wall in blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "of-tap": {
+   "prompt": "The exact text “OF”, one line, two letters that fill the frame. The F is a gigantic water tap, a heavy white F-shaped pipe with a turning handle on top; out of the end of its middle bar falls one fat blue drop. The O is the open round end of the same pipe seen exactly from the front, a thick white ring with a black hole, joined to the F at the bottom. Ground: flat green, at the bottom edge a flat blue puddle.",
+   "style": "plates",
+   "takes": 4
+  },
+  "me-peel": {
+   "prompt": "The exact text “ME”, one line, two gigantic letters which fill the frame. The letters are hollow: each consists of one single long ribbon of peel, like the peel of an orange that was taken off in one piece, or like the heads by Escher made of a ribbon. The outside of the ribbon is red, its inside white, and between the windings we look right through the letter at the flat blue ground: there is nobody inside. Hard, clean, perfectly readable as M E.",
+   "style": "plates",
+   "takes": 4
+  },
+  "me-knit": {
+   "prompt": "The exact text “ME”, one line, two gigantic letters which fill the frame, knitted: they consist of regular rows of big flat V-shaped stitches in white with narrow black gaps. At the lower right corner of the E the thread has come loose, the last rows are already gone, and one single long wavy white thread runs from there out of the frame at the right edge. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  }
  }
 }

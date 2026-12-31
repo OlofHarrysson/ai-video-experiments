@@ -153,5 +153,21 @@
   "sil": [
    1
   ]
+ },
+ "quit2": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ]
+ },
+ "abort2": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ]
  }
 }

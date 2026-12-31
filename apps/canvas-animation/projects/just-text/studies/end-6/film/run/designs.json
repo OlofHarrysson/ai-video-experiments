@@ -1,0 +1,203 @@
+{
+ "styles": {
+  "plates": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. The lettering IS the picture: huge, readable at one glance in a third of a second, reaching from edge to edge of the 16:9 frame. Surreal, iconic, one single idea, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Shigeo Fukuda, Tadanori Yokoo, Wes Wilson.",
+  "flat": "Hand-drawn custom lettering is the whole picture: flat 2D vector artwork with razor-sharp clean edges, solid flat colours only, on a pure black #000000 background that runs to every edge. The lettering is huge and fills the frame from edge to edge with only a narrow black margin; no letter is cut off. No gradients, no glow, no shadows, no texture, no 3D render, no border, no extra words, no signature. Every letter must be instantly recognisable: the exact text is readable within a quarter of a second. Spell the text exactly as given."
+ },
+ "designs": {
+  "dead-end": {
+   "prompt": "The exact text “DEAD END”. A narrow street in steep one-point perspective: the left row of houses is the word DEAD, the right row of houses is the word END, colossal letters as tall as the houses, getting smaller towards the middle; in the middle, where the street should go on, stands a flat blank wall in green. Letters white with black side walls. Street: flat black. Sky: flat blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "game-over": {
+   "prompt": "The exact text “GAME OVER”. The black king of a game of chess has fallen and lies across the whole frame from the left edge to the right edge, gigantic, cross to the right; the fat letters GAME OVER are cut in white out of its body, in one line, following its shape. It lies on a big chessboard in perspective in green and white. Ground: flat blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "end-it": {
+   "prompt": "The exact text “END IT”, one line that fills the frame. The I is a tall white burning candle, and a gigantic white hand from the top edge is just pinching its green flame between thumb and index finger. The other letters are heavy black blocks of wax that have half run down. Ground: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "whos-there": {
+   "prompt": "We look through the peephole of a door: a black frame and in it one gigantic round lens. In the lens, bulging like in a fish-eye, the exact text “WHO’S THERE?” in two lines of heavy white letters that come towards us in the middle and flee at the rim. Behind the letters a flat green corridor whose lines bend round with the lens, one flat blue shadow of a person without a face falls into it.",
+   "style": "plates",
+   "takes": 3
+  },
+  "trapped": {
+   "prompt": "A gigantic mousetrap seen from straight above fills the frame: a white board on which the exact text “TRAPPED” is printed in colossal black letters, one line, and the heavy blue wire bar has just come down across all of the letters and pinches them in the middle so that they are squashed. The spring coils left and right in green. Ground: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "too-loud": {
+   "prompt": "The exact text “TOO LOUD” in two lines that fill the frame. All three O’s are gigantic loudspeakers seen from the front, black cone, white ring, blue cap, they have swollen so much that they bump into the other letters and shove them against the edges. Letters white. Ground: flat red with a few hard green zigzag flashes.",
+   "style": "plates",
+   "takes": 3
+  },
+  "not-me": {
+   "prompt": "The exact text “NOT ME”. A white hand has just taken off a mask and holds it to the side: the mask is a simple white oval face whose two eyes are the big black letters M and E. Where the face had been there is only a head-shaped flat black hole, and in it in white the word NOT. Collar and shoulders: flat blue. Ground: flat green.",
+   "style": "plates",
+   "takes": 3
+  },
+  "lights-out": {
+   "prompt": "The exact text “LIGHTS OUT”. One gigantic light bulb hangs on a cable from the top edge. In its glass, instead of the filament, one glowing wire that writes the word LIGHTS in big letters. The bulb throws a hard cone of white light downwards, and in the cone lies, gigantic and black like a shadow, the word OUT. Ground: flat black left and right of the cone, bulb white, wire blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "hold-on": {
+   "prompt": "The exact text “HOLD ON”. The edge of a flat roof runs across the frame; below it hangs somebody of whom we see only the two gigantic white hands that cling to the edge from below: the eight fingers are the letters: H, O, L, D on the four fingers of the left hand, O, N, and two bare fingers on the right hand, in heavy black. Roof: flat blue. Abyss: flat black.",
+   "style": "plates",
+   "takes": 3
+  },
+  "let-go": {
+   "prompt": "The exact text “LET GO”. A gigantic white hand from the top edge has just opened, all fingers spread downwards; on its palm the word LET in black, and out of it the two fat green letters GO fall into the depth, tumbling, much bigger, almost touching the bottom edge. Ground: flat blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "upside-down": {
+   "prompt": "The exact text “UPSIDE DOWN” as a playing card that fills the frame, divided by one diagonal line: in the upper half the word UPSIDE stands upright in heavy white letters, in the lower half the word DOWN stands on its head, turned by exactly 180 degrees, in heavy black letters. Two identical simple black crowns, one upright at the top, one upside down at the bottom. Upper ground blue, lower ground green.",
+   "style": "plates",
+   "takes": 3
+  },
+  "wrong": {
+   "prompt": "The exact text “WRONG”, one line of five colossal white letters. The O is a perfectly round black hole in a white ring, and somebody has hammered a square blue peg into it that does not fit: its corners have split the ring open in three cracks. Everything else is dead straight. Ground: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "inside-out": {
+   "prompt": "One gigantic glove that is just being turned inside out, it stands across the whole frame: the outside is white and carries the word INSIDE in heavy black letters, the lining that comes out is green and carries the word OUT in gigantic black letters. The exact text “INSIDE OUT”. Two of the fingers are still inside. Ground: flat blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "loop": {
+   "prompt": "The exact text “LOOP”, one line. The two O’s are one single endless band, a lying figure eight, the sign of infinity, twisted like a Möbius strip, its one side white, its other side green; L and P are parts of the same band that run out of it to the left and right edge. Gigantic, heavy, perfect curves. Ground: flat black.",
+   "style": "plates",
+   "takes": 3
+  },
+  "stuck": {
+   "prompt": "The exact text “STUCK”, one line that fills the frame. The U is a gigantic horseshoe magnet, blue with white tips, standing upright; the other four letters are heavy black iron and are pulled to it, they stick to its left and right side crookedly, bent by the force. A few flat green force lines. Ground: flat white.",
+   "style": "plates",
+   "takes": 3
+  },
+  "skip": {
+   "prompt": "The exact text “SKIP”. A gigantic black gramophone record fills the frame from the left, only a few broad white grooves; the arm of the player comes from the right edge and its needle jumps off the groove with a scratch that goes straight across the record. The four huge white letters S, K, I, P stand in the grooves and make a jump exactly at the scratch: S and K lower, I and P higher. Label: green. Ground: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "make-it-end": {
+   "prompt": "The exact text “MAKE IT END”. One gigantic hourglass, as high as the frame, its glass a thick white outline. In the upper bulb the words MAKE IT are just sinking as blue sand letters into the neck, in the lower bulb the word END has piled up, wide and heavy, as a mountain of blue sand letters. Ground: flat green left, flat red right, divided exactly in the middle.",
+   "style": "plates",
+   "takes": 3
+  },
+  "slipping": {
+   "prompt": "The exact text “SLIPPING”, eight tall white letters which stand on a steep diagonal ramp from the upper left to the lower right and have all lost their footing: they lean back, slide and bump into each other, the last G already falls off the end into the black. Long flat blue skid shadows behind their feet. Ramp: flat green. Ground: flat black.",
+   "style": "plates",
+   "takes": 3
+  },
+  "fall": {
+   "prompt": "The exact text “FALL”: a staircase that leads from the upper left to the lower right corner. The four colossal letters are the staircase itself: each one stands a whole step lower than the one before, the two L’s are the steps. The last step breaks off over a flat black abyss. Letters white with blue shadow sides. Ground: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "sink": {
+   "prompt": "The exact text “SINK” as a sinking ocean liner: four colossal white letters, connected by one deck, tilt steeply to the right into the sea like the Titanic: the S is still high in the air, the K is almost under water, the I is the funnel with a flat black plume of smoke. Sea: flat blue with one straight white waterline, below the surface the letters go on in green. Sky: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "lost-it": {
+   "prompt": "The exact text “LOST IT”. A gigantic human head in profile, a flat white silhouette without features, facing left; the top of its skull stands open like the lid of a box, on a hinge. In the head stands the word LOST in heavy black letters, and out of the open lid the two letters IT fly away into the upper right corner, in green. Ground: flat blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "who-am-i": {
+   "prompt": "One gigantic fingerprint fills the frame. Its thick white lines, on flat black, form the exact text “WHO AM I?” in three lines: the grooves swell and bend round until they are the letters, big and readable at once. The rest of the print is just as thick lines. One flat green oval behind the middle.",
+   "style": "plates",
+   "takes": 3
+  },
+  "nobody": {
+   "prompt": "A coat, a hat and a pair of gloves stand upright in front of us, elegant, but nobody is in them: between hat and collar there is nothing but the flat ground. The exact text “NOBODY” runs in colossal white letters over the full width of the frame across the black coat; the two O’s are its two big buttons. Hat and coat: flat black with a blue lining. Ground: flat green.",
+   "style": "plates",
+   "takes": 3
+  },
+  "too-late": {
+   "prompt": "The exact text “TOO LATE”. A gigantic round station clock fills the height of the frame, white face, thick black rim. Its two black hands are letters: they form the L and the T of the word LATE, which stands big across the face; the word TOO is printed above in the upper half, the two O’s are a second and a third little clock. It is one minute past twelve. Ground: flat red, wall bracket blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "melt": {
+   "prompt": "The exact text “MELT”, four colossal letters like soft cheese or like the clocks of Dali: they hang limp over the edge of a table that runs straight across the frame, their upper halves lie flat on the table top, their lower halves droop down in long heavy bulges and one drop is just falling. Letters white with a hard blue shadow side. Table: flat green. Ground: flat black.",
+   "style": "plates",
+   "takes": 3
+  },
+  "split": {
+   "prompt": "The exact text “SPLIT”, one line. Five colossal letters are carved into one thick log that lies across the whole frame, and a gigantic axe, which is the letter I, has just struck from above into the middle and splits it: S, P, L lean to the left, T leans to the right, the crack runs down to the bottom edge. Wood white, cut surfaces green, axe blue. Ground: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "burst": {
+   "prompt": "The exact text “BURST”. Five letters of a white balloon that is exploding at this moment: the rubber flies in big curled rags to all edges, each rag carries one huge black letter, in reading order from left to right. In the middle the point of a long blue needle that comes from the bottom edge. Ground: flat green.",
+   "style": "plates",
+   "takes": 3
+  },
+  "hush": {
+   "prompt": "Two huge closed lips, flat blue, seen from the front, from the left edge to the right edge of the frame, and in front of them one gigantic upright white index finger from the bottom edge to the top. On the lips and across the finger, in one line, the exact text “HUSH” in colossal white and black letters: where a letter crosses the finger it changes from white to black. Ground: flat green.",
+   "style": "plates",
+   "takes": 3
+  },
+  "tilt": {
+   "prompt": "The exact text “TILT”: everything is tilted: the entire picture leans 25 degrees to the right. Four colossal white block letters slide on a slanting green floor against the right wall, the I has already fallen onto the T. In the lower left corner a black triangle opens up under the floor. Ground: flat blue.",
+   "style": "plates",
+   "takes": 3
+  },
+  "dizzy": {
+   "prompt": "The exact text “DIZZY”, in the manner of Saul Bass’s Vertigo: one gigantic flat white spiral on a flat red ground pulls everything into its middle; the five letters lie on the arm of the spiral, D the biggest at the left edge, then smaller and turned a little more each, and yet readable at once from left to right. A tiny flat black figure of a person falls into the centre.",
+   "style": "plates",
+   "takes": 3
+  },
+  "echo": {
+   "prompt": "The exact text “ECHO” in a canyon: the word stands four times one behind the other in the gap between two steep black rock faces, the first one gigantic at the front, the next smaller and higher, and so on until the last one is tiny on the horizon; each in a flat different colour in the order white, green, blue, white. Rock faces: flat black. Sky: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "scream": {
+   "prompt": "The exact text “SCREAM”: a gigantic megaphone comes from the left edge, blue with a white rim, and the six letters shoot out of its opening towards us, S small at the mouthpiece, M so gigantic that it is cut off by the right edge, with razor-sharp points like a flash. Letters white. Ground: flat red with flat black wedges that radiate from the megaphone.",
+   "style": "plates",
+   "takes": 3
+  },
+  "crack": {
+   "prompt": "A gigantic classical marble head, only white with hard flat blue shadows, seen from the front, and right through it from the crown to the chin runs one jagged black crack that opens; across the face stands the exact text “CRACK” in colossal black letters, of which the left part C, R, A has shifted up and the right part C, K down along the crack. Ground: flat green.",
+   "style": "plates",
+   "takes": 3
+  },
+  "snap": {
+   "prompt": "One gigantic pencil lies diagonally across the frame and is just snapping in the middle. On it in colossal letters the exact text “SNAP”: S and N on the left half, A and P on the right half, at the break long wood splinters. Pencil white, letters black, tip blue, the broken lead in the middle green. Ground: flat red.",
+   "style": "plates",
+   "takes": 3
+  },
+  "burnt-out": {
+   "prompt": "Six gigantic matches stand side by side from the bottom edge to the top edge; the first five have burnt down completely, they are black, crooked and thin, the last one is still smoking: a flat white curl of smoke. Across all of them in one line the exact text “BURNT OUT” in colossal white letters whose edges are charred away. Ground: flat green, at the bottom a flat blue strip.",
+   "style": "plates",
+   "takes": 3
+  },
+  "no-more": {
+   "prompt": "The exact text “NO MORE”. A gigantic white bottle is held upside down from the top edge, it is empty, and from its neck in the middle of the frame hangs one last fat blue drop. Around the neck, filling the frame left and right, the two words in colossal black letters, NO on the left, MORE on the right, all bending towards the drop. Ground: flat green.",
+   "style": "plates",
+   "takes": 3
+  },
+  "gone": {
+   "prompt": "The exact text “GONE”. A flat empty white desert seen from above; a row of black footprints comes from the bottom edge towards the middle and simply ends there. The four colossal letters lie on the ground like the place where something heavy has stood for a long time: sunken blue shapes with a hard black inner shadow. In the O the last footprint. No person.",
+   "style": "plates",
+   "takes": 3
+  },
+  "blank": {
+   "prompt": "The exact text “BLANK”, five colossal white letters on a flat white ground: we see them only because of one hard flat black shadow that each of them throws to the lower right. Nothing else, except one thin green horizontal line that runs behind them.",
+   "style": "plates",
+   "takes": 3
+  },
+  "void": {
+   "prompt": "The exact text “VOID”, one line of four colossal white letters. The O is a perfectly round, flat black hole, twice as high as the other letters, and it bends and sucks in the V, the I and the D from both sides, their edges are drawn out into long points towards it. Ground: flat blue with a few broad green rings that sag into the hole.",
+   "style": "plates",
+   "takes": 3
+  }
+ }
+}

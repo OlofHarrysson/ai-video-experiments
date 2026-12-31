@@ -1,0 +1,128 @@
+{
+ "styles": {
+  "plates": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. The lettering IS the picture: huge, readable at one glance in a third of a second, reaching from edge to edge of the 16:9 frame. Surreal, iconic, one single idea, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Shigeo Fukuda, Tadanori Yokoo, Wes Wilson.",
+  "flat": "Hand-drawn custom lettering is the whole picture: flat 2D vector artwork with razor-sharp clean edges, solid flat colours only, on a pure black #000000 background that runs to every edge. The lettering is huge and fills the frame from edge to edge with only a narrow black margin; no letter is cut off. No gradients, no glow, no shadows, no texture, no 3D render, no border, no extra words, no signature. Every letter must be instantly recognisable: the exact text is readable within a quarter of a second. Spell the text exactly as given."
+ },
+ "designs": {
+  "st-ting-p": {
+   "prompt": "The exact text “ST停P”, one line: the Latin letters S, T and P colossal in blue, and in the place of the O, bigger than everything else, slammed down crookedly like a rubber stamp, the Chinese character 停 in white on a black square. Ground: flat green. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "ting": {
+   "prompt": "One single gigantic Chinese character, exactly 停, fills the frame from edge to edge, extremely heavy, hewn with an axe, white. Its left part is a man who throws up his arms. Ground: flat blue, one broad black wedge from the left. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "tomare": {
+   "prompt": "The exact Japanese text “止まれ” on a gigantic Japanese stop sign, an upside-down triangle with round corners that touches all edges of the frame, seen slightly from below. The three characters are colossal, white, on flat blue, white rim. Ground: flat green. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "geuman": {
+   "prompt": "The exact Korean text “그만”, two colossal syllables, one line, as two concrete blocks that crash into each other; heavy geometric Korean lettering, white with black side faces. Ground: flat red. Between the two blocks a green flash. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "e-kkeut-d": {
+   "prompt": "The exact text “E끝D”: colossal letters E and D in white left and right, between them, higher and heavier, the Korean syllable 끝 in green, wedged in like a keystone that pushes the two apart. Ground: flat black. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "owari": {
+   "prompt": "The last picture of an old Japanese film: the exact text “終わり” in three colossal white brush characters, one line, over a wild stylised sea in the manner of Hokusai: flat blue waves with white claws of foam that reach up between the characters. Sky: flat red. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "wan": {
+   "prompt": "The last picture of an old Chinese sword-fighting film: one gigantic brush character, exactly 完, white, furious, with a dry brush, in front of a flat blue ground, behind it broad green rays from the middle to all edges. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "jiuming": {
+   "prompt": "The exact Chinese text “救命!”, one line, two colossal characters and an exclamation mark, white, which go under in a flat blue sea: the water already covers the lower third, a white and red life ring flies in from the upper right and is much too small. Ground: flat black. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "tasukete": {
+   "prompt": "The exact Japanese text “助けて”, one line of three colossal characters, psychedelic Japanese poster of 1968 in the manner of Tadanori Yokoo: broad flat rays in red and white rise from the bottom edge, the characters are blue with a thick black outline and stretch like arms towards the top. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "sallyeojwo": {
+   "prompt": "The exact Korean text “살려줘”, one line of three colossal syllables, cut out of black paper with scissors in great haste, crooked, each one on its own torn piece of paper: green, white, blue. Ground: flat red. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "eid": {
+   "prompt": "The exact text “EИD”, Russian constructivism in the manner of El Lissitzky and Rodchenko: three colossal geometric letters set diagonally, a gigantic flat white circle is pierced by a blue wedge. Black, white, blue. Ground: flat red. Spell it E, И, D; the middle letter is the mirrored N. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "deguchi": {
+   "prompt": "The exact Japanese text “出口?”, one line that fills the frame: the character 出 is a black mountain, the character 口 is a door frame through which we look into a flat green void and in which stands another smaller door frame and another one, the question mark is white. Ground: flat blue. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "nagage": {
+   "prompt": "The exact Korean text “나가게 해줘”, two lines of colossal white syllables, which somebody has scratched with force into a flat black prison wall, with thick hard strokes; a narrow barred window at the upper right throws a flat green patch of light with bar shadows across them. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "dare": {
+   "prompt": "The exact Japanese text “誰?”: one gigantic heavy black character 誰 on flat white, and the question mark beside it, equally high, is a white Noh mask in profile whose hollow eye looks at us; ground behind the mask: flat blue. Severe and uncanny. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "tingbuxialai": {
+   "prompt": "The exact Chinese text “停不下来”, one line of four colossal characters, all leaning forward and racing to the right, they stand on wheels and stretch with the speed into long horizontal streaks to the left edge. White with green streaks. Ground: flat blue. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "tomaranai": {
+   "prompt": "The exact Japanese text “止まらない”, one line, a single white brush line that is written so fast that it does not leave the paper between the characters any more, splashes, dry streaks, it shoots out of the frame at the right edge. Colossal, readable. Ground: flat red, a flat black diagonal band behind it. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "zhong-nd": {
+   "prompt": "The exact text “終ND”, one line: the character 終 in white brush writing takes the place of an E, followed by two colossal black slab letters N and D. It is the end title of a film of the forties, with a hard black shadow and a flat green spotlight circle behind. Ground: flat blue. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "konets": {
+   "prompt": "The exact Russian text “КОНЕЦ?!”, the last picture of a Soviet film of the twenties: colossal condensed white capitals climb diagonally from the lower left to the upper right, thick black bars run along with them, one blue wedge comes to meet them. Ground: flat green. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "ting3": {
+   "prompt": "The exact text “停停停”: the same Chinese character three times, one over the other and shifted, printed like three overlapping sheets of a poster: green, blue, and on top white with a black outline, each one bigger than the one before, the last one bursts the frame. Ground: flat black. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "three-ends": {
+   "prompt": "The exact text “끝?終?完?”: three narrow upright panels side by side, in each one colossal character with its question mark below it: 끝 white on red, 終 black on white, 完 white on blue. Three completely different kinds of lettering. Between the panels thick black bars. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "kowai": {
+   "prompt": "The exact Japanese text “怖い”, two colossal black characters whose strokes stand on end like the hair of someone in terror: hundreds of long thick spikes that all point upwards. Ground: flat white, from the right a gigantic flat blue shadow with fingers creeps over them. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "museowo": {
+   "prompt": "The exact Korean text “무서워”, three white syllables, crowded together in the lower left corner, big and readable, and above them the gigantic flat black shadow of a claw that fills the rest of the frame. Ground: flat green. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "buyao": {
+   "prompt": "The exact Chinese text “不要!”, one line of two colossal characters and an exclamation mark: the character 不 is a gigantic white hand that pushes away with all its force, arm stretched out against us, the character 要 behind it is squeezed to the edge. Black and white. Ground: flat red, one green shock line. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  },
+  "kietakunai": {
+   "prompt": "The exact Japanese text “消えたくない”, one line of colossal white characters on flat black, which somebody is just wiping away with a cloth: a broad diagonal swipe from the lower right has already turned the lower right parts of the characters into long flat blue and white smears, the rest still stands sharp. The characters are correct in every stroke, printed or written by a master of lettering from that country.",
+   "style": "plates",
+   "takes": 3
+  }
+ }
+}

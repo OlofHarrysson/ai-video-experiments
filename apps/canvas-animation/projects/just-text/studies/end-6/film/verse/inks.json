@@ -244,5 +244,30 @@
   "sil": [
    0
   ]
+ },
+ "like2": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ]
+ },
+ "be3": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ]
+ },
+ "am": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
  }
 }

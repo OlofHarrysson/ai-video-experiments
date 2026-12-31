@@ -1,6 +1,7 @@
 {
  "styles": {
-  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface."
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface.",
+  "plates": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. The lettering IS the picture: huge, readable at one glance in a third of a second, reaching from edge to edge of the 16:9 frame. Surreal, iconic, one single idea, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Shigeo Fukuda, Tadanori Yokoo, Wes Wilson."
  },
  "designs": {
   "no": {
@@ -81,6 +82,91 @@
   },
   "be2": {
    "prompt": "The exact text “BE”, one line, two letters only. Two colossal, extremely heavy, soft letters, both perfectly symmetric top to bottom, that together form one closed mouth seen from the front: a perfectly straight thin horizontal black slit runs through the exact middle of both letters from the left edge of the frame to the right edge, above it the upper halves are the upper lip, below it the lower halves are the lower lip, a mirror image. The counters of the B are only two tiny holes, the E has only short thin slits. The letters touch each other and fill the frame from edge to edge. Clearly readable as B E. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 4
+  },
+  "this-balloon": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The letters are blown up like tight foil balloons until they press against each other, white, each with two or three hard flat blue highlights, small dark navels where the counters were. Ground: flat red.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-thorn": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The letters have grown out of black thorny branches: pointed, curved, evil, with long spikes that hook into the neighbour. Ground: flat green, with a few white spikes behind.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-ribbon": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The whole word is one endless broad paper ribbon that is folded sharply at every corner; its front is white, its back is blue, every fold is a clean diagonal edge. Ground: flat black.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-brush": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The word was thrown onto the wall with a brush as broad as a door: four furious wet strokes per letter at most, dry streaks at their ends, splashes that fly to all sides, all in flat black with hard edges. Ground: flat white.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-city": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The letters are four skyscrapers seen from above in exact isometric view: roofs white, left walls blue, right walls black, streets green.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-stripes": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. Op art in the manner of Bridget Riley and Vasarely: the frame is filled with horizontal black and white stripes of equal width, and the four letters exist only because the stripes swell up and bend inside them like over a pillow. No outline.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-flames": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The letters burn: every stroke ends in long licking hot-rod flames that all blow to the right; bodies of the letters white, tongues of the flames red, thin green edge between. Ground: flat black.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-paper": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. Cut with scissors out of coloured paper in the manner of the late Matisse: four panels side by side, blue, red, green and black, on each one white letter that is half letter, half plant.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-shards": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The letters are of broken glass: every letter is put together from sharp triangular splinters in white, blue and green that stand slightly apart. Ground: flat red.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-tentacles": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The letters are four fat tentacles that curl into T, H, I and S, green with one row of big round white suckers along the inner side. Ground: flat blue.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-circus": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. Wood type of a circus poster gone wild: enormous split serifs, diamonds, spurs, a thick three-dimensional block shadow to the lower right. Faces white, inlay red, block shadow black. Ground: flat green.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-drip": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. Heavy letters whose paint is far too wet: the upper third is a clean heavy grotesque, below that everything runs down in long fat drips to the bottom edge. Paint: blue. Ground: flat white.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-fraktur": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. Monumental blackletter, broken strokes cut with a pen as wide as a hand, diamond feet, hairlines that curl. Letters white. Ground: flat black, behind the letters one gigantic flat red disc.",
+   "style": "plates",
+   "takes": 2
+  },
+  "this-pixels": {
+   "prompt": "The exact text “THIS”, one line, four letters side by side, each letter exactly a quarter of the width of the frame and its full height, from the top edge to the bottom edge, instantly readable. The letters are towers of big plain squares, eleven squares high, like the first video game; some squares have come loose and hover beside the letters. Squares white and green. Ground: flat black.",
+   "style": "plates",
+   "takes": 2
+  },
+  "like2": {
+   "prompt": "The exact text “LIKE”, one line: four dominoes. Four extremely tall, narrow, upright letters of exactly the same size, each one a perfect heavy rectangle about 430 wide and 1300 high, into which only the narrow straight cuts are made that turn it into L, I, K and E; between two letters a gap of about 180. Dead straight vertical outer edges, flat feet on one common baseline, sharp corners. Only colour: white #FFFFFF.",
+   "style": "flat",
+   "takes": 4
+  },
+  "am": {
+   "prompt": "The exact text “AM”, one line, two gigantic letters as simple as mountains: the A is one massive solid triangle with a cut-off tip, and only a single narrow triangular notch at its foot and one tiny triangular hole make it an A; the M is one massive solid block with one deep V notch from above and two narrow pointed notches from below. Heavy as rock, straight edges, sharp corners, instantly readable as A M. Only colour: white #FFFFFF.",
+   "style": "flat",
+   "takes": 4
+  },
+  "be3": {
+   "prompt": "The exact text “BE”, one line, two gigantic heavy letters that fill the frame. One perfectly straight horizontal black channel, 40 pixels high, runs through the exact middle of the frame from the left edge to the right edge and cuts both letters into an upper and a lower half: an upper jaw and a lower jaw that are exact mirror images of each other. The two counters of the B are big, simple half discs, the two slots of the E are deep and wide. Outer corners round, everything else exactly geometric. Only colour: white #FFFFFF.",
+   "style": "flat",
    "takes": 4
   }
  }

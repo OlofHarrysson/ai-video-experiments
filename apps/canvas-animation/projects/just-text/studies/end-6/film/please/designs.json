@@ -1,6 +1,7 @@
 {
  "styles": {
-  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin. Flat 2D vector artwork, razor-sharp edges, one solid flat ink only, pure white #FFFFFF, on a pure black #000000 background that runs to every edge. No greys, no gradients, no shading, no glow, no shadows, no outlines around the letters, no texture, no paper, no mock-up, no 3D render, no border or frame, no extra words, no logos, no signature. Every letter is one solid white shape that does not touch its neighbours; thin black gaps between them. Spell the text exactly as given, every letter complete and readable at a glance. Do not use a normal typeface."
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin. Flat 2D vector artwork, razor-sharp edges, one solid flat ink only, pure white #FFFFFF, on a pure black #000000 background that runs to every edge. No greys, no gradients, no shading, no glow, no shadows, no outlines around the letters, no texture, no paper, no mock-up, no 3D render, no border or frame, no extra words, no logos, no signature. Every letter is one solid white shape that does not touch its neighbours; thin black gaps between them. Spell the text exactly as given, every letter complete and readable at a glance. Do not use a normal typeface.",
+  "plates": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. The lettering IS the picture: huge, readable at one glance in a third of a second, reaching from edge to edge of the 16:9 frame. Surreal, iconic, one single idea, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Shigeo Fukuda, Tadanori Yokoo, Wes Wilson."
  },
  "designs": {
   "why": {
@@ -18,6 +19,56 @@
   "enough-thin": {
    "prompt": "The exact text “ENOUGH?”, one word with its question mark on one line. Seven starved letters as tall as the frame: condensed, bony, hollow-cheeked strokes with knees and elbows, very large empty counters like empty stomachs, medium stroke weight, uneasy and hungry, spread evenly over the full width of the frame. Instantly readable as ENOUGH?.",
    "takes": 3
+  },
+  "somebody": {
+   "prompt": "The exact text “SOMEBODY”: a human body lies stretched out across the entire width of the frame, cut out of black paper in pieces with crooked gaps between them, exactly in the manner of the film poster “Anatomy of a Murder” by Saul Bass. The pieces are the eight letters S, O, M, E, B, O, D, Y in white, reading from left to right: the first O is the head, the B and O the trunk, the Y the two legs. Each letter sits on its black limb, enormous, readable at once. Ground: flat green.",
+   "style": "plates",
+   "takes": 4
+  },
+  "pull-plug": {
+   "prompt": "The exact text “PULL THE PLUG” in three lines. A gigantic electric plug comes out of its socket: the word PLUG in heavy white letters is the fat body of the plug, its cable runs out of the frame at the bottom; the two last letters of PULL, the two L’s, are enormously long and straight and are the two metal pins of the plug, half pulled out of the wall at the top. THE sits small between the pins. Between pins and wall three flat green sparks. Ground: flat blue, wall: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "pull-pliers": {
+   "prompt": "A gigantic pair of pliers reaches in from the right edge, its two jaws bite on the last letter and pull with all their force: the exact text “PULL IT”, one line of heavy white elastic letters, is stretched to the right, the T has already become long and thin in the jaws. The pliers are blue with green handles. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "out-tooth": {
+   "prompt": "A gigantic molar tooth, just pulled, hangs in the middle of the frame and fills it, clean white, with two long pointed roots. The tooth consists of the exact text “OUT”, three enormous letters grown together: the counters of O and U and the arms of the T are cut into the crown, the roots grow out of their feet, readable at once. A black hole gapes underneath it at the bottom edge, with three thick flat blue drops above it. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "cut-scissors": {
+   "prompt": "A gigantic pair of open scissors comes from the right edge and has just cut straight through the exact text “CUT”, one line of three colossal white letters that fill the frame: the upper halves of the letters have shifted to the left, the lower halves to the right along one clean horizontal cut. Blades blue, handles green. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "delete-shredder": {
+   "prompt": "A document shredder as wide as the frame: one flat black slot runs straight across the middle. Above it still whole: the upper half of the exact text “DELETE” in colossal white letters on a green sheet of paper. Below the slot the same letters come out cut into about forty narrow vertical strips which curl, spread and fall apart towards the bottom edge, still readable across the slot. Ground: flat blue.",
+   "style": "plates",
+   "takes": 4
+  },
+  "enough-glass": {
+   "prompt": "A gigantic drinking glass seen from the front, wider than the frame is high, filled to the brim and far beyond it: the liquid consists of the six fat blue letters and the question mark of the exact text “ENOUGH?”, they swell over the rim, run down the outside of the glass and form a puddle at the bottom edge. The word reads from left to right in one bulging line across the whole width at the rim. Glass: only a thick white outline. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "letme-bed": {
+   "prompt": "Night. Seen from the side: a very long bed from the left edge to the right edge. Under one single heavy blue blanket lie the letters of the exact text “LET ME”, on their backs, fat and tired, we see their forms as big soft white hills with their heads on five pillows, readable from left to right. Wall: flat black, with one thin green crescent moon.",
+   "style": "plates",
+   "takes": 4
+  },
+  "no-alarm": {
+   "prompt": "The exact text “NO!”, two letters and an exclamation mark that fill the frame and are torn out of their sleep. The O is a gigantic round alarm clock that rings: two bells and a hammer on top, a white face with two thick black hands, short feet; it jumps. The N beside it is electrified, its three strokes are three jagged flashes. White and black. Ground: flat red, behind the clock a gigantic green jagged star.",
+   "style": "plates",
+   "takes": 4
+  },
+  "out-skin": {
+   "prompt": "The exact text “OUT”, three gigantic letters that press from behind against a stretched skin of rubber which covers the entire frame: we see only the letters’ edges, the hollows and the long tense folds that run from their corners to the edges of the frame, drawn as hard flat areas of white (light) and blue (shadow) on red rubber. Two spread hands press against the skin left and right of the word from behind in the same way.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }

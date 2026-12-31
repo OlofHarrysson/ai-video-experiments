@@ -1,6 +1,7 @@
 {
  "styles": {
-  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy and dense. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame around the picture, no extra words, no numbers, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface."
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy and dense. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame around the picture, no extra words, no numbers, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface.",
+  "plates": "Look: a flat five-ink silkscreen poster with surgically hard edges. Use exactly these five colours and nothing else: pure black #000000, pure white #FFFFFF, pure red #FF0000, pure green #00FF00, pure blue #0000FF (they are printing plates, other inks are put in later, so keep to the colour each part is given). Big plain areas. No gradients, no shading, no texture, no grain, no tints in between, no thin outlines round shapes, no frame, no margin, no signature, no other text. The lettering IS the picture: huge, readable at one glance in a third of a second, reaching from edge to edge of the 16:9 frame. Surreal, iconic, one single idea, drawn with complete mastery. Not a comic, not cute, no cartoon eyes, not clip art: think of the best Polish film posters, Saul Bass, Milton Glaser, Shigeo Fukuda, Tadanori Yokoo, Wes Wilson."
  },
  "designs": {
   "im": {
@@ -70,6 +71,76 @@
   "stopit": {
    "prompt": "The exact text “STOP IT?” in two lines: STOP / IT?, screamed: jagged ultra heavy letters which fill the frame completely, slanted cuts, all tapering inwards to the centre of the frame as if pushed out of it towards the viewer, hairline gaps, the question mark as large as a letter with a perfectly round dot. One flat ink only: pure white #FFFFFF, on black.",
    "takes": 3
+  },
+  "in-caliper": {
+   "prompt": "The exact text “IN”, one line, two letters that fill the frame. The I is a gigantic steel measuring caliper standing upright, its scale marked with a few broad black ticks, and its two long jaws reach out to the right at the top and at the bottom and hold the letter N exactly between them, without a hair of play. Cold, exact, monumental. Caliper white, N blue. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "im-wheel": {
+   "prompt": "One gigantic steering wheel seen exactly from the front, its thick white rim almost touches the top and the bottom edge of the frame. Its spokes are the letters of the exact text “I’M”: they grow out of the rim, are heavy, white and fill the wheel completely, instantly readable. Ground: flat blue. In the openings between the letters: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "in-knob": {
+   "prompt": "The round black knob of a gear stick, seen from straight above, so big that it nearly fills the height of the frame. On it, as the pattern of the gears, in very thick white lines with round ends, the exact text “IN”. From behind the knob the pleated leather bag of the gear stick spreads out to all four edges in broad hard folds of blue and white.",
+   "style": "plates",
+   "takes": 4
+  },
+  "control-skid": {
+   "prompt": "Seen from straight above: a wide road surface, flat blue. A car has lost control and its two parallel black tyre tracks, very fat, with a coarse tread, have written the exact text “CONTROL” in one single wild handwriting across the entire frame, from the left edge to the right edge, before they spin round in a loop and shoot out of the picture at the lower right. White road markings, a broken line, run straight on underneath as if nothing had happened.",
+   "style": "plates",
+   "takes": 4
+  },
+  "control-burst": {
+   "prompt": "The exact text “CONTROL”, one line, seven heavy white letters like the casing of a precision clock that has burst: out of the two round O’s shoot big flat coil springs, cog wheels, screws and clock hands in blue and green towards all edges, the letters are pushed apart and stand crooked, but remain readable at once. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "imin-tin": {
+   "prompt": "Seen from straight above: a gigantic open tin of sardines fills the frame, its lid is rolled back at the top edge around a key. In it, instead of fish, lie the letters of the exact text “I’M IN”, white, fat and smooth, squeezed side by side, head to foot, no room to move, readable from left to right. Oil: flat green. Tin: flat blue with a white rim. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "imin-bottle": {
+   "prompt": "One big glass bottle lies on its side across the whole frame, its neck to the right is closed with a cork. In it, like a ship in a bottle, far too big to have ever come in through that neck, stand the white letters of the exact text “I’M IN”, filling the belly of the bottle from bottom to top. The glass is only a thick white outline and two hard reflections in blue. The sea in the bottle: a flat green wave under the letters. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "im-vault": {
+   "prompt": "The gigantic round steel door of a bank vault, half shut, seen from the front; it swings on its hinge at the left and its edge has thick round bolts. In the crescent of black that is still open on the right stands the exact text “I’M” in huge white letters, already cut off a little by the door, but readable at once. Door blue, with one white wheel with spokes in its middle. Wall: flat green.",
+   "style": "plates",
+   "takes": 4
+  },
+  "whos-hand": {
+   "prompt": "From the top edge a gigantic white hand in a black sleeve reaches down and holds a marionette’s wooden control bar, which consists only of lettering: the exact text “WHO’S” in very heavy blue slab letters, one beam from the left edge to the right edge of the frame. From the feet of the letters seven thin straight black strings run down out of the frame. Ground: flat red.",
+   "style": "plates",
+   "takes": 4
+  },
+  "in-puppets": {
+   "prompt": "Two gigantic marionettes hang limp on thin straight white strings that come from the top edge. They are the two letters of the exact text “IN”: heavy flat wooden letters in white, without a face, each with two jointed arms and two jointed legs in blue made of simple wooden rods and round pegs, head hanging, feet just above the floor. Ground: flat red, a low flat black floor on which their hard shadows lie. Tragic, not funny.",
+   "style": "plates",
+   "takes": 4
+  },
+  "control-hand": {
+   "prompt": "A dizzying reveal. The exact text “CONTROL?” hangs as eight heavy white wooden letters in one row on thin strings from the five fingers of a gigantic blue hand above them. And that hand itself hangs on five thick white strings: they are tied to its finger joints and its wrist and run up out of the frame. The hand is a puppet too. Ground: flat black, one flat red disc behind the hand.",
+   "style": "plates",
+   "takes": 4
+  },
+  "you-point": {
+   "prompt": "An enormous arm shoots out of the black straight at us and points its index finger at the viewer, in extreme foreshortening: the round tip of the finger, right in the middle of the frame, is gigantic and is the letter O of the exact text “YOU”; the Y is on its left, the U on its right, equally gigantic, they are formed by the bent knuckles and the thumb of the same hand. Hand white, with a few hard flat blue shadows. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "could-finger": {
+   "prompt": "A long white hand comes from the left edge, its index finger is stretched out and stops a hair’s breadth before a round white button at the right edge; it does not touch it. The tiny gap between finger tip and button is the centre of all attention. The hand and arm consist of the five enormous letters of the exact text “COULD”, tight, tapering from the sleeve to the finger tip, the last stroke of the D is the finger. Hard flat blue shadow side. Ground: flat black.",
+   "style": "plates",
+   "takes": 4
+  },
+  "you-mirror": {
+   "prompt": "A white hand comes from the bottom edge and holds a big round hand mirror up to us, seen exactly from the front; its thick white frame carries the exact text “YOU” as heavy letters: Y on the left, U on the right of the mirror, and the round black mirror itself, as high as the frame, is the O. The glass is completely black and empty, only one flat blue glint. Ground: flat blue.",
+   "style": "plates",
+   "takes": 4
   }
  }
 }

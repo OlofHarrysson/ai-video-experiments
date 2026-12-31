@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 shapes.use(HERE)
 
 FIRST, LAST = frame_at(16), frame_at(37)
-CUTS = [frame_at(b) for b in range(17, 36)]
+CUTS = [frame_at(b) for b in range(17, 37)]
 W, K, RED = "#FFFFFF", "#000000", "#FF2A1F"
 BLUE, LEMON, LIME, PINK, CYAN, VIOLET, ORANGE, ICE = "#2010FF", "#FFED00", "#ACFF00", "#FF1E9E", "#00E5FF", "#6500CC", "#FF8A00", "#C9F8FF"
 
@@ -55,13 +55,13 @@ WAY = [
     (F(22), *FORK, 100, 90), (F(22) + 3, *FORK, 100), (F(22) + 4, 510, -40, 122), (F(22) + 5, 512, -70, 118), (F(22) + 6, 480, 130, 146), (F(22) + 7, 484, 100, 142), (F(22) + 8, 430, 330, 180), (F(22) + 9, 424, 350, 184),
     (F(22) + 10, 690, -430, 120), (F(23), 1040, -470, 104, 60), (F(23) + 1, 1040, -430, 104), (F(23) + 2, 1040, -470, 104), (F(23) + 4, 1040, -470, 104),
     (F(23) + 5, 900, -430, 104), (F(23) + 7, 640, -300, 100, 60), (F(24), 608, 180, 92, 120),
-    (F(24) + 1, 608, 196, 92), (F(24) + 4, *HANG, 92), (F(25), *HANG, 92),
-    (F(25) + 3, 420, -520, 92, 60), (F(25) + 6, 150, 30, 96, 60), (F(25) + 7, 130, 60, 100), (F(25) + 9, 60, 20, 110, 60), (F(26), 40, 0, 110),
-    (F(26) + 4, 420, 0, 100), (F(26) + 5, 1010, -10, 92), (F(26) + 6, 1130, -60, 84), (F(27), *STOP, 74, 60), (F(28), *STOP, 74),
+    (F(24) + 1, 608, 196, 92), (F(24) + 4, *HANG, 92), (F(24) + 7, *HANG, 92),
+    (F(25) + 1, 440, -560, 92, 30), (F(25) + 4, 190, -170, 92, 60), (F(25) + 5, 150, 30, 96), (F(25) + 6, 130, 0, 100), (F(25) + 7, 120, 90, 100), (F(25) + 9, 70, 40, 106, 40), (F(26), 40, 0, 106),
+    (F(26) + 3, 40, 0, 100), (F(26) + 4, 640, -6, 96), (F(26) + 5, 1130, -30, 90), (F(26) + 7, 1170, 40, 84, 70), (F(27), *STOP, 74, 60), (F(28), *STOP, 74),
     (F(30), *DOT, 78), (F(30) + 3, *DOT, 78), (F(30) + 6, *DOT, 78, 110), (F(30) + 9, *DOT, 78, 80), (F(31), *DOT, 78, 40), (F(31) + 4, *DOT, 78), (F(31) + 6, DOT[0] - 10, DOT[1] + 6, 78), (F(32) - 1, 60, 190, 78, 160), (F(32) + 1, -290, 300, 70, 40), (F(32) + 3, -270, 300, 70, 60), (F(32) + 5, -262, 300, 70, 16), (F(33), -262, 300, 70),
-    (F(33) + 3, -262, 300, 78), (F(33) + 4, -150, 240, 128), (F(33) + 7, -150, 240, 122), (F(33) + 8, -60, 290, 170), (F(33) + 10, -30, 330, 215), (F(34), *MOUTH, 20),
-    (F(34) + 2, *MOUTH, 70), (F(34) + 3, *MOUTH, 66), (F(34) + 4, *MOUTH, 165), (F(34) + 5, *MOUTH, 225), (F(34) + 6, *MOUTH, 214), (F(34) + 7, *MOUTH, 236), (F(34) + 8, -130, 40, 200), (F(35), -760, 60, 104, 420),
-    (F(35) + 4, -330, 100, 104, 330), (F(35) + 7, 160, 110, 104, 300), (F(36), 700, 90, 104, 330), (F(36) + 5, 1010, 40, 104, 420), (F(37), *HEAD, 104, 300),
+    (F(33) + 3, -262, 300, 78), (F(33) + 4, -150, 240, 128), (F(33) + 7, -150, 240, 122), (F(33) + 8, -60, 290, 160), (F(33) + 10, -30, 330, 206), (F(34), *MOUTH, 206),
+    (F(34) + 1, *MOUTH, 176), (F(34) + 2, *MOUTH, 190), (F(34) + 3, *MOUTH, 184), (F(34) + 4, *MOUTH, 238), (F(34) + 5, -210, 110, 200), (F(34) + 7, -720, -310, 140, 40), (F(34) + 9, -1100, -470, 110, 30), (F(35) - 1, -1190, -440, 104),
+    (F(35), -1112, -350, 104), (F(35) + 2, -1010, -430, 104), (F(35) + 4, -640, -610, 104, 60), (F(35) + 7, 120, -470, 104, 90), (F(36), 820, -230, 104, 130), (F(36) + 2, 1165, -40, 104), (F(36) + 6, 420, 60, 104, 210), (F(37), *HEAD, 104, 230),
 ]
 
 
@@ -96,19 +96,19 @@ def i_said(s, b, n):
 
 
 def the_end(s, b, n):
-    """The last card of an old film. The shutter closes on the full stop, one notch on each push of the bass."""
+    """The last card of an old film. The shutter closes, one notch on each push of the bass, and then it cannot: the full stop is in the way."""
     k, g = push(18, .41, .66)
-    r = pick(n, 1330, 1230, 1150, 1120, 1110) if k == 0 else pick(g, 640, 600, 585) if k == 1 else pick(g, 300, 200, 150, 150)
+    r = pick(n, 1330, 1230, 1150, 1120, 1110) if k == 0 else pick(g, 640, 600, 585) if k == 1 else pick(g, 240, 104, 150, 108)
     c, z = [0, .45, 1][k], .82
     card = s.layers([ink("end", [VIOLET, None], scale=z, pos=(0, pick(n, 26, -12, 6, 0)))], ground=CYAN)
-    card = ball(s, F(18) + n, card, **dict(long=pick(n, .7, 1.12, .95, 1.0), lean=pi / 2))
+    card = ball(s, F(18) + n, card, **dict(long=pick(n, .7, 1.12, .95, 1.0) if k < 2 else pick(g, 1.0, .84, 1.16, .9), lean=pi / 2))
     return s.shader("iris", src=card, hole=(CARD[0] * c, CARD[1] * c, r), run=-.13 * n, many=9.0 if k < 2 else 6.0, one=PINK, two=VIOLET, three=ORANGE, lip=K)
 
 
 def that(s, b, n):
     """Four holes in a thick wall, and somebody runs past behind it: the sides of the holes point at the full stop wherever it goes."""
     x, y, r, *_ = flight(F(19) + n, WAY)
-    return s.shader("windows", word="that", back=s.layers([], ground=CYAN), point=(x * .8, y * .5), deep=pick(n, .04, .19, .16), size=pick(n, 1.10, .97, 1.0), shift=0., wall=PINK, side1=VIOLET, side2=K, rim=K, ball=(x, y, r, 0), red=RED)
+    return s.shader("windows", word="that", back=s.layers([], ground=CYAN), point=(x * .8, y * .5), deep=pick(n, .04, .19, .16), size=pick(n, 1.10, .97, 1.0), shift=0., wall=PINK, side1=VIOLET, side2=BLUE, rim=BLUE, ball=(x, y, r, 0), red=RED)
 
 
 def was(s, b, n):
@@ -132,7 +132,7 @@ def goodbye(s, b, n):
     x, y, r, long, lean = flight(F(21) + n, WAY)
     mid = s.table(np.load(HERE / "output-shapes/tail-middle.npy")[None])
     word = s.shader("leave", whole="goodbye", word="goodbye-word", tail="goodbye-tail", middle=mid, when=when, lag=1.1, taut=taut, twang=pick(n - 5, 0, 22, -18, 14, 0, 0), tip=pick(n - 9, 1150, 760, 420), size=pick(n, 1.10, .95, .96), shake=pick(n, -30, 14, 0),
-                    dot_=(0, 0, -100), wall=VIOLET, hollow=PINK, line_=PINK, face=W, rim=VIOLET, pin=VIOLET)
+                    dot_=(0, 0, -100), wall=VIOLET, hollow=VIOLET, line_=VIOLET, face=W, rim=VIOLET, pin=VIOLET)
     return s.ball(word, x, y, r, long, lean)
 
 
@@ -152,13 +152,13 @@ def why(s, b, n):
 
 
 def am_i(s, b, n):
-    """i: a small person who catches it as a head. Then the i's are bars."""
+    """i: a small person who catches it as a head. On the pushes of the bass it is a bar, and then all of them are."""
     x, y, r, long, lean = flight(F(23) + n, WAY)
     k, g = push(23, .39, .66)
-    am = solid("ami", W, crop=(-1280, -720, 1130, 720), scale=.84, pos=(-180, 60), stretch=(1, pick(n, 1.18, .97, 1.0)))
-    top = pick(n, y + 70, y + 84, y + 96, y + 100)
+    am = solid("am", W, pivot=(0, 690), pos=(-200, 700), stretch=(.80, .96 * pick(n, 1.05, .97, 1.0)))
+    top = pick(n, y + 74, y + 90, y + 104, y + 108)
     if k == 0:
-        return s.ball(s.layers([am, bar(1040, top, 1040, 760, 120, K)], ground=BLUE), x, y, r, pick(n, .74, 1.1, .97, 1.0), pi / 2)
+        return s.ball(s.layers([am, bar(1040, top, 1040, 760, 150, W)], ground=BLUE), x, y, r, pick(n, .74, 1.1, .97, 1.0), pi / 2)
     step, many, wide = (330, pick(g, 2, 5, 8), 120) if k == 1 else (pick(g, 262, 236, 225, 220), 14, pick(g, 132, 122, 118))
     behind = s.ball(s.layers([am], ground=BLUE), x, y, r, long, lean)
     return s.over(behind, s.layers([bar(1040 - step * i, -760, 1040 - step * i, 760, wide, K) for i in range(-1, many)], ground=None))
@@ -166,11 +166,11 @@ def am_i(s, b, n):
 
 def still(s, b, n):
     """Everything stops in the middle of a hop. LL is the pause sign."""
-    if n < 4:
-        x, y, r, long, lean = flight(F(24) + n, WAY)
+    x, y, r, long, lean = flight(F(24) + n, WAY)
+    if n < 5:
         z = pick(n, 1.08, .955, .97)
         return s.ball(s.layers([solid("still", ORANGE, scale=z)], ground=W), x, y, r, long, lean)
-    return s.ball(s.layers([bar(364, -640, 364, 640, 250, ORANGE), bar(852, -640, 852, 640, 250, ORANGE)], ground=W), *HANG, 92)
+    return s.ball(s.layers([bar(364, -640, 364, 640, 250, ORANGE), bar(852, -640, 852, 640, 250, ORANGE)], ground=W), x, y, r, long, lean)
 
 
 def talking(s, b, n):
@@ -179,7 +179,7 @@ def talking(s, b, n):
     z = pick(n, 1.10, .97, 1.0)
     wide = [0, pick(g, 90, 130, 120), pick(g, 210, 260, 245), pick(g, 340, 430, 420)][k]
     x, y, r, long, lean = flight(F(25) + n, WAY)
-    rows = [solid("poster:anton:TALKING?", LEMON, scale=.085, tile=(236, 1e6, 0, 0), scroll=((-1) ** i * 31 * n * (1 + .3 * i), (i - 3) * 128)) for i in range(7)]
+    rows = [solid("poster:anton:TALKING?", LEMON, scale=.225, tile=(600, 1e6, 0, 0), scroll=((-1) ** i * 74 * n + 170 * i, (i - 1.5) * 322)) for i in range(4)]
     mouth = s.shader("jaw", word="talking", babble=s.layers(rows, ground=None), tiles=1, open_=wide, half_=1240 * z, sink=20, gap=60, run=0., line_=0 if wide == 0 else 16, size=(z, z * .92), at=(0, 0), one=PINK, two=PINK, face=W, dot_=W, deep=K, chat=LEMON, pace=0)
     return s.ball(mouth, x, y, r, long, lean)
 
@@ -188,12 +188,12 @@ def be(s, b, n):
     """Two slabs slam shut on it like a mouth, and it is squeezed out on the right."""
     k, g = push(26, .35, .75)
     x, y, r, long, lean = flight(F(26) + n, WAY)
-    gap = [pick(n, 26, 44, 30, 34), pick(g, 60, 14, 0, 0), 0][k]
-    flat = [pick(n, 1.10, .96, 1.0, 1.0), pick(g, .96, 1.02, 1.0), pick(g, .8, .12, .03)][k]
-    half = lambda bits, side: solid("be2", LEMON, cellBits=bits, pivot=(0, 0), stretch=(.86, .92 * flat), pos=(-20, side * gap))
+    gap = [pick(n, 118, 92, 98), pick(g, 34, 6, 0, 0), 0][k]
+    flat = [pick(n, .90, .82, .84), pick(g, .97, 1.0, .985), pick(g, .8, .12, .03)][k]
+    half = lambda bits, side: solid("be3", LEMON, cellBits=bits, pivot=(0, side * 18), stretch=(.88, .94 * flat), pos=(-30, side * gap))
     slabs = s.layers([half(0b0101, -1), half(0b1010, 1)], ground=VIOLET)
-    if k == 0:
-        return s.ball(slabs, 40, 0, 150, 2.2, 0)
+    if k == 1 and g == 0:  # caught
+        return s.ball(slabs, 40, 0, 104, 1.9, 0)
     return s.ball(slabs, x, y, r, long, lean)
 
 
@@ -224,25 +224,26 @@ def quiet(s, b, n):
 
 
 def i_try(s, b, n):
-    """Uphill with it: a push of the bass, a push of the letters. At the top it turns round and rolls back over them."""
-    x = pick(n, 760, 420, 330, 420, 400, 520, 560, 540, 700, 720, 460)
-    tight = pick(n, 1.0, .96, .84, 1.06, 1.0, .86, 1.04, .98, .86, 1.10, .72)
-    r = pick(n, 120, 170, 210, 215)
-    lift_ = pick(n, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 330)
-    return s.shader("uphill", word="try", lean=-.30, at=min(x - r * 1.05, 600) - 640, zoom=.60, squeeze=tight, ball=(x, -r - lift_, r, 0), foot_=(-60, 420), sky=LEMON, hill=K, face=K, red=RED)
+    """The line tips up and the full stop rolls down it into the arms of the word. A push of the bass, a push of the letters, and then it is gone over their heads."""
+    lean = pick(n, -.08, -.21, -.32, -.29, -.30)
+    x = pick(n, 1215, 1170, 960, 640, 610, 650, 770, 745, 760, 750, 460)
+    tight = pick(n, 1.0, 1.0, 1.0, .82, .94, 1.04, 1.10, .96, .90, .86, 1.16)
+    r = pick(n, 84, 96, 122, 150, 150, 150, 176, 176, 176, 176, 176)
+    at = -330 if n < 3 else x - r * 1.05 - 640
+    lift_ = 350 if n > 9 else 0
+    return s.shader("uphill", word="try", lean=lean, at=at, zoom=.60, squeeze=tight, ball=(x, -r - lift_, r, 0), foot_=(-60, 420), sky=LEMON, hill=K, face=K, red=RED)
 
 
 RING = (-20, -105, 645)
 
 
 def to_say(s, b, n):
-    """It drops into the O, swells until it has pressed the words out of the picture, and there is nothing in it."""
+    """It drops into the O and swells until it has pressed the words out of the picture. Then all there is shrinks to a dot, over nothing."""
+    if n >= 7:
+        return s.ball(s.layers([], ground=K), pick(n - 7, 110, 250, 312), pick(n - 7, -165, -212, -230), pick(n - 7, 800, 370, 150))
     zoom = pick(n, 1.12, .97, 1.0)
-    size = pick(n, 260, 370, 335, 400, 385, 470, 640, 900, 1500, 1500)
-    hole = pick(n - 6, 0, 0, 420, 1300)
-    push_ = pick(n - 5, 0, 60, 230, 600, 900)
-    c = ramp(n, 5, 8)
-    return s.shader("hollow", word="say", o=RING, at=(RING[0] * (1 - c), RING[1] * (1 - c)), zoom=zoom, size=size, push_=push_, hole=hole, paper=BLUE, face=LIME, ring=LIME, red=RED, empty=K)
+    size = pick(n, 260, 384, 374, 400, 430, 820, 1500)
+    return s.shader("hollow", word="say", o=RING, at=(RING[0], RING[1]), zoom=zoom, size=size, push_=pick(n - 4, 0, 230, 700), hole=0, paper=BLUE, face=LIME, ring=LIME, red=RED, empty=K)
 
 
 def nothing(s, b, n):
@@ -277,43 +278,64 @@ def and_it(s, b, n):
     """It is one dot in a skin of dots, and it is the one that swells."""
     k, g = push(33, .41, .75)
     x, y, r, long, lean = flight(F(33) + n, WAY)
-    big = [pick(n, 300, 420, 380, 390), pick(g, 700, 620, 640, 640), pick(g, 1000, 1180, 1300)][k]
+    big = [pick(n, 300, 420, 380, 390), pick(g, 700, 620, 640, 640), pick(g, 900, 1010, 1080)][k]
     high = [pick(n, .5, .9, .8, .8), pick(g, 1.0, .9, .92, .92), 1.0][k]
     grid = s.shader("skin", word="and", lump=(x, y, big, high), cell=116., size=pick(n, 1.10, .965, .985), g1=VIOLET, d1=BLUE, g2=ORANGE, d2=LEMON, shade=K)
     return s.ball(grid, x, y, r, 1.0, 0)
 
 
 def comes_out(s, b, n):
-    """Everything pours out of the O, and it is born last."""
+    """It is stuck in the O, and then it pops out."""
     k, g = push(34, .38, .76)
-    z = pick(n, .34, .80, 1.08, .985, 1.0)
+    z = pick(n, 1.10, .965, .985, .985, 1.03, 1.0)
     at = dict(scale=z, pivot=MOUTH, pos=MOUTH)
     word = s.layers([ink("out", [BLUE, W], **at), dict(look="flat", colours=[K], clipBox=(0, 0, 0, 0))], ground=CYAN)
     x, y, r, long, lean = flight(F(34) + n, WAY)
-    hole = s.shader("disc", src=word, at=(*MOUTH, pick(n, 60, 150, 215, 195, 200, 200, 200, 200, 228, 205, 200)), one=K)
+    hole = s.shader("disc", src=word, at=(*MOUTH, pick(n, 226, 196, 204, 200, 262, 214, 200)), one=K)
     return s.ball(hole, x, y, r, long, lean)
 
 
-def like_this(s, b, n):
-    """It comes out wrong, in another way on every push, and then it cannot be kept in the frame."""
-    x, y, r, long, lean = flight(F(35) + n, WAY)
-    m = n - (F(36) - F(35))
-    if m < 0:
-        k, g = push(35, .45, .70)
-        z = pick(g, 1.10, .97, .985)
-        name, ground, one, two = [("like", VIOLET, LEMON, PINK), ("like-b", LIME, K, VIOLET), ("like-c", ORANGE, K, W)][k]
-        picture = s.layers([ink(name, [one, two], scale=z)], ground=ground)
-    elif m < 3:  # folded down the middle: a face that nobody drew
-        picture = s.shader("gush", word="like", keep=5000., twist=0., folds=1., zoom=pick(m, 1.25, 1.08, 1.05), tilt=0., flow=0., mid=(130, 0), edge=0., paper=PINK, ink1=K, ink2=W, rim=K)
-    elif m < 5:
-        picture = s.shader("gush", word="like-b", keep=5000., twist=0., folds=2., zoom=pick(m - 3, 1.0, .9), tilt=0., flow=0., mid=(40, 30), edge=0., paper=BLUE, ink1=CYAN, ink2=W, rim=K)
-    else:
-        m -= 5
-        picture = s.shader("gush", word="like", keep=pick(m, 760, 600, 480, 380, 290, 220), twist=.25 + .22 * m, folds=0., zoom=pick(m, .92, .8, .7, .6, .5, .42), tilt=-.05 * m, flow=60. + 20 * m, mid=(0, 0), edge=0., paper=K, ink1=LEMON, ink2=PINK, rim=K)
-    return s.ball(picture, x, y, r, long, lean, rim=K, wide=22)
+TILES = [(-1231, -646), (-573, -177), (-93, 575), (646, 1233)]  # left and right edge of L, I, K, E in the drawing
 
 
-SCENES = [(16, no), (17, i_said), (18, the_end), (19, that), (20, was), (21, goodbye), (22, why), (23, am_i), (24, still), (25, talking), (26, be), (27, quiet), (28, i_try), (29, to_say), (30, nothing), (33, and_it), (34, comes_out), (35, like_this)]
+def next_lean(a, high, gap, wide):
+    """Dominoes: how far the next one leans when this one, leaning by a, touches it with its upper corner."""
+    x, y = high * sin(a) - gap - wide, -high * cos(a)
+    if x + wide <= 0:
+        return 0.0
+    lo, hi = 0.0, 1.45
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if x * cos(mid) + y * sin(mid) + wide > 0 else (lo, mid)
+    return hi
+
+
+def like(s, b, n):
+    """Four dominoes, and the full stop comes flying at the first one."""
+    a, zx, zy, gap, foot, x = pick(n, .015, .07, .15, .23, .32, .43, .55, .68, .80, .90), .60, .83, 190, 640, -1000
+    out = [dict(look="flat", colours=[K], clipBox=(0, 720, 1280, 80))]
+    for i, (l, r) in enumerate(TILES):
+        wide = (r - l) * zx
+        out.append(solid("like2", LIME, cellBits=1 << i, pivot=(r, 675), pos=(x + wide, foot), stretch=(zx, zy), rot=a))
+        x += wide + gap
+        a = next_lean(a, 1350 * zy, gap, (TILES[i + 1][1] - TILES[i + 1][0]) * zx) if i < 3 else 0
+    return ball(s, F(35) + n, s.layers(out, ground=VIOLET), **(dict(long=.74, lean=0) if n == 0 else {}))
+
+
+# this, this, this: another kind of language in every frame, from the darkest to the brightest; name and the inks for black, white, red, green, blue
+FACES = [("brush", BLUE, K, K, K, K), ("thorn", K, PINK, PINK, VIOLET, PINK), ("city", K, CYAN, PINK, VIOLET, BLUE), ("flames", K, PINK, BLUE, CYAN, LEMON),
+         ("tentacles", LEMON, CYAN, LEMON, BLUE, K), ("fraktur", K, LIME, VIOLET, CYAN, PINK), ("stripes", K, W, PINK, CYAN, LEMON), ("circus", K, LEMON, VIOLET, BLUE, PINK),
+         ("shards", LEMON, W, K, CYAN, VIOLET), ("drip", K, BLUE, K, K, LIME), ("paper", K, W, PINK, LIME, BLUE)]
+
+
+def this_(s, b, n):
+    """It comes out in another way in every frame."""
+    name, k, w, r, g, b_ = FACES[min(n, len(FACES) - 1)]
+    x, y, r_, long, lean = flight(F(36) + n, WAY)
+    return s.ball(s.paint(s.image(HERE / f"output-plates/this-{name}.png"), k, w, r, g, b_), x, y, r_, long, lean)
+
+
+SCENES = [(16, no), (17, i_said), (18, the_end), (19, that), (20, was), (21, goodbye), (22, why), (23, am_i), (24, still), (25, talking), (26, be), (27, quiet), (28, i_try), (29, to_say), (30, nothing), (33, and_it), (34, comes_out), (35, like), (36, this_)]
 
 
 def draw(s, f):
