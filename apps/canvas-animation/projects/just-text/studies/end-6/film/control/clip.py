@@ -61,6 +61,19 @@ def outline(s, name):
     return once(s, ("outline", name), make)
 
 
+def oiled(s):
+    """The tin with the letters in it black; its rim stays white."""
+    def make():
+        x = cv2.cvtColor(cv2.imread(str(HERE / "output-plates/imin-tin.png")), cv2.COLOR_BGR2RGB).astype("f4") / 255
+        n, c, stats, mid = cv2.connectedComponentsWithStats((x.min(2) > .5).astype("u1"))
+        for i in range(1, n):
+            if stats[i, 2] < 1400 and stats[i, 4] > 2000:  # the rim is as wide as the tin
+                near = cv2.dilate((c == i).astype("u1"), np.ones((5, 5))) > 0
+                x[near] -= x[near].min(1, keepdims=True)
+        return s.table(x)
+    return once(s, "oiled", make)
+
+
 def letters(s, half):
     """The seven letters of CONTROL on its springs, one to a colour channel, four in the first picture and three in the second."""
     def make():
@@ -171,7 +184,7 @@ def tin(s, n):
     """In a tin. On the note the lid is rolled shut."""
     a = ago(s, 112.5)
     shut = 0 if a < 0 else pick(a, 210, 430, 640, 820, 960)
-    p = s.shader("lid", src=s.image(HERE / "output-plates/imin-tin.png"), tin=outline(s, "imin-tin"), k_=K, w_=W, r_=NAVY, g_=ICE, b_=BLUE, lid1=BLUE, lid2="#1A86D6", shut=float(shut))
+    p = s.shader("lid", src=oiled(s), tin=outline(s, "imin-tin"), k_=K, w_=W, r_=NAVY, g_=ICE, b_=BLUE, lid1=BLUE, lid2="#1A86D6", shut=float(shut))
     k = max(shut, 0)
     return s.ball(p, -1158 + .10 * k, -520 + k, 76)
 

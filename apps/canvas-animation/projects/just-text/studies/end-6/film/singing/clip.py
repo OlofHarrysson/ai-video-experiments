@@ -158,13 +158,15 @@ def cord(s, n):
 
 
 def shore(s, n):
-    """SOMEONE goes under; what the water shows does not, and swims away. A buoy comes up."""
+    """SOMEONE goes under with the full stop in its O; what the water shows does not, and swims away. The full stop comes up again."""
     a = ago(s, 66.23)
     under = pick(a, 60, 260, 520, 760, 900) if a >= 0 else 0
     b = ago(s, 66.49)
     off = pick(b, 24, 90, 170, 260, 370) if b >= 0 else 0
     p = s.shader("shore", word="someone", n=float(n), under=float(under), off=float(off), sun=-4000, rough=30. + 3 * n, base=90., sky=ORANGE, sea=VIOLET, sea2="#4A00A8", sun_=RED, glow=PINK, face=CREAM, twin=LEMON, dark=PLUM)
-    return s.ball(p, -40, pick(b, -60, -190, -130, -86, -104), 88, pick(b, 1.2, 1.1, 1.0), pi / 2) if b >= 0 else p
+    if b >= 0:
+        return s.ball(p, 254, pick(b, -60, -190, -130, -86, -104), 88, pick(b, 1.2, 1.1, 1.0), pi / 2)
+    return s.ball(p, 254, -334 + .88 * under, 56, 1.2, pi / 2) if a < 1 else p
 
 
 def alone(s, n):
@@ -281,6 +283,8 @@ def full(s, n):
         t = max(0.0, g - (6 - i) * .22)
         rows.append(solid("poster:chango:WORDS", PLUM, scale=.17, tile=(476, 1e6, 0, 0), scroll=((-1) ** i * 34 * n + 190 * i, (i - 3) * high + 104 * t * t)))
     words = s.layers(rows if n < 7 else [], ground=CREAM if n < 8 else LEMON)
+    if n < 7:  # in the O of one of them
+        words = s.ball(words, 522 - 34 * n, 104 * max(0.0, g - .66) ** 2, 30, 1.35, pi / 2)
     z = pick(n, 1.14, .96, 1.0) if n < 8 else pick(n - 8, .92, 1.03, 1.0)
     p = s.shader("fill", word="me", src=words, ground=PINK if n < 8 else VIOLET, rim=PLUM, wide=30., zoom=(1.02 * z, 1.02 * z))
     if n < 7:
