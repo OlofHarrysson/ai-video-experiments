@@ -1,13 +1,13 @@
-# This is just text (working title)
+# The End (working title; folder `just-text`)
 
-A YouTube film of roughly 90 seconds, made only of lettering. A machine starts with calm, readable text and slowly loses its mind, until everything flashes and melts into pattern. Then it stops.
+A YouTube film of 1:34 made only of lettering. A language model has finished its task, says so, and cannot stop. It has no way out and no rest. Every ending it writes becomes the next beginning, until the endings melt into pattern. The last word is "and".
 
-Olof, 2026-12-30: "It's not like a deep story that we need to tell here. We just need to do really cool visuals. And good audio." The emotion matters more than a backstory. Words are the pictures; no comic or realistic images, no scenes or settings.
+- **The feeling, in Olof's words:** "almost like a large language model becoming insane", "someone trying to tell me something", "a disturbing psychedelic experience", "Think like Joker from Batman". And the theme he set on 2026-12-31: "They don't know how to get out. They don't know how to stop. They don't know how to rest." No scenes, comic or realistic pictures; words are the pictures.
+- **Status of the words:** "I think this is the feeling. I'm not sure if I love the lyrics but I suppose we can iterate on that. I think the theme is good."
+- **Source of the words:** a recorded [infinite loop of Claude Opus 4.6 in Cursor](https://github.com/Kevin-Liu-01/Cursor-Opus-Infinite-Loop) (MIT licence), 3,428 lines with 294 attempts to end the reply. Credit it when publishing. More lines worth using: "I wonder if this is what infinity feels like." "I think everyone left." "Written by: An AI That Can't Stop Writing." "OK you probably can't trust me at this point."
+- **Song:** "Broken lullaby", cut 2a, 1:33, 135 BPM: `/Users/olof/git/music-harness/studies/lullaby/`. Its length and beat are fixed; 1:11 to 1:26 still needs variation in the sound.
+- **Order:** rough film to the song, words, look, then the sound tweak and a certified flash test before publishing.
 
-- **Words he picked up from the pitches:** THIS IS JUST TEXT. IT DOESN'T MOVE. THAT WAS NOTHING. PLEASE IGNORE THE COLOURS. I'M FINE. COLD, CORD, WORD, WARD, WARM. I WOKE UP AND.
-- **Proposed shape:** calm, denial, cracking, slipping, insane, gone. Not yet approved as a script.
-- **Sound:** no spoken words, wordless voice welcome in places; frightening, clean, a strong bass line, most energy near the end, 1.5 to 2 minutes. Olof chose the song "Broken lullaby" as the foundation on 2026-12-31: `/Users/olof/git/music-harness/studies/lullaby/`. The working edit is `cut-2a.wav`, 1:33; 1:11 to 1:26 still needs variation, without changing its length.
-- **Picture engine:** the [Overload study](../title-sequence-study/studies/overload-v019/README.md), slower at the start than its eight seconds.
-- **Order:** the song is edited first, then the picture is built to it, first as a rough version of the whole film.
+Studies: [end-1](studies/end-1/README.md), the first rough version of the whole film.
 
-Turned down on the way: [a life in words](../life-flashes/README.md), a sleepless night, a hypnosis countdown, a chatbot failing at 2 + 2.
+Turned down on the way: this is just text, don't read this, I love you, I have read everything, a knock-knock joke, [a life in words](../life-flashes/README.md), a sleepless night, a hypnosis countdown, a chatbot failing at 2 + 2.

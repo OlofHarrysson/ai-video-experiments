@@ -1,0 +1,244 @@
+{
+ "noir": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "western": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "silent": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "horror": {
+  "inks": [
+   "#19E37A"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "kanji": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "owari": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "fin": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "fine": {
+  "inks": [
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "ende": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "konets": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "kkeut": {
+  "inks": [
+   "#FFFFFF",
+   "#1F5BFF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "cartoon": {
+  "inks": [
+   "#FFE100",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "deco": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "disco": {
+  "inks": [
+   "#FF7A00",
+   "#FF1E8C",
+   "#FFE100"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1,
+   2
+  ]
+ },
+ "vhs": {
+  "inks": [
+   "#00D5FF",
+   "#FF1E8C"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "psych": {
+  "inks": [
+   "#FF1E8C",
+   "#FF7A00"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "op": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "ransom": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F",
+   "#FFE100",
+   "#00D5FF"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "pixel": {
+  "inks": [
+   "#19E37A"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "tall": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "metal": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "graffiti": {
+  "inks": [
+   "#00D5FF",
+   "#FFFFFF",
+   "#1F5BFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "comic": {
+  "inks": [
+   "#FFE100",
+   "#FF2A1F",
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "spiral": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ }
+}

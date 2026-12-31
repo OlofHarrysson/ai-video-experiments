@@ -4,6 +4,7 @@ Motion graphics written in TypeScript and drawn on an HTML canvas. Every frame i
 
 - [AI Filmhack promo](projects/filmhack-promo/README.md): a 30-second Instagram Reel for the AI Filmhack event, with an original synthesized score.
 - [Title Sequence Study](projects/title-sequence-study/README.md): reference studies, a 17-family typography library, seven composition studies and an escalating cut; original lettering, material and motion tooling, now developing an AI news-overload intro.
+- [The End](projects/just-text/README.md): a 1:34 film made only of lettering about a language model that cannot stop, drawn on the GPU in Python with the title study's engine.
 
 Rendering uses local browsers through Playwright, and ffmpeg for encoding; no cloud compute. Dependencies and renders stay local and are ignored by Git. Redistributable fonts may be tracked with their licenses and source records.
 
