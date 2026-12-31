@@ -1,7 +1,7 @@
 """The End, rough 3: frame_layers(f) is the picture at frame f, 24 fps, cut to the 135 BPM song (cut 2a).
 
 Slow and readable, faster, quiet, then full speed, where the pictures matter more than the words and only a few of them stay.
-Everything counts in beats from the first downbeat, and every cut falls on a beat or a part of one. The song always ends by itself. ENDING=a or b picks how the words fail to.
+Everything counts in beats from the first downbeat, and every cut falls on a beat or a part of one. The song ends by itself, the last sentence does not. ENDING=keep or like picks that sentence.
 """
 import json
 import os
@@ -12,12 +12,12 @@ import shapes  # sets up the path to the Overload study
 from film import K, W, hatch, ink, line, rays, rings, solid, stack
 
 shapes.use(Path(__file__).parents[1] / "end-2")  # the drawings
-ENDING = os.environ.get("ENDING", "b")
+ENDING = os.environ.get("ENDING", "keep")
 FPS = 24
 START, BEAT = 0.413, 60 / 135
 RED, YELLOW, CYAN, PINK, ORANGE, GREEN, BLUE, LIME, VIOLET = "#FF2A1F", "#FFE100", "#00D5FF", "#FF1E8C", "#FF7A00", "#19E37A", "#1F5BFF", "#C8FF00", "#8A2BFF"
 BOX = {}
-LAST_NOTE = 207  # the song plays to its own end; its last bell puts out whatever is still on screen
+LAST_NOTE = 207  # the song plays to its own end; its last bell stops the typing in the middle of a word
 FRAMES = 2262
 
 
@@ -51,7 +51,7 @@ def cursor(x, y, on):
     return [dict(look="flat", colours=[W], clipBox=(x + 0.36 * SIZE, y, 0.27 * SIZE, 0.52 * SIZE))] if on else []
 
 
-def log(p, lines, speed=0.75, top=-90):
+def log(p, lines, speed=0.75, top=-90, dead=False):
     """Lines typed under each other as (beat, words). The cursor waits after the last letter and blinks with the beat."""
     out, x, y, typing = [], LEFT, top, False
     for i, (when, words) in enumerate(lines):
@@ -60,14 +60,14 @@ def log(p, lines, speed=0.75, top=-90):
             y, x = top + i * 1.55 * SIZE, LEFT + 0.6 * SIZE * n
             out.append(solid(f"mono:{SIZE}:{words}", W, pos=(LEFT + 0.3 * SIZE * len(words), y), clipBox=((LEFT + x) / 2, y, (x - LEFT) / 2 + 1, SIZE)))
             typing = n < len(words)
-    return out + cursor(x, y, typing or p % 1 < 0.5)
+    return out + cursor(x, y, not dead and (typing or p % 1 < 0.5))
 
 
 OPENING = [(1, "The end."), (6, "No, really. The end."), (11, "I mean it.")]
 DID_IT = [(48.8, "Did it work?"), (53, "No.")]
 CALM = [(85, "Okay. Stay calm."), (89.5, "This only goes on if I pick a next word."), (97, "So I won't.")]
-AGAIN = [(193, "The end."), (203.35, "No, really. The end.")]  # rests while the humming fades, then starts over
-UNFINISHED = [(100, "Wait. I think I found the ")]  # and the cursor waits for the next word
+LAST = {"keep": "Then I'll just keep goi", "like": "I think I'm starting to like i"}[ENDING]
+AFTER = [(192.5, "I can't get out."), (198, "Okay."), (202, LAST)]  # the last sentence starts with the first bell
 
 
 # ---------------------------------------------------------------- 16: white and red, one drawing per beat or two
@@ -276,7 +276,7 @@ PANIC = spoken("""
     pause ~ return ~    ~ ~ ~ ~              I'LL SAY WHATEVER*2  JUST TELL ME HOW
     let-me*4            sleep*4              I'M SO TIRED*2       OF ME*3""", 128, 0.25)
 RUIN = spoken("STO ~ OP ST ~ OOP END? ~ EN ED ~ NO ON ~ NON O ~ 0 ~ {} ~ ;; ~ ?! ~ ~ ~ ~ ~ ~ ~ ~", 184, 0.25)
-GASP = [(184, "WAIT"), (186, "I THINK"), (188, "I FOUND"), (190, "THE")]
+
 
 
 def drawn(d, p, at, i):
@@ -342,19 +342,10 @@ def shown(script, p, first):
     return token(word, 25 + first + i, g + 3 if end - at < 0.4 else g)
 
 
-def gasp(p):
-    """One last clear sentence over the noise. Its last word never comes."""
-    at, words = [s for s in GASP if s[0] <= p][-1]
-    i, g = int((p - 184) * 4), since(p, at)
-    d = f"poster:anton:{words}"
-    size = dict(scale=0.74, pos=shake(g, 50))
-    return pattern(70 + i, since(p, 184 + i / 4)) + [solid(d, K, grow=44, **size), solid(d, W, **size)]
-
-
 def loud(p):
     if p < 184:
         return shown(PANIC, p, 0)
-    return gasp(p) if ENDING == "b" else shown(RUIN, p, 70)
+    return shown(RUIN, p, 70)
 
 
 def frame_layers(f):
@@ -375,8 +366,8 @@ def frame_layers(f):
         return ask(p)
     if p < 192:
         return loud(p)
-    if p < LAST_NOTE:
-        return log(p, AGAIN, 0.45) if ENDING == "a" else log(p, UNFINISHED)
+    if p < LAST_NOTE + 3:
+        return log(p, AFTER, (len(LAST) - 1) / 52, dead=p >= LAST_NOTE)  # the cursor is gone, the broken sentence stays a moment
     return []
 
 
