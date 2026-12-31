@@ -1,0 +1,23 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin. Flat 2D vector artwork, razor-sharp edges, one solid flat ink only, pure white #FFFFFF, on a pure black #000000 background that runs to every edge. No greys, no gradients, no shading, no glow, no shadows, no outlines around the letters, no texture, no paper, no mock-up, no 3D render, no border or frame, no extra words, no logos, no signature. Every letter is one solid white shape that does not touch its neighbours; thin black gaps between them. Spell the text exactly as given, every letter complete and readable at a glance. Do not use a normal typeface."
+ },
+ "designs": {
+  "why": {
+   "prompt": "The exact text “WHY”, one word on one line, three colossal letters filling the frame. A desperate question: the letters are open-mouthed vessels held up to be filled, W and Y are huge empty cups with flared, thirsty, trembling rims stretched up to the top of the frame, the H a double goblet; heavy psychedelic 1967 concert poster lettering that sags and strains, tall and bent as if pleading upwards.",
+   "takes": 3
+  },
+  "isnt": {
+   "prompt": "The exact text “ISN'T THAT ENOUGH?”, three lines ISN'T / THAT / ENOUGH?, locked tightly into one block that fills the whole frame, with the correct apostrophe in ISN'T and the question mark after ENOUGH. ISN'T and THAT are very heavy and press down with all their weight, bending the tops of the letters of ENOUGH?, the widest and tallest line, which are fat empty bellies already bulging sideways. Psychedelic 1967 concert poster lettering, extremely heavy, hairline gaps.",
+   "takes": 3
+  },
+  "enough-fat": {
+   "prompt": "The exact text “ENOUGH?”, one word with its question mark on one line. Seven letters stuffed until they burst: grotesquely overfilled balloons and sausages, each letter swollen to the full height of the frame, squeezing against its neighbours and against all four edges, counters pinched to tiny slits, bodies bulging and folding over each other’s sides. Still instantly readable as ENOUGH?. Extremely heavy, hairline gaps, the frame almost completely white.",
+   "takes": 3
+  },
+  "enough-thin": {
+   "prompt": "The exact text “ENOUGH?”, one word with its question mark on one line. Seven starved letters as tall as the frame: condensed, bony, hollow-cheeked strokes with knees and elbows, very large empty counters like empty stomachs, medium stroke weight, uneasy and hungry, spread evenly over the full width of the frame. Instantly readable as ENOUGH?.",
+   "takes": 3
+  }
+ }
+}

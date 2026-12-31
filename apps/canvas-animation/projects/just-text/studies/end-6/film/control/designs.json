@@ -1,0 +1,75 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy and dense. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame around the picture, no extra words, no numbers, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface."
+ },
+ "designs": {
+  "im": {
+   "prompt": "The exact text “I'M” (capital I, apostrophe, capital M), two colossal letters on one line. They are precision instruments: the I is a heavy vertical steel ruler with exact graduated ticks cut out of its edges, the M is made of two giant pairs of drafting compasses / dividers standing side by side, points down, hinges at the top, the apostrophe is a plumb bob. Perfect symmetry, exact, almost smug. Flat inks, exactly these and no others: pure white #FFFFFF and ice blue #38B6FF, on black.",
+   "takes": 3
+  },
+  "in": {
+   "prompt": "The exact text “IN”, two colossal square letters on one line, built like a machined block: constructed on a visible strict module, with exact parallel inline grooves (concentric right-angled channels) running through each stroke like a circuit or a maze, perfect 45 and 90 degree angles, letters locked together like jigsaw parts, filling the frame. Flat inks, exactly these and no others: pure white #FFFFFF and ice blue #38B6FF, on black.",
+   "takes": 3
+  },
+  "control": {
+   "prompt": "The exact text “CONTROL”, seven very tall heavy letters on one line, and every letter is a drafting or measuring instrument: C is an open protractor with degree ticks, both letters O are perfectly round gauges with tick marks and a needle, N is two set squares, T is a T-square / caliper, R a compass arm, L a right-angle ruler with ticks. All of the same weight, aligned with inhuman exactness, readable at first glance as CONTROL. Flat inks, exactly these and no others: pure white #FFFFFF and ice blue #38B6FF, on black.",
+   "takes": 3
+  },
+  "clockwork": {
+   "prompt": "The exact text “CONTROL” in two lines: CONT / ROL, extremely heavy geometric letters that are the parts of one single machine: the letters O and C are toothed gear wheels, the straight letters are toothed racks, pistons and levers that mesh with them, everything engaged with tiny even gaps, filling the whole frame like the inside of a watch. Readable at first glance as CONT ROL. Flat inks, exactly these and no others: pure white #FFFFFF and ice blue #38B6FF, on black.",
+   "takes": 3
+  },
+  "control-op": {
+   "prompt": "The exact text “CONTROL”, one line of seven full-height geometric letters in the manner of exact 1960s op art: each letter is made only of evenly spaced concentric parallel lines of constant thickness that turn the corners of the letter in perfect arcs and right angles, lines from one letter running on into the next one, so the word is one perfect system of tracks from edge to edge. Bold lines, few enough (five or six lines per stroke) to stay readable. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "tight": {
+   "prompt": "The exact text “I'M IN”, on one line, all letters squeezed in a vice: ultra heavy rectangular letters pressed against each other and against all four edges of the frame, with only hairline gaps, the I's crushed thin, the M and N compressed, the apostrophe jammed in between like a wedge. A brutal block with almost no black left. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "locked": {
+   "prompt": "The exact text “LOCKED”, one line of six gigantic letters that together are a lock mechanism: heavy steel letters with the horizontal strokes of L, E, K and D shot out as sliding bolts through the neighbouring letters, the O is a round lock plate with a clean black keyhole in the middle, rivets, everything bolted together. Readable at first glance as LOCKED. Flat inks, exactly these and no others: pure white #FFFFFF and ice blue #38B6FF, on black.",
+   "takes": 3
+  },
+  "padlock": {
+   "prompt": "The exact text “LOCKED”, the six letters stacked in two lines LOC / KED, packed into the exact shape of one colossal closed padlock body that fills the frame, with a thick steel shackle arching over it at the top cut by the top edge; the O has a keyhole for its counter. Letters extremely heavy, hairline gaps. Flat inks, exactly these and no others: pure white #FFFFFF and ice blue #38B6FF, on black.",
+   "takes": 3
+  },
+  "bars": {
+   "prompt": "The exact text “LOCKED IN”, one line, seen from inside a cell: all eight letters are stretched to the full height of the frame so that their vertical strokes are the bars of a cage, thick evenly spaced vertical bars from the top edge to the bottom edge; the horizontal strokes of the letters are the short crossbars. Still readable as LOCKED IN. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "whos": {
+   "prompt": "The exact text “WHO'S” (W, H, O, apostrophe, S), one line, gigantic, ultra heavy, threatening letters hanging over us like the wooden control bar of a puppeteer: the tops are wide and flat and run off like a beam, the bottoms of all strokes taper downwards to sharp points and claws with small ring holes in the points from which strings could hang. Monumental, dark, a little insect-like. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "could": {
+   "prompt": "The exact text “COULD”, five letters on one line, standing upright on one exact ground line like five very tall, thin, motionless figures who watch: extremely condensed and tall letters with slightly swollen heads at the top and narrow feet, uncanny, dignified, wrong. Solid simple silhouettes. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "stop": {
+   "prompt": "The exact text “STOP”, four letters on one line, very simple, swollen soft heavy shapes as if something under a sheet is pressing out: thick rounded strokes, small counters, generous spacing between letters, uncanny calm. Solid simple silhouettes. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "this": {
+   "prompt": "The exact text “THIS.” with a full stop, four very heavy, sharp, sober monumental letters with thin wedge serifs like carved stone, with generous space between them, and at the end one perfectly round large full stop on the ground line. Solid simple silhouettes. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "why": {
+   "prompt": "The exact text “WHY”, three letters on one line, like three tall, thin beings that bend over somebody lying on the ground: strokes thin at the feet and growing heavy and broad at the top, tops leaning towards the centre of the picture. Uncanny and very simple, solid silhouettes. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "dont": {
+   "prompt": "The exact text “DON'T” (D, O, N, apostrophe, T), five signs on one line with clear gaps between the letters: massive, narrow, full-height monolith letters, each like a standing stone with chiselled flat sides, strange proportions with the weight at the top. Solid simple silhouettes. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "you": {
+   "prompt": "The exact text “YOU”, three letters on one line, gigantic, perfectly mirror-symmetrical, uncanny: ultra heavy strokes with sudden needle-thin joints, the O a perfect circle with a small circular hole in its exact centre, Y and U like two guards beside it, hypnotic and calm. Solid simple silhouettes. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "stopit": {
+   "prompt": "The exact text “STOP IT?” in two lines: STOP / IT?, screamed: jagged ultra heavy letters which fill the frame completely, slanted cuts, all tapering inwards to the centre of the frame as if pushed out of it towards the viewer, hairline gaps, the question mark as large as a letter with a perfectly round dot. One flat ink only: pure white #FFFFFF, on black.",
+   "takes": 3
+  }
+ }
+}

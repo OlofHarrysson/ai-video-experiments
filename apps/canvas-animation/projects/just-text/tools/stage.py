@@ -13,6 +13,9 @@ A clip is a Python file with FIRST and LAST (film frames), CUTS (frames where it
     s.swarm(ground, "SHOUT", ...)   up to a few hundred thousand letters flying in space, each with its own place, size, turn and colour
     s.over(a, b, ...)               stack Pictures; s.add_light(a, b, share=1.0) adds light
     s.image("path.png")             a painted picture with all its colours
+    s.paint(picture, k, w, r, g, b)  a picture drawn in pure black, white, red (#FF0000), green (#00FF00) and blue (#0000FF) gets those five inks
+    s.ball(picture, x, y, r)        the full stop that runs through the film, flattened or stretched along an angle; or a list of them; flight(f, keys)
+                                    gives its place and stretch on the way from one place to the next
     s.keep("trail", picture)        remember a Picture for the next frame; s.last("trail") is what was kept one frame ago (black after a cut)
     s.beat, s.hear("kick")          where the song is; how loud a part is now, 0 to 1. s.hit("synth") is 1 on an attack and falls to 0 in `beats`
 """
@@ -40,6 +43,22 @@ def beats(f):
 def frame_at(beat):
     """The first frame that shows a beat."""
     return next(f for f in range(int((START + beat * BEAT) * FPS) - 2, 10**6) if beats(f) >= beat)
+
+
+def flight(f, keys, longest=1.35):
+    """The full stop on its way: (x, y, r, long, lean) for s.ball at film frame f, stretched by its speed.
+
+    keys: (frame, x, y, r) or (frame, x, y, r, high) in order; `high` bends the way to that place into an arc that rises so many pixels above the straight line.
+    A place that comes twice in one frame is a jump in size or position at a cut."""
+    def at(t):
+        t = min(max(t, keys[0][0]), keys[-1][0])
+        a, b = next((a, b) for a, b in zip(keys, keys[1:]) if a[0] <= t <= b[0] and b[0] > a[0])
+        u = (t - a[0]) / (b[0] - a[0])
+        return a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u - 4 * (b[4] if len(b) > 4 else 0) * u * (1 - u), a[3] + (b[3] - a[3]) * u
+    x, y, r = at(f)
+    p, q = at(f - 0.4), at(f + 0.4)
+    way = float(np.hypot(q[0] - p[0], q[1] - p[1]))
+    return x, y, r, min(1 + way / (9 * max(r, 1)), longest), float(np.arctan2(q[1] - p[1], q[0] - p[0]))
 
 
 SWARM_V = """#version 410
@@ -223,6 +242,18 @@ class Stage(shapes.Engine):
             self.grids.setdefault(grid, []).append(old)
             self.state[name] = grid, new
         return self.state[name][1]
+
+    def paint(self, picture, k="#000000", w="#FFFFFF", r="#FF2A1F", g="#FF2A1F", b="#1F3BFF"):
+        return self.shader("paint", src=picture, k_=k, w_=w, r_=r, g_=g, b_=b)
+
+    def ball(self, picture, x, y=0, r=0, long=1.0, lean=0.0, colour="#FF2A1F", rim="#000000", wide=0.0):
+        """x may be a list of (x, y, r, long, lean); it is `long` times as long in the direction `lean` (y points down)."""
+        balls = [(tuple(b) + (1.0, 0.0))[:5] if len(b) < 5 else b for b in x] if isinstance(x, (list, tuple)) else [(x, y, r, long, lean)]
+        balls = [b for b in balls if b[2] > 0]
+        if not balls:
+            return picture
+        pad = balls + [(0, 0, 0, 1, 0)] * (8 - len(balls))
+        return self.shader("ball", src=picture, at=np.array([b[:4] for b in pad], "f4"), lean=np.array([-b[4] for b in pad], "f4"), n=len(balls), one=colour, rim=rim, wide=float(wide))
 
     def over(self, *pictures):
         b = self.buffer()

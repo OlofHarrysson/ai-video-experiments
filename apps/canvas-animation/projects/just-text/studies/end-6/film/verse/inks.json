@@ -1,0 +1,248 @@
+{
+ "no": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "goodbye": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "why": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "talking": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "quiet": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": false,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "said": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "that": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "was": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "ami": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "still": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "be": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ],
+  "close": 40
+ },
+ "nothing": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "try": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "end": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "say": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "out": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "like": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "and": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": true,
+  "sil": [
+   0
+  ]
+ },
+ "like-b": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "like-c": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "rows": true,
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "nothing-no": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "goodbye-word": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "goodbye-tail": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "rows": false,
+  "sil": [
+   0
+  ]
+ },
+ "was2": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ]
+ },
+ "be2": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ]
+ }
+}

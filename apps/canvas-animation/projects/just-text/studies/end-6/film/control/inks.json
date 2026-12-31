@@ -1,0 +1,187 @@
+{
+ "im": {
+  "inks": [
+   "#FFFFFF",
+   "#38B6FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "in": {
+  "inks": [
+   "#FFFFFF",
+   "#38B6FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "clock": {
+  "inks": [
+   "#FFFFFF",
+   "#38B6FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "locked": {
+  "inks": [
+   "#FFFFFF",
+   "#38B6FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "padlock": {
+  "inks": [
+   "#FFFFFF",
+   "#38B6FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "control": {
+  "inks": [
+   "#FFFFFF",
+   "#38B6FF"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "rows": true
+ },
+ "op": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true,
+  "smooth": 1.5
+ },
+ "tight": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "tightb": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "bars": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false,
+  "border": 5
+ },
+ "could": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "dont": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "this": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "you": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "younear": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "whos": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "whosb": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "why": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "stopit": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ }
+}

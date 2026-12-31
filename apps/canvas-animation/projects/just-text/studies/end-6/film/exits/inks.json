@@ -1,0 +1,157 @@
+{
+ "exit": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "quit": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "cancels": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": true
+ },
+ "undo": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "halt": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "esc": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "abort": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "closes": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "ctrlc": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "logout": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "off": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ]
+ },
+ "shut": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "stop": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "stopmad": {
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   0,
+   1
+  ],
+  "close": 14
+ },
+ "breaks": {
+  "inks": [
+   "#FFFFFF"
+  ],
+  "sil": [
+   0
+  ],
+  "rows": false
+ },
+ "ff": {
+  "source": "off",
+  "inks": [
+   "#FFFFFF",
+   "#FF2A1F"
+  ],
+  "sil": [
+   1
+  ]
+ }
+}

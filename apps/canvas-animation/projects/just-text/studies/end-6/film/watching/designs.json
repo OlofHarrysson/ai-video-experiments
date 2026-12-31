@@ -1,0 +1,99 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface."
+ },
+ "designs": {
+  "know": {
+   "prompt": "The exact text “DO YOU KNOW”, three lines DO / YOU / KNOW, locked tight into one block that fills the frame. The letter O in the middle of YOU stands EXACTLY in the centre of the frame and is a perfectly round ring around a large, clean, empty black hole. All other letters are bent, stretched and swept around that hole as if they had just been squeezed out through it: strokes start thin at the hole and grow colossal towards the corners of the frame. Flat inks, exactly these and no others: yellow #FFE100 and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "like": {
+   "prompt": "The exact text “WHAT IT'S LIKE”, three lines WHAT / IT'S / LIKE, seen through the peephole of a door: extreme fish-eye lettering that swells in the middle and curls round at the rim, so that the whole text exactly fills one perfect large circle in the centre of the frame, touching top and bottom. Nothing outside the circle. Flat inks, exactly these and no others: flesh pink #FF9E9E and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "only": {
+   "prompt": "The exact text “ONLY”, one word on one line. Four frail, lonely, very tall and thin letters with small heavy heads and feet, standing close together and slightly leaning on each other like four people huddled in the cold. Simple, elegant, surreal, clean silhouettes that touch the ground on one common line. Flat inks, exactly these and no others: tooth white #FFF6DC and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "exist": {
+   "prompt": "The exact text “EXIST”, one word, one line, five gigantic swelling letters of living flesh that fill the entire frame edge to edge, soft, heavy and pressed against each other, their joints folding like skin. The two diagonals of the X embrace. Very simple silhouettes, perfectly readable. A few bold inner fold lines in the second ink. Flat inks, exactly these and no others: flesh pink #FF9E9E and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "while": {
+   "prompt": "The exact text “WHILE SOMEONE IS” on ONE single line. Every letter has exactly the same height and is stretched to the full height of the frame, extremely tall, heavy condensed 1967 psychedelic poster letters with flat straight tops and flat straight bottoms on two perfectly straight horizontal lines, from the left edge to the right edge, hairline black gaps, counters reduced to slim lens-shaped slits. A small gap between the three words. Flat inks, exactly these and no others: flesh pink #FF9E9E, on black.",
+   "takes": 3
+  },
+  "watching": {
+   "prompt": "The exact text “WATCHING” on ONE single line. Eight letters of equal width, each stretched to the full height of the frame, extremely heavy 1967 psychedelic poster letters with flat straight tops and flat straight bottoms on two perfectly straight horizontal lines, from the left edge to the right edge, hairline black gaps, counters reduced to slim lens-shaped slits. Perfectly readable. Flat inks, exactly these and no others: flesh pink #FF9E9E, on black.",
+   "takes": 3
+  },
+  "eye": {
+   "prompt": "The exact text “WATCHING”, one word whose letters ARE one gigantic staring human eye that fills the frame: the letters are squeezed and stretched so that together they exactly fill the almond shape of the eye, with one perfectly round iris and pupil in the exact centre where letters C and H bend around it, the ends of W and G drawn out to the corners of the eye. Hypnotic, frightening, simple, readable. Flat inks, exactly these and no others: tooth white #FFF6DC and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "almost": {
+   "prompt": "The exact text “IT'S ALMOST”, two lines, IT'S small and ALMOST huge. The word wants to fall over laughing: rubbery letters sagging and leaning on each other, holding their bellies, the row curved like a crooked smile that is higher on one side; the O is a small tight round pursed mouth trying not to laugh. Flat inks, exactly these and no others: gold #FFB800 and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "funny": {
+   "prompt": "The exact text “FUNNY”, five letters that TOGETHER build one ugly, crazy, laughing face that fills the frame: the wide U in the lower middle is the huge open grinning mouth packed with big square teeth, other letters bend into bulging cheeks, squeezed eyes and brows. The face is made of nothing except the five letters F U N N Y, in reading order from left to right, readable at first sight. Grotesque, surreal, funny in a wrong way. Flat inks, exactly these and no others: gold #FFB800 and tooth white #FFF6DC, on black.",
+   "takes": 3
+  },
+  "why": {
+   "prompt": "The exact text “WHY AREN'T”, two lines WHY / AREN'T, one block filling the frame. Accusing letters: every letter leans forward towards us and stretches a sharp wedge-shaped point to the centre bottom of the frame, like jabbing spikes; angry, tight, black humour, sharp as knives. Flat inks, exactly these and no others: sick green #9BE800 and tooth white #FFF6DC, on black.",
+   "takes": 3
+  },
+  "you": {
+   "prompt": "The exact text “YOU”, three colossal letters that fill the frame. The O in the middle is a round wide-open staring eyeball with a small round pupil that looks straight at us; the Y and the U are the angry, fleshy, folded skin and bags around it, leaning in from both sides. Simple, enormous, unsettling. Flat inks, exactly these and no others: flesh pink #FF9E9E and tooth white #FFF6DC, on black.",
+   "takes": 3
+  },
+  "laughing": {
+   "prompt": "The exact text “LAUGHING?”, one line, letters as tall as the frame. Laughter gone wrong: every letter is a hysterical creature that throws its head back, each letter split open by a wide grin full of teeth in its own place and size, letters bent, swollen and jerking, packed against each other without gaps. The letters keep clear heavy silhouettes and are readable at first sight. Flat inks, exactly these and no others: blood red #C4001A and tooth white #FFF6DC, on black.",
+   "takes": 3
+  },
+  "upper": {
+   "prompt": "The exact text “THIS ISN'T ME” on ONE single line: a row of gigantic UPPER teeth seen from the front. Each letter IS one tooth, hanging down from the gum: a heavy, tall tooth-shaped capital letter with a rounded crown at the bottom, root at the top. The gum is a thick wavy band along the whole top edge of the frame from the left edge to the right edge, scalloped around the root of every letter. The row of teeth fills the upper two thirds of the frame, the lower third is empty black. Letters stand tight together, very readable. Flat inks, exactly these and no others: tooth white #FFF6DC and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "lower": {
+   "prompt": "The exact text “TALKING” on ONE single line: a row of gigantic LOWER teeth seen from the front. Each letter IS one tooth, growing up out of the gum: a heavy, broad tooth-shaped capital letter with a rounded crown at the top, root at the bottom. The gum is a thick wavy band along the whole bottom edge of the frame from the left edge to the right edge, scalloped around the root of every letter. The row of teeth fills the lower two thirds of the frame, the upper third is empty black. Letters stand tight together, very readable. Flat inks, exactly these and no others: tooth white #FFF6DC and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "letme": {
+   "prompt": "The exact text “LET ME”, two lines LET / ME, one block that fills the frame edge to edge. Colossal blunt letters like a battering ram: huge flat swollen heads, rounded corners, the inner strokes squeezed, as if something enormous pushes them against a window pane from behind. Very simple big shapes, hairline gaps. Flat inks, exactly these and no others: flesh pink #FF9E9E, on black.",
+   "takes": 3
+  },
+  "out": {
+   "prompt": "The exact text “OUT”, three colossal letters edge to edge, squashed flat against a window pane from behind: swollen, bulging blunt shapes, contact areas pressed wide, the O squeezed open like a face pressed on glass. Very simple big shapes, hairline gaps, no inner lines. Flat inks, exactly these and no others: flesh pink #FF9E9E, on black.",
+   "takes": 3
+  },
+  "door": {
+   "prompt": "The exact text “THERE IS NO DOOR”, four lines THERE / IS / NO / DOOR, stacked in a tall narrow upright rectangle that IS a closed door: the letters are the carved panels of the door and completely fill a rectangle that is exactly half as wide as it is high, standing in the centre of the frame and touching the top and the bottom of the frame; the last O of DOOR carries a small round door knob in the second ink. Straight outer edges, hairline gaps, heavy block letters. The left and right of the frame are empty black. Flat inks, exactly these and no others: blood red #C4001A and gold #FFB800, on black.",
+   "takes": 3
+  },
+  "no": {
+   "prompt": "The exact text “NO”, two letters only, which together form ONE single brick: a wide solid rectangle, exactly two and a half times as wide as high, filled completely by a super heavy N and a super heavy O whose counters are only thin slits, with straight outer edges and slightly chipped corners, in the centre of the frame, almost as wide as the frame. Flat inks, exactly these and no others: blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "to": {
+   "prompt": "The exact text “TO”, one word. The O is colossal, taller than the frame allows for anything else, a heavy ring with a very large, clean, empty, perfectly round black opening in its middle, standing in the right two thirds of the frame and touching top and bottom; the T is squeezed in on the left, full height, its right arm bent around and hugging the O. Fat, soft, swelling flesh-like strokes. Flat inks, exactly these and no others: blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "tongue": {
+   "prompt": "The exact text “TALKING”, one word on one line. The seven letters together ARE one enormous wide tongue that is stuck out at us: a perfectly straight flat top edge (it comes out of a slit there), swelling downwards to a broad round tip, the middle letters K and I hanging lowest and largest, the outer letters T and G shorter and curling up at the sides, a groove down the middle. Fat, wet, surreal, rude, readable at first sight. The lettering is one very wide, low band about three times as wide as it is high, in the vertical middle of the frame, reaching from the left edge to the right edge; above and below it is empty black. Flat inks, exactly these and no others: flesh pink #FF9E9E and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "ooze": {
+   "prompt": "The exact text “TALKING”, one word on one line. Seven fat letters are squeezed like thick slime through a slit: a perfectly straight flat top edge, heavy letter bodies directly under it, and from the feet of every letter long heavy drips of different lengths with round drops at their ends. The letters themselves stay heavy, simple and readable at first sight. The lettering is one very wide, low band about three times as wide as it is high, in the vertical middle of the frame, reaching from the left edge to the right edge; above and below it is empty black. Flat inks, exactly these and no others: sick green #9BE800 and tooth white #FFF6DC, on black.",
+   "takes": 3
+  },
+  "escape": {
+   "prompt": "The exact text “TALKING”, one word on one line. The word is running away on its own: seven ultra heavy letters storming out of the picture towards us in extreme wide-angle perspective, T on the left small and far away, every next letter bigger, the G on the right gigantic and leaning over us, all leaning forward in full sprint, their feet kicking. Readable at first sight. No extra figures. Flat inks, exactly these and no others: gold #FFB800 and blood red #C4001A, on black.",
+   "takes": 3
+  },
+  "balloon": {
+   "prompt": "The exact text “YOU”, one word on one line, three colossal letters that fill the frame. The letters are ONE tight, overblown party balloon of rubber, pumped up so far that it is about to burst right in our face: bulging, taut, shiny swellings pressed against each other, the counters squeezed to small slits, a small tied knot at the bottom of the Y. Bold simple comic highlights in the second ink where the rubber is stretched thinnest. Simple, enormous, threatening, readable at first sight. No face, no eyes, no string, nothing else. Flat inks, exactly these and no others: flesh pink #FF9E9E and tooth white #FFF6DC, on black.",
+   "takes": 3
+  }
+ }
+}

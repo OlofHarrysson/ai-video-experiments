@@ -11,6 +11,6 @@ Waiting for Olof: version 2. The whole film made again after he said the picture
 - Drawings: ChatGPT subscription only, nothing paid. Originals only in the ignored `output-takes/`, `output-designs/` and `output-shapes/` folders: keep them.
 
 ```sh
-uv run --script tools/assemble.py studies/end-5/film/output-film/remake-2.mp4 1080 [sections to render again]     # 2 minutes for all
+uv run --script tools/assemble.py studies/end-5/film studies/end-5/film/output-film/remake-2.mp4 1080 [sections to render again]     # 2 minutes for all
 uv run --script tools/check.py studies/end-5/film/output-film/remake-2.mp4
 ```

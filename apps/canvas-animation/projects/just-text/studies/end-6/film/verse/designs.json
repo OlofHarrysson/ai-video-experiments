@@ -1,0 +1,87 @@
+{
+ "styles": {
+  "flat": "This is a finished screen print by a world-class lettering artist, the kind of poster people steal from walls. The custom-drawn lettering is the whole picture and fills the 16:9 frame edge to edge with only a small margin; very heavy, dense, tightly interlocking, with tiny gaps. Flat 2D vector artwork, razor-sharp edges, solid flat inks only, on a pure black #000000 background that runs to every edge. No gradients, no shading, no glow, no shadows, no texture, no paper, no mock-up, no photographic material, no 3D render, no border or frame, no extra words, no logos, no signature. Spell the text exactly as given, every letter complete and readable. Do not use a normal typeface."
+ },
+ "designs": {
+  "no": {
+   "prompt": "The exact text “NO.” with its full stop. Two colossal letters that are a blow of a fist: brutal, monolithic, wider than they are tall, corners smashed flat against the edges of the frame, the counter of the O only a tight hard-edged slot, the N's diagonal like an axe. The full stop is a perfectly round, large signal red ball jammed into the bottom corner between O and the frame edge, everything else is white. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "said": {
+   "prompt": "The exact text “I SAID”. The I is one gigantic heavy pillar at the far left. The word SAID bursts out of it like a shout from a loudspeaker: its S is small beside the pillar and the letters grow dramatically towards the right, the last D as tall as the frame, top and bottom edges fanning out in straight lines. Strict, constructivist, commanding, razor-cut geometric letters, nearly touching. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "end": {
+   "prompt": "The exact text “THE END.” in two lines, THE small above END enormous. The final card of an old black and white cinema film, but drawn by a genius: grand, ceremonial, high-contrast lettering with sweeping swashes that lock the two lines into one perfect circular medallion composition, as large as the frame height allows, centred. Solemn and absolutely final. The full stop is a round red ball, the letters are white. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "that": {
+   "prompt": "The exact text “THAT”, one line of four letters. Perfectly mirror-symmetric monument: the two Ts at the ends are giant pillars with their crossbars reaching inward over the H and A, which stand beneath them like an altar. Heavy geometric wood-type with sharp wedge serifs, hairline gaps, filling the frame fully. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "was": {
+   "prompt": "The exact text “WAS”, one line. Three colossal letters as the teeth of a saw: W, A and S built from the same enormous sharp zigzag wedges, the W and A fitting into each other like cogs, the S an angular lightning-like zigzag; extremely heavy, tiny gaps, filling the frame edge to edge. Clearly readable as W A S. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "goodbye": {
+   "prompt": "The exact text “GOODBYE.” on one line, with its full stop. Elegant ultra-fat brush script capitals and lowercase as one single flowing ribbon waving farewell: the word swells and shrinks like a handkerchief in the wind, a huge swash from the G sweeps under the whole word, and one from the y back to the left. Theatrical, generous, a bit melodramatic. All letters clearly readable, round full stop red, letters white. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "why": {
+   "prompt": "The exact text “WHY”, one line. The three letters are asked with raised arms: letters whose upper strokes all stretch up and fan out like arms thrown to the sky, the Y as a gigantic fork that takes half the frame, its foot curling at the bottom like the hook of a question mark with a red dot beneath it. Art-nouveau meets heavy poster lettering, very heavy, strange, beautiful. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "ami": {
+   "prompt": "The exact text “AM I” on one line. A face looking at itself: strictly mirror-symmetric letters, A and M fused into one tall cathedral-like shape of vertical columns, and at the right the I standing alone, an absurdly tall slim column that touches top and bottom. All strokes are parallel vertical bars of the same width with razor-sharp points, like the bars of a cage that happen to spell AM I. Clearly readable. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "still": {
+   "prompt": "The exact text “STILL”, one line. Five letters as five immovable blocks of stone: ultra heavy, blunt, squat, monumental square-shouldered letters as tall as the frame, planted on a common base line, hairline gaps only, the counters nothing but thin straight slits. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "talking": {
+   "prompt": "The exact text “TALKING?” on one line. Letters stretched to fit, all together, precisely into the outline of a pair of slightly pouting closed lips seen from the front, wider than tall and filling the frame: middle letters tall, outer letters shrink to the corners, the cupid's bow dents the top edge. Only letters, tightly interlocked with hairline gaps; no teeth, no tongue, no drawn mouth, it is only the silhouette. Letters are white, the question mark is red. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "be": {
+   "prompt": "The exact text “BE”, two letters. Constructed by an op-art master from thick concentric parallel stripes: the B two stacked sets of concentric half circles, the E three sets of stripes that turn square corners, about seven stripes in each stroke, white stripes with equal black gaps, perfectly geometric, filling the whole frame edge to edge. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "quiet": {
+   "prompt": "The exact text “QUIET.” with its full stop, one line. Very heavy, very wide, soft rounded letters pressed flat as if by an enormous hand from above: low and swollen, bulging sideways into each other, cheeks full of held breath. The Q's tail is tucked under the U. The full stop is a round red ball, the letters are white. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "try": {
+   "prompt": "The exact text “I TRY”. Letters who strain with all their might: the I leans at 45 degrees with its shoulder against the T and pushes; T, R and Y tilt, buckle and bend under the force, the R's leg braced far back, the Y's arms pressed against the top right corner of the frame. Ultra heavy, muscular, simple bodies, no faces, no hands. Readable at once. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "say": {
+   "prompt": "The exact text “TO SAY” in two lines, TO above SAY. A word that gets stuck in the throat: the O of TO is a gigantic perfectly round balloon ring, by far the biggest thing in the picture, in the exact centre with an empty black round interior, and the letters T, S, A, Y are squeezed, bent and pushed against the frame's edges by it. Thick, elastic, rubber-like lettering. White letters, the O red. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "nothing": {
+   "prompt": "The exact text “nothing” in lowercase on one line. The most beautiful, calm, weightless word: extreme contrast didone-like italic lowercase with very fat drops and hairlines so thin they almost vanish, the ascenders of t and h drawn very tall, long tapering loops from the g, spanning the full width of the frame. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "and": {
+   "prompt": "The exact text “AND IT” in two lines, AND above IT. Swollen, bulging, very fat balloon-like letters about to burst, squeezed out of a narrow tube: every letter pushes its neighbour away, tight creases between them, the I and T as wide as the line AND. Thick simple shapes, filling the frame. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 3
+  },
+  "out": {
+   "prompt": "The exact text “COMES OUT” in two lines, COMES above OUT. The letters are vomited out of the big round O of OUT: that O is a gaping hole low in the middle, and all the other letters surge out of it in a thick swirling jet that curls round the frame, twisted, elongated and growing larger the further they have travelled, like a genie. Fluid, heavy, with each of the letters C O M E S O U T recognisable and the reading order clear. White letters, the big O red. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "like": {
+   "prompt": "The exact text “LIKE THIS” in two lines. Language that has gone wrong: magnificent, mad lettering in which each letter grows the parts of other letters, extra arms, doubled strokes, the K has too many legs, the S coils twice, the E has seven bars, the I has two heads, drips and tentacle-like terminals crawl out over the whole frame and tangle. Dense, symmetric, sinister, hypnotic, and the two words LIKE THIS can still be read. White with red parts. Flat inks, exactly these and no others: pure white #FFFFFF and signal red #FF2A1F, on black.",
+   "takes": 3
+  },
+  "was2": {
+   "prompt": "The exact text “WAS”, one line, three letters only. It is an object that can be looked at from both sides: the W and the A are each perfectly mirror-symmetric, and W, A and S are three separate colossal monoliths of exactly equal width and height, standing side by side with hairline gaps, filling the frame completely from edge to edge and from top to bottom. The W is a massive block with only two thin sharp vertical wedges cut in from above and one from below; the A a massive block with a small sharp triangular counter and one wedge cut in from below; the S a massive block that is only cut by two horizontal hairline slits, one from the right and one from the left. Brutal, monumental, futuristic, extremely heavy, like the lettering of a 1968 science fiction poster. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 4
+  },
+  "be2": {
+   "prompt": "The exact text “BE”, one line, two letters only. Two colossal, extremely heavy, soft letters, both perfectly symmetric top to bottom, that together form one closed mouth seen from the front: a perfectly straight thin horizontal black slit runs through the exact middle of both letters from the left edge of the frame to the right edge, above it the upper halves are the upper lip, below it the lower halves are the lower lip, a mirror image. The counters of the B are only two tiny holes, the E has only short thin slits. The letters touch each other and fill the frame from edge to edge. Clearly readable as B E. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 4
+  }
+ }
+}
