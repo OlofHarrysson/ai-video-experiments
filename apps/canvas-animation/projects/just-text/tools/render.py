@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw
 
 STUDY = Path(sys.argv[1]).resolve()
 sys.path[:0] = [str(STUDY), str(Path(__file__).resolve().parent)]
+import cut
 from cut import FPS, FRAMES, frame_layers, glow
 from shapes import Engine
 
@@ -60,7 +61,7 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(4) as pool:
             parts = list(pool.map(part, jobs))
         Path(f"{out}.txt").write_text("".join(f"file '{Path(p).name}'\n" for p in parts))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{out}.txt", "-ss", str(first / FPS), "-t", str((last - first) / FPS), "-i", str(STUDY / "song.wav"),
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{out}.txt", "-ss", str(first / FPS), "-t", str((last - first) / FPS), "-i", str(STUDY / getattr(cut, "SONG", "song.wav")),
                         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True)
         for p in [*parts, f"{out}.txt"]:
             Path(p).unlink()

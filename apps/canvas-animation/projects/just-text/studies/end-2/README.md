@@ -1,6 +1,6 @@
 # The End, rough 2 (31 December 2026)
 
-Waiting for Olof. After [rough 1](../end-1/README.md) he was "overall very happy with the direction", but:
+Olof: "much better text-wise", but too fast to follow at first and a lame typed ending; [rough 3](../end-3/README.md) answers that. After [rough 1](../end-1/README.md) he was "overall very happy with the direction", but:
 
 - "the text is a bit lame and it needs to be a little bit more desperate and panicky, not completely. It also needs to be understandable"; "It's trying to stop and it can't finish, can't stop."
 - "In the visual space I feel like almost nothing should be repeated except for maybe this kind of teleprompter with the text."
