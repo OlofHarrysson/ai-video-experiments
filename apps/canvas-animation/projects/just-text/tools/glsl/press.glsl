@@ -7,6 +7,7 @@ uniform vec4 swirl, swirl2;                            // x, y, reach, turns in 
 uniform vec4 dial;                                     // x, y, radius, turns: a disc of the drawing turns like a knob
 uniform vec4 bulge, bulge2;                            // x, y, reach, how much bigger the middle gets (below 0: smaller)
 uniform vec4 wave; uniform vec2 from;                  // how far, length, phase, 0 rows slide sideways or 1 columns slide up and down; it begins at height from.x and is full at from.y
+uniform vec4 rest;                                     // the ink round the drawing when w is 1; else its edge goes on for ever
 uniform vec4 pull;                                     // right of x everything is stretched so many times, and gets thinner round height z by w
 vec2 blown(vec2 q, vec4 b) { vec2 v = q - b.xy; return b.w == 0. ? q : b.xy + v / (1. + b.w * exp(-dot(v, v) / (b.z * b.z))); }
 vec2 swirled(vec2 q, vec4 s) { vec2 v = q - s.xy; return s.w == 0. ? q : s.xy + turn(-TAU * s.w * (s.z > 0. ? exp(-length(v) / s.z) : exp(-pow(length(v) / s.z, 4.)))) * v; }
@@ -22,5 +23,7 @@ vec4 picture(vec2 p) {
   float all = max(K + W + S.r + S.g + S.b, 1e-3);
   vec2 z = abs(q - zone.xy) - zone.zw; bool in_ = zone.z > 0. && (zone.w < 0. ? length(q - zone.xy) < zone.z : max(z.x, z.y) < 0.);
   vec3 o = in_ ? k2 * K + w2 * W + r2 * S.r + g2 * S.g + b2 * S.b : k_ * K + w_ * W + r_ * S.r + g_ * S.g + b_ * S.b;
-  return vec4(o / all, 1.);
+  o /= all;
+  if (rest.w > 0.) { vec2 e = abs(q) - .5 * D; o = mix(o, rest.rgb, clamp(max(e.x, e.y) / max(size, 1e-4) + .5, 0., 1.)); }
+  return vec4(o, 1.);
 }

@@ -8,6 +8,7 @@
 
 Every spot goes to the nearest of the five colours, specks disappear and edges become smooth. Prints how much of the frame each colour covers."""
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -17,7 +18,9 @@ from PIL import Image
 PLATES = np.array([(0, 0, 0), (255, 255, 255), (255, 0, 0), (0, 255, 0), (0, 0, 255)], np.float32)
 folder, names = Path(sys.argv[1]), sys.argv[2:]
 (folder / "output-plates").mkdir(exist_ok=True)
-for name in names:
+
+
+def plate(name):
     im = np.asarray(Image.open(folder / f"output-designs/{name}.png").convert("RGB").resize((2560, 1440), Image.LANCZOS)).astype(np.float32)
     near = np.stack([((im - c) ** 2).sum(-1) for c in PLATES], -1).argmin(-1)
     # an edge between two colours can come close to a third one: let the solid neighbourhood decide
@@ -35,4 +38,9 @@ for name in names:
                 pick[box][lab[box] == i] = around.argmax()
     out = cv2.resize(PLATES[pick], (2560, 1440), interpolation=cv2.INTER_AREA)
     Image.fromarray(out.round().astype(np.uint8)).save(folder / f"output-plates/{name}.png")
-    print(f"{name}: " + ", ".join(f"{c} {np.mean(pick == k):.0%}" for k, c in enumerate(("black", "white", "red", "green", "blue"))))
+    return f"{name}: " + ", ".join(f"{c} {np.mean(pick == k):.0%}" for k, c in enumerate(("black", "white", "red", "green", "blue")))
+
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor(6) as pool:
+        print(*pool.map(plate, names), sep="\n")

@@ -247,13 +247,14 @@ class Stage(shapes.Engine):
     def paint(self, picture, k="#000000", w="#FFFFFF", r="#FF2A1F", g="#FF2A1F", b="#1F3BFF"):
         return self.shader("paint", src=picture, k_=k, w_=w, r_=r, g_=g, b_=b)
 
-    def press(self, name, inks, zone=(0, 0, 0, 0), inks2=None, **move):
-        """Print output-plates/NAME.png in five inks (black, white, red, green, blue); inks2 are used inside `zone`. The moves are those of press.glsl; zoom may be one number."""
+    def press(self, name, inks, zone=(0, 0, 0, 0), inks2=None, rest=None, **move):
+        """Print output-plates/NAME.png in five inks (black, white, red, green, blue); inks2 are used inside `zone`, `rest` is the ink round the drawing.
+        The moves are those of press.glsl; zoom may be one number."""
         v = dict(at=(0, 0), pivot=(0, 0), zoom=(1, 1), rot=0.0, dial=(0, 0, 0, 0), swirl=(0, 0, 1, 0), swirl2=(0, 0, 1, 0), bulge=(0, 0, 1, 0), bulge2=(0, 0, 1, 0), wave=(0, 1, 0, 0), pull=(0, 0, 0, 0)) | move
         v["from"] = v.pop("grows", (0, 0))
         v["zoom"] = v["zoom"] if isinstance(v["zoom"], tuple) else (v["zoom"],) * 2
         v |= dict(zip(("k_", "w_", "r_", "g_", "b_"), inks)) | dict(zip(("k2", "w2", "r2", "g2", "b2"), inks2 or inks))
-        return self.shader("press", src=self.image(self.here / f"output-plates/{name}.png"), zone=zone, **v)
+        return self.shader("press", src=self.image(self.here / f"output-plates/{name}.png"), zone=zone, rest=(*linear(rest)[:3], 1) if rest else (0, 0, 0, 0), **v)
 
     def ball(self, picture, x, y=0, r=0, long=1.0, lean=0.0, colour="#FF2A1F", rim="#000000", wide=0.0):
         """x may be a list of (x, y, r, long, lean); it is `long` times as long in the direction `lean` (y points down)."""

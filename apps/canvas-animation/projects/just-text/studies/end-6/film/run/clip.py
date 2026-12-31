@@ -1,0 +1,161 @@
+"""Beats 170 to 184: thirty-nine posters, half a beat each and then a quarter.
+
+The full stop is in every one of them, always as something else, and the eye can follow it: it goes once round the frame against the clock, comes in to the
+middle at beat 179 and stays there, dead still, while the posters go on. When the last of them has fallen away it is still there, and becomes the full stop of
+FULL STOP; and then the three dots of somebody who is still typing."""
+from math import cos, pi, sin
+from pathlib import Path
+
+import shapes
+from film import solid
+from stage import frame_at as F
+
+HERE = Path(__file__).resolve().parent
+shapes.use(HERE)
+FIRST, LAST = F(170), F(184)
+
+W, K, RED = "#FFFFFF", "#050009", "#FF2A1F"
+BLUE, LEMON, LIME, PINK, CYAN, VIOLET, ORANGE, ICE = "#2010FF", "#FFE800", "#ACFF00", "#FF1EA8", "#00DCFF", "#6500CC", "#FF8A00", "#D3E6F4"
+DOT = 62  # its radius when it has come to rest
+STEP = 270  # from one dot to the next when it is three
+
+
+def light(f):
+    return dict(bloom=0.0, grain=0.012)
+
+
+def pick(n, *values):
+    return values[min(max(n, 0), len(values) - 1)]
+
+
+def card(s, n, name, inks, dot=None, to=None, z=None, rot=0.0, most=1.16, hop=(0, 0), **move):
+    """A poster in five inks, turned and blown up round its dot. dot: x, y, radius, how long, lean. to: where the dot is to be on the screen; hop: how far it is
+    from its place on the poster."""
+    x, y, r, *form = dot or (0, 0, 0)
+    tx, ty = to or (x, y)
+    need = max((1280 + tx) / (1280 + x), (1280 - tx) / (1280 - x), (720 + ty) / (720 + y), (720 - ty) / (720 - y), 1.0) if to else 1.0
+    z = z or pick(n, 1.07, 1.0)
+    z = tuple(min(need, most) * v for v in (z if isinstance(z, tuple) else (z, z)))
+    p = s.press(name, inks, pivot=(x, y), at=(tx - x, ty - y), zoom=z, rot=rot, **move)
+    return s.ball(p, tx + hop[0], ty + hop[1], r * (1 if to else min(z)), *form) if r else p
+
+
+# ------------------------------------------------------------------ half a beat each
+def dead_end(s, n):
+    return card(s, n, "dead-end", (VIOLET, W, RED, K, LEMON), (2, 104, 0), z=pick(n, 1.9, 1.16, 1.0, 1.0, 1.03, 1.08))
+
+
+def game_over(s, n):
+    """The king falls. The sun stays where it is."""
+    return card(s, n, "game-over", (K, W, RED, BLUE, CYAN), (0, -78, 0), z=pick(n, 1.22, 1.12, 1.03, 1.0), rot=pick(n, -.42, -.20, .05, -.02, 0))
+
+
+def end_it(s, n):
+    """Two fingers on a flame."""
+    return card(s, n, "end-it", (K, W, LIME, LIME, PINK), (568, -318, pick(n, 96, 84, 90, 62, 34, 18), 1.12, pi / 2))
+
+
+def whos_there(s, n):
+    return card(s, n, "whos-there", (K, LEMON, PINK, BLUE, K), (274, -392, 122), bulge=(274, -200, 760, pick(n, .22, .02, 0, 0, .06, .16)))
+
+
+def too_loud(s, n):
+    a = pick(n, .30, .02, .24, .02, .20, .02)
+    return card(s, n, "too-loud", (K, W, PINK, LEMON, CYAN), (-30, -311, 138 * (1 + a)), z=pick(n, 1.05, 1.0), bulge=(817, -311, 300, a), bulge2=(-547, 353, 300, a))
+
+
+def not_me(s, n):
+    """And then the two heads change places."""
+    return card(s, n, "not-me", (K, W, CYAN, LEMON, VIOLET) if n < 3 else (W, K, CYAN, VIOLET, LEMON), (-501, -98, 106))
+
+
+def lights_out(s, n):
+    dark = "#1B0B40"
+    return card(s, n, "lights-out", (VIOLET, LEMON, K, W, K) if n < 3 else (K, dark, K, dark, K), (-662, 524, 74, 1.25, 0) if n < 3 else (-662, 524, 74), z=pick(n, 1.07, 1.0, 1.0))
+
+
+def upside_down(s, n):
+    """The poster itself turns over, and says the same."""
+    a = pi * pick(n, 0, 0, .10, .62, 1.03, 1.0)
+    x, y = 134, 424
+    p = s.press("upside-down", (K, W, K, ORANGE, BLUE), rot=a, zoom=pick(n, 1.07, 1.0, 1.0, 1.05, 1.0))
+    return s.ball(p, x * cos(a) - y * sin(a), x * sin(a) + y * cos(a), 100)
+
+
+# ------------------------------------------------------------------ a quarter each: name, inks of the black, white, red, green and blue plate, the dot, and
+# what moves: a tuple is one value for each of its two or three frames
+ORBIT = [
+    ("crack", (K, W, K, LEMON, BLUE), (-122, -394, 74), dict(rot=(-.05, .02, 0))),
+    ("split", (K, W, BLUE, PINK, LEMON), (-515, -76, 100), dict(z=(1.16, 1.0, 1.0))),
+    ("loop", (PINK, W, K, VIOLET, K), (-575, 3, 150), dict(z=(1.0, 1.05, 1.1))),
+    ("lost-it", (CYAN, K, K, PINK, CYAN), (-1065, -84, 84), dict(rot=(.05, 0, -.03))),
+    ("scream", (K, W, LIME, RED, VIOLET), (-925, 6, 0), dict(z=(1.0, 1.08, 1.0), bulge=((-900, 6, 420, .3), (-900, 6, 420, 0), (-900, 6, 420, .3)))),
+    ("no-more", (K, PINK, K, W, RED), (-33, 456, 0), dict(bulge=((-33, 456, 420, -.25), (-33, 456, 420, 0), (-33, 456, 420, .1)))),
+    ("melt", (BLUE, LEMON, RED, VIOLET, K), (268, 600, 0), dict(z=((1.0, .90), (1.0, 1.0), (1.0, 1.05)))),
+    ("slipping", (LIME, K, VIOLET, W, VIOLET), (321, 482, 104), dict(rot=(-.07, 0, .05), z=(1.08, 1.04, 1.06))),
+    ("gone", (BLUE, CYAN, K, K, K), (640, 640, 74), dict(z=(1.12, 1.0, 1.0))),
+    ("tilt", (K, VIOLET, PINK, K, LEMON), (800, 440, 104), dict(rot=(-.12, -.02, .04), z=(1.10, 1.03, 1.05))),
+    ("fall", (PINK, BLUE, W, LEMON, K), (815, 176, 104), dict(hop=((-210, -330), (-90, -190), (0, 0)))),
+    ("sink", (K, W, PINK, CYAN, BLUE), (1090, -60, 112), dict(rot=(-.05, 0, .04), z=(1.08, 1.0, 1.05))),
+    ("burnt-out", (K, LIME, RED, VIOLET, K), (1002, -406, 74), {}),
+    ("skip", (K, W, ORANGE, RED, CYAN), (1011, -461, 0), dict(rot=(.12, -.05, 0), z=(1.12, 1.05, 1.0))),
+    ("who-am-i", (BLUE, W, K, PINK, K), (609, -426, 66), dict(z=(1.0, 1.06, 1.12))),
+    ("hush", (K, W, RED, K, PINK), (330, -565, 0), {}),
+    ("echo", (VIOLET, W, CYAN, PINK, ORANGE), (-17, -330, 96), dict(z=(1.30, 1.12, 1.0))),
+    ("nobody", (K, W, W, LEMON, CYAN), (-9, -322, 146), dict(hop=((0, -40), (0, 0), (0, 0)))),
+    ("hold-on", (K, ORANGE, K, K, CYAN), (-61, -150, 84), dict(rot=(-.035, .03, -.02), z=1.06)),
+    ("let-go", (K, W, PINK, LIME, VIOLET), (-150, 70, 96), dict(hop=((0, -60), (0, 0), (0, 50)))),
+]
+# from here on the dot does not move any more
+STORM = [
+    ("stuck", (K, LEMON, K, K, BLUE), (-9, -20, 152), dict(rot=(-.05, .04, 0), z=(1.08, 1.04, 1.0))),
+    ("wrong", (W, W, PINK, K, K), (-9, -21, 212), dict(z=(1.12, 1.0, 1.0))),
+    ("inside-out", (K, W, K, BLUE, LIME), (204, 3, 88), dict(z=(.94, .88, .86), most=1.0)),
+    ("too-late", (K, W, VIOLET, PINK, LEMON), (-9, 17, DOT), dict(rot=(-.10, .05, 0))),
+    ("trapped", (K, ORANGE, K, W, W), (0, 52, 84, 1.12, 0), dict(z=((1.0, 1.25), (1.0, .94), (1.0, 1.0)))),
+    ("round-and-round", (K, W, RED, CYAN, BLUE), (-5, -3, DOT + 20), dict(rot=(-.25, 0, .25), z=(1.24, 1.0, 1.24))),
+    ("burst", (K, PINK, RED, LEMON, K), (-10, 99, DOT), dict(z=(1.0, 1.22, 1.5), most=1.12)),
+    ("make-it-end", (K, W, VIOLET, VIOLET, LIME), (-9, 10, DOT), dict(z=(1.0, 1.08, 1.16))),
+    ("snap", (K, W, CYAN, K, K), (-122, 6, DOT + 20), dict(rot=(.10, -.03, 0))),
+    ("blank", (ICE, W, W, W, W), (-60, -122, DOT), dict(most=1.10)),
+]
+
+
+def poster(name, inks, dot, moves, still):
+    def fn(s, n):
+        now = {k: v[min(n, 2)] if isinstance(v, tuple) and len(v) == 3 else v for k, v in moves.items()}
+        hop = now.pop("hop", (0, 0))
+        return card(s, n, name, inks, dot, to=(0, 0) if still else None, hop=hop, **now)
+    return fn
+
+
+def void(s, n):
+    """We fall into its O, and nothing is left but the dot."""
+    z = pick(n, .80, .92, 1.25, 2.1, 3.6, 8.0)
+    return s.ball(s.press("void", (K, W, W, BLUE, BLUE), rest=BLUE, pivot=(-284, 2), at=(284, -2), zoom=z), 0, 0, DOT)
+
+
+# ------------------------------------------------------------------ FULL STOP.
+def full_stop(s, n):
+    """Silence round it. It has not moved, and now it turns out to be the full stop of the words. Then it is three, and somebody is still typing."""
+    word, pulse, two, three, typing = (F(b) - F(182) for b in (182.25, 182.75, 183, 183.25, 183.5))
+    left, top, right, foot = -1190, -640, -112, DOT
+    drop = pick(n - word, 1.10, 1.03, 1.0)
+    text = solid("poster:anton:FULL STOP", W, scale=1.0, stretch=((right - left) / 2460, (foot - top) * drop / 1360), pos=((left + right) / 2, foot - (foot - top) * drop / 2), rot=0)
+    p = s.layers([text] if word <= n < typing else [], ground=K)
+    r = DOT * (pick(n - pulse, 1.35, 1.12, 1.0) if n >= pulse else 1)
+    dots = [(0, 0, r, 1.0, 0)] + [(STEP * i, 0, DOT * pick(n - at, 1.5, 1.0), 1.0, 0) for i, at in ((1, two), (2, three)) if n >= at]
+    if n >= typing:
+        dots = [(x, y - pick(n - typing - i + 1, 0, 105, 60, 0), r, 1.0, 0) for i, (x, y, r, *_) in enumerate(dots)]
+    return s.ball(p, dots)
+
+
+SCENES = [(F(170 + i / 2), fn) for i, fn in enumerate((dead_end, game_over, end_it, whos_there, too_loud, not_me, lights_out, upside_down))]
+SCENES += [(F(174 + i / 4), poster(*c, i >= len(ORBIT))) for i, c in enumerate(ORBIT + STORM)]
+SCENES += [(F(181.5), void), (F(182), full_stop)]
+CUTS = [f for f, _ in SCENES[1:]]
+
+
+def draw(s, f):
+    first, fn = [c for c in SCENES if c[0] <= f][-1]
+    return fn(s, f - first)
