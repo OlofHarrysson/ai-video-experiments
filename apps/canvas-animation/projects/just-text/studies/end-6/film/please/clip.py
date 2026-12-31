@@ -41,7 +41,7 @@ def please(s, n):
     a = n - 5
     tremble = (5 * (-1) ** n, 0)
     if a < 0:
-        return s.card("please-hands", (K, PINK, LEMON, LEMON, BLUE), (0, -649, 72), at=tremble if n > 1 else (0, 0), zoom=pick(n, 1.30, .97, 1.02, 1.0))
+        return s.card("please-hands", (K, PINK, LEMON, LEMON, BLUE), (0, -649, 72), at=tremble if n > 1 else (0, 0), zoom=pick(n, 1.30, 1.0, 1.03, 1.0))
     low = pick(a, .80, .90, .87, .88)
     return s.card("please-hands", (K, LEMON, PINK, PINK, VIOLET), (0, -649, 72 / low), pivot=(0, 720), at=tremble, zoom=(1.0, low), off=(0, pick(a, -120, -70, 0)))
 
@@ -79,7 +79,7 @@ def plug(s, n):
 
 def pliers(s, n):
     f = pick(n, .84, .92, .97, 1.0, 1.05, 1.10)
-    p = s.press("pull-pliers", (K, W, ORANGE, BLUE, K), pull=(-1280, f, 0, 0), at=(0, 8 * (-1) ** n))
+    p = s.over(s.shader("handles", far=f, down=8.0 * (-1) ** n, ground=ORANGE, handle=BLUE, joint=K), s.press("pull-pliers", (K, W, ORANGE, BLUE, K), pull=(-1280, f, 0, 0), at=(0, 8 * (-1) ** n), crop=(-1400, -800, 1278, 800)))
     return s.ball(p, -1280 + 2300 * f, 8 * (-1) ** n, 152)
 
 

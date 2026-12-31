@@ -192,10 +192,10 @@ def take(s, n):
 def tongue(s, n):
     """The full stop between the teeth, like a pill. It is bitten on the note, and gone."""
     a = ago(s, 69.51)
-    p = s.press("words-tongue", (PLUM, CREAM, PINK, VIOLET, ORANGE), pivot=(0, -340), zoom=(pick(n, 1.16, .97, 1.0), pick(n, .82, 1.05, 1.0) if a < 0 else pick(a, .92, 1.0, 1.06, 1.02, 1.04)), wave=(0 if a < 1 else 26, 700, 1.1 * n, 0), grows=(-200, 300))
+    p = s.press("words-tongue", (PLUM, CREAM, PINK, VIOLET, ORANGE), pivot=(0, -720), rest=ORANGE, zoom=(pick(n, 1.16, 1.0, 1.0) if a < 1 else 1.05, pick(n, .82, 1.05, 1.0) if a < 0 else pick(a, .92, 1.0, 1.06, 1.02, 1.04)), wave=(0 if a < 1 else 26, 700, 1.1 * n, 0), grows=(-200, 300))
     if a >= 1:
         return p
-    x, y = pick(n, (0, -660), (0, -420), (0, -345), (0, -345)) if a < 0 else (0, -335)
+    x, y = pick(n, (0, -660), (0, -420), (0, -345), (0, -345)) if a < 0 else (0, -372)
     return s.ball(p, x, y, 118, pick(n, 1.3, 1.25, .84, .96, 1.0) if a < 0 else 1.75, pi / 2 if a < 0 else 0)
 
 
