@@ -104,8 +104,8 @@ def terrace(s, n):
         lift[k] = up * (55 * r + 25) * (1 + (.30 * sin(n * 1.05 - r * 1.2) if n > 2 else 0))
     yaw, pitch, scale = (0, 0, 1) if n == 0 else (-.52, .56, .86) if a < 0 else (.52, .56, .86)
     p = s.shader("terrace", word="in", lift=list(map(float, lift)), yaw=yaw, pitch=pitch, scale=scale, spin=0, run=0, unit=80, bands=26, at=(0, 40), one=W, two=BLUE, wall1="#0A5FA8", wall2=K, ground=ICE, rule="#5CBFEA")
-    if n == 0:
-        return p
+    if n == 0:  # on its way down it is the contact in the plug
+        return s.ball(p, -190, 42, 74)
     x, y = (-1010 + 105 * n, 560 - 34 * n) if a < 0 else (-1010 + 96 * a, 470 + 22 * a)
     return s.ball(p, x, y - pick((n if a < 0 else a) % 4, 0, 46, 60, 40), 66)
 

@@ -1,7 +1,7 @@
 """The typed lines, as Olof approved them in rough 11 (0 to 16, 48 to 56, 84 to 104, and the ending from 192, which is locked).
 
 New: a full stop leaves each scene. It turns red on the last ticks of the music, and the sentence it belonged to stays open:
-15.17 the one of "The end." hops and leaps at us, 55.05 the one of "No." drips out of the frame, 101 to 104 all three of "I'm in control." hop away."""
+15.17 the one of "The end." hops and leaps at us, 55.05 the one of "No." drips out of the frame, 101 to 104 the one of "I'm in control." hops away."""
 import importlib.util
 from pathlib import Path
 
@@ -44,24 +44,18 @@ LAND = [101.0, 101.51, 102.0, 102.26, 102.49, 103.0, 103.25, 103.5, 103.73, 104.
 
 
 def away(f):
-    """Okay. Stay calm. I'm in control. The last one goes first; the others follow it, on the notes."""
-    p, homes, balls = beats(f), [], []
-    for x, y, first in ((-72.3, 66.6, 0), (-22.2, -63.5, 2), (-572.2, -63.5, 3)):
-        if p < LAND[first]:
-            continue
-        homes.append((x, y))
-        k = max(i for i, b in enumerate(LAND) if b <= p)
-        if k >= len(LAND) - 1:
-            continue
-        t = (p - LAND[k]) / (LAND[k + 1] - LAND[k])
-        hop = k - first  # the first note only turns it red
-        step = (1330 - x) / (len(LAND) - 2 - first)
-        if hop <= 0:
-            balls.append((x, y, 10 + 3 * max(0, 1 - 4 * t)))
-            continue
-        high = (70 + 26 * hop) * (LAND[k + 1] - LAND[k]) ** .5
-        balls.append((x + step * (hop - 1 + t), y - 4 * high * t * (1 - t), 11, 1.18 if .1 < t < .9 else .8, 0 if not .1 < t < .9 else [-.7, .7][t > .5]))
-    return homes, balls
+    """Okay. Stay calm. I'm in control. That last full stop hops off to the right, one hop to a note; the other two stay where they are."""
+    p, (x, y) = beats(f), (-72.3, 66.6)
+    if p < LAND[0]:
+        return [], []
+    k = max(i for i, b in enumerate(LAND) if b <= p)
+    if k >= len(LAND) - 1:
+        return [(x, y)], []
+    if k == 0:  # the first note only turns it red
+        return [(x, y)], [(x, y, 10 + 3 * max(0, 1 - 4 * (p - LAND[0]) / (LAND[1] - LAND[0])))]
+    t, step = (p - LAND[k]) / (LAND[k + 1] - LAND[k]), (1330 - x) / (len(LAND) - 2)
+    high = (70 + 26 * k) * (LAND[k + 1] - LAND[k]) ** .5
+    return [(x, y)], [(x + step * (k - 1 + t), y - 4 * high * t * (1 - t), 11 + k * .8, 1.18 if .1 < t < .9 else .8, 0 if not .1 < t < .9 else [-.7, .7][t > .5])]
 
 
 def draw(s, f):

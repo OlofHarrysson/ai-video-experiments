@@ -48,15 +48,15 @@ WAY = [
     (F(17), POST[0], POST[1] - 105, 112, 470),
     (F(17) + 1, POST[0], -330, 112), (F(17) + 2, POST[0], -262, 112),
     (F(18), *CARD, 92, 560),
-    (F(19), *CARD, 92), (F(19) + 3, *CARD, 92),
+    (F(18) + 8, *CARD, 92), (F(19) - 2, 938, 60, 104), (F(19) - 1, 936, -190, 100), (F(19), 934, -350, 92), (F(19) + 1, 930, -210, 92), (F(19) + 2, 928, 90, 92), (F(19) + 3, *CARD, 92),
     (F(19) + 5, 330, 300, 92, 60), (F(19) + 7, -560, 300, 92, 60), (F(19) + 9, -850, 180, 92, 30),
-    (F(20), -1105, 40, 92, 0), (F(20) + 6, 760, 10, 70), (F(20) + 7, 960, 0, 84), (F(20) + 8, 1090, 10, 92), (F(21), 1200, 26, 86),
+    (F(20), -1105, 40, 92, 0), (F(20) + 6, 1010, -560, 80), (F(20) + 7, 1118, -520, 90), (F(20) + 8, 1130, -330, 92), (F(20) + 9, 1150, -130, 90), (F(21), 1200, 26, 86),
     (F(21) + 4, 1200, 26, 86), (F(21) + 6, 1190, 26, 86), (F(21) + 8, 1165, 26, 86), (F(21) + 9, 980, -90, 86),
     (F(22), *FORK, 100, 90), (F(22) + 3, *FORK, 100), (F(22) + 4, 510, -40, 122), (F(22) + 5, 512, -70, 118), (F(22) + 6, 480, 130, 146), (F(22) + 7, 484, 100, 142), (F(22) + 8, 430, 330, 180), (F(22) + 9, 424, 350, 184),
     (F(22) + 10, 690, -430, 120), (F(23), 1040, -470, 104, 60), (F(23) + 1, 1040, -430, 104), (F(23) + 2, 1040, -470, 104), (F(23) + 4, 1040, -470, 104),
     (F(23) + 5, 900, -430, 104), (F(23) + 7, 640, -300, 100, 60), (F(24), 608, 180, 92, 120),
     (F(24) + 1, 608, 196, 92), (F(24) + 4, *HANG, 92), (F(24) + 7, *HANG, 92),
-    (F(25) + 1, 440, -560, 92, 30), (F(25) + 4, 190, -170, 92, 60), (F(25) + 5, 150, 30, 96), (F(25) + 6, 130, 0, 100), (F(25) + 7, 120, 90, 100), (F(25) + 9, 70, 40, 106, 40), (F(26), 40, 0, 106),
+    (F(25) + 1, 440, -560, 92, 30), (F(25) + 4, 190, -60, 92, 60), (F(25) + 5, 160, 6, 96), (F(25) + 6, 140, 60, 100), (F(25) + 7, 122, 150, 100), (F(25) + 8, 106, 62, 102), (F(25) + 9, 80, -70, 104), (F(25) + 10, 58, -50, 106), (F(26), 40, 0, 106),
     (F(26) + 3, 40, 0, 100), (F(26) + 4, 640, -6, 96), (F(26) + 5, 1130, -30, 90), (F(26) + 7, 1170, 40, 84, 70), (F(27), *STOP, 74, 60), (F(28), *STOP, 74),
     (F(30), *DOT, 78), (F(30) + 3, *DOT, 78), (F(30) + 6, *DOT, 78, 110), (F(30) + 9, *DOT, 78, 80), (F(31), *DOT, 78, 40), (F(31) + 4, *DOT, 78), (F(31) + 6, DOT[0] - 10, DOT[1] + 6, 78), (F(32) - 1, 60, 190, 78, 160), (F(32) + 1, -290, 300, 70, 40), (F(32) + 3, -270, 300, 70, 60), (F(32) + 5, -262, 300, 70, 16), (F(33), -262, 300, 70),
     (F(33) + 3, -262, 300, 78), (F(33) + 4, -150, 240, 128), (F(33) + 7, -150, 240, 122), (F(33) + 8, -60, 290, 160), (F(33) + 10, -30, 330, 206), (F(34), *MOUTH, 206),
@@ -97,31 +97,34 @@ def i_said(s, b, n):
 
 def the_end(s, b, n):
     """The last card of an old film. The shutter closes, one notch on each push of the bass, and then it cannot: the full stop is in the way."""
+    out = n - 9  # it slips out of the hole
     k, g = push(18, .41, .66)
-    r = pick(n, 1330, 1230, 1150, 1120, 1110) if k == 0 else pick(g, 640, 600, 585) if k == 1 else pick(g, 240, 104, 150, 108)
+    r = pick(n, 1330, 1230, 1150, 1120, 1110) if k == 0 else pick(g, 640, 600, 585) if k == 1 else pick(g, 250, 104, 44, 0)
     c, z = [0, .45, 1][k], .82
     card = s.layers([ink("end", [VIOLET, None], scale=z, pos=(0, pick(n, 26, -12, 6, 0)))], ground=CYAN)
-    card = ball(s, F(18) + n, card, **dict(long=pick(n, .7, 1.12, .95, 1.0) if k < 2 else pick(g, 1.0, .84, 1.16, .9), lean=pi / 2))
-    return s.shader("iris", src=card, hole=(CARD[0] * c, CARD[1] * c, r), run=-.13 * n, many=9.0 if k < 2 else 6.0, one=PINK, two=VIOLET, three=ORANGE, lip=K)
+    if out < 0:
+        card = ball(s, F(18) + n, card, **dict(long=pick(n, .7, 1.12, .95, 1.0) if k < 2 else pick(g, 1.0, .84), lean=pi / 2))
+    shut = s.shader("iris", src=card, hole=(CARD[0] * c, CARD[1] * c, r), wide=pick(n, 150, 150, 150, 150, 150, 150, 170, 120, 84, 50), one=PINK, two=VIOLET, three=ORANGE, lip=K)
+    return shut if out < 0 else ball(s, F(18) + n, shut)
 
 
 def that(s, b, n):
     """Four holes in a thick wall, and somebody runs past behind it: the sides of the holes point at the full stop wherever it goes."""
     x, y, r, *_ = flight(F(19) + n, WAY)
-    return s.shader("windows", word="that", back=s.layers([], ground=CYAN), point=(x * .8, y * .5), deep=pick(n, .04, .19, .16), size=pick(n, 1.10, .97, 1.0), shift=0., wall=PINK, side1=VIOLET, side2=BLUE, rim=BLUE, ball=(x, y, r, 0), red=RED)
+    return s.shader("windows", word="that", back=s.layers([], ground=CYAN), point=(x * .8, y * .5), deep=pick(n, .04, .19, .16), size=pick(n, 1.10, .97, 1.0), shift=0., wall=PINK, side1=VIOLET, side2=BLUE, rim=BLUE, ball=(x, y, r, 0), red=RED)  # it comes up against the crossbar of the last T, and drops
 
 
 def was(s, b, n):
     """A card, hit on its edge: turned round it says SAW. The full stop is carried round behind it and thrown out on the other side."""
-    a = pick(n, .0, .10, .22, .66, 1.30, 1.66, 2.45, 2.90, 3.06, 3.14)
+    a = pick(n, .0, .10, .22, .66, 1.30, 1.90, 2.72, 3.10, 3.18, 3.14)
     z = pick(n, 1.08, .98, 1.0)
     phi = pick(n, .0, .2, .45, .9, 1.4, 1.8, 2.3)
     x, y, r, long, lean = flight(F(20) + n, WAY)
     if n < 7:
         k = 2300 / (2300 + 1150 * sin(phi))
-        x, y, r, long = -1105 * cos(phi) * k, 40 - 60 * sin(phi), 92 * k, 1.0
+        x, y, r, long = -1105 * cos(phi) * k, 40 - 80 * n, 92 * k, 1.0
     behind = 0 < n < 8
-    card = s.shader("revolve", word="was2", a=a, far=2300., thick=46., half_=(1130 * z, 610 * z), size=(.84 * z, .84 * z), fix_=(420 * .84, 1261 * .84, 840 * .84, 1), ground=W, face1=W, ink1=BLUE, face2=K, ink2=ORANGE, edge=K, shade=K, ball=(x, y, r, float(behind)), red=RED)
+    card = s.shader("revolve", word="was3", a=a, far=2300., thick=46., half_=(1130 * z, 610 * z), size=(.84 * z, .84 * z), fix_=(420 * .84, 1261 * .84, 840 * .84, 1), ground=W, face1=W, ink1=BLUE, face2=K, ink2=ORANGE, edge=K, shade=K, ball=(x, y, r, float(behind)), red=RED)
     return card if behind else s.ball(card, x, y, r, long, lean)
 
 
@@ -174,14 +177,13 @@ def still(s, b, n):
 
 
 def talking(s, b, n):
-    """Lips; it falls between them. They open wider on every push."""
-    k, g = push(25, .36, .61, .81)
+    """Lips; it falls between them. The lower one chatters against it, twice, and then the mouth stays open."""
     z = pick(n, 1.10, .97, 1.0)
-    wide = [0, pick(g, 90, 130, 120), pick(g, 210, 260, 245), pick(g, 340, 430, 420)][k]
+    up, down = pick(n, 0, 0, 0, 0, 76, 74, 130, 200, 236, 330, 400), pick(n, 0, 0, 0, 0, 120, 52, 210, 262, 110, 380, 450)
     x, y, r, long, lean = flight(F(25) + n, WAY)
-    rows = [solid("poster:anton:TALKING?", LEMON, scale=.225, tile=(600, 1e6, 0, 0), scroll=((-1) ** i * 74 * n + 170 * i, (i - 1.5) * 322)) for i in range(4)]
-    mouth = s.shader("jaw", word="talking", babble=s.layers(rows, ground=None), tiles=1, open_=wide, half_=1240 * z, sink=20, gap=60, run=0., line_=0 if wide == 0 else 16, size=(z, z * .92), at=(0, 0), one=PINK, two=PINK, face=W, dot_=W, deep=K, chat=LEMON, pace=0)
-    return s.ball(mouth, x, y, r, long, lean)
+    if n in (5, 8):  # pinched between the lips; thrown up by the lower one
+        long, lean = (1.34, 0) if n == 5 else (.80, pi / 2)
+    return s.ball(s.shader("jaw", word="talking", up=up, down=down, half_=1240 * z, sink=20, line_=0 if n < 4 else 16, size=(z, z * .92), one=PINK, face=W, dot_=W, deep=K), x, y, r, long, lean)
 
 
 def be(s, b, n):
@@ -231,7 +233,8 @@ def i_try(s, b, n):
     r = pick(n, 84, 96, 122, 150, 150, 150, 176, 176, 176, 176, 176)
     at = -330 if n < 3 else x - r * 1.05 - 640
     lift_ = 350 if n > 9 else 0
-    return s.shader("uphill", word="try", lean=lean, at=at, zoom=.60, squeeze=tight, ball=(x, -r - lift_, r, 0), foot_=(-60, 420), sky=LEMON, hill=K, face=K, red=RED)
+    apart = pick(n, 84, 84, 84, 78, 88, 84, 78, 88, 60, 0, 40)  # only when it strains hardest does the I touch the T
+    return s.shader("uphill", word="try", apart=apart, lean=lean, at=at, zoom=.60, squeeze=tight, ball=(x, -r - lift_, r, 0), foot_=(-60, 420), sky=LEMON, hill=K, face=K, red=RED)
 
 
 RING = (-20, -105, 645)
@@ -322,17 +325,17 @@ def like(s, b, n):
     return ball(s, F(35) + n, s.layers(out, ground=VIOLET), **(dict(long=.74, lean=0) if n == 0 else {}))
 
 
-# this, this, this: another kind of language in every frame, from the darkest to the brightest; name and the inks for black, white, red, green, blue
-FACES = [("brush", BLUE, K, K, K, K), ("thorn", K, PINK, PINK, VIOLET, PINK), ("city", K, CYAN, PINK, VIOLET, BLUE), ("flames", K, PINK, BLUE, CYAN, LEMON),
-         ("tentacles", LEMON, CYAN, LEMON, BLUE, K), ("fraktur", K, LIME, VIOLET, CYAN, PINK), ("stripes", K, W, PINK, CYAN, LEMON), ("circus", K, LEMON, VIOLET, BLUE, PINK),
-         ("shards", LEMON, W, K, CYAN, VIOLET), ("drip", K, BLUE, K, K, LIME), ("paper", K, W, PINK, LIME, BLUE)]
+# this, this, this: another kind of language in every frame; name, the inks for black, white, red, green, blue, and how far its H and I are from where all the others have theirs
+FACES = [("brush", W, K, K, K, K, -150, -190), ("thorn", K, LIME, PINK, LEMON, PINK, -45, 0), ("city", K, CYAN, PINK, VIOLET, BLUE, 0, 0), ("flames", K, PINK, BLUE, CYAN, LEMON, -20, -140),
+         ("tentacles", LEMON, CYAN, LEMON, BLUE, K, 0, 0), ("fraktur", K, LIME, VIOLET, CYAN, PINK, -94, -92), ("stripes", K, W, PINK, CYAN, LEMON, 8, -40), ("circus", K, LEMON, VIOLET, BLUE, PINK, 8, 7),
+         ("shards", LEMON, W, K, CYAN, VIOLET, -5, -22), ("drip", K, BLUE, K, K, LIME, -10, -120), ("paper", K, W, PINK, LIME, BLUE, -5, 2)]
 
 
 def this_(s, b, n):
-    """It comes out in another way in every frame."""
-    name, k, w, r, g, b_ = FACES[min(n, len(FACES) - 1)]
+    """It comes out in another way in every frame, and the word stands still in all of them."""
+    name, k, w, r, g, b_, h, i = FACES[min(n, len(FACES) - 1)]
     x, y, r_, long, lean = flight(F(36) + n, WAY)
-    return s.ball(s.paint(s.image(HERE / f"output-plates/this-{name}.png"), k, w, r, g, b_), x, y, r_, long, lean)
+    return s.ball(s.shader("register", src=s.image(HERE / f"output-plates/this-{name}.png"), off=(h, i), k_=k, w_=w, r_=r, g_=g, b_=b_), x, y, r_, long, lean)
 
 
 SCENES = [(16, no), (17, i_said), (18, the_end), (19, that), (20, was), (21, goodbye), (22, why), (23, am_i), (24, still), (25, talking), (26, be), (27, quiet), (28, i_try), (29, to_say), (30, nothing), (33, and_it), (34, comes_out), (35, like), (36, this_)]

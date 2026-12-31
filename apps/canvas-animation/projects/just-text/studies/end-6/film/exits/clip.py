@@ -1,5 +1,5 @@
 """Beats 37 to 48: every way out, and none works. The full stop is thrown from one to the next, twice as fast from 43 on, until it is the stop sign itself."""
-from math import hypot, pi, sin
+from math import cos, hypot, pi, sin
 from pathlib import Path
 
 import numpy as np
@@ -41,15 +41,15 @@ def bar(x1, y1, x2, y2, w, c):
 
 # ---- where the full stop is
 HEAD, HUB = (-292, -210), (-582, -14)
-STROKE = [(-1180, 230), (1130, -250), (-1130, -330), (1130, 330)]
-LAMP = [(-900, -500), (900, -500)]
+STROKE = [(-1180, 230), (1130, -250), (-1130, -330), (1120, 60)]
+HINGE, ARM = (0, -500), 900  # the gate of HALT, and how far from its hinge the lamp hangs
 CLOSER, CORNER = (-1090, -560), (1280, -720)
 WAY = [
     (F(37), *HEAD, 104), (F(38) - 1, *HEAD, 104),
     (F(39), *STROKE[0], 100), (F(39) + 4, *STROKE[1], 100), (F(39) + 7, *STROKE[2], 100), (F(39) + 10, *STROKE[3], 100),
-    (F(40), 1120, 60, 110, 60), (F(40.25), 1120, 60, 110), (F(40.25) + 1, 560, 60, 110), (F(40.49), 520, 60, 110), (F(40.49) + 1, -40, 60, 110), (F(40.85) - 1, -80, 60, 110), (F(40.85), -640, 40, 110), (F(40.85) + 1, -800, -250, 112),
-    (F(41), *LAMP[0], 130), (F(43) - 1, 1010, -470, 120), (F(43), 1090, -590, 100), (F(43) + 1, 690, -340, 96, 0), (F(43) + 2, 130, -190, 92), (F(43) + 3, -470, -290, 88), (F(43) + 4, -930, -480, 84), (F(43.5), *CLOSER, 84),
-    (F(44.5) - 1, *CLOSER, 84), (F(44.5), -760, -470, 92), (F(44.5) + 1, -20, -250, 96), (F(44.5) + 2, 720, -70, 100), (F(44.5) + 3, 1175, 30, 100), (F(44.5) + 4, 560, -330, 104, 60), (F(45), 20, -560, 106, 40),
+    (F(40), 1120, 60, 110, 60), (F(40) + 1, 1120, 60, 110), (F(40) + 2, 590, -440, 110), (F(40) + 3, -80, -490, 110, 30), (F(40) + 4, -330, -490, 110), (F(40) + 5, -560, -490, 114), (F(40) + 6, -760, -500, 120), (F(40) + 7, -880, -505, 128), (F(41) - 1, -900, -500, 130),
+    (F(42) + 5, 520, -430, 160), (F(42) + 6, 660, -560, 130), (F(42) + 7, 800, -640, 116), (F(43) - 3, 930, -665, 110), (F(43) - 1, 1070, -625, 102), (F(43), 1090, -590, 100), (F(43) + 1, 900, -470, 96, 0), (F(43) + 2, 330, -250, 92), (F(43) + 3, -330, -290, 88), (F(43) + 4, -930, -480, 84), (F(43.5), *CLOSER, 84),
+    (F(44.5) - 1, *CLOSER, 84), (F(44.5), -760, -470, 92), (F(44.5) + 1, -20, -250, 96), (F(44.5) + 2, 720, -70, 100), (F(44.5) + 3, 1206, 30, 150), (F(44.5) + 4, 560, -330, 104, 60), (F(45), 20, -560, 106, 40),
     (F(45) + 1, -20, -450, 110), (F(45) + 2, -70, -190, 116), (F(45) + 3, -210, 60, 128), (F(45) + 4, -420, 70, 160), (F(45.5), -630, 0, 300),
 ]
 
@@ -90,14 +90,16 @@ def exit_(s, f, n):
 
 
 def quit_(s, f, n):
-    """One letter does it: the Q is a wheel, the full stop is its hub, and it rolls out of the word."""
-    z, push_ = .90, n - (F(38.30) - F(38))
-    go = pick(push_, 0, 70, 250, 520, 860, 1260, 1800) if push_ >= 0 else 0
-    turn_, shake = -go / 590, pick(n, .05, -.03, .015, 0)
-    big = pick(n, 1.10, .965, 1.0)
-    wheel = solid("quit2", LEMON, cellBits=1, pivot=(HUBQ[0], HUBQ[1]), pos=(HUB[0] - go, HUB[1]), scale=z * big, rot=turn_ + shake)
-    rest = solid("quit2", LEMON, cellBits=0b1110, scale=z * big, pivot=(95, 675), pos=(95 * z - 20, 675 * z), stretch=(1, pick(push_ + 1, 1.0, .93, 1.03, 1.0)))
-    return s.ball(s.layers([wheel, rest], ground=K), HUB[0] - go, HUB[1] + pick(n, -60, 20, 0), 150, pick(n, .8, 1.1, 1.0), pi / 2)
+    """The Q drops off the sign, lands and rolls out of the word like a wheel. The full stop was its hub, and is left behind."""
+    z, floor = .80, 604
+    x = pick(n, HEAD[0], -296, -302, -312, -352, -480, -720, -1010, -1400, -1900)
+    flat = pick(n, 1.0, .90, 1.05, .985, 1.0)
+    y = HEAD[1] if n == 0 else floor - 545 * flat + pick(n, 0, 0, -34, 0)
+    wheel = solid("quit2", LEMON, cellBits=1, pivot=HUBQ, pos=(x, y), stretch=(z / flat ** .5, z * flat), rot=-(HEAD[0] - x) / 535)
+    kick = n - 4  # when it starts to roll the other letters are shoved the other way
+    rest = solid("quit2", LEMON, cellBits=0b1110, pivot=(1263, 674), pos=(1246, floor), stretch=(.835, .90 * pick(n, 1.08, .97, 1.0, 1.0, .92, 1.04, .985, 1.0)), skew=pick(kick, .07, -.03, .01, 0) if kick >= 0 else 0)
+    ball_ = (x, y, 136, pick(n, 1.0, 1.12, .92, 1.0), pi / 2 if n < 4 else 0) if n < 8 else (pick(n - 8, -1165, -1192), pick(n - 8, 96, 196), pick(n - 8, 126, 112), pick(n - 8, 1.12, 1.18), pi / 2)
+    return s.ball(s.layers([rest, wheel], ground=K), *ball_)
 
 
 def cancel(s, f, n):
@@ -109,41 +111,55 @@ def cancel(s, f, n):
     return s.ball(s.ball(word, [(*p, 75, 1, 0) for p in points[1:]], colour=W), x, y, r, long, lean)
 
 
+GONE = np.load(HERE / "output-plates/undo-gone.npy")
+
+
 def undo(s, f, n):
-    """Runs back over its own letters and takes them away, one on every push."""
-    k, g = after(f, 40, 40.25, 40.49, 40.85)
-    edge = [1280, 700, -20, -590][k]
-    z = pick(n, 1.08, .97, .98)
-    word = s.layers([ink("undo", [W, CYAN], scale=z, crop=(-1280, -720, edge, 720))], ground=VIOLET)
-    if k == 1:
-        word = s.ball(word, 880 * z, 62 * z, 515 * z, .81, 0, colour=VIOLET)
-    return ball(s, f, word)
+    """The letters are tape. The full stop runs back along their tops and winds them up from below, and what is left of undo is do."""
+    x, y, r, long, lean = flight(f, WAY)
+    big = pick(n, 0, 0, 0, 196, 226, 262, 298, 326, 334)
+    tip, hang = pick(n - 6, (560, 1.88), (420, 2.60), (210, 3.35), (0, 0)) if n > 5 else (0, 0)  # the loose end of the tape: how long, and where on the reel
+    turned = 2 * pi * ((big - 63) / 84 - .5) - hang if tip else (x + 80) / 190
+    word = s.shader("unwind", word="undo", gone=s.table(GONE), now=n + .6, zoom=pick(n, 1.08, 1.0), reel=(x, y, big, turned), hub=r + 22, ground=VIOLET, one=W, two=CYAN)
+    if tip:
+        a, b = (cos(hang), sin(hang)), (sin(hang), -cos(hang))
+        word = s.over(word, s.layers([bar(x + a[0] * d, y + a[1] * d, x + a[0] * d + b[0] * tip, y + a[1] * d + b[1] * tip, 43, c) for d, c in ((big - 105, CYAN), (big - 63, W), (big - 21, CYAN))], ground=None))
+    return s.ball(word, x, y, r, *((pick(n, .72, .92), 0) if n < 2 else (long, lean) if n < 3 else (1.0, 0)))
 
 
 def halt(s, f, n):
-    """A level crossing: it jumps from one lamp to the other."""
-    k, g = after(f, 41, 41.39, 41.61, 41.90)
-    word = fit("halt", 2500, 900, y=245)
-    picture = s.layers([bar(-900, -500, 900, -500, 96, K), *[bar(-640 + 256 * i - 40, -548, -640 + 256 * i + 40, -452, 80, W) for i in range(6)], ink("halt", [K, W], skew=pick(n, .35, -.12, .04, 0), **word)], ground=ORANGE)
-    picture = s.ball(picture, [(*LAMP[0], 196, 1, 0), (*LAMP[1], 196, 1, 0)], colour=K)
-    return s.ball(picture, *LAMP[k % 2], pick(g, 156, 128, 138, 136))
+    """One striped gate with the full stop for a lamp at its tip. It swings through under the word from one side to the other, as a railwayman swings his lantern."""
+    a = pi - pick(n, -.10, .06, .34, .86, 1.50, 2.12, 2.62, 2.95, 3.14, 3.24)
+    ux, uy = cos(a), sin(a)
+    x, y = HINGE[0] + ARM * ux, HINGE[1] + ARM * uy
+    lean = pick(n, .30, -.10, .03, -.04, -.09, -.06, .02, .05, .02, 0)
+    word = s.layers([solid("halt2", K, skew=lean, **fit("halt2", 2500, 890, y=250))], ground=ORANGE)
+    along = lambda t, w, half, c, tilt=0: bar(HINGE[0] + ux * (t - half) , HINGE[1] + uy * (t - half), HINGE[0] + ux * (t + half), HINGE[1] + uy * (t + half), w, c)
+    arm = [bar(HINGE[0] - 210 * ux, HINGE[1] - 210 * uy, x, y, 178, ORANGE), bar(HINGE[0] - 190 * ux, HINGE[1] - 190 * uy, x, y, 138, W), *[along(t, 138, 46, K) for t in range(-144, 760, 184)]]
+    picture = s.ball(s.over(word, s.layers(arm, ground=None)), [(*HINGE, 118, 1, 0), (x, y, 216, 1, 0)], colour=ORANGE)
+    picture = s.ball(picture, [(*HINGE, 96, 1, 0), (x, y, 196, 1, 0)], colour=K)
+    return s.ball(picture, x, y, pick(n, 150, 138, 136))
 
 
 def esc(s, f, n):
-    """A fat key, hit again and again. The last hit throws it into the corner of the next sheet."""
-    k, g = after(f, 42, 42.32, 42.52, 42.77)
-    high = [pick(g, 14, 40, 120), pick(g, 10, 60), pick(g, 8, 50, 110), pick(g, 0, 70)][k]
-    key = s.shader("key", word="esc", high=high, ground=BLUE, hole_=K, side=CYAN, top_=W, face=BLUE)
-    hop = [pick(g, 0, 40, 190), pick(g, 0, 160), pick(g, 0, 90, 230), pick(g, 0, 120)][k]
-    y = 90 - high - 34 - 430 - 60
-    return s.ball(key, pick(k, 760, 480, 640, 820) + (60 if k == 3 and g else 0), y - hop, 160, pick(g, .7, 1.12, 1.0), pi / 2)
+    """The full stop comes down on a fat key and holds it, until the key itself escapes: it jumps off its spring and throws the full stop into the corner of the next sheet."""
+    off = n - 6
+    if off < 0:
+        sunk, long = pick(n, 30, 44, 34, 36, 56, 48), pick(n, .60, 1.10, .90, 1.0, .70, .92)
+        key = s.shader("key", word="esc", sunk=sunk, loose=0., cap=(0, 0, 0, 1), spring=(0, 0), ground=BLUE, hole_=K, side=CYAN, top_=W, face=BLUE)
+        return s.ball(key, 520, 110 + sunk - 34 - 420 + 52 - 160 * long, 160, long, pi / 2)
+    cap = pick(off, (-50, -150, -.10, 1.06), (-210, -330, -.34, 1.22), (-560, -620, -.72, 1.45), (-1250, -1050, -1.15, 1.75), (-9000, 0, 0, 1))
+    key = s.shader("key", word="esc", sunk=0., loose=1., cap=cap, spring=pick(off, (430, -20), (900, -150), (660, 170), (790, -130), (720, 80)), ground=BLUE, hole_=K, side=CYAN, top_=W, face=BLUE)
+    return ball(s, f, key)
 
 
 def abort(s, f, n):
     """The sheet is taken away by its corner before anybody has done what it says."""
     x, y, r, *_ = flight(f, WAY)
-    sheet = s.shader("fold", word="abort2", corner=CORNER, to=(x, y), size=pick(n, 1.06, .98, 1.0), paper=LEMON, face=K, back=W, ghost=LEMON, under=CYAN, dark=K)
-    return s.ball(sheet, x, y, r)
+    z = pick(n, 1.05, .985, 1.0)
+    letters = [((0, 1), -1006), ((2,), -406), ((3, 4), 68), ((5,), 706), ((6,), 1029)]  # the pieces of each letter, and its middle
+    word = [solid("abort2", K, cellBits=sum(1 << i for i in bits), pivot=(m, 687), pos=(-40 + (m * .925 + 0) * z, 690), stretch=(.835 * z, .80 * z)) for bits, m in letters]
+    return s.ball(s.shader("fold", src=s.layers(word, ground=LEMON), corner=CORNER, to=(x, y), back=W, under=CYAN, dark=K), x, y, r)
 
 
 def close(s, f, n):
@@ -172,9 +188,9 @@ def copy(s, f, n):
 
 def logout(s, f, n):
     """Thrown at the edge of the picture; the edge does not give."""
-    come, squash = pick(n, -150, 0), pick(n, 0, 0, .12, .55, .35, .2)
-    word = s.shader("thrown", word="logout", come=come, squash=squash, streak=pick(n, 60, 40, 20, 8, 4), run=n * 1.0, size=(1220, 675), ground=LIME, a=K, b=K, e1=K, e2=LIME)
-    return ball(s, f, word, **(dict(long=.62, lean=0) if n == 3 else {}))
+    z, shove = pick(n, 1.05, .985, 1.0), pick(n - 3, .10, -.05) if n >= 3 else 0
+    word = s.layers([ink("logout", [K, K], pivot=(1280, 0), pos=(1280 - 60 * (n < 3), 0), stretch=((.94 - .06 * (n == 3)) * z, .94 * z), skew=shove)], ground=LIME)
+    return ball(s, f, word, **(dict(long=.42, lean=0) if n == 3 else {}))
 
 
 def break_(s, f, n):

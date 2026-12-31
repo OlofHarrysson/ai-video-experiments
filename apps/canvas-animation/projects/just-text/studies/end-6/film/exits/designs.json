@@ -85,6 +85,10 @@
    "prompt": "The exact text “ABORT”, one line: gigantic stencil lettering like on the side of a rocket, five very tall heavy condensed letters from the top edge to the bottom edge, each one broken by one or two clean vertical stencil bridges. Technical, dangerous, exact. Only colour: white #FFFFFF.",
    "style": "flat",
    "takes": 4
+  },
+  "halt2": {
+   "prompt": "The exact text “HALT”, one line, four colossal letters in the spirit of the heaviest old railway wood type: enormous slab serifs as thick as the stems, tiny counters, each letter clearly separate from its neighbour by a narrow even black gap, everything standing on one straight ground line. Monumental, blunt, final, like four locomotives side by side. The A has a flat top as wide as a slab. The lettering is wide and low: it runs from the left edge to the right edge of the picture and is about twice and a half as wide as it is high; above and below it plain black. No stripes, no lamps, no signs, no rails. Flat ink, exactly this and no other: pure white #FFFFFF, on black.",
+   "takes": 4
   }
  }
 }
