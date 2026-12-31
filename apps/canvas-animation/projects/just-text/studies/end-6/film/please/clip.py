@@ -1,7 +1,7 @@
 """Beats 128 to 148, full speed: PLEASE to I SAY. A new poster on every drum, and on the notes of the synth it gives way: something is pulled, cut, burnt or broken.
 
 The full stop is what they are all about: held up in the praying hands, the bell of the door, the pivot of the scissors, the lamp that stays on, the ember, the
-stone that breaks the screen, the cherry, all there is in the box. DELETE EVERYTHING deletes everything but it."""
+stone that breaks the screen, the cherry, the knot on the present and the end of the answer. DELETE EVERYTHING deletes everything but it."""
 import json
 from math import pi, sin
 from pathlib import Path
@@ -171,27 +171,58 @@ def finished(s, n):
     return s.ball(p, x, y, 105, pick(n - 3, .86, 1.04, 1.0) if 3 <= n < 6 else 1.15 if out >= 0 else 1.0, 0 if out < 0 else 1.1)
 
 
+BOX, KNOT = (K, LEMON, LIME, LIME, VIOLET), (354, -489, 135)
+
+
+def flat(x, y, w, h, c, rot=0.0):
+    return dict(look="flat", colours=[c], clipBox=(x, y, w / 2, h / 2), clipRot=rot)
+
+
 def gift(s, n):
-    return s.card("gave-gift", (K, LEMON, LIME, LIME, VIOLET), (-5, -563, 156), pivot=(0, 720), zoom=pick(n, (.95, 1.07), (1.04, .90), (.99, 1.02), (1.0, 1.0)))
+    """The I is as large as the rest. Just before it is opened the lid lifts by itself."""
+    if n < 4:
+        return s.card("gave-box", BOX, KNOT, pivot=(0, -720), zoom=pick(n, (.92, 1.16), (1.05, 1.0), (.985, 1.04), (1.0, 1.0)))
+    p = s.over(s.layers([flat(0, 40, 2560, 80, K)], ground=VIOLET), s.press("gave-box", BOX, crop=(-1290, 61, 1290, 730)), s.press("gave-box", BOX, crop=(-1290, -900, 1290, 60), at=(0, -46), rest=VIOLET))
+    return s.ball(p, KNOT[0], KNOT[1] - 46, KNOT[2])
+
+
+STOP = (1131, 577, 143)  # of THE ANSWER.
+
+
+def sheet(s, x=0, y=0, z=1.0, rot=0.0):
+    """The answer, on a card."""
+    p = s.press("answer-sheet", (K, W, W, W, W), crop=ALL if z < .98 else (0, 0, 0, 0), at=(x, y), zoom=z, rot=rot)
+    c, d = np.cos(rot) * z, np.sin(rot) * z
+    return p, (x + c * STOP[0] - d * STOP[1], y + d * STOP[0] + c * STOP[1], STOP[2] * z)
 
 
 def answer(s, n):
-    """The box is open, and there it is."""
-    p = s.press("answer-box", (K, LEMON, K, VIOLET, LIME), pivot=(0, 720), zoom=pick(n, (1.05, .74), (.97, 1.10), (1.01, .98), (1.0, 1.0)))
-    return s.ball(p, 0, *pick(n, (-430, 150), (-250, 96), (-20, 40), (-52, 30), (-32, 30), (-40, 30)))
+    """The lid flies off, and out of the box comes a card, straight at us, until it stands square against the screen. It is a complete sentence, with its full stop."""
+    if n > 1:
+        p, dot = sheet(s, z=pick(n - 2, 1.05, .985, 1.0))
+        return s.ball(p, *dot)
+    front = lambda down: s.press("gave-box", BOX, crop=(-1290, 61, 1290, 730), at=(0, down))
+    x, y, z, rot = pick(n, (-60, -150, .56, .06), (10, -40, .82, -.045))
+    (card, dot), edge = sheet(s, x, y, z, rot), s.layers([flat(x, y, 2560 * z + 44, 1440 * z + 44, K, rot)], ground=None)
+    if n == 0:
+        lid = s.press("gave-box", BOX, crop=(-1290, -900, 1290, 60), pivot=KNOT[:2], at=(-20, -216), rot=-.05)
+        return s.ball(s.over(s.layers([flat(0, -110, 2560, 440, K)], ground=VIOLET), edge, card, front(40), lid), KNOT[0] - 20, KNOT[1] - 216, KNOT[2])
+    return s.ball(s.over(s.layers([], ground=VIOLET), front(130), edge, card), *dot)
 
 
 # ------------------------------------------------------------------ DELETE EVERYTHING.
+HUNG = -494  # where the machine comes to rest
+
+
 def delete(s, n):
-    """The word goes through a shredder. The full stop is too round for it."""
-    a = n - 5
-    inks, down = (K, W, TEAL, TEAL, TEAL), pick(n, -520, 26, -8, 0) if a < 0 else pick(a, 60, 170, 300, 440, 590)
-    top = cut(s, "delete-shredder", inks, (-1280, -720, 1280, min(-10, -10 - down)), at=(0, down))
-    shreds = s.press("delete-shredder", (K, W, PINK, TEAL, VIOLET), crop=(-1280, 20, 1280, 720), wave=(pick(a, 60, 30, 26, 24), 700, -1.4 * n, 0), grows=(0, 500), pivot=(0, 20), zoom=(1.0, pick(a, .55, .92, 1.0))) if a >= 0 else None
-    bar = cut(s, "delete-shredder", (K, K, K, K, K), (-1280, -14, 1280, 22), at=(0, 5 * (-1) ** n if a >= 0 else 0))
-    p = s.over(*[x for x in (s.layers([], ground=TEAL if a < 0 else VIOLET), cut(s, "delete-shredder", (TEAL,) * 5, (-1280, -720, 1280, 0)), top, shreds, bar) if x])
-    y = pick(n, -560, -300, -104, -96, -104) if a < 0 else pick(a, -260, -330, -290, -170, -104)
-    return s.ball(p, 760 - (0 if a < 0 else pick(a, 0, 14, 28, 42, 50)), y, 88, .85 if n == 2 else 1.0, pi / 2)
+    """We have hardly got it when it is taken away: a shredder climbs up through the card, and what comes out of it says DELETE. The full stop is too round for it."""
+    y, down = pick(n, 596, 556, 330, 20, -310, -524, -480, -498, HUNG), pick(n, -18, 8, 20, 90, 190, 330, 500)
+    k, hum = .86, 5 * (-1) ** n
+    card = s.press("answer-sheet", (K, W, W, W, W), crop=(-1290, -720, 1290, y - down), at=(0, down)) if n < 6 else None
+    strips = s.press("delete-strips", (K, W, None, None, None), crop=(-1290, -720 + (y - HUNG) / k, 1290, 720), pivot=(0, -720), at=(0, HUNG + 720), zoom=(1.0, k), wave=(pick(n, 0, 90, 80, 70, 60, 54, 44, 36, 32), 1500, 1.9 * n, 0), grows=(-500, 760))
+    p = s.over(*(x for x in (s.layers([], ground=TEAL), card, strips, s.layers([flat(hum, y, 2700, 80, VIOLET)], ground=None)) if x))
+    r = pick(n, 143, 132, 122, 112, 102, 92)
+    return s.ball(p, pick(n, 1131, 1126, 1100, 1050, 990, 915, 842, 780, 736, 708), y - 40 - r - pick(n, 0, 150, 60, 0, 0, 0, 14, 0), r, *pick(n, (.8, pi / 2), (1.2, pi / 2), (1.0, 0)))
 
 
 REST = [1300, 1300, 1300, 1300, 510, 0, -762, None]  # up to where the word is still there, frame by frame
@@ -204,7 +235,7 @@ def everything(s, n):
     if up_to is None:
         return s.ball(s.layers([], ground=K), *dot)
     p = s.press("everything-line", (K, PINK, None, BLUE, None), crop=(-1300, -740, up_to, 740), pivot=(0, 0), zoom=(1.0, pick(n, 1.22, .96, 1.01, 1.0)))
-    return s.ball(s.over(s.layers([], ground=W), p), *dot)
+    return s.ball(s.over(s.layers([], ground=LEMON), p), *dot)
 
 
 # ------------------------------------------------------------------ WHY ISN'T THAT ENOUGH?
@@ -230,14 +261,18 @@ def blanket(s, down, ink=BLUE):
 
 
 def enough(s, n):
-    """It rises over the edge of its glass, and goes on rising until it is a sea."""
-    up = pick(n, .50, 1.12, .96, 1.02, 1.0)
-    sway = dict(wave=(min(10 + 3 * n, 34), 900, 1.1 * n, 1), grows=(80, -300))
-    p = s.press("enough-glass", (K, W, PINK, W, BLUE), pivot=(0, 90), zoom=(1.0, up if n < 4 else 1.0 + .012 * (n - 4)), rest=PINK, **sway)
-    a = n - 5
-    if a >= 0:
-        p = s.over(p, blanket(s, pick(a, 440, 380, 300, 210, 120, 50, 0)))
-    return s.ball(p, 1100, pick(n, 40, -120, -30, -52, -46) - 8 * max(a, 0), 104)
+    """It is full to the brim. The full stop falls in and is the point of the question, and for that one large drop has to go over the edge."""
+    a = n - (F(143) - F(142.78))
+    x, z, high = 74, .95, .95 * pick(n, .93, 1.02, 1.0)
+    p = s.press("enough-brim", (NIGHT, W, PINK, CYAN, CYAN), pivot=(0, 720), at=(x, 0), zoom=(z, high), rest=PINK)
+    level, left = 720 - 1250 * high, x - 1214 * z
+    drop = pick(a - 3, ((left - 84, level + 16, 78), (left + 60, level - 52, 46)), ((left - 112, level + 136, 92), (left - 30, level - 10, 36)), ((left - 118, level + 330, 92), (left - 104, level + 60, 20)), ((left - 118, level + 620, 92), (left - 118, level + 290, 14)),
+                ((left - 118, level + 980, 92), (left - 118, level + 640, 14)), ((0, 0, 0), (0, 0, 0))) if a >= 3 else ((0, 0, 0), (0, 0, 0))
+    p = s.shader("brim", src=p, level=float(level), walls=(left, x + 1214 * z), swell=float(pick(a, 40, 46, 46, 44, 34, 28, 24) if a >= 0 else 28), one=CYAN, head=tuple(map(float, drop[0])), tail=tuple(map(float, drop[1])),
+                 crest=pick(a, (x + 1012, 90, 170, 0), (480, 130, 230, 60), (-260, 130, 250, 46), (-900, 110, 220, 20), (-1000, 40, 220, 0), (0, 0, 1, 0)) if a >= 0 else (0, 0, 1, 0))
+    if a < 0:
+        return s.ball(p, x + 1012, pick(n, -690, -640, -570), 126, pick(n, 1.1, 1.15, 1.2), pi / 2)
+    return s.ball(p, x + 1012, *pick(a, (-450, 128, .74, pi / 2), (-120, 126, 1.25, pi / 2), (270, 126, 1.2, pi / 2), (530, 126, .84, pi / 2), (482, 126, 1.06, pi / 2), (500, 128)))
 
 
 # ------------------------------------------------------------------ LET ME SLEEP. NO!

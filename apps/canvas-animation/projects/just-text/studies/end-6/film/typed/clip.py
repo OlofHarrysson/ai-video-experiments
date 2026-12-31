@@ -1,7 +1,8 @@
 """The typed lines, as Olof approved them in rough 11 (0 to 16, 48 to 56, 84 to 104, and the ending from 192, which is locked).
 
 New: a full stop leaves each scene. It turns red on the last ticks of the music, and the sentence it belonged to stays open:
-15.17 the one of "The end." hops and leaps at us, 55.05 the one of "No." drips out of the frame, 101 to 104 the one of "I'm in control." hops away."""
+15.17 the one of "The end." hops and leaps at us, 55.05 the one of "No." drips out of the frame, 101 to 104 the one of "I'm in control." hops away.
+The first of them is caught at it before that: at 10.77, while the cursor is dark, it steps aside. The cursor lights up and it freezes. In the next dark it is back."""
 import importlib.util
 from pathlib import Path
 
@@ -12,7 +13,7 @@ rough = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rough)
 FIRST, LAST = 0, rough.FRAMES
 CUTS = [frame_at(b) for b in (16, 48, 56, 84, 104, 192)]
-K = "#000000"
+K, W = "#000000", "#FFFFFF"
 
 
 def gone(x, y):
@@ -20,12 +21,18 @@ def gone(x, y):
     return dict(look="flat", colours=[K], clipBox=(x, y, 14, 14))
 
 
+STEP = 50.4  # from one typed letter to the next
+
+
 def leap(f):
     """The end."""
-    n = f - frame_at(15.17)
-    home = (-424, -63.5)
+    n, home = f - frame_at(15.17), (-424, -63.5)
     if n < 0:
-        return [], []
+        aside, caught, free, back = (f - frame_at(b) for b in (10.77, 11, 11.5, 11.76))
+        if aside < 0 or back > 1:
+            return [], []
+        x, y = (home[0] + 26, home[1] - 7) if aside == 0 or back >= 0 else (home[0] + STEP, home[1])
+        return [home], [(home[0] if back == 1 else x, home[1] if back == 1 else y, 9.0 if caught >= 0 > free else 7.6, 1.0, 0.0, None if caught >= 0 > free else W)]
     way = [(*home, 11), (*home, 9), (*home, 10), (*home, 9), (-418, -128, 13, 1.25, -1.4), (-396, -178, 24, 1.1, -.8), (-330, -190, 58, 1.1, -.2), (-170, -150, 170, 1.05, .2), (60, 0, 1180)]
     return [home], [way[min(n, len(way) - 1)]]
 
@@ -60,7 +67,8 @@ def away(f):
 
 def draw(s, f):
     homes, balls = leap(f) if f < CUTS[0] else drip(f) if CUTS[1] <= f < CUTS[2] else away(f) if CUTS[3] <= f < CUTS[4] else ([], [])
-    return s.ball(s.layers(rough.frame_layers(f) + [gone(*h) for h in homes]), balls)
+    p = s.layers(rough.frame_layers(f) + [gone(*h) for h in homes])
+    return s.ball(p, [balls[0][:5]], colour=W) if balls and len(balls[0]) > 5 and balls[0][5] else s.ball(p, [b[:5] for b in balls])
 
 
 def light(f):

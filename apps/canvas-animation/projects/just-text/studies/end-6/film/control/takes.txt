@@ -1,1 +1,3 @@
 in-slot in-slot-1
+finger-print finger-print-2
+bottle-jam bottle-jam-3

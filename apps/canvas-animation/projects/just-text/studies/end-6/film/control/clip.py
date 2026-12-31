@@ -1,7 +1,8 @@
 """Beats 104 to 128. I'M IN CONTROL, said by one exact instrument after another until every one of them slips, shuts or turns out to hang on strings;
 then eight naked voices, hardly lit: YOU COULD STOP THIS. WHY DON'T YOU STOP IT?
 
-Cold inks only. The one warm thing in every picture is the full stop. In THIS. it falls onto the line of the player, where the film really is at that moment."""
+Cold inks only. The one warm thing in every picture is the full stop. In THIS. it falls onto the line of the player, where the film really is at that moment;
+in YOU it is the print of the finger that could stop it."""
 from math import cos, pi, sin
 from pathlib import Path
 
@@ -190,13 +191,16 @@ def tin(s, n):
 
 
 def bottle(s, n):
-    """In a bottle, and the full stop is the cork."""
+    """In a bottle, and the full stop is the cork. On the note it pops; they all want out at once, and the N gets stuck in the neck."""
     a = ago(s, 113.5)
-    roll = pick(n, .05, -.02, 0, .012, .02) if a < 0 else pick(a, -.15, .11, -.10, .07, -.04)
-    p = s.press("imin-bottle", (DEEP, W, ICE, BLUE, BLUE), at=(-26, 0), zone=(1190, -20, 105, 150), inks2=(ICE, W, ICE, BLUE, BLUE), rot=roll, zoom=pick(n, 1.10, .96, .98), wave=(16, 900, 1.1 * n, 1), grows=(150, 420))
-    z = pick(n, 1.10, .96, .98)
-    x, y = 1160 * z - 26, -20 * z
-    return s.ball(p, x * cos(roll) - y * sin(roll), x * sin(roll) + y * cos(roll), 112)
+    if a < 0:
+        roll, z = pick(n, .05, -.02, .012, -.02, .03), pick(n, 1.10, .96, .98)
+        p = s.press("imin-bottle", (DEEP, W, ICE, BLUE, BLUE), rest=ICE, at=(-26, 0), zone=(1190, -20, 105, 150), inks2=(ICE, W, ICE, BLUE, BLUE), rot=roll, zoom=z, wave=(16, 900, 1.1 * n, 1), grows=(150, 420))
+        x, y = 1160 * z - 26, -20 * z
+        return s.ball(p, x * cos(roll) - y * sin(roll), x * sin(roll) + y * cos(roll), pick(n, 112, 112, 112, 118, 126))
+    p = s.press("bottle-jam", (DEEP, W, BLUE, ICE, ICE), rest=BLUE, pivot=(-1280, 0), at=(pick(a, 30, -34, 16, -8, 0), 0), zoom=(pick(a, .99, .955, .985, .97, .975), .98), rot=pick(a, .012, -.02, .012, -.006, 0),
+                bulge=(1160, -8, 210, pick(a, .05, .34, .10, .24, .16)), wave=(16, 900, 1.1 * n, 1), grows=(150, 420))
+    return s.ball(p, *pick(a, (1130, -330, 124, 1.35, -.9), (1184, -560, 108, .74, 0), (930, -618, 116, 1.25, .1), (700, -560, 112, 1.2, .5), (520, -604, 108, 1.1, -.4)))
 
 
 def vault(s, n):
@@ -349,10 +353,15 @@ def dont(s, f):
 
 
 def mirror(s, f):
-    """YOU, and where you should be a black mirror."""
+    """YOU, and where you should be a black mirror. The full stop leaves its line and is pressed against the glass: it is your own finger, and it stays when the light goes."""
     n = f - AH[6]
-    p = s.press("you-mirror", (K, W, DEEP, DEEP, DEEP), pivot=(0, -200), zoom=1.0 + .010 * n, at=(0, -40))
-    return player(s, s.shader("voice", src=p, v=voice(s)), f)
+    z = 1.0 + .010 * n
+    p = player(s, s.shader("voice", src=s.press("you-mirror", (K, W, DEEP, DEEP, DEEP), pivot=(0, -200), zoom=z, at=(0, -40)), v=voice(s)), f, 30 if n < 1 else 0)
+    x, y = -15 * z, -240 + 12 * z  # the middle of the mirror
+    if n < 3:
+        return s.ball(p, *pick(n, (0, 0, 0), (120, 230, 62, 1.35, -1.8), (x, y, 118))) if n else p
+    size = .62 * z * pick(n - 3, .66, 1.06, .985, 1.0)
+    return s.over(p, s.press("finger-print", (None, None, RED, None, None), pivot=(2, -5), at=(x - 2, y + 5), zoom=size))
 
 
 def stopit(s, f):

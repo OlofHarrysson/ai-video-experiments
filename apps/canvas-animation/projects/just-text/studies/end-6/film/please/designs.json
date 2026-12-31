@@ -149,6 +149,26 @@
    "style": "plates",
    "takes": 4,
    "prompt": "The exact text “EVERYTHING”, ten colossal letters in ONE single line from the left edge to the right edge of the frame, all of exactly the same height (three quarters of the frame), all standing on exactly the same straight line, all of about the same width, with a clear plain gap between every two of them. Every letter comes from a completely different world of lettering: a fat slab serif, a stencil, a 1967 psychedelic one, a condensed grotesque, a pixel letter, a brush letter, an inline letter, a blackletter one, a rounded balloon letter, a wild west one; and yet each one is simple and is recognised as its letter at once. The I is a small letter i whose dot is a perfectly round blue disc. Letters by turns white, green and black. Ground: flat red."
+  },
+  "gave-box": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “I GAVE YOU”: one colossal gift box, seen exactly from the front, fills the whole frame from edge to edge. It has two parts, with a straight horizontal line between them that runs through the whole picture: on top the flat lid, and on it in one line “I GAVE” in colossal black letters. The I is a tall upright capital, exactly as high and as heavy as the G, A, V and E beside it, with a clear space after it: nobody can overlook it. Below the lid the box itself, with “YOU” in even bigger black letters across the full width. On the lid sits a green bow with two big loops, and its knot is one perfect pure red disc. Lid and box white, letters black, bow green, ground flat blue. Nothing else in the picture is red."
+  },
+  "answer-sheet": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “THE ANSWER”: the front of one plain white card that fills the whole frame and runs off all four edges. On it, in two lines, the two words in colossal black letters, THE above and ANSWER below, both lines as wide as the frame, drawn with the calm certainty of somebody who has thought about it for a very long time: the clearest and most beautiful letters of the whole series, no trick, no decoration. After the R stands the full stop: one perfect pure red disc, large. Only black, white and that one red disc; no green, no blue, no edge of the card visible."
+  },
+  "delete-strips": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “DELETE” coming out of a paper shredder. One white sheet as wide as the frame hangs down from the top edge of the picture and is cut from top to bottom into about thirty-five narrow vertical strips with thin green gaps between them. Across these strips the word stands in six colossal, very tall, very heavy black letters that begin right at the top edge of the frame and reach down over three quarters of its height: perfectly readable across the cuts, the strips there hang almost straight. Only below the letters the ends of the strips swing apart, curl and fray, each of another length. Ground flat green. Only black, white and green; no red, no blue, no machine."
+  },
+  "enough-brim": {
+   "style": "plates",
+   "takes": 4,
+   "prompt": "The exact text “ENOUGH?”: one gigantic wide drinking glass, seen exactly from the front, fills the whole frame. The glass is nothing but one thick white line: left wall, bottom and right wall, almost at the edges of the frame, and both walls end clearly at the same height at the brim, a hand below the top edge of the picture. It is full to the very brim with flat blue water; the surface of the water is one calm level line that swells a tiny bit above the brim. In the water the word reads from wall to wall in one line of colossal black letters, as high as the water, swollen and bent like things seen through a full glass. The point of the question mark is one perfect pure green disc at the lower right. Above the water a strip of plain flat red. Nothing runs over, no drops, no foam, no straw."
   }
  }
 }

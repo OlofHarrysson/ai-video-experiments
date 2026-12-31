@@ -68,7 +68,7 @@ def wall(s):
 
 
 ALL = json.loads((WALL / "wall.json").read_text())
-AWAY = [1500, 940, 853, 92, 69, 64, 62.5, 61, 52, 42, 37.5, 36.5, 35.8, 35.2, 17.6, 15.7, 15.4, 15.4, 15.4, 15.4, 5]  # how wide one picture is, frame by frame
+AWAY = [1500, 940, 853, 92, 69, 64, 62.5, 61, 52, 42, 37.5, 36.5, 35.8, 35.2, 17.6, 15.7, 15.4, 15.4, 9.6, 2.6]  # how wide one picture is, frame by frame
 
 
 def glyph(c, h):
@@ -115,9 +115,10 @@ def tones(s):
 
 
 def millions(s, n):
-    """From one picture to nine million of them, in jumps on the notes: NINE at .26, MILLION at .75, WORDS at 1.25. In the end they are one dot."""
-    if n > 20:
-        return s.ball(s.layers([], ground="#07021F"), 0, 0, 17)
+    """From one picture to nine million of them, in jumps on the notes: NINE at .26, MILLION at .75, WORDS at 1.25. In the end they are one dot, alone in the dark, and
+    on the drum it is still alone."""
+    if n > 19:
+        return s.ball(s.layers([], ground="#07021F"), 0, 0, pick(n - 20, 17, 17, 28))
     cell = pick(n, *AWAY)
     if n < 8:
         (word, wide), high, deep = letters(s, "NINE", 33), "#2A16B8", "#0A0330"
@@ -155,11 +156,11 @@ AND = curve([(940, 640), (520, 340), (60, 10), (-330, -270), (-400, -470), (-170
 
 
 def and_(s, n):
-    """The full stop writes it, without lifting."""
-    to = pick(n, .42, .78, 1.0, 1.0, 1.0)
-    p = s.shader("stroke", way=AND, n=len(AND), w=122., gap=34., to=to, ink=VIOLET, ground=LEMON)
+    """It grows out of the full stop, both ways at once."""
+    to = pick(n, .50, .84, 1.0, 1.0)
+    p = s.shader("stroke", way=AND, n=len(AND), w=122., gap=34., since=pick(n, .10, 0.), to=to, ink=VIOLET, ground=LEMON)
     x, y = (np.interp(to, AND[:, 2], AND[:, i]) for i in (0, 1))
-    return s.ball(p, float(x), float(y), pick(n, 150, 150, 150, 178, 166))
+    return s.ball(p, float(x), float(y), pick(n, 150, 150, 178, 166))
 
 
 def not_one(s, n):
@@ -251,7 +252,7 @@ def not_there(s, n):
     return lay(s.ball(p, x - 10, y + pick(n, -160, -20, 16, 4, 10), 176) if n else p)
 
 
-PARTS = [(148, stops), (149, stack), (150, millions), (152, and_), (152.5, not_one), (153, of_them), (153.5, is_the), (154, last), (155, where), (156, not_here), (156.5, not_there)]
+PARTS = [(148, stops), (149, stack), (150, millions), (152.1, and_), (152.5, not_one), (153, of_them), (153.5, is_the), (154, last), (155, where), (156, not_here), (156.5, not_there)]
 SCENES = [(F(b), fn) for b, fn in PARTS]
 CUTS = [f for f, _ in SCENES[1:]]
 

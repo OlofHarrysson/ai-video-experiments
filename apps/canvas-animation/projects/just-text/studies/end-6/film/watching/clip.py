@@ -81,12 +81,13 @@ SLATS = [(-740, -248, -492), (-244, 248, 0), (252, 740, 494)]
 
 
 def blinds(s, n):
-    """A sentence on three slats. The cord with the full stop on it is pulled, and somebody has been standing there all the time."""
+    """A sentence on three slats. The full stop hangs on the cord; somebody pulls it off, and it turns out who has been standing there all the time."""
     open_, shake = pick(n, 1.0, 1.0, 1.0, .52, .10), pick(n, 26, -14, 6, 0, 0)
     p = s.layers([], ground=K) if n < 3 else eye(s, 0, -196, 250)
     p = s.over(p, *(s.press("someone-slats", (None, W, None, None, VIOLET), crop=(-1290, top, 1290, foot), pivot=(0, mid), zoom=(1.02, open_), at=(shake * (1 if i != 1 else -1), 0)) for i, (top, foot, mid) in enumerate(SLATS)))
     x, y = pick(n, (1040, 392), (1112, 402), (1082, 404), (1086, 520), (1086, 612))
-    return s.ball(s.shader("cord", src=p, a=(1086., -760.), b=(float(x), float(y)), thick=11., one=LEMON), x, y, 88)
+    p = s.shader("cord", src=p, a=(1086., -760.), b=(float(x), float(y)), thick=11., one=LEMON)
+    return s.ball(p, x, y, 88) if n < 3 else p
 
 
 def watching(s, n):

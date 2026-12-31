@@ -42,7 +42,7 @@ def bar(x1, y1, x2, y2, w, c):
 # ---- where the full stop is
 HEAD, HUB = (-292, -210), (-582, -14)
 STROKE = [(-1180, 230), (1130, -250), (-1130, -330), (1120, 60)]
-HINGE, ARM = (0, -500), 900  # the gate of HALT, and how far from its hinge the lamp hangs
+HINGE = (-1500, -470)  # what the barrier of HALT turns on; the lamp is in the middle of the picture
 CLOSER, CORNER = (-1090, -560), (1280, -720)
 WAY = [
     (F(37), *HEAD, 104), (F(38) - 1, *HEAD, 104),
@@ -128,17 +128,14 @@ def undo(s, f, n):
 
 
 def halt(s, f, n):
-    """One striped gate with the full stop for a lamp at its tip. It swings through under the word from one side to the other, as a railwayman swings his lantern."""
-    a = pi - pick(n, -.10, .06, .34, .86, 1.50, 2.12, 2.62, 2.95, 3.14, 3.24)
-    ux, uy = cos(a), sin(a)
-    x, y = HINGE[0] + ARM * ux, HINGE[1] + ARM * uy
-    lean = pick(n, .30, -.10, .03, -.04, -.09, -.06, .02, .05, .02, 0)
-    word = s.layers([solid("halt2", K, skew=lean, **fit("halt2", 2500, 890, y=250))], ground=ORANGE)
-    along = lambda t, w, half, c, tilt=0: bar(HINGE[0] + ux * (t - half) , HINGE[1] + uy * (t - half), HINGE[0] + ux * (t + half), HINGE[1] + uy * (t + half), w, c)
-    arm = [bar(HINGE[0] - 210 * ux, HINGE[1] - 210 * uy, x, y, 178, ORANGE), bar(HINGE[0] - 190 * ux, HINGE[1] - 190 * uy, x, y, 138, W), *[along(t, 138, 46, K) for t in range(-144, 760, 184)]]
-    picture = s.ball(s.over(word, s.layers(arm, ground=None)), [(*HINGE, 118, 1, 0), (x, y, 216, 1, 0)], colour=ORANGE)
-    picture = s.ball(picture, [(*HINGE, 96, 1, 0), (x, y, 196, 1, 0)], colour=K)
-    return s.ball(picture, x, y, pick(n, 150, 138, 136))
+    """We come up to it fast, and the barrier falls. The full stop is its lamp."""
+    a, z = pick(n, -.17, -.05, .024, -.013, .006, 0), pick(n, .84, .96, 1.0)
+    word = s.layers([solid("halt2", K, **fit("halt2", 2500 * z, 940 * z * pick(n, 1.0, 1.0, .93, 1.03, .99, 1.0), y=228 + pick(n, 0, 0, 34, -14, 5, 0)))], ground=ORANGE)
+    p = s.shader("barrier", src=word, hinge=HINGE, turn_=a, thick=188., pitch=400., rim=20., one=W, two=K, line_=ORANGE)
+    x, y = HINGE[0] - HINGE[0] * cos(a), HINGE[1] - HINGE[0] * sin(a)
+    blink = n - (F(41.5) - F(41))
+    r = pick(blink, 196, 178, 172) if blink >= 0 else pick(n, 146, 146, 160, 146)
+    return s.ball(s.ball(s.ball(p, x, y, r + 78, colour=ORANGE), x, y, r + 58, colour=K), x, y, r)
 
 
 def esc(s, f, n):

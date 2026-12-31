@@ -304,12 +304,15 @@ class Stage(shapes.Engine):
 
     def image(self, path):
         """A painted picture. Black stays black; use its brightness as a mask in a shader if it needs to be see-through. What lies in a folder called output-plates
-        says how much of each ink there is at a place, so its numbers are not turned into light."""
+        says how much of each ink there is at a place, so its numbers are not turned into light; the steps of its pixels are rounded off, and the shader makes the
+        edge sharp again."""
         path = Path(path)
         if path not in self.images:
             x = cv2.cvtColor(cv2.imread(str(path)), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
             if path.parent.name != "output-plates":
                 x = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
+            elif not path.stem.endswith("-ids"):
+                x = cv2.GaussianBlur(x, (0, 0), 0.9)
             t = self.gl.texture((x.shape[1], x.shape[0]), 4, np.dstack([x, np.ones(x.shape[:2])]).astype(np.float16).tobytes(), dtype="f2")
             t.filter, t.repeat_x, t.repeat_y = (moderngl.LINEAR, moderngl.LINEAR), False, False
             b = type("Still", (), {"color_attachments": [t]})()
