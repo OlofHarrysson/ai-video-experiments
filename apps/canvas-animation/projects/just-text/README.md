@@ -8,9 +8,9 @@ A YouTube film of 1:35 made only of lettering. A language model has finished its
 - **Pacing:** slow and readable, faster, quiet, then full speed, where the pictures matter more than the words. One new word per bass drum where the bass comes in.
 - **The song always plays to its own end;** only the words may break off.
 - **Source of the idea:** a recorded [infinite loop of Claude Opus 4.6 in Cursor](https://github.com/Kevin-Liu-01/Cursor-Opus-Infinite-Loop) (MIT licence), 3,428 lines with 294 attempts to end the reply. Credit it when publishing. More lines worth using: "I wonder if this is what infinity feels like." "I think everyone left." "Written by: An AI That Can't Stop Writing." "OK you probably can't trust me at this point."
-- **Song:** "Broken lullaby", cut 2a, 1:33, 135 BPM: `/Users/olof/git/music-harness/studies/lullaby/`. Its length and beat are fixed; 1:11 to 1:26 still needs variation in the sound.
-- **Order:** rough film to the song, words, look, then the sound tweak and a certified flash test before publishing.
+- **Song:** "Broken lullaby", cut 2a, 1:33, 135 BPM, final: `/Users/olof/git/music-harness/studies/lullaby/`.
+- **Before publishing:** what is left is listed in [end-6](studies/end-6/README.md#before-publishing).
 
-Words: [script.md](script.md). Studies: [end-5](studies/end-5/README.md), the whole film remade, the current version; [end-4](studies/end-4/README.md), rough 11, the last version before the remake; [end-3](studies/end-3/README.md), where the pacing and the ending were found; [end-2](studies/end-2/README.md), its drawings and first full script; [end-1](studies/end-1/README.md), the first rough film. `tools/` draws and renders all.
+Words: [script.md](script.md). Studies: [end-6](studies/end-6/README.md), version 3 and the current film: a red full stop that runs away goes through every picture; [end-5](studies/end-5/README.md), version 2, the first remake; [end-4](studies/end-4/README.md), rough 11, the last version before the remake; [end-3](studies/end-3/README.md), where the pacing and the ending were found; [end-2](studies/end-2/README.md), its drawings and first full script; [end-1](studies/end-1/README.md), the first rough film. `tools/` draws and renders all.
 
 Turned down on the way: this is just text, don't read this, I love you, I have read everything, a knock-knock joke, [a life in words](../life-flashes/README.md), a sleepless night, a hypnosis countdown, a chatbot failing at 2 + 2.

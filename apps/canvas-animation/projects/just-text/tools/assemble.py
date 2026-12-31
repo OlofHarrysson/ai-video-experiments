@@ -6,7 +6,7 @@
 
 FILM is a folder like studies/end-6/film. Sections named at the end are rendered again; the others are reused from FILM/output-parts/ if they are there.
 ..56 stops at beat 56."""
-import json, subprocess, sys
+import json, subprocess, sys, tempfile
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -30,9 +30,15 @@ for name, a, b in json.loads((FILM / "sections.json").read_text()):
         subprocess.run([sys.executable, str(TOOLS / "play.py"), str(FILM / name / "clip.py"), "film", str(path), height, str(first), str(last)], check=True)
     n = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout)
     assert n == last - first, f"{path.name} has {n} frames, not {last - first}"
-    files.append(path)
-listing = parts / "list.txt"
-listing.write_text("".join(f"file '{p.name}'\n" for p in files))
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-i", str(SONG), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                "-t", str(total / FPS), "-af", f"apad=whole_dur={total / FPS}", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True)
+    files.append((path, n))
+with tempfile.TemporaryDirectory(dir=parts) as room:
+    room, lines = Path(room), []
+    for path, n in files:  # the pictures alone: the sound of a section would push the next one off its place
+        subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:v", "-c", "copy", str(room / path.name)], check=True)
+        lines.append(f"file '{path.name}'\nduration {n / FPS:.6f}\n")
+    (room / "list.txt").write_text("".join(lines))
+    # every frame exactly on its time, from 0 on, so that none is dropped or doubled when the film is encoded again
+    exact = "setts=pts=round(PTS*TB*24)/24/TB:dts=round(DTS*TB*24)/24/TB,h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(room / "list.txt"), "-i", str(SONG), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-bsf:v", exact,
+                    "-video_track_timescale", "24000", "-af", f"apad=whole_dur={total / FPS},atrim=end={total / FPS}", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", out], check=True)
 print(f"{out}: {total} frames")

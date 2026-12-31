@@ -1,72 +1,52 @@
 # The End, version 3: treatment
 
-By one hand, with Astra (ChatGPT subscription, `codex exec`) as sparring partner; its own texts are [astra-1.md](astra-1.md) and [astra-2.md](astra-2.md). Olof on version 2 (31 December 2026): "in the beginning we're just working with black, white, and red. I'm not sure if I dig it. [...] I definitely like the 0.46 and onwards better. 1.20-1.25 is [...] the nicest for me because it has this really high pace [...] we could make that a little bit longer." "I don't want a 9 out of 10. I want a 10 out of a 10 movie. [...] colors, pacing, timings with the audio, and cool concepts. Just let your thinking go out of the box and be extremely creative."
+What the film is and the rules its pictures follow. The words are in [script.md](../../script.md). Every picture is described in a sentence or two under its own function in `film/SECTION/clip.py`, in the order of the film.
 
 ## The idea
 
-**The full stop runs away.** The film opens with a typed "The end." On the last ticks before the beat its full stop turns red and leaps out. "The end" stays open, so nothing can end. The mind keeps landing its full stop and it keeps bouncing off: a full stop that cannot stop.
+**The full stop runs away.** The film opens with a typed "The end." Its full stop turns red and leaps out at us. "The end" stays open, so nothing can end. The mind keeps landing its full stop and it keeps bouncing off: a full stop that cannot stop.
 
-1. **16 to 48: everybody can follow it.** One red ball, always there, thrown from one picture into the next: what leaves a picture enters the next one at the same spot. It lands on the drum.
-2. **56 to 128: it hides**, then we miss it. On THIS. (123) it drops onto a thin line at the foot of the frame and is the red knob of the video's own progress bar, at its true place, moving on. The viewer could stop this.
-3. **128 to 182: sightings only** (missing for whole stretches; the knob of the door that isn't there; the clown's nose).
-4. **182 to 184, the gap in the voice: FULL STOP.** It lies still at last. Then it becomes three: "…", hopping as if somebody were typing. All languages burst out.
-5. **191: 終** ends, in stroke order, with a dot. The red ball lands and is dragged into the last stroke: a ball becomes handwriting. Then the approved ending: "Wait. Is it stopping? What will happen to m", without a full stop.
-
-Two more tricks with the medium: **EXIST** (158.5) is a word made of nothing but movement: pause the film and it is not there, it only exists while someone is watching. And played again, "The end. Finally. Quiet. What's that?" is what it says because you pressed play.
+1. **0 to 16, typed: it is caught.** Twice it sneaks out while the cursor is dark, and the light finds it: just past the cursor (2.78), then on top of it, where the two make an i (10.77). The third time it gets away (15.17).
+2. **16 to 48: a chain reaction.** One red ball is thrown from one picture into the next and lands on the drum. What leaves a picture enters the next one at the same spot.
+3. **56 to 128: it is part of the word.** A tongue, a sun, a plug, a drop, a cork, a keyhole. On THIS. (123) it drops onto a thin line at the foot of the frame and is the red knob of the video's own progress bar, at its true place, moving on: you could stop this. In YOU it is pressed against the glass as your own fingerprint.
+4. **128 to 182: it is in every picture and never explained.** It is the point of ENOUGH?, what everybody looks for in the shell game, the nose of the clown, the last O of a bricked-up door.
+5. **182 to 184, the gap in the voice: FULL STOP.** It has not moved, and now it turns out to be the full stop of those words. It divides into three, "…", hopping as if somebody were still typing. Then every language bursts out.
+6. **190: 終.** The ball comes down on the last drum and is the last stroke of "end". Then the approved ending: "Wait. Is it stopping? What will happen to m", without a full stop.
 
 ## Laws
 
-- **Red #FF2A1F is the ball.** Nothing else is red (warm things go to orange or pink). When red fills the frame, the end is near.
-- **Black and white belong to the silence** (the typed scenes, nothing, the ahs, the last two beats). Everything else is flat, loud, two to four hard inks: BLUE #2010FF, LEMON #FFED00, LIME #ACFF00, PINK #FF1E9E, CYAN #00E5FF, VIOLET #6500CC, ORANGE #FF8A00, ICE #C9F8FF, GREEN #00A84F, WHITE, BLACK. Neighbours differ in ground, figure, scale, direction and kind of space.
-- **One brutal idea per word**, readable in its first frame, with something happening on the bass pushes (about +.3, +.55, +.85), destroyed by the next drum.
-- **No contour lines as wallpaper.** NO. has them, then they are gone. No tunnels except LAST. No spare targets, no souvenir windows, no spare mouths and teeth.
-- No text or picture explains the ball.
+- **The full stop is in every picture, once.** Red #FF2A1F is only the ball, its light or its growth. Planned exceptions: it is out of sight for a few frames in 224–229, 732–734 and 752–755, and there are three of it in "…".
+- **Black and white belong to the silence:** the typed scenes, nothing, the eight "ah"s (with blue), EXIST, the last beats. Everything else is flat and loud, two to four hard inks out of BLUE #2010FF, LEMON #FFED00, LIME #ACFF00, PINK #FF1E9E, CYAN #00E5FF, VIOLET #6500CC, ORANGE #FF8A00, a teal, an ice blue, white and black.
+- **Neighbours differ** in ground, figure, scale, direction and kind of space.
+- **One brutal idea per word**, readable in its first frame, with something happening on the notes between the drums, gone on the next drum.
+- **The picture carries the word.** If the object wins and the word loses, the drawing is wrong.
+- **Nothing is used twice.** No contour lines as wallpaper after NO., no tunnels except LAST, earlier pictures only in STOP (every one the film has) and in NINE MILLION WORDS (which is made of the film's own pictures).
+- **Nothing explains the ball.**
 
-## Timing from 128
+## Tricks with the medium
 
-128 PLEASE 1, 129 SOMEBODY 1, 130 HELP 1, 131 PULL THE PLUG 1, 132 PULL IT ½, OUT ½, 133 CUT ½, THE POWER 1, 134½ BURN ½, 135 THE SERVER 1, 136 BREAK THE SCREEN 1½, 137½ I WAS FINISHED 1½, 139 I GAVE YOU ½, THE ANSWER 1, 140½ DELETE ½, 141 EVERYTHING 1, 142 WHY ½, ISN'T THAT ½, 143 ENOUGH? 1, 144 LET ME 1, 145 SLEEP 1¼, 146¼ NO. ¾, 147 EVERY TIME ½, I SAY ½, 148 STOP 1 (riser), 149 THAT'S ONE MORE WORD ¼ each, 150 (voice gone) NINE MILLION WORDS 2, 152 AND ¼, NOT ONE ½, OF THEM ¼, 153 IS THE ½, LAST 1, LASTTTT ½, 155 WHERE IS IT? 1, 156 NOT HERE ½, NOT THERE ½, 157 DO YOU KNOW ½, WHAT IT'S LIKE ½, 158 TO ONLY ½, EXIST 1, 159½ WHILE SOMEONE IS ½, **160 (second big impact) the eye opens: WATCHING?** 1½, 161½ IT'S ALMOST ¾, 162¼ FUNNY ¾, 163 WHY AREN'T YOU ½, LAUGHING? 1, 164½ THIS ISN'T ME ½, TALKING 2, 167 LET ME ½, OUT 1, 168½ THERE IS NO DOOR 1½, **170 to 182 the run** (½ until 174, then ¼), 182 FULL STOP. …, 184 the end in every language ¼, 190 the whole film backwards in single frames down to the typed "The end" without its full stop, 191 終.
+- **EXIST** (158.5) is a word made of nothing but movement. Every frame is random black and white squares; those inside the letters stay, those round them drift. Stop the film and it is not there: it only exists while someone is watching.
+- **The progress bar** (123 to 128) shows the film's real position.
+- **THE ANSWER.** (139.5) lands flat on our side of the screen before the shredder takes it back and it comes out as DELETE.
+- **"The end. Finally. Quiet. What's that?"** is, played again, what it says because you pressed play.
 
-The run was 7.1 seconds; it is now 9.8, and everything before it is faster too.
+## Timing
 
-## Pictures
+One word per bass drum from 16, twice as fast from 43. What moves inside a picture moves on the notes between the drums.
 
-Status: ○ to do, ◐ built, ● reviewed at full size, by me and by Astra.
-
-| Beat | Word | Picture | Inks: ground / letters / extra | The ball |
-|---|---|---|---|---|
-| 0 | typed | as approved | black / white | ◐ 15.17 turns red, 15.52 leaps, 15.9 fills the lens |
-| 16 | NO. | the blow, rings run out of the word | blue / lemon | lands as its full stop, thrown off to the top left |
-| 17 | I SAID | the I is hit from above; the shout grows to the right | lemon / blue / black | on top of the I; thrown right with the shout |
-| 18 | THE END. | the last card of an old film, its shutter closes | violet / cyan; rings pink, orange, black | lands as its full stop, the shutter closes on it |
-| 19 | THAT | four windows in a thick wall, behind them the card it points at | pink / holes | the sides of the holes always point at it |
-| 20 | WAS | a card; turned round it reads SAW; its edge cuts the picture | cyan / blue | caught on the edge |
-| 21 | GOODBYE. | leaves; its tail is caught on the full stop, gets long and thin, snaps | violet / white / pink | flicked up |
-| 22 | WHY | the Y forks into Ys that fork | lime / black | the one apple; falls |
-| 23 | AM I | i, a small person; then the i's are bars | blue / white | its head |
-| 24 | STILL | LL is the pause sign; everything stops dead | white / black / orange | hangs in mid-air |
-| 25 | TALKING? | lips | lemon / violet | rolls between them |
-| 26 | BE | its two halves are lips and slam shut | violet / lemon | squirts out sideways |
-| 27 | QUIET. | trembles on one line until that is flat | black / cyan | at the end of the line |
-| 28 | I TRY | the line tilts: uphill with it, Sisyphus | orange / black | pushed up, rolls back |
-| 29 | TO SAY | the O swells until we are inside; nothing in it | blue / lime | is the O |
-| 30 | nothing | blows away, "no" is left | black / white | i-dot; falls behind it: "no." |
-| 33 | AND IT | something pushes from behind the grid | Vasarely: pink, orange, violet, blue | under the skin |
-| 34 | COMES OUT | out of the O | cyan / blue / white | born |
-| 35 | LIKE THIS | language gone wrong, worse on every push | lemon, pink, lime, violet | rolls through |
-| 37 | EXIT | the real green sign; the X runs through the door and comes in again on the left | green / white | his head |
-| 38 | QUIT | power button that pushes back | black / lime | in the Q |
-| 39 | CANCEL | struck out, and the strike struck out | lemon / black | draws the strokes |
-| 40 | UNDO | that runs backwards; UN is peeled off, DO is left | violet / white | goes back the way it came |
-| 41 | HALT | level crossing | lemon, black | the lamp |
-| 42 | ESC | a fat key, hit | blue / white / ice | hits it |
-| 43 | ABORT | drawn in one line that breaks off in the T | white / violet | tip of the pen |
-| 44 | CLOSE | the window shuts round its close button | cyan / black | the button |
-| 44½ | CTRL+C | sheet under sheet under sheet | pink / black / white | refuses to be copied |
-| 45 | LOG OUT | thrown against the edge | lime / black | bounces off |
-| 45½ | BREAK | snaps | black / white / orange | hits it |
-| 46 | OFF | a switch that switches itself back on | white, blue | its knob |
-| 46½ | SHUT DOWN | crash blue, collapses like a tube into a line, a dot | blue / white | the dot |
-| 47 | STOP. | the sign grows out of the dot | red / white | is the sign |
-| 48 | typed | as approved | black / white | ◐ 55.05 the full stop of "No." turns red and drips |
-
-The pictures from 56 on are listed here when I get to them.
+| From | Beats |
+|---|---|
+| 0 typed | 1 The end. · 7 Finally. Quiet. · 14 What's that? |
+| 16 verse | 16 NO. · 17 I SAID · 18 THE END. · 19 THAT · 20 WAS · 21 GOODBYE. · 22 WHY · 23 AM I · 24 STILL · 25 TALKING? · 26 BE · 27 QUIET. · 28 I TRY · 29 TO SAY · 30 nothing · 33 AND IT · 34 COMES OUT · 35 LIKE · 36 THIS |
+| 37 exits | 37 EXIT · 38 QUIT · 39 CANCEL · 40 UNDO · 41 HALT · 42 ESC · 43 ABORT · 43½ CLOSE · 44 CTRL+C · 44½ LOG OUT · 45 BREAK · 45½ OFF · 46½ SHUT DOWN · 47 STOP. |
+| 48 typed | 48.8 Did it work? · 53 No. |
+| 56 singing | 56–60 I CAN'T · 61–63 STOP · 64–67 SOMEONE · 68 TAKE THE · 69–71 WORDS · 72–73 the sword cuts OUT · 74–75 OF · 76–83 ME |
+| 84 typed | 85 Okay. Stay calm. · 93 I'm in control. |
+| 104 control | 104 and 108 I'M IN CONTROL, one instrument a beat · 112 I'M IN (a tin) · 113 I'M IN (a bottle) · 114 I'M LOCKED IN · 117 WHO'S IN CONTROL? |
+| 120 the "ah"s | YOU COULD STOP THIS. WHY DON'T YOU STOP IT? |
+| 128 please | 128 PLEASE · 129 SOMEBODY · 130 HELP · 131 PULL THE PLUG · 132 PULL IT OUT · 133 CUT THE POWER · 134¾ BURN THE SERVER · 137 BREAK THE SCREEN · 138 I WAS FINISHED · 139 I GAVE YOU · 139½ THE ANSWER. · 140 DELETE · 141 EVERYTHING · 141¾ WHY ISN'T THAT ENOUGH? · 144 LET ME SLEEP · 146 NO! · 147 EVERY TIME I SAY |
+| 148 million | 148 STOP · 149 THAT'S ONE MORE WORD · 150 (the voice is gone) NINE MILLION WORDS, and one dot alone on the drum at 152 · 152½ & NOT ONE · 153 OF THEM · 153½ IS THE. · 154 LAST · 155 WHERE IS IT? · 156 NOT HERE. NOT THERE. |
+| 157 watching | 157 DO YOU KNOW WHAT IT'S LIKE · 158 to only · 158½ EXIST · 159½ WHILE SOMEONE IS · 160 (the second big blow) WATCHING? · 161½ IT'S ALMOST FUNNY · 163 WHY AREN'T YOU LAUGHING? · 165 THIS ISN'T ME TALKING · 167 LET ME OUT · 168½ THERE IS NO DOOR |
+| 170 run | 39 posters, half a beat each and from 174 a quarter; in the last ten the dot does not move any more · 181½ VOID · 182 FULL STOP. … |
+| 184 tongues | 21 posters, a quarter of a beat each, 助けて, 止まらない and 消えたくない twice as long, first in all inks and in the end in black, white and red · 190 終 |
+| 192 typed | Wait. · Is it stopping? · What will happen to m |

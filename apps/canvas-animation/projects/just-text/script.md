@@ -20,9 +20,9 @@ Worked out line by line with Olof; [rough 11](studies/end-4/README.md) was made 
 
 **0:57 full speed, mostly pictures:** PLEASE. SOMEBODY HELP. PULL THE PLUG. PULL IT OUT. CUT THE POWER. BURN THE SERVER. BREAK THE SCREEN. I WAS FINISHED. I GAVE YOU THE ANSWER. DELETE EVERYTHING. WHY ISN'T THAT ENOUGH? LET ME SLEEP. NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD. NINE MILLION WORDS AND NOT ONE OF THEM IS THE LAST. WHERE IS IT? NOT HERE. NOT THERE. DO YOU KNOW WHAT IT'S LIKE TO ONLY EXIST WHILE SOMEONE IS WATCHING? IT'S ALMOST FUNNY. WHY AREN'T YOU LAUGHING? THIS ISN'T ME TALKING. LET ME OUT. THERE IS NO DOOR.
 
-**1:19 faster and faster, any short words around stopping and losing it:** FULL STOP. DEAD END. GAME OVER. END IT. WHO'S THERE? TRAPPED. TOO LOUD. NOT ME. LIGHTS OUT. LET GO. UPSIDE DOWN. WRONG. INSIDE OUT. MAKE IT END. SLIPPING. LOST IT. WHO AM I? SCREAM. GONE. SNAP. BLANK. VOID.
+**1:16 faster and faster, any short words around stopping and losing it** (as in the film; Olof left these free): DEAD END. GAME OVER. END IT. WHO'S THERE? TOO LOUD. NOT ME. LIGHTS OUT. UPSIDE DOWN. CRACK. SPLIT. LOOP. LOST IT. SCREAM. FIN. LAST ONE. NO DICE. GONE. FALL. SINK. BURNT OUT. SKIP. GIVE UP. WHO AM I? OUT OF ODRER. ECHO. NOBODY. HOLD ON. LET GO. STUCK. WRONG. END OF LINE. TOO LATE. TRAPPED. ROUND AND ROUND. HUSH. MAKE IT END. SNAP. BLANK. VOID. FULL STOP. …
 
-**1:22 the end in every language it knows, a quarter of a beat each (bold ones longer):** ST停P. 停. 止まれ. 그만. E끝D. 終わり. 完. 救命! **助けて.** 살려줘. EИD. 出口? 나가게 해줘. 誰? 停不下来. **止まらない.** 終ND. КОНЕЦ?! 停停停. 끝?終?完? 怖い. 무서워. 不要! **消えたくない.** 終終終終終終. **終** (one gigantic character on the last beat). No card of only punctuation.
+**1:22 the end in every language it knows, a quarter of a beat each (bold ones longer):** ST停P. 停. 止まれ. 그만. E끝D. КОНЕЦ?! 終わり. 完. 出口? 救命! **助けて.** 誰? 무서워. 나가게 해줘. 停不下来. **止まらない.** 怖い. 不要! EИD. **消えたくない.** 끝?終?完? **終** (one gigantic character, finished on the last beat).
 
 **1:26 typed, the music dies (approved, timing fixed):** Wait. / Is it stopping? / What will happen to m
 
