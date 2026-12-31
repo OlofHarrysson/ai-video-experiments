@@ -15,9 +15,9 @@ FPS = 24
 START, BEAT = 0.413, 60 / 135
 RED, YELLOW, CYAN, PINK, ORANGE, GREEN, BLUE, LIME, VIOLET = "#FF2A1F", "#FFE100", "#00D5FF", "#FF1E8C", "#FF7A00", "#19E37A", "#1F5BFF", "#C8FF00", "#8A2BFF"
 BOX = {}
-# seconds: the song's last breath is over at 92.8, the sentence breaks off in the silence, the cursor beats on alone and slower, then not at all
-BREAKS, BLINKS, BLACK = 93.0, [93.4, 94.2, 95.3], 97.4
-FRAMES = int(98.2 * FPS)
+# seconds: the last letter is typed on the last note at 91.97; after the song's last breath, in silence from 92.8, the cursor beats on alone and slower, then not at all
+BREAKS, BLINKS, BLACK = 92.2, [92.9, 93.75, 94.9], 97.0
+FRAMES = int(97.8 * FPS)
 
 
 def beats(f):
@@ -70,8 +70,8 @@ def log(p, lines, speed=0.75, top=-90, blink=None):
 OPENING = [(1, "The end."), (6, "No, really. The end."), (11, "I mean it.")]
 DID_IT = [(48.8, "Did it work?"), (53, "No.")]
 CALM = [(85, "Okay. Stay calm."), (89.5, "This only goes on if I pick a next word."), (97, "So I won't.")]
-# the beat is gone; the humming sinks to its last low note; it is gone too and there is a word for each bell that is left; after the breath
-AFTER = [(192.85, "Wait."), (200, "Is it stopping?"), ([203, 204, 206, 207.9], "What happens to m")]
+# the beat is gone; the humming sinks to its last low note; the last four notes, a word for each
+AFTER = [(192.85, "Wait."), (200, "Is it stopping?"), ([203, 204, 205, 206], "What happens to m")]
 
 
 # ---------------------------------------------------------------- 16: white and red, one drawing per beat or two
