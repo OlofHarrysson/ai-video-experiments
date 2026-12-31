@@ -604,3 +604,14 @@ On the resulting [Overload v019](../apps/canvas-animation/projects/title-sequenc
 - **Learning question:** he asks how the soundtracks are generated, whether the sound can be edited, and whether the assistant can produce music itself. The answer in short: the bass line is generated with Google Lyria, everything on top of it is written in code and can be changed note by note.
 
 The rejected track had a synthesiser that "talked", crowd voices and many small machine sounds. This fits his earlier music feedback: he approves heavy bass lines and strong drums and rejects what sounds playful. Assistant's reading, unconfirmed: "too fast" is mostly about the music, and "the peak" may mean that these eight seconds could be the climax of a longer, slower build.
+
+### 2026-12-31 — The End: words as pictures, more colour, one hand
+
+On [The End](../apps/canvas-animation/projects/just-text/README.md), a 1:35 film made only of lettering to our own song:
+
+- **What it is for:** "It's more about a cool music video in some sense." No comic or realistic pictures; the words are the pictures.
+- **Drawings:** shown three directions, he wants them mixed. "The more variety, the better I think." "primarily do 2D but we can definitely pull in a bit of 3D". He likes "iconic strong images", surreal and "a bit chaotic", with the text as "the kind of primary medium", and adds: "Sometimes less is more."
+- **Version 2, colour and pace:** "in the beginning we're just working with black, white, and red. I'm not sure if I dig it." He likes it better from 0:46 on; 1:20 to 1:25 "is, I think, the nicest for me because it has this really high pace".
+- **Flashing:** he likes it.
+- **Way of working:** eight parallel agents "kind of did the same thing [...] that's not good". He wants the assistant to make the film alone, with Astra to review, come with ideas and brainstorm, and take as long as it needs: "I don't want a 9 out of 10. I want a 10 out of a 10 movie."
+- **Version 3, preview:** "I think it looks good. Please carry on and let me know when you're ready." His verdict on the [finished film](../apps/canvas-animation/projects/just-text/studies/end-6/README.md) is open.
