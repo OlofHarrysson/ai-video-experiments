@@ -651,3 +651,18 @@ On the [style board](../apps/canvas-animation/projects/just-text/studies/end-8/R
 - **Movement:** "The video, though, looks pretty good - so I think the pacing is pretty good and the animation and the movement were pretty enjoyable to watch. But I think I would like to have it a bit more intense, intensive towards the end".
 - **Order of work:** "let's first try to fix the kind of style references so that we can, because it's hard to say something about animations before you're kind of happy with the style references, right?"
 - Assistant's reading, not confirmed: his favourites in version 3 and number 47 share big, solid, clean letters, one idea, few colours and a red full stop that is part of the idea. "Too simple" was answered with more lines; what was missing was light, depth, paint and mystery.
+
+### 2027-01-01, The End: marks on the 40 posters
+
+On the [posters in nine styles](../apps/canvas-animation/projects/just-text/studies/end-9/README.md), by number (`numbers.json` there says which is which):
+
+- **Light is his favourite style:** "I think light is my favorite. I think this has a lot of potential." Likes PULL THE PLUG 18, VOID 16, NOT ME 17, I CAN'T STOP 21, WHO'S THERE? 22; ECHO 20 and FALL 19 "could also be really good. I guess they're not as amazing as other ones."
+- **Photos:** "cool but they're a little bit, I don't know, freaky and morbid. [...] If we want to have some photos I think it should be a little bit clean." Likes 4, 5, 2; 1 "is cool so that one we could keep"; 7 "could work actually. If that becomes an animation it could be kind of cool"; 8 could work. Dislikes 3, 6, 9, 10.
+- **Flat lettering is too simple:** 11 is good, but 12 to 15 "just seem a bit simple [...] it's just two or three colors. It needs to have more layers or something a little bit more advanced. [...] It might be that they work very well in animation because there are things I'm missing there but I want the movie to look extremely polished. Basically a lot of work has gone into it."
+- **Cut-out hands and figures:** 23, 25 and 26 cool, 24 "maybe, maybe not".
+- **One light in the dark:** 27 and 28 "pretty cool"; 29 (THE END on a curtain), "I don't really see the point".
+- **Real things:** "I don't understand this category"; 30 might work, 31 and 32 not.
+- **Towers:** "it could work. [...] it's like text but it's not normal text. It's [...] some sort of custom text so we can try that."
+- **Under the skin:** 36 "looks pretty cool", 37 "not as much actually".
+- **Brush:** 38, 39, 40 "pretty nice. I wonder if we want to detail them more or if we want to keep it simple".
+- Assistant's reading, not confirmed: "too simple" means flat. What he likes has light, depth, reflections or a real material, or a letter form made for the word; he does not ask for more objects or lines.

@@ -1,0 +1,40 @@
+# The End, version 4 as pictures: light, and a way out of the black room
+
+The whole film in order as still pictures, and five of them moving to the song. **Waiting for Olof:** which numbers are right or wrong, whether the brush words stay simple or get depth, and whether the moving light keeps what the stills promise. Nothing else is built before that.
+
+- **Why:** of the nine styles in [end-9](../end-9/README.md) he chose light: "I think light is my favorite. I think this has a lot of potential." Flat lettering is "too simple"; "I want the movie to look extremely polished. Basically a lot of work has gone into it." Photos only "a little bit clean". His words in full: [learning journal](../../../../../../docs/olof-learning-journal.md).
+- **What that means here:** letters are things in a real room: they are lamps, holes, walls or shadows. Polish comes from depth, real light and real materials, never from lines. One idea a picture, understood in a second. The red full stop is a small lamp that cannot be switched off; it is in every picture, once, with a job.
+- **The mistake on the way:** the first 72 pictures were strong one by one and too alike together: half of them were glowing letters on a black mirror floor. [Astra](astra.md) named seven that were "the same picture in another colour". So 17 more were ordered in daylight, snow, sand, water and sky, and night and day now take turns.
+- **The film in beats** is the list `FILM` in `storyboard.py`: start, length, line, drawing and what moves. Until 0:57 every drum switches on the next word of a sentence, so it can be read; then a new picture on every beat or second beat; from 1:16 two, then four a beat.
+- **Look at it** (local files, not in Git): `output-film/storyboard.html` and `output-film/light-test.mp4`.
+
+## The light test
+
+Nine seconds, 20 beats from 1:13: PULL THE PLUG, WHO'S THERE?, NOT ME, I CAN'T STOP, VOID, four beats each. Real rooms in Blender (Cycles), not moved drawings: the letters are cut from the drawings he liked, stand in the room as lamps or shadows, and the camera, the door, the plug and the light move with the drums.
+
+`room/` holds the tools and the five scenes:
+
+- `room.py` is the stage: letters as lamps, light that runs along the strokes of a word, lamps that light only chosen things, shadows of things nobody sees, motion blur that stops at cuts.
+- `s_*.py` is a scene each: `build` puts it up, `act(R, f)` says where everything is at frame f after its first beat.
+- `trace2.py` cuts letters out of a drawing, `flow.py` works out when light reaches each point of a word, `post.py` develops the frames (glow, soft highlights, grain, and the red of the full stop kept exact).
+
+```sh
+cd studies/end-10/room
+blender -b --factory-startup -P room.py -- s_who.py out/who 0-42 75 28 .08    # frames, size in percent of 2560x1440, samples, part of a frame after the beat
+./contact.sh sheet.jpg 8 320 out/who                                          # all frames side by side
+uv run --script film.py OUT.mp4 FOLDER                                        # the five scenes with the song
+```
+
+About seven seconds a frame at 1080p on the M4.
+
+## Make more pictures
+
+Run from `just-text`.
+
+```sh
+python3 studies/end-10/pictures.py                                 # writes designs.json from the orders in it
+uv run --script tools/drawings.py studies/end-10 NAME ...          # two or three takes of each, through the subscription, no paid key
+uv run --script studies/end-10/storyboard.py OUT.html              # the film as one page
+```
+
+**Keep `output-takes/`:** the drawings cannot be made again.

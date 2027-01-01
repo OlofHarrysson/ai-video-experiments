@@ -1,0 +1,8 @@
+"""Orders for the letters of a picture, flat and from the front, to be cut out and built in 3D; written to designs.json."""
+import json
+FLAT = ("TECHNICAL DRAWING OF LETTERING, to be cut out of thick glass afterwards: pure black letters on a pure white ground, perfectly flat, seen exactly from the front, without any perspective, shadow, glow, reflection, texture or grey. Keep the design of the letters in Image 1 exactly: their weight, their proportions, their serifs or hooks, the way they fit into each other; only the perspective and the light are taken away. "
+        "Razor-sharp, smooth outlines; no letter touches the next one, there is a thin white gap between all of them. Nothing is cropped, white margin all round. No red, no full stop, nothing else. Spell the text exactly as given.")
+D = {"who": ("Text “WHO'S THERE?” on one line. The letters stand on a straight base line; all letters are equally tall.", "whos_there-3"),
+     "not_me": ("Text “NOT ME” on one line. The letters stand on a straight base line; all letters are equally tall and lean slightly to the right, as in Image 1.", "me_shadow-2"),
+     "cant_stop": ("Text “I CAN'T STOP”, on one rising line like in Image 1: STOP much larger than I CAN'T. Here the letters are one connected, arm-thick tube written in one go, so they do touch each other, as in Image 1, with the line that runs in from the left and out to the right.", "one_tube-2")}
+json.dump({"artists": "type designers", "styles": {"flat": FLAT}, "designs": {k: {"style": "flat", "takes": 2, "prompt": a, "refs": [f"../../end-9/output-takes/{r}.png"]} for k, (a, r) in D.items()}}, open(__file__.replace("letters.py", "designs.json"), "w"), ensure_ascii=False, indent=1)

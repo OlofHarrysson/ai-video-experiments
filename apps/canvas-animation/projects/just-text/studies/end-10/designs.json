@@ -1,0 +1,475 @@
+{
+ "artists": "film title designers and lighting designers",
+ "styles": {
+  "light": "ALL VERSIONS keep the idea of this brief; camera, composition and the drawing of the letters differ. THE PICTURE: one full-bleed film still (16:9) from the title sequence of an extremely polished, hypnotic cult music film, made of light, darkness and huge lettering, as if months of work had gone into this one frame. ONE idea, understood in one second. The words are the main actor: gigantic, solid, perfectly clean letters with a character of their own, designed for this picture, readable at once, and physically there: as lamps, holes, walls or shadows they give light, block it or catch it. Real depth in layers (something close, the words, something far behind them); real light that falls off, spills onto floor and walls, mirrors itself in dark, glossy surfaces and wraps round edges; rich, smooth gradients, deep clean blacks, a faint photographic grain. Few elements, big calm areas, strong contrast of large and small, a bold camera. Grown-up, seductive, tense; never cute, bubbly, comic or clip-art-like, never gory or ugly. No fine line work, no line patterns, no clutter, no sparks, no splashes, no clouds of smoke, no lens flare, no brick wall, no glitch, no other words, no small print, no logo, no border, no mock-up, no watermark. There is exactly one perfectly round vermilion red (#FF2A1F) full stop, glowing like a small lamp that cannot be switched off, with the job described; nothing else in the picture is red. Spell the text exactly as given.",
+  "day": "ALL VERSIONS keep the idea of this brief; camera, composition and the drawing of the letters differ. THE PICTURE: one full-bleed film still (16:9) from the title sequence of an extremely polished, hypnotic cult music film, made of light, colour and huge lettering, as if months of work had gone into this one frame. ONE idea, understood in one second. The words are the main actor: gigantic, solid, perfectly clean letters with a character of their own, designed for this picture, readable at once, and physically there: as lamps, holes, walls or shadows they give light, block it or catch it. Real depth in layers (something close, the words, something far behind them); real light that falls off, spills onto floor and walls, wraps round edges, glows through things and throws long, clean shadows; rich, smooth gradients, a faint photographic grain. Few elements, big calm areas, strong contrast of large and small, a bold camera. Grown-up, seductive, tense; never cute, bubbly, comic or clip-art-like, never gory or ugly. No fine line work, no line patterns, no clutter, no sparks, no splashes, no clouds of smoke, no lens flare, no brick wall, no glitch, no other words, no small print, no logo, no border, no mock-up, no watermark. There is exactly one perfectly round vermilion red (#FF2A1F) full stop, glowing like a small lamp that cannot be switched off, with the job described; nothing else in the picture is red. Spell the text exactly as given. VERY IMPORTANT: this picture must NOT take place in a black room or at night, there is no black background and no mirror floor: the whole frame is filled with colour and light, as described."
+ },
+ "designs": {
+  "no_first": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “NO”. An endless black mirror floor at night. Far off stand the two letters N and O, as tall as houses, thick milky glass, and have just been switched on: blazing ice-white and pale blue light from inside, racing over the floor towards us. We lie on the floor. Right in front of us, close and large, lies the red full stop."
+  },
+  "said_end": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I SAID THE END.”. We look against the light: THE END stands on a dark, slightly wet floor as six colossal black letters in front of one very low, blinding silver-white lamp. Their rims burn, and their razor-sharp shadows come towards us over the floor, longer and longer, and leave the frame: an end that goes on and on. I SAID hangs above, smaller, as calm letters of silver light. The red full stop stands on the floor behind the D and lights its own small circle."
+  },
+  "goodbye": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “THAT WAS GOODBYE.”. A long train rushes past us in a pitch-black night, seen from the side at a slant. Of its carriages we see only the lit windows, and the windows ARE the letters: GOODBYE, gigantic, one tall letter of warm golden light after the other, with a soft glow on the black steel around them and on the wet ground below; THAT WAS in smaller windows in front of it. On the very end of the train, right after the last letter, burns the round red tail lamp: the full stop."
+  },
+  "still_talking": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “WHY AM I STILL TALKING?”. An empty, dark stage. Very close in front of us, black and sharp, stands a microphone on its stand, and its round head is the red full stop: it is still on. Behind it, on the vast back wall, the question stands in four lines of massive letters, black against an immense, smooth light that goes from ultramarine to violet; the light comes from the floor and dies away at the top."
+  },
+  "nothing": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I TRY TO SAY NOTHING”. Lamps in the form of letters, thick glass, standing in a black room in two rows. The upper row, I TRY TO SAY, is switched on and burns in soft white with a breath of lilac. The lower row, NOTHING, three times as large, is switched off: dead black glass, and only the edges catch the light from above in long, clean reflections, so that the word can just be read at once. Behind the last letter the red full stop is on."
+  },
+  "like_this": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “AND IT COMES OUT LIKE THIS”. Pure black. From the left comes one thin, dead-straight ray of white light; the small words AND IT COMES OUT LIKE stand on it. It meets one big, clear glass prism in the middle, and at the other side it bursts out as an enormous fan of broad, clean bands of colour, violet, blue, cyan, green, yellow, orange, pink. This fan IS the word THIS: four gigantic letters of solid light, growing towards the right and cropped by the frame. The red full stop is the point where the ray enters the glass."
+  },
+  "quit": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “QUIT”. One gigantic rocker switch fills the frame, seen close and at a slant: polished black housing, a rocker of thick, clear amber plastic with the word QUIT raised on it, glowing from inside like honey. It has clearly been pressed down to the off side, and it glows all the same. Beside it on the black plate sits the small round red pilot light, the full stop."
+  },
+  "cancel": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “CANCEL”. Night. The word stands on a black plain in huge dark steel letters. Two immensely strong searchlights from the left and the right ground cross their clean-edged beams over it in the form of an X: they cross the word out, and that makes it the only thing in the world that is lit, in pale turquoise and white. Exactly where the beams cross hangs the red full stop."
+  },
+  "undo": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “UNDO”. A black landscape at night from high above, at a slant. The word lies on the ground as a broad road, and it is written by the light of cars in a long exposure: smooth, thick, flowing ribbons of white and golden light. The U is a hairpin bend, the ribbons go in and come back out. Everything else is dark blue night. One single round red tail lamp, the full stop, is just leaving the last letter."
+  },
+  "halt": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “HALT”. A wet road at night. The word stands across it like a gate, four massive black letters, and right behind it a pair of blinding, warm-white headlights comes straight at us, low and very near: light breaks through all the gaps and counters of the letters, and their long shadows reach us over the glittering black asphalt. The red full stop hangs in the gap after the T like the lamp of a barrier."
+  },
+  "esc": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “ESC”. A keyboard in the dark, seen from so low and so close that its keys look like the black blocks of a sleeping city. Only one key is lit: right in front of us, gigantic, with the letters ESC in clear cyan light; the same light runs out from under it and along the gaps between the neighbouring blocks. On the edge of the key sits the small red full stop, a pilot light."
+  },
+  "abort": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “ABORT”. The inside of a dark, round tower. The word runs round the curved wall in colossal raised letters. In the middle turns a warning lamp: one single sharp-edged sector of hot yellow-orange light sweeps over the wall and just has the letters B, O and R; A is sinking into deep violet darkness, T is about to be caught. Hard shadows wander. The core of the lamp, in the foreground, is the round red full stop."
+  },
+  "close": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “CLOSE”. Two enormous lift doors of dark, softly polished steel, seen from the front, are closing. C and L stand on the left door, S and E on the right one, tall black letters; the O in the middle is the gap itself: a last narrow, upright oval of blinding hot-pink light between the doors, which are about to shut it. Pink light runs over the steel and out onto the floor towards us. At the right, on the wall, the round lift button glows red: the full stop."
+  },
+  "ctrl_c": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “CTRL+C”. Two gigantic blocks of thick cobalt-blue glass, lit from inside, slide towards each other over a black mirror floor: on the left one stand the letters CTRL, on the right one the letter C. In the gap between them, where they are about to touch, blazes the plus sign, a cross of pure white light, brighter than everything else. The red full stop sits on the floor right under the plus."
+  },
+  "log_out": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “LOG OUT”. We are inside something dark and round, like the hull of a submarine. The word LOG stands in here in the darkness, massive, only its edges lit. The O of OUT is an open round hatch: brilliant sky-blue daylight pours in through it, a sharp disc of light falls on the curved floor; U and T, next to it, are already half dissolved in that light. On the rim of the hatch glows the small red full stop."
+  },
+  "break_it": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “BREAK”. Five colossal letters of black polished stone stand shoulder to shoulder in the dark. One blow has gone through them: three or four big, clean cracks run from letter to letter, and out of the cracks breaks blazing acid-yellow light, as if the whole inside were full of it; it floods the polished floor. In the middle, in the deepest crack, sits what hit them: the red full stop."
+  },
+  "off": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “OFF”. Three letters as tall as a house, set with hundreds of round, warm-white light bulbs in perfect rows, and every single one is burning. It is the brightest thing in the world, and it says OFF. It stands on a black mirror floor, in a black night, seen from low down and close, at a slant. One bulb, the last one at the foot of the last F, is red: the full stop."
+  },
+  "coaster": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I CAN'T STOP”. One endless, arm-thick tube of light runs through a pitch-black space like the track of a roller coaster: it comes from behind us, climbs, and writes the sentence in huge, heavy, connected letters that lean into the curves, then plunges away into the depth. It turns from cyan through violet to hot pink and mirrors itself in black water far below. On the track, right in front of us, races the red full stop, a glowing ball."
+  },
+  "someone": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “SOMEONE TAKE THE WORDS OUT OF ME”. At the left edge a human head in profile, calm and beautiful, a pure black silhouette with one soft violet rim of light, lips slightly open. Out of the mouth comes one sharp-edged beam of light that widens over the whole frame, from hot pink at the lips to ultramarine at the right edge; inside the beam stands the sentence in three lines of massive black letters that grow larger and larger towards us. Between the lips glows the red full stop."
+  },
+  "me": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “ME”. Two colossal letters of thick, frosted glass, close together, filling the frame, in complete darkness. Deep inside them lives a light, soft as breath: violet, ice blue, a little pink, brightest in the middle of the M, fading towards the edges of the letters, so that they look like a body with a light in it. In the middle of the M, behind the frosted glass, glows the red full stop, like a heart."
+  },
+  "control_1": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I'M IN CONTROL.”. In front, large, an elegant hand, almost a silhouette, with one thin edge of teal light, holds a heavy round black dimmer knob and is turning it up. Above it, and far behind, the sentence stands in tall, noble capitals of light: I'M still dark amber, IN golden, CONTROL blazing white-gold; its light runs over the black lacquer of the desk and over the fingers. The mark on the knob is the red full stop."
+  },
+  "im_in": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I'M IN”. A cube of thick, clear glass, as big as a room, filled with glowing turquoise light as if with water, stands alone on a black mirror floor. Inside it, squeezed in from wall to wall and floor to lid, stand the massive letters I'M IN, white; the glass edges are bright, everything round it is night. On the closed lid, outside, lies the red full stop."
+  },
+  "locked_in": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I'M LOCKED IN”. We stand inside a dark room. In the far wall is one gigantic keyhole, and through it falls icy blue light; the light lies on the black floor as a very long, sharp-edged keyhole that stretches right up to our feet, and inside this lit shape, and only there, stands the sentence, huge, in black letters, in perspective. The round head of the keyhole is almost filled by the red full stop, which is looking in."
+  },
+  "who_rich": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “WHO'S IN CONTROL?”. Image 1 is an earlier, flat version the client likes: keep its composition and the thorny white letters on their steep diagonal, with the question mark hooking down. Make it real and deep: the letters are thick, polished, milky-white glass with a soft light inside and dark, glossy flanks; from their thorns five broad, taut bands of light, electric cyan and hot pink, shoot through the dark aubergine space, some in front of the letters, some far behind, and all meet in the glowing red ball, which holds everything. Their light lies on the letters.",
+   "refs": [
+    "../end-9/output-takes/control47-1.png"
+   ]
+  },
+  "you_could": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “YOU COULD STOP THIS.”. A bare wall in a dark room, lit by one warm, low lamp somewhere behind us. On the wall, large and soft-edged, lies our own shadow: a head and shoulders. The sentence stands inside the shadow, in calm, massive letters that are just a little lighter than the dark. Right next to the shadow's shoulder, within reach, is one ordinary light switch with a round red pilot light: the full stop."
+  },
+  "why_dont_you": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “WHY DON'T YOU STOP IT?”. Extremely close: a plate of black, polished steel that fills the frame. In the middle, large, a round red push button, lit from inside: the full stop. The question runs round and beside it in massive letters cut deep into the steel, and only the light of the button touches their edges, strongest near it, and then the dark. In the steel, blurred, a hand can be made out that has stopped just short of the button."
+  },
+  "please_rich": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “PLEASE”. Image 1 is an earlier, flat version the client likes: keep its composition, the two praying hands as the letter A between the leaning letters. Make it real and deep: hands and letters are one sculpture of satin hot-pink glass with a light inside, darker and richer in the depths, glowing at the fingertips; behind it an immense, smooth sun-yellow light that melts into orange and deep violet at the edges. On the fingertips rests the glowing red ball.",
+   "refs": [
+    "../end-9/output-takes/please-1.png"
+   ]
+  },
+  "help": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “SOMEBODY HELP”. Night, seen from a helicopter straight above. Somewhere down in the black lies one single round pool of cold white searchlight, and in it the word HELP: four gigantic white letters built on a dark roof, with long hard shadows; the edge of the pool cuts off the H a little. SOMEBODY runs along the rim of the light, smaller. Everything else is deep navy-black night with nothing in it. Next to the word stands the tiny red full stop with a very long shadow, like a person looking up."
+  },
+  "pull_out": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “PULL IT OUT”. A dark wall made of the ends of long beams. The letters have been pulled out of it towards us like drawers, each one a different length, the last ones so far that they almost touch the lens: black, glossy front faces, and the long flanks behind them glow, from hot orange in the depth to violet at the front, lighting each other. Extreme perspective from below. Deep in the hole that the O has left glows the red full stop."
+  },
+  "cut": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “CUT THE POWER”. Massive glass letters in three lines, as lamps, in a black room. One single dead-straight diagonal cut goes through the whole sentence, and along it the two halves have slipped apart by a hand's breadth. Above the cut the letters blaze in electric cyan; below it the same letters are dead, dark smoked glass, which only mirrors the cyan light. The red full stop lies below, on the dead side, and is still on."
+  },
+  "burn": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “BURN THE SERVER”. Letters of solid steel, as tall as a man, have just come out of the fire and stand in the dark: BURN in front, huge, glowing from yellow-white at the foot through orange to black iron at the top; THE SERVER behind it, smaller, still cold, blue-black steel that only mirrors the heat. The air is clear, the black floor glows back. The red full stop lies in front as a glowing ball of its own, redder than all the heat."
+  },
+  "screen": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “BREAK THE SCREEN”. One enormous screen of even, deep blue light fills the dark room. Something has come through it from behind: in the middle sits the red full stop, and around it the glass has broken into ten or twelve very large, clean shards, tilted against each other, with bright edges and black gaps. The sentence stands on the screen in massive white letters, and every shard carries its piece of it, shifted, still perfectly readable."
+  },
+  "finished": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I WAS FINISHED”. In the black stands one huge, perfect ring of light, as thick as a tunnel, mint and white: a circle that has been filled all the way round, hundred per cent. In the middle, in calm, massive letters, I WAS FINISHED. But at the top, where the ring has closed, the red full stop is already running on, and behind it the ring begins to glow a second time, brighter. Below, its reflection in black water."
+  },
+  "answer": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “I GAVE YOU THE ANSWER.”. A heavy black case stands open on the floor of a dark, empty room, and out of it rises pure golden light, upwards and against the far wall. In this light, above the case, stands THE ANSWER in gigantic letters, black with burning golden edges, and I GAVE YOU smaller above it. Nobody is there to look at it. On the lock of the case sits the small red full stop."
+  },
+  "enough": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “WHY ISN'T THAT ENOUGH?”. ENOUGH? stands in front of us as gigantic hollow letters of clear, thick glass, and they are being filled with a liquid that glows acid green; it has reached the brim and runs over, in two or three thick, slow, smooth streams, into a shining pool on the black floor. WHY ISN'T THAT stands above it in the dark, lit only by the liquid. In the last letter floats the red full stop."
+  },
+  "one_more": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “EVERY TIME I SAY STOP THAT'S ONE MORE WORD”. A counter in the dark, close, at a slant: a row of big, old glass tubes, and in each one burns a digit of warm orange-amber light; together they read 8999999, and the last digit is just about to change, two figures glow over each other. Above the tubes, in massive letters of dim amber, the sentence on two lines; the word STOP in it is the brightest. The red full stop is a pilot light on the black housing."
+  },
+  "million": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “NINE MILLION WORDS”. Night, from an aeroplane. An endless plain is covered with millions of tiny, calm points of warm and cold light up to the curved horizon, like the largest city of all. Over it, gigantic, lie the three words, as streets and squares without any light: three lines of perfectly black, sharp letters, cut out of the sea of lights, in steep perspective. Among the millions of lights exactly one, somewhere in the middle, is red and larger: the full stop."
+  },
+  "the_last": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “NOT ONE OF THEM IS THE LAST”. A long, dark hall. The word LAST stands in it as a gate of solid light, hot magenta, as wide as the hall; but behind it, through the gaps, stands the next LAST, violet, and behind that another, indigo, and another, and another, all exactly the same, smaller and smaller, without an end. NOT ONE OF THEM IS THE lies on the floor in front as light letters. Far back, where the last one should be, the red full stop."
+  },
+  "where": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “WHERE IS IT? NOT HERE. NOT THERE.”. A large, dark, bottle-green wall. Two round pools of light from torches lie on it, sharp-edged, warm white: in the left one stands NOT HERE in massive black letters, in the right one, smaller and further up, NOT THERE. WHERE IS IT? runs across the dark above, hardly lit, just readable. In the darkness exactly between the two pools, where nobody is looking, glows the red full stop."
+  },
+  "like": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “DO YOU KNOW WHAT IT'S LIKE”. A pane of frosted glass fills the frame, with soft turquoise and rose light behind it. Somebody on the other side is pressing the words against it: where the massive letters touch the glass they are dark and razor-sharp, and towards the lower lines they move away from it and blur into soft shapes of shadow. Two open palms, next to the words, touch the glass. On our side, on the glass, sits the red full stop."
+  },
+  "funny": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “IT'S ALMOST FUNNY”. Pitch dark. In the dark hangs a smile without a face: one enormous, upturned curve, and it is made of the words IT'S ALMOST FUNNY, massive letters of warm lemon-yellow light, bent from corner to corner, largest in the middle, each fitted to the next like a perfect row. A faint violet shine hints at a round wall behind. Above the middle of the smile, where a clown would have it, hangs the red full stop."
+  },
+  "laughing": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “WHY AREN'T YOU LAUGHING?”. We stand on a stage and look into the hall: hundreds of empty velvet seats in deep violet, row behind row, in perfect curves, and nobody there. From behind us falls one hard white beam, and it throws the question over the empty seats, gigantic, in letters of white light that bend over the rows. High up at the back of the dark hall, in the projection window, the red full stop."
+  },
+  "talking": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “THIS ISN'T ME TALKING”. A wall flooded with warm orange light. From below reaches one real hand, elegant, half in the dark, its fingers folded for a shadow play; the shadow it throws on the wall is gigantic and black and is the head of a wolf with its mouth open. Out of the mouth of the shadow come the words, massive and black, growing larger. The eye of the wolf is the red full stop."
+  },
+  "no_door": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “THERE IS NO DOOR”. A dark room. In the middle stands a door, wide open, its frame flooded with pale blue light from the edges; but in the opening there is no way out, there is only wall, perfectly smooth, and on it in massive raised letters the sentence, on four lines, filling the whole opening. The light comes from nowhere. On the open door leaf sits the round red knob: the full stop."
+  },
+  "dead_end": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “DEAD END”. The end of a narrow street at night. Two headlights, from our own car, hit a colossal concrete wall at full strength from a few metres away: two overlapping pools of warm-white light, and in them DEAD END, letters as tall as the wall, sunk deep into the concrete, with black shadows inside. Round it everything falls off into blue-black night. Between the two words sits the red full stop, a reflector that shines back at us."
+  },
+  "game_over": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “GAME OVER”. The words are built of big glowing cubes, hot pink, cyan and lemon, each cube a lamp of clear plastic, in a black room with a mirror floor. The lower right part of the words has just lost its hold: a few dozen cubes are falling towards us, turning, large and out of focus at the front. Among them falls the one thing that is round: the red full stop."
+  },
+  "too_loud": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “TOO LOUD”. A loudspeaker as large as a house, right in front of us, its enormous black cone lit from the side in violet and blue, smooth and deep like a crater. The round cap in its middle is the red full stop. In front of the cone the words TOO LOUD are being blown towards us by the pressure: massive glossy white letters, bulging, the middle ones so near that the frame cuts them."
+  },
+  "upside": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text: above “UPSIDE”, in the reflection “DOWN”. Black, perfectly calm water at night. On its surface stands the word UPSIDE in colossal letters of hot-pink light. But its mirror image in the water says something else: hanging head first below it, just as large, in ultramarine light, is the word DOWN, turned upside down. Exactly on the waterline between them, half in the air and half reflected, sits the red full stop."
+  },
+  "split_glass": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “SPLIT”. One word of thick, solid lemon-yellow glass with a light inside, as high as the frame, in a dark room, seen at a slant. A single clean diagonal cut has gone through all five letters, and the upper half is sliding off, letting a blade of white light out of the cut; the cut faces are polished and mirror each other. At the end of the cut flies the red full stop that did it."
+  },
+  "loop": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “LOOP”. One endless tube of light, as thick as an arm, writes the word in a black space without beginning or end: the two O in the middle lie on their sides and run into each other like the sign for infinity, and L and P hang on it like the ends of a belt. The tube goes from acid green to cyan, passes in front of and behind itself, and lights itself up where it crosses. Inside it, like a ball in a glass pipe, races the red full stop."
+  },
+  "scream": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “SCREAM”. Six letters as columns of light, standing side by side on a black mirror floor like the bars of a level meter at full volume: each letter is stretched upwards to a different, enormous height, the A in the middle shooting out of the frame. From deep violet at the foot through hot pink to glaring white at the top. On top of the highest bar that still fits, like the peak lamp, sits the red full stop."
+  },
+  "gone": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “GONE”. Four massive letters made of millions of fine grains of glowing ice-blue light, in the black. G stands firm and dense; from letter to letter the word comes apart, and a calm, wide stream of light grains blows from the N and E to the right out of the frame, like sand from a dune. The word can still be read. Where the E is almost gone, the red full stop remains, hard and whole."
+  },
+  "sink": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “SINK”. Black, thick, shining oil up to the horizon, and a low dark sky. The word is going under: four massive letters of deep orange light, tilted, S already up to its shoulders, K only to its knees; under the surface they go on glowing, darker and darker. Broad, slow, soft rings run through the oil and carry the light. In front of us, half sunk, the red full stop."
+  },
+  "burnt_out": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “BURNT OUT”. One single old light bulb, gigantic, fills the frame, clear glass, seen from slightly below, hanging in the dark. Its filament is a thick, bent wire, and the wire writes the words BURNT OUT in heavy connected letters, glowing from deep amber to white-gold; the glass mirrors it softly. The bulb says it is burnt out, and it is shining. On its socket, the red full stop."
+  },
+  "who_am_i": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “WHO AM I?”. An immense, smooth, glowing wall of violet and ultramarine light, and in front of it on a black mirror floor the question, as gigantic black letters. But the I is not a letter: it is a human being, standing upright and quite still, seen from behind, a black silhouette just as tall as the letters beside it. Long shadows come towards us. The point of the question mark is the red full stop."
+  },
+  "stuck": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “STUCK”. Two colossal blocks of pale, glowing ice-white light, from the left and from the right, have moved together and left only a narrow, tall gap between them, and in this gap the word is jammed: five heavy black letters, one above the other, tilted, wedged against the walls. The light of the blocks wraps round their edges. Right at the bottom, under the K, sits the red full stop."
+  },
+  "too_late": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “TOO LATE”. The very last moment of a sunset over a black, mirror-smooth sea: a narrow blazing strip of orange and pink on the horizon, above it violet and then night. On the horizon stand the words TOO LATE as colossal black silhouettes, half sunk already, and their reflections reach us. Exactly on the horizon, between the two words, not the sun, but the red full stop, a little too small for a sun."
+  },
+  "round": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “ROUND AND ROUND AND”. A gigantic ring, as wide as a stadium, hangs in the black at a steep slant, seen from close below. It is made of the massive letters ROUND AND ROUND AND, standing shoulder to shoulder, glowing cyan in front and turning deep blue at the far side, where we read them from behind. Its light lies on a black floor. In the exact middle of the ring hangs the red full stop."
+  },
+  "hush": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “HUSH”. A large window at night, completely misted over with breath, and behind it, far away and very soft, a few big round lights of a city in rose, turquoise and gold. Somebody has written the word with one finger on the misted glass, in huge, soft, heavy letters; through the strokes we look clearly into the dark, and single drops have run down from them. One of the round lights outside, the sharpest, is the red full stop."
+  },
+  "let_go_rich": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “LET GO”. Image 1 is an earlier, flat version: keep its composition, the letters of LET GO that do not let go and reach with long claws for the red full stop in the middle. Make it real and deep: thick, polished emerald-green glass with a light inside, dark in its core and bright at the edges, in a black room; the claws come out of the depth and close tightly round the glowing red ball, whose light runs up inside the glass.",
+   "refs": [
+    "../end-9/output-takes/let_go-1.png"
+   ]
+  },
+  "blank": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “BLANK”. The opposite of night: a room of pure, glaring, shadowless white. The word stands in it in colossal white letters, white on white, and only the softest pale grey and icy lilac shadows on their flanks and on the floor make them readable. Overexposed, silent, immaculate. In all this white there is a single colour: the red full stop on the floor after the K, with a faint pink shine round it."
+  },
+  "snap": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “SNAP”. One thick, taut tube of light goes from edge to edge through the black, and in its middle it has formed the word SNAP in heavy connected letters. Right between N and A it has just torn: the two ends whip back, still blazing, cobalt blue to white at the break, and light up the dark between them. In the gap, exactly where it tore, hangs the red full stop."
+  },
+  "hold_on": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “HOLD ON”. The words as an arm-thick tube of hot-pink light, in heavy connected letters, hanging in the black above a bottomless depth. From below reaches one strong, elegant hand, ice-blue on the lit side and black on the other, and grips the lowest bow of the tube with all its strength; the pink light glows through between the fingers. Far, far below, tiny, the red full stop."
+  },
+  "full_stop": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “FULL STOP”. For once it is everywhere: the red full stop has become gigantic, a glowing red globe as large as a planet, smooth, filling most of the frame; its light is the only light. In front of it, on a black horizon, stand the words FULL STOP in massive black letters, small against it, with hard shadows towards us. (In this picture the red light may fill the space, but there is only one red disc.)"
+  },
+  "tasukete_rich": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “助けて” (Japanese: help me), written exactly with these three characters, correct stroke by stroke. Image 1 is an earlier, flat version the client likes: keep its composition and the last stroke of て that swings round the red full stop. Now the brush was dipped in light: a few immense, wet, thick strokes of glowing ice-blue and white paint in a dark ultramarine space, with real body, shining ridges of the bristles, brighter where the paint lies thick, tearing open at the dry ends; its light lies on the dark ground below. The red ball glows.",
+   "refs": [
+    "../end-9/output-takes/tasukete-3.png"
+   ]
+  },
+  "tomaranai_rich": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “止まらない” (Japanese: it won't stop), written exactly with these five characters, correct stroke by stroke. Image 1 is an earlier, flat version the client likes: keep the race from the lower left to the upper right and the last stroke that runs straight on over the red full stop. Now the brush was dipped in light: thick, wet strokes of blazing yellow and gold in a black space, with real body and shining ridges, in perspective, the first character huge and close, the last stroke shooting away into the depth; a black mirror floor below.",
+   "refs": [
+    "../end-9/output-takes/tomaranai-1.png"
+   ]
+  },
+  "owari_rich": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “終” (the character for: end), written exactly and correctly. Image 1 is an earlier, flat version the client likes: keep the one immense character and the red full stop as its very last dot. Now it stands in a dark hall as tall as a cathedral: black, wet, thick brush strokes, each one as broad as a street, in front of one immense white light that breaks through between the strokes and wraps round their edges; the floor mirrors it. The last dot is not ink: it is the glowing red ball.",
+   "refs": [
+    "../end-9/output-takes/owari-2.png"
+   ]
+  },
+  "kietakunai": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “消えたくない” (Japanese: I don't want to disappear), written exactly with these six characters in this order, correct stroke by stroke, in one line from left to right. Heavy brush writing made of light, hot pink, in a black room: the first characters blaze, and from one to the next the light is going out; the last one is only a dark, dying glow in the glass, but still readable. Behind it, fully lit, the red full stop."
+  },
+  "konets": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “КОНЕЦ?!” (Russian: the end?!), exactly these letters. Colossal, angular, heavy Cyrillic capitals like the towers of a city, seen from the street at night, in steep perspective: their fronts are black, out of the gaps between them breaks hard white and turquoise light. The point of the exclamation mark is the red full stop."
+  },
+  "geuman": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “그만” (Korean: enough, stop), written exactly and correctly in these two syllable blocks. Gigantic, extremely heavy strokes as thick glass tubes filled with lime-green light, close to us, filling the frame, in a black room with a mirror floor; behind them, smaller and darker, the same light on a far wall. The red full stop sits in the closed square of 만 like a ball in a box."
+  },
+  "jiuming": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “救命!” (Chinese: help!), written exactly and correctly with these two characters and the exclamation mark. Two gigantic characters of hot, white-gold light, heavy and angular, leaning forward as if they were running towards us, over a black wet floor that throws the light back; long shadows behind them. The point of the exclamation mark is the red full stop."
+  },
+  "chukou": {
+   "style": "light",
+   "takes": 2,
+   "prompt": "Text “出口?” (Chinese and Japanese: exit?), written exactly and correctly. A long, completely dark corridor; at its end, over nothing, hangs the lit green sign of an emergency exit, large, with the characters 出口 and a question mark in clean, heavy white strokes; its green light runs along the floor, the ceiling and the walls towards us. Under the sign there is no door, only the red full stop on the wall."
+  },
+  "nothing_white": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “I TRY TO SAY NOTHING”. White on white: one immense wall of smooth, soft white plaster fills the frame, in the low, flat light of an early morning. The sentence is nothing but relief: NOTHING, gigantic, in very round, extremely heavy letters that swell out of the wall as if somebody were pushing from behind and could not get through; I TRY TO SAY above it, much smaller, already almost flat. Only pale lilac and ice-blue shadows make the words readable. At the end of the word sits the red full stop, hard and bright, with one long, thin shadow."
+  },
+  "halt_road": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “HALT”. Seen through nobody's eyes from ten centimetres above the road: warm, low evening sun, smooth violet-grey asphalt fills the lower three quarters of the frame up to a glowing apricot-yellow sky without detail. On the road, as a road marking, HALT in thick white paint, letters stretched enormously long towards us, as they are for drivers, the front ones so close that the texture of the paint can be seen. And from the left a perfectly round red ball has just rolled onto the road, right in front of the word, with a long blue shadow: the full stop."
+  },
+  "log_out_sky": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “LOG OUT”. A round room of smooth, pale peach-coloured plaster, full of soft light, like a chapel made for looking at the sky; we lie on the floor and look up. The six letters are cut right through the ceiling as sharp-edged, extremely heavy openings, LOG above OUT, and through them we see nothing but brilliant, clean, deep blue sky. Their light falls as bright slanting shapes on the curved wall. Through the O of OUT, already outside and rising, we see the red full stop, like a balloon that has got away."
+  },
+  "finish_tape": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “I WAS FINISHED”. Hard midday sun on a running track, light turquoise with thin white lanes, seen from low down and very close. Across the whole frame stretches the broad white finishing tape of satin, and on it, printed in massive black letters, I WAS FINISHED. But the red full stop, a smooth ball as tall as a man's knee, has already run through it: the tape is torn from the post, bends round the ball in one big, elegant curve and flies on with it, out of the lane, towards us. A hard blue shadow under it."
+  },
+  "help_snow": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “SOMEBODY HELP”. An untouched, endless field of snow at sunrise, seen from straight above, from an aeroplane: no horizon, no trees, no tracks around. The word HELP has been trodden into it, as large as a football field, four very broad trenches with clean edges, the low sun fills them with deep blue shadow and paints their edges pink. SOMEBODY stands above it, smaller. At the end of the P, where the tracks stop, stands a person under a perfectly round red umbrella, seen from above as nothing but a red disc with a long blue shadow: the full stop."
+  },
+  "sink_sea": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “SINK”. Daylight, half above and half under the water, the surface runs across the middle of the frame. Four colossal, very heavy, rounded letters of glossy orange plastic are going under in a clear turquoise sea, tilted against each other: above the waterline they shine in the sun against a pale yellow sky, below it they are larger, bent by the water, greenish, with soft rays of sun going down past them into deep petrol blue. S has almost disappeared. Far down, sinking ahead of them, still glowing, the red full stop."
+  },
+  "round_record": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “ROUND AND ROUND AND ROUND”. From above and slightly at a slant, filling the frame: a gigantic long-playing record of clear, sky-blue glass turns on a turntable of satin orange. The words ROUND AND ROUND AND ROUND run as thick raised letters in one circle round the record, so that the sentence has no end, and sunlight falls through them and throws blue, moving shapes of light on the orange. The label in the middle is the red full stop. One slender silver tone arm lies on the last word. Warm afternoon light, long soft shadows."
+  },
+  "gone_sand": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “GONE”. A single dune in the low sun, apricot and coral, against a smooth sky from pale pink to light blue. The word stands on its crest as four gigantic letters of sand, as tall as houses: G is still solid and sharp-edged, O has lost its rim, N and E are being carried away by the wind, in one long, calm, glowing veil of sand that goes to the right out of the frame. Long violet shadows on the slope. Where the word ends, half buried, lies the red full stop."
+  },
+  "hold_balloon": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “HOLD ON”. An open, cloudless, turquoise-blue sky, nothing else. Gigantic foil balloons in the form of fat, tightly blown letters, mirror-bright hot pink, rise towards the upper right: HOLD and ON; sky and sun are reflected in their folds. From the lower edge reaches one strong human hand and grips the single taut cord they all hang on; the fingers are just slipping. The one small, round balloon that has already got away, high up at the edge, is the red full stop."
+  },
+  "last_domino": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “NOT ONE OF THEM IS THE LAST”. Bright, warm daylight on a smooth, empty, coral-pink plain under a pale turquoise sky. Gigantic glossy white domino slabs stand in one long row that swings in a wide curve from right in front of us to the horizon and has no end. On the first slab, very close, in massive black letters: NOT ONE OF THEM IS THE; on the next one, just as large: LAST; and on the next again LAST, and LAST, and LAST, smaller and smaller into the distance. The first two are already falling against the next ones, with long violet shadows. What has pushed the first one and now rolls along beside them is the red full stop, a smooth ball."
+  },
+  "said_end_page": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “I SAID THE END.”. Extremely close over the last page of a thick book in hard, low morning light: the paper fills the whole frame, creamy white, with a soft, real surface. On it, printed in very large, very black, elegant book letters, the sentence, in two lines, THE END. twice as large as I SAID. But the page does not want to be the last one: its right lower corner is already lifting and bending up towards us in one big, tight curve, light glows through the paper, and under it blazes the next page, electric blue. The only thing that holds the page down is the red full stop: a smooth, heavy red ball lying right behind END, with a long shadow."
+  },
+  "abort_chute": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “ABORT”. Brilliant blue sky, early sun. A huge silk parachute, glowing orange with the sun behind it, is just tearing open above us: big, taut, shining folds fill two thirds of the frame, and across them, bent by the folds but perfectly readable, runs ABORT in gigantic white letters. A few clean, dark cords run together towards us, and where they meet, close to the lens, is the round red release button: the full stop."
+  },
+  "ribbon": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “SOMEONE TAKE THE WORDS OUT OF ME”. A full, smooth ground of saturated ultramarine light. At the left edge a human head in profile, calm and beautiful, as a clean, smooth, almost black silhouette with a soft edge of light, lips slightly open. Out of the mouth comes one endless, broad ribbon of heavy hot-pink satin, and an elegant hand at the right edge is pulling it out: in two or three huge, generous loops it swings through the whole frame, coming close to us and going away again, and printed on it in massive white letters runs the sentence, readable from the lips to the hand. Between finger and thumb of the hand sits the red full stop."
+  },
+  "burn_paper": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “BURN THE SERVER”. One big sheet of pale ice-blue paper, lit softly from the front, fills the frame from edge to edge, slightly curved. The three words, in three lines, equally large, in heavy, simple letters, are being burnt right through it: the letters are holes, their edges curl and glow from white over yellow to orange, and a wide brown-black scorched shade runs into the paper around them; through the holes we look into a blazing, deep orange glow. The last letter is only half burnt through. Exactly there touches what is burning it: the red full stop, a round, glowing ember."
+  },
+  "cancel_paint": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “CANCEL”. A large, smooth wall in strong candy-pink daylight, with the word CANCEL on it in gigantic black letters. One single, enormously broad stroke of wet, thick, glossy turquoise paint, as high as the letters, is going across it from left to right, as from a giant roller: under the paint C, A and N are already hidden and only bulge through as soft relief, still just readable; the wet edge with its thick bead of paint is running over the second C; E and L still stand there, black. Long afternoon shadows. In the middle of the wet paint, on which no paint will stay, sits the red full stop, clean and shining."
+  },
+  "quit_switch": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “QUIT”. Hard noon sun on a wall of warm, bright yellow, from edge to edge. In the middle, seen from below at a slant like a building, one gigantic household light switch of thick, glossy white plastic, its rocker pressed firmly down; on the rocker, raised, in massive, very heavy, rounded black letters, the word QUIT. It throws one huge, sharp-edged violet-blue shadow over the yellow wall. On its frame the small round pilot lamp glows red, although it has been switched off: the full stop."
+  },
+  "control_2": {
+   "style": "day",
+   "takes": 3,
+   "prompt": "Text “I'M IN CONTROL.”. Image 1 is the picture just before this one: the hand turning up the light. Now, with the same desk, the same round dimmer knob and the same noble capitals, the hand has been pulled back and hangs helplessly in the air, fingers spread, and nobody touches the knob any more; and the sentence is blazing by itself, far brighter than anybody asked for: I'M IN CONTROL. white-hot, flooding the whole frame with golden-white light up to the edges, no darkness left, the hand nearly burnt away by it, long shadows coming towards us. The mark on the knob is the red full stop.",
+   "refs": [
+    "../end-9/output-takes/../../end-10/output-takes/control_1-2.png"
+   ]
+  }
+ }
+}

@@ -1,6 +1,8 @@
 # The End, posters: the second search for a style
 
-Still pictures only. Every phrase as a poster one would steal from a wall, in nine poster languages that differ in medium, light and colour. **Waiting for Olof to say which languages and which posters.** Nothing is animated until he likes the stills.
+Still pictures only. Every phrase as a poster one would steal from a wall, in nine poster languages that differ in medium, light and colour. **Olof has chosen: light is his favourite**; [end-10](../end-10/README.md) draws the whole film that way.
+
+- **His marks:** light "has a lot of potential" (16, 17, 18, 21, 22; 19 and 20 "could also be really good"). The cut-outs 23, 25 and 26, the acid pair 27 and 28, the latex 36 and the brush 38 to 40 are good; the towers could work. Photos only when clean: 1, 2, 4, 5, perhaps 7 and 8. Flat lettering (12 to 15) is "too simple", and he saw no point in the real things (30 to 32) and 29.
 
 - **Why:** the [style board](../end-8/README.md) was not it: "too much of these small lines", "pretty uniform", "a bit too cluttery"; he wants "really captivating posters", "something cleaner", and the style settled before the movement. One of his favourites there was number 47. His words in full: [learning journal](../../../../../../docs/olof-learning-journal.md).
 - **What his favourites share** (the assistant's reading, see [astra.md](astra.md)): big, solid, clean letters; one idea that is understood in a second; few colours and a lot of calm; a red full stop that is part of the idea.
