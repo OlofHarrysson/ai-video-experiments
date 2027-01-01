@@ -168,16 +168,24 @@ class Cut(Shot):
 class Burn(Shot):
     """The words burn themselves through blue paper, one line on every drum."""
     name, at, bloom, near = "burn", (134.75, 2.25), .07, 3.
+    edge = cv2.BORDER_REPLICATE
     def line_(s, b, start, long): t = part(b, start, long); return 4 + 20 * t ** .8
     def look(s, b):
         x, y = grid(); pos = [s.line_(b, .0, .9), s.line_(b, .25, .9), s.line_(b, .75, 1.)]; hard, wide = [], []
-        for soft, w in ((26, hard), (330, wide)): a, c = ramp(y - 346, soft), ramp(y - 662, soft); w += [a, (1 - a) * c, (1 - a) * (1 - c)]
+        low_ = 662 - 50 * np.clip((np.abs(x - 940) - 455) / 40, 0, 1)  # the S and the last R reach higher up than the letters between them
+        for soft, w in ((26, hard), (330, wide)): a, c = ramp(y - 346, soft), ramp(y - low_, soft); w += [a, (1 - a) * c, (1 - a) * (1 - c)]
         im = 0.
         for p, h, w in zip(pos, hard, wide):  # every line has its own time; the light around them flows together
-            p = min(p, 23.999); q = mix(between(s.name, math.floor(p)), between(s.name, math.floor(p) + 1), p - math.floor(p)) if p < 23.9 else pic(s.name, 0); low = blur(q, 48); im = im + low * w[..., None] + (q - low) * h[..., None]
+            p = min(p, 23.999); q = s.scorch((p - 3.2) / 4.8) if p < 8 else mix(between(s.name, math.floor(p)), between(s.name, math.floor(p) + 1), p - math.floor(p)) if p < 23.9 else pic(s.name, 0); low = blur(q, 48); im = im + low * w[..., None] + (q - low) * h[..., None]
         fire = np.clip((im[..., 0] - 1.15 * im[..., 2] - .12) * 3, 0, 1)[..., None]; hot = im * fire; n = .5 + .5 * noise(46, b, 13); g = .1 + .3 * n + .55 * hit(b, last(b, 0, .25, .75, 1.25, 1.75), .4) + 1.2 * into(part(b, 1.7, .6))
         flick = s.own("flick", lambda: [blur(np.random.default_rng(q).random((N.H, N.W)).astype(F), 40) for q in (1, 2, 3)]); w = [max(0., math.sin(b * 21 + q * 2.1)) for q in range(3)]; f = sum(a * k for a, k in zip(flick, w)) / sum(w); f = np.clip((f - .5) * 26 + .5, 0, 1)[..., None]
-        im = im * (1 - .25 * fire * (1 - f)) + hot * (g + .5 * f) * F([.35, 1.15, .2]); ray = rays(hot * F([1., .9, .2]), 960, -260, 1.5 + .4 * part(b, 1.7, .5), .8); return im * (1 - .35 * np.minimum(ray[..., :1], 1)) + (.34 + .3 * n + .6 * into(part(b, 1.7, .6))) * ray + s.sparks(b)
+        im = im * (1 - .25 * fire * (1 - f)) + hot * (g + .5 * f) * F([.35, 1.15, .2]); ray = rays(hot * F([1., .9, .2]), 960, -260, 1.5 + .4 * part(b, 1.7, .5), .8); return rim(im * (1 - .35 * np.minimum(ray[..., :1], 1)) + (.34 + .3 * n + .6 * into(part(b, 1.7, .6))) * ray) + s.sparks(b)
+    SEEDS = (419, 112), (775, 304), (1494, 154), (534, 401), (1270, 517), (168, 817), (1051, 876)
+    def scorch(s, t):
+        """The paper turns brown along the letters, outward from the seven places where it will catch fire."""
+        def make():
+            x, y = grid(); d = np.min([np.hypot(x - u, (y - v) * 1.6) for u, v in s.SEEDS], 0); r = np.random.default_rng(3); n = sum(blur(r.standard_normal((N.H, N.W)).astype(F), q) * q for q in (5, 14, 40)); return np.clip(d / 560, 0, 1) * .8 + .16 * n / n.std() * .5 + .1
+        return mix(between(s.name, 0), between(s.name, 8), np.clip((t * 1.45 - s.own("order", make)) / .38, 0, 1) * both(min(1, t * 1.6)))
     def sparks(s, b):
         """Burning flakes that rise out of the lines."""
         lay = np.zeros((N.H, N.W, 3), F); r = np.random.default_rng(7)
@@ -190,7 +198,7 @@ class Burn(Shot):
         return blur(lay, 1.) + .5 * blur(lay, 7)
     def halo(s, b): return both(part(b, .2, .2))
     def cam(s, b):
-        h = last(b, 0, .25, .75, 1.25, 1.75); k = hit(b, h, .35); cy = {0: 180, .25: 500, .75: 820}.get(h, 540); x, y = quake(b, h, 6, 47); return Cam(1.01 + .05 * k + .03 * into(part(b, 1.25, 1.)), x, y, 0, 960, cy)
+        h = last(b, 0, .25, .75, 1.25, 1.75); k = hit(b, h, .35); cy = {0: 180, .25: 500, .75: 820}.get(h, 540); x, y = quake(b, h, 6, 47); return Cam(1.01 + .05 * k + .03 * into(part(b, 1.25, 1.)), x, y, 0, 960, cy).back(.97)
 
 
 class Screen(Shot):
@@ -215,7 +223,7 @@ class Screen(Shot):
 
 class Tape(Shot):
     """A ribbon across the track. The dot rolls into it, stretches it, and it tears."""
-    name, at, bloom, glow, bow = "tape", (138, 1), .025, .0, .0
+    name, at, bloom, glow, bow, big = "tape", (138, 1), .025, .0, .0, 1.25
     PLACE = 473., 690., 291.
     def place(s): return s.PLACE
     def cut(s):
@@ -225,32 +233,44 @@ class Tape(Shot):
             return cv2.remap(a, F((x + u) * N.K - .5), F((y + v) * N.K - .5), cv2.INTER_LINEAR), float(r * N.K) / 1.
         return s.own("ballcut", make)
     def shade(s):
-        """Its shadow on the track, as a factor for each colour: where the ball hides it, it goes on."""
+        """Its shadow on the track, as a factor for each colour: the drawn one as a whole ellipse, also where the ball hides it."""
         def make():
-            q = np.clip(still(s.name) / (pic(s.name, 0) + .002), 0, 1); m = poly([(700, 960), (790, 860), (800, 830), (1030, 870), (1040, 950), (900, 1040), (700, 1040)], 24); own = 1 - (1 - q) * m[..., None]
-            x, y = grid(); a = math.radians(-7); u, v = (x - 760) * math.cos(a) + (y - 925) * math.sin(a), -(x - 760) * math.sin(a) + (y - 925) * math.cos(a); e = ramp((np.hypot(u / 262, v / 76) - 1) * 76, 10) * ramp(x - 800, 60); dark = np.median(q[int(915 * N.K):int(935 * N.K), int(860 * N.K):int(950 * N.K)].reshape(-1, 3), 0); return np.minimum(own, 1 - e[..., None] * (1 - dark))
+            q = np.clip(still(s.name) / (pic(s.name, 0) + .002), 0, 1); dark = np.median(q[int(915 * N.K):int(935 * N.K), int(860 * N.K):int(950 * N.K)].reshape(-1, 3), 0)
+            x, y = grid(); a = math.radians(-7.76); x, y = x - 777.6, y - 950.; u, v = x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a); return 1 - ramp((np.hypot(u / 229.4, v / 79.3) - 1) * 79.3, 3)[..., None] * (1 - dark)
         return s.own("shade", make)
+    SMALL = .96
+    def wide(s, im):
+        """The D stood against the edge: the whole picture a little smaller, and what is at the right and upper edge runs on."""
+        def make():
+            x, y = grid(); x, y = x / s.SMALL, 1080 + (y - 1080) / s.SMALL; d = np.maximum(x - 1915, 0); m = lambda v: np.interp(v, (-60, 1, 98, 152, 265, 1080), (-.11, -.12, -.287, -.333, -.27, -.25)); y0 = y  # how steep the lines are where they leave the picture
+            for _ in range(8): y0 = y - m(y0) * d
+            e = np.where((y0 > -6) & (y0 < 112), np.minimum(d, 8), d); x, y = np.where(d > 0, 1915 - e, x), np.where(d > 0, y0 - m(y0) * e, y)  # mirrored along the lines; the ribbon goes on without its letters
+            return F((x - 2 * np.maximum(-y, 0) / .175) * N.K - .5), F(np.abs(y) * N.K - .5)
+        return cv2.remap(im, *s.own("wide", make), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+    def seen_(s, p): x, y, r = p; return x * s.SMALL, 1080 + (y - 1080) * s.SMALL, r * s.SMALL
+    def drawn(s, p): x, y, r = p; return x / s.SMALL, 1080 + (y - 1080) / s.SMALL, r / s.SMALL
     def look(s, b):
         if b < .30: im = pic(s.name, 1) * (1 + .35 * hit(b, 0, .25))
         elif b < .40: im = between("tape", 1 if b < .35 else 2)
-        elif b < .74: return still(s.name) * (1 + .25 * hit(b, .5, .3))
+        elif b < .74: return s.wide(still(s.name) * (1 + .25 * hit(b, .5, .3)))
         else: im = pic(s.name, 2) * (1 + .3 * hit(b, .74, .3))
-        x, y, r = s.ball(b); x0, y0, r0 = s.PLACE; z = r / r0; return im * warp(s.shade(), np.float64([[z, 0, x - z * x0], [0, z, y - z * y0]]), cv2.BORDER_REPLICATE)
+        x, y, r = s.drawn(s.ball(b)); x0, y0, r0 = s.PLACE; z = r / r0; return s.wide(im * warp(s.shade(), np.float64([[z, 0, x - z * x0], [0, z, y - z * y0]]), cv2.BORDER_REPLICATE))
     def dim(s, b): return 0. if .40 <= b < .74 else 1.
     def halo(s, b): return 1.
     def lit(s, im, b): return im
     def ball(s, b):
-        x, y, r = s.PLACE; x0, y0, r0 = s.entry()
+        x, y, r = s.seen_(s.PLACE); x0, y0, r0 = s.entry()
         if b < .40: t = part(b, 0, .40) ** .9; return mixf(x0, x, t), mixf(y0, y, t), mixf(r0, r, t)
         if b < .74: return x, y, r
         t = (b - .74) / .26; return x - 330 * t, y + 120 * t, r * (1 + .12 * t)
     def cam(s, b):
-        h = last(b, 0, .36, .5, .74); k = hit(b, h, .28); x, y = quake(b, h, {0: 0, .36: 10, .5: 12, .74: 20}[h], 52); pull = part(b, .36, .38); return Cam(1.012 + .05 * k + .035 * pull, x + 8 * pull, y, (-1.1 if h == .74 else 0) * k, 473, 690)
+        h = last(b, 0, .36, .5, .74); k = hit(b, h, .28); x, y = quake(b, h, {0: 0, .36: 10, .5: 12, .74: 20}[h], 52); pull = part(b, .36, .38); return Cam(1.012 + .05 * k + .02 * pull, x + 8 * pull, y, (-1.1 if h == .74 else 0) * k, 454, 706)
 
 
 class Answer(Shot):
     """A small case opens, and the light in it throws the words against the wall."""
     name, at, bloom, glow, near = "answer", (139, 1), .10, .5, 2.
+    edge = cv2.BORDER_REPLICATE
     def power(s, b):  # 0 shut, 1 a hand's width, 2 open
         for h, v in ((.94, 0), (.57, 2), (.47, 1), (.16, 2), (.06, 1), (-1, 0)):
             if b >= h: return v
@@ -265,7 +285,7 @@ class Answer(Shot):
     def dim(s, b): return .8 + .6 * hit(b, last(b, 0, .5), .3)
     def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y, 12), 0, .16)
     def cam(s, b):
-        h = last(b, 0, .16, .57); k = hit(b, h, .35); x, y = quake(b, h, 0 if h == 0 else 11, 53); return Cam(1.006 + .055 * k, x, y, 0, 955, 760)
+        h = last(b, 0, .16, .57); k = hit(b, h, .35); x, y = quake(b, h, 0 if h == 0 else 11, 53); return Cam(1.006 + .055 * k, x, y, 0, 955, 760).back(.96)
 
 
 class Smear(Shot):
@@ -275,15 +295,17 @@ class Smear(Shot):
     EYE = [(0, 515), (100, 448), (200, 399), (325, 328), (480, 251), (650, 198), (800, 165), (950, 152), (1100, 165), (1240, 195), (1355, 232), (1515, 315), (1615, 375), (1750, 440), (1920, 515), (1920, 620), (1800, 690), (1700, 745), (1590, 795), (1470, 850), (1380, 885), (1280, 908), (1130, 935), (960, 946), (760, 930), (560, 890), (385, 832), (255, 775), (165, 725), (80, 670), (0, 608)]
     THUMB = {2: [(966, 575), (972, 530), (1000, 508), (1060, 497), (1230, 495), (1350, 480), (1500, 455), (1700, 405), (2000, 360), (2000, 640), (1800, 686), (1700, 690), (1500, 735), (1320, 758), (1200, 755), (1080, 715), (1000, 662), (975, 620)],
              3: [(78, 560), (88, 520), (110, 500), (160, 487), (400, 490), (500, 482), (620, 488), (900, 498), (1300, 505), (1920, 515), (1920, 610), (1500, 640), (1100, 640), (830, 645), (640, 680), (470, 720), (350, 735), (250, 725), (150, 690), (92, 622)]}
-    def stroke(s, old, new, t):
-        """The moment when the stroke has got as far as t: new is behind the thumb, old is before it."""
-        if (old, new) == (2, 0): tip, src, dx, edge = 968 + 212 * t, 2, 212 * t, 1190 - 1290 * t
-        else: a, c = ((1755, 968), (1180, 80))[new == 3]; tip = a + (c - a) * t; src, dx, edge = new, tip - c, tip + 40
-        x, y = grid(); im = mix(pic(s.name, old), pic(s.name, new), ramp(edge - x, 90)); layer, m = s.own(("thumb", src), lambda: (pic(s.name, src), poly(s.THUMB[src], 4)))
-        move_ = np.float64([[1, 0, dx], [0, 1, 0]]); k = warp(m, move_, cv2.BORDER_CONSTANT) * s.own("eye", lambda: poly(s.EYE, 2)); return mix(im, warp(layer, move_, cv2.BORDER_REPLICATE), k)
+    def stroke(s, old, new, t, step):
+        """The moment when the stroke has got as far as t: new is behind the thumb, old is before it. The thumb is drawn out over the step to the next moment."""
+        def way(t):
+            if (old, new) == (2, 0): return 968 + 212 * t, 2, 212 * t, 1190 - 1290 * t
+            a, c = ((1755, 968), (1180, 80))[new == 3]; tip = a + (c - a) * t; return tip, new, tip - c, tip + 40
+        tip, src, dx, edge = way(t); wide = max(1, int(round(abs(way(t + step)[2] - dx) * N.K))) | 1
+        x, y = grid(); im = mix(pic(s.name, old), pic(s.name, new), ramp(edge - x, 90)); layer, m = s.own(("thumb", src), lambda: (lambda m: (pic(s.name, src) * m[..., None], m))(poly(s.THUMB[src], 4)))
+        move_ = np.float64([[1, 0, dx], [0, 1, 0]]); layer, m = (cv2.blur(warp(q, move_, cv2.BORDER_CONSTANT), (wide, 1), borderType=cv2.BORDER_REPLICATE) for q in (layer, m)); eye = s.own("eye", lambda: poly(s.EYE, 2))[..., None]; return im * (1 - m[..., None] * eye) + layer * eye
     def look(s, b):
-        h, old, new = [q for q in ((-1, 1, 1), (.5, 1, 2), (1., 2, 0), (1.5, 0, 3)) if q[0] <= b + 1e-6][-1]; t = (b - h) / s.LONG; f = lambda q: 1 - (1 - clip(q)) ** 1.5
-        im = pic(s.name, new) if t >= 1 or h < 0 else sum(s.stroke(old, new, f(t + .047 / s.LONG * i / 9)) for i in range(10)) / 10
+        h, old, new = [q for q in ((-1, 1, 1), (.5, 1, 2), (1., 2, 0), (1.5, 0, 3)) if q[0] <= b + 1e-6][-1]; t = (b - h) / s.LONG; f = lambda q: 1 - (1 - clip(q)) ** 1.5; u = [f(t + .047 / s.LONG * i / 16) for i in range(17)]
+        im = pic(s.name, new) if t >= 1 or h < 0 else sum(s.stroke(old, new, p, q - p) for p, q in zip(u, u[1:])) / 16
         return im * (1 + .35 * hit(b, last(b, 0, .5, 1., 1.5), .25))
     def halo(s, b): return 1.
     def lit(s, im, b): return im
@@ -316,10 +338,19 @@ class Enough(Shot):
             empty, brim = pic(s.name, 1), pic(s.name, 3); x, y = grid(); top, low = s.edges(); lv = s.level(b); glass = s.own("glass", lambda: np.clip((brim - empty).max(2) * 5, 0, 1)); f = clip(s.full(b))
             wet = ramp(lv - y, 3) * (y < low + 12) + f * np.clip((y - low - 12) / 40, 0, 1); im = mix(empty, brim, wet.astype(F)); line_ = np.exp(-((y - lv) / 4.) ** 2) * glass * (y < low); im = im + (line_ * (f < .99) * 1.6)[..., None] * F([.75, 1., .15])
             return (im + s.bubbles(b, lv[0], low[0]) * (glass * (y < low) * (y > lv))[..., None]) * (1 + .5 * hit(b, last(b, 0, .5, 1.), .3))
-        p = keys(b, (1.04, 0), (1.5, 8), (1.84, 16), (3, 16)); i = math.floor(p); im = mix(between(s.name, i), between(s.name, i + 1), p - i) if p > 0 else pic(s.name, 3)
+        im = s.pour(pic(s.name, 3), pic(s.name, 0), "first", part(b, 1.02, .46)) if b < 1.5 else s.pour(pic(s.name, 0), pic(s.name, 4), "all", part(b, 1.46, .38))
         if b > 1.5:  # waves run over the floor
             x, y = grid(); _, low = s.edges(); d = np.clip((y - low - 20) / 120, 0, 1) * part(b, 1.5, .2); u, v = 9 * d * np.sin(y * .05 + x * .012 - b * 26), 7 * d * np.sin(x * .016 + y * .03 + b * 31); im = cv2.remap(im, F((x + u) * N.K - .5), F((y + v) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return im * (1 + .55 * hit(b, last(b, 1., 1.5), .35))
+    def pour(s, dry, wet, which, t):
+        """From one picture to the next along the way of the liquid: down the letters, and from their feet out over the floor."""
+        def make():
+            x, y = grid(); top, low = s.edges(); r = np.random.default_rng(4); n = sum(blur(r.standard_normal((N.H, N.W)).astype(F), q) * q ** 1.3 for q in (22, 55)); n = n / n.std()
+            if which == "all": down, out_, feet = (y - top) / (low - top), (y - low) / 430, low
+            else: feet = np.interp(x, (0, 640, 700, 900, 1010, 1100, 1920), (715, 744, 744, 860, 864, 864, 900)); down, out_ = (y - 300) / (feet - 300), np.minimum(np.hypot(x - 650, y - 744), np.hypot(x - 1010, y - 880)) / 720
+            return np.where(y < feet, .34 * np.clip(down, 0, 1), .34 + .66 * np.clip(out_ + .07 * n, 0, 1)).astype(F), ramp(feet - y, 12)
+        if t <= 0: return dry
+        way, floor = s.own(("way", which), make); m = np.clip((t * 1.16 - way) / .16, 0, 1); m = m * m * (3 - 2 * m); return mix(dry, wet, m) * (1 + 1.6 * (m * (1 - m) * floor)[..., None])
     def bubbles(s, b, lv, low):
         lay, r = np.zeros((N.H, N.W, 3), F), np.random.default_rng(9)
         for i in range(150):
@@ -329,7 +360,7 @@ class Enough(Shot):
     def ball(s, b):
         x, r = 1338, 23; lv = lambda q: float(s.level(q)[0, int(x * N.K)]) if q < 1.04 else 322.
         if b < 1.04: p = (x + 5 * math.sin(b * 9), min(892., lv(b) + 6), r); return s.travel(b, p, 0, .34) if b < .34 else p
-        if b < 1.40: t = b - 1.04; return x + 5 * math.sin(b * 9), 326 + 4 * math.sin(t * 20) - 10 * t, r
+        if b < 1.40: t = b - 1.04; return x + 5 * math.sin(b * 9), 326 + (lv(1.0399) + 6 - 326) * math.exp(-t * 9) * math.cos(t * 16) + 4 * math.sin(t * 20) - 10 * t, r
         t = part(b, 1.40, .34); q = mixf(x, 1180, t), 322 + (905 - 322) * t * t - 60 * 4 * t * (1 - t) * .5, mixf(r, 30, t)
         return q if t < 1 else (1180 - 90 * (b - 1.74), 905 + 9 * math.sin((b - 1.74) * 19), 30)
     def cam(s, b):
@@ -339,20 +370,33 @@ class Enough(Shot):
 class Sleep(Shot):
     """Two fingers pull a tired eye open. The dot is its iris, and we fall into it."""
     name, at, bloom, flat = "sleep", (144, 2), .02, True
-    LID = {0: None, 1: None, 3: (566, 672), 4: (551, 690), 5: (512, 706), 8: (302, 787)}
-    def state(s, b):
-        for h, i in ((1.09, 8), (1., 5), (.59, 4), (.5, 3), (.3, 0), (.2, 1), (-1, 0)):
-            if b >= h: return i
+    # the edges of the two lids in the picture with the narrow eye and in the one with the wide eye, and the edge of the upper words
+    UP2 = [(140, 628), (245, 604), (400, 569), (600, 547), (800, 537), (960, 534), (1100, 537), (1300, 549), (1500, 574), (1640, 604), (1700, 620)]; LOW2 = [(140, 629), (245, 610), (400, 647), (600, 670), (800, 680), (960, 682), (1100, 678), (1300, 660), (1500, 635), (1640, 610), (1700, 621)]
+    UP3 = [(140, 628), (150, 620), (300, 515), (400, 440), (500, 385), (600, 345), (700, 320), (800, 307), (900, 302), (1000, 302), (1100, 310), (1200, 330), (1300, 360), (1400, 415), (1500, 490), (1540, 550), (1640, 604), (1700, 620)]; LOW3 = [(140, 629), (330, 635), (400, 660), (500, 698), (600, 730), (700, 750), (800, 758), (960, 762), (1100, 757), (1200, 747), (1300, 722), (1400, 685), (1480, 640), (1640, 610), (1700, 621)]
+    WORDS_ = [(0, 540), (120, 522), (385, 362), (605, 300), (780, 282), (960, 275), (1140, 308), (1400, 352), (1530, 396), (1790, 536), (1920, 600)]
+    FINGER = [(808, -40), (806, 250), (818, 350), (835, 410), (850, 450), (875, 480), (920, 505), (960, 513), (1010, 505), (1055, 480), (1090, 440), (1108, 400), (1125, 350), (1135, 300), (1140, 230), (1143, 150), (1143, -40)]
+    def lids(s, t):
+        """The narrow eye with its lids further apart (t up to 1, the wide eye) or nearer together (t down to -1, shut), over the eyeball of the wide eye; and where the eye is open."""
+        x, y = grid(); f = lambda p: F(np.interp(x[0], *zip(*p)))[None]; u2, d2, u3, d3, top = (f(p) for p in (s.UP2, s.LOW2, s.UP3, s.LOW3, s.WORDS_)); u = u2 + (t * (u3 - u2) if t > 0 else -t * (d2 - u2)); d = d2 + max(t, 0.) * (d3 - d2); e, g = u2 - u, d - d2
+        a = u2 - np.minimum(95, .6 * (u2 - top)); skin = np.where(y > a - e, y + e, np.where(y < top, y, top + (y - top) * (a - top) / np.maximum(a - e - top, 1)))  # the lashes go with the edge, the skin above them gives way
+        c = d2 + 160; low = np.where(y < d + 45, y - g, np.where(y > c, y, c - (c - y) * 115 / (115 - g))); e0 = float(e[0, int(960 * N.K)]); tip = y + e0 if e0 > 0 else np.where(y > 300 - e0, y + e0, y * 300 / (300 - e0))
+        im = pic(s.name, 2); at = lambda q: cv2.remap(im, F(x * N.K - .5), F(q * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); skin = mix(at(np.where(y < (u + d) / 2, skin, low)), at(tip), cv2.remap(s.own("finger", lambda: poly(s.FINGER, 3)), F(x * N.K - .5), F(tip * N.K - .5), cv2.INTER_LINEAR))
+        open_ = ramp(u - y, 4) * ramp(y - d, 4); return mix(skin, pic(s.name, 3) * (1 - .75 * np.exp(-np.maximum(y - u, 0) / 26) - .3 * np.exp(-np.maximum(d - y, 0) / 14))[..., None], open_), open_
     def iris(s, b):
         """x, y, r of the iris and the size of its pupil."""
-        x, y, r = BALLS[s.name][:3]; gx = keys(b, (0, 0), (.58, 0), (.64, 105), (.84, 105), (.90, -95), (1.04, -95), (1.10, 0), (9, 0)); p = 62 if b < 1.05 else 30 + 24 * (1 - math.exp(-(b - 1.05) * 6)) + 6 * math.sin(b * 60) * hit(b, 1.05, .6); return x + gx, y + (52 if b < 1. else 0), r, p
-    def look(s, b):
-        i = s.state(b); im = pic(s.name, {0: 1, 4: 2, 8: 3}[i]) if i in (0, 4, 8) else between(s.name, i); x, y, r, p = s.iris(b); gx, gy = grid(); d = np.hypot(gx - x, gy - y)
-        if s.LID[i] is None:  # it glows through the closed lid
-            skin = poly([(150, 640), (420, 420), (700, 330), (960, 310), (1240, 345), (1560, 470), (1740, 640), (1300, 700), (940, 712), (500, 690)], 60); k = np.exp(-(d / (.80 * r)) ** 4) * skin * (.5 + .5 * hit(b, last(b, 0, .25), .5)) * both(part(b, .10, .2)); im = im * (1 - np.minimum(1, 1.9 * k))[..., None] + (luma(im) ** 1.25 * k)[..., None] * RED * 4.2
+        x, y, r = BALLS[s.name][:3]; gx = keys(b, (0, 0), (.20, 0), (.27, 70), (.42, 70), (.50, 0), (.58, 0), (.64, 105), (.84, 105), (.90, -95), (1.04, -95), (1.10, 0), (9, 0)); p = 62 if b < 1.05 else 30 + 24 * (1 - math.exp(-(b - 1.05) * 6)) + 6 * math.sin(b * 60) * hit(b, 1.05, .6); return x + gx, y + (52 if b < 1. else 0), r, p
+    def eye(s, b):
+        """The eye at this moment: shut, narrow, wide, and the two jerks between them."""
+        x, y, r, p = s.iris(b); gx, gy = grid(); d = np.hypot(gx - x, gy - y)
+        if b < .48:  # it glows through the closed lid, and the lid moves with it
+            q = np.exp(-((gx - x) / 250) ** 2 - ((gy - 560) / 120) ** 2); im = cv2.remap(pic(s.name, 1), F((gx - (x - 942) * .35 * q) * N.K - .5), F(gy * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            skin = poly([(150, 640), (420, 420), (700, 330), (960, 310), (1240, 345), (1560, 470), (1740, 640), (1300, 700), (940, 712), (500, 690)], 60); k = np.exp(-(d / (.80 * r)) ** 4) * skin * (.5 + .5 * hit(b, last(b, 0, .25), .5)) * both(part(b, .10, .2)); return im * (1 - np.minimum(1, 1.9 * k))[..., None] + (luma(im) ** 1.25 * k)[..., None] * RED * 4.2
+        if b < .58 or 1.04 <= b < 1.16: im, inside = s.lids(-1 + both(part(b, .46, .14)) if b < .58 else both(part(b, 1.04, .13)))
         else:
-            a, c = s.LID[i]; q = ((gx - 940) / 235) ** 2; bow = (4, 8) if i < 8 else (36, 18); inside = ramp(a - 16 * (i < 8) + bow[0] * q - gy, 5) * ramp(gy - (c + 6 - bow[1] * q), 5); on = ramp(d - r, 1.6) * inside; veil = np.clip((luma(im) - .09) / .27, 0, 1.05); im = im * (1 - on[..., None]) + (on * veil)[..., None] * RED; im = im * (1 - (ramp(d - p, 1.6) * inside)[..., None])
-        return im * (1 + .30 * hit(b, last(b, 0, .5, 1.), .3))
+            wide = b > 1.1; im = pic(s.name, 3 if wide else 2); a, c = (302, 787) if wide else (535, 690); q = ((gx - 940) / 235) ** 2; bow = (36, 18) if wide else (4, 8); inside = ramp(a + bow[0] * q - gy, 5) * ramp(gy - (c + 6 - bow[1] * q), 5)
+        on = ramp(d - r, 1.6) * inside; veil = np.clip((luma(im) - .09) / .27, 0, 1.05); im = im * (1 - on[..., None]) + (on * veil)[..., None] * RED; return im * (1 - (ramp(d - p, 1.6) * inside)[..., None])
+    def look(s, b):
+        im = sum(s.eye(b + .047 * i / 23) for i in range(24)) / 24 if .48 <= b < .58 or 1.04 <= b < 1.16 else s.eye(b); return im * (1 + .30 * hit(b, last(b, 0, .5, 1.), .3))
     def ball(s, b): x, y, r, _ = s.iris(b); return x, y, r
     def dim(s, b): return 0.
     def halo(s, b): return 1.

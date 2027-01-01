@@ -278,6 +278,14 @@ def warp(im, m, edge=cv2.BORDER_REFLECT_101, size=None):
     return cv2.warpAffine(im, m, size or (W, H), flags=cv2.INTER_CUBIC if abs(m[0, 0]) + abs(m[0, 1]) >= .99 else cv2.INTER_AREA, borderMode=edge)
 
 
+def rim(im, wide=18, soft=26):
+    """The picture with a smooth edge, which can be drawn out (BORDER_REPLICATE) without stripes."""
+    im = im.copy(); n, a = int(wide * K), int(6 * K)
+    for q in (im, im[::-1], im.transpose(1, 0, 2), im[:, ::-1].transpose(1, 0, 2)):
+        line = cv2.GaussianBlur(q[a:a + n].mean(0)[None], (0, 0), sigmaX=soft * K, sigmaY=.01, borderType=cv2.BORDER_REPLICATE); k = np.clip((np.arange(n, dtype=F) - 2) / (n - 3), 0, 1)[:, None, None]; q[:n] = line + (q[:n] - line) * k
+    return im
+
+
 def move(im, x=0., y=0., z=1., turn=0., cx=960., cy=540., edge=cv2.BORDER_CONSTANT):
     return warp(im, Cam(z, x, y, turn, cx, cy).m(), edge)
 
