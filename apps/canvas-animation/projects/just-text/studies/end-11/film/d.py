@@ -10,10 +10,10 @@ def last(b, *beats):
     return ([beats[0]] + [q for q in beats if q <= b + 1e-6])[-1]
 
 
-def burst(im, z0, z1, cx=960., cy=540.):
+def burst(im, z0, z1, cx=960., cy=540., edge=cv2.BORDER_REFLECT_101):
     """Zoomed from z0 to z1 while the shutter is open: 128 copies, twice as many at every step."""
-    q = (z1 / z0) ** (1 / 127); im = move(im, z=z0, cx=cx, cy=cy, edge=cv2.BORDER_REFLECT_101)
-    for j in range(7): im = (im + move(im, z=q ** 2 ** j, cx=cx, cy=cy, edge=cv2.BORDER_REFLECT_101)) / 2
+    q = (z1 / z0) ** (1 / 127); im = move(im, z=z0, cx=cx, cy=cy, edge=edge)
+    for j in range(7): im = (im + move(im, z=q ** 2 ** j, cx=cx, cy=cy, edge=edge)) / 2
     return im
 
 
@@ -414,12 +414,12 @@ class NoBig(Shot):
     TOWERS = [([(-9, -9), (405, -9), (405, 0), (627, 272), (624.6, 134), (669, 22), (763.6, 91), (1103, 866), (1114.5, 880), (1060, 960), (-9, 1090)], [(272.8, 472), (569.4, 968), (560, 1040), (345, 1040), (340.3, 1003)]),
               ([(1533.4, 209.7), (1692.3, 239.3), (1808, 368), (1888, 663.4), (1854.2, 755.3), (1830, 830), (1500, 870), (1483, 818.8), (1378, 688.3), (1390.4, 363.9)], [(1505.5, 356.7), (1618.8, 371), (1675.7, 430.3), (1710.7, 706), (1623.5, 712), (1540.5, 621.3)])]
     def parts(s):
-        """The sky without towers, the hill, the towers N and O."""
+        """The sky, the hill and where it is, the towers N and O."""
         def make():
             a = pic(s.name); x, y = grid(); hill = ramp((1061.5 - .1645 * x) - y, 1.4); n_, o_ = [poly(p, 0) * (1 - poly(q, 0)) for p, q in s.TOWERS]; n = max(3, int(23 * N.K)); gone = blur(cv2.dilate(np.maximum(n_, o_), np.ones((n, n), np.uint8)), 5)
             u, v = (x / 960 - 1).astype(np.float64), (y / 540 - 1).astype(np.float64); base = lambda u, v: np.stack([u ** i * np.cos(j * np.arccos(np.clip(v, -1, 1))) for i in range(4) for j in range(9 - i)], -1); k = max(1, int(6 * N.K)); see = ((gone < .001) & (y < 1040 - .1645 * x))[::k, ::k]  # the sky that can be seen, carried on behind the towers
             fit = np.linalg.lstsq(base(u[::k, ::k][see], v[::k, ::k][see]), np.maximum(a[::k, ::k][see], 0) ** .5, rcond=None)[0]; sky = np.maximum(base(np.maximum(u, -.5), np.minimum(v, 1.)) @ fit, 0).astype(F) ** 2
-            return mix(a, sky, gone), hill, n_, o_
+            ridge = 1061.5 - .1645 * x; a = cv2.remap(a, F(x * N.K - .5), F(np.where(y < ridge + 7, ridge + 7, y) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return sky, a, hill, n_, o_  # the ridge without the dark seams where the towers stood
         return s.own("parts", make)
     def low(s, b, at):
         """How far a tower is still down in the ground."""
@@ -427,13 +427,13 @@ class NoBig(Shot):
         if t < 1: return 820 * (1 - clip(t) ** 1.5)
         t = b - at - .17; return 20 * math.exp(-t * 13) * abs(math.sin(t * 30))
     def look(s, b):
-        sky, hill, n_, o_ = s.parts(); a = pic(s.name); im = sky * (1 + .5 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
+        sky, ground, hill, n_, o_ = s.parts(); a = pic(s.name); im = sky * (1 + .5 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
         for m, at in ((n_, -.02), (o_, .33)):
             if b < at: continue
-            n = int(clip(abs(s.low(b, at) - s.low(b + .047, at)) / 7, 1, 40)); d = [s.low(b + .047 * i / max(1, n - 1), at) for i in range(n)]; lay = cov = 0.
-            for q in d: w = warp(m, np.float64([[1, 0, 0], [0, 1, q]]), cv2.BORDER_CONSTANT); cov = cov + w / len(d); lay = lay + warp(a, np.float64([[1, 0, 0], [0, 1, q]]), cv2.BORDER_REPLICATE) * w[..., None] / len(d)
-            im = im * (1 - cov[..., None]) + lay
-        return mix(im, a, hill) * (1 + .35 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
+            d = [s.low(b + .047 * i / 12, at) for i in range(13)]; cut = s.own(("tower", at), lambda: np.dstack([a * m[..., None], m])); lay = 0.
+            for p, q in zip(d, d[1:]): lay = lay + cv2.blur(warp(cut, np.float64([[1, 0, 0], [0, 1, (p + q) / 2]]), cv2.BORDER_CONSTANT), (1, max(1, int(round(abs(q - p) * N.K))) | 1), borderType=cv2.BORDER_REPLICATE) / 12  # each step drawn out to the next
+            im = im * (1 - lay[..., 3:]) + lay[..., :3]
+        return mix(im, ground, hill) * (1 + .35 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
     def ball(s, b):
         x, y, r = s.place(); x0, y0, r0 = s.entry()
         if b < .22: t = b / .22; return mixf(x0, x, t), mixf(y0, y, t * t), mixf(r0, r, t)
@@ -563,8 +563,11 @@ class Where(Shot):
         lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); low, tail = s.own("m", lambda: (under(s.SEP, 9), under(s.LOW, 9))); d = lit - dark; im = dark * (1 + 2.5 * hit(b, 0, .3))
         w = ramp(x - 1600 * part(b, -.05, .22), 260); g = 1 + 1.3 * hit(b, .05, .3); im = im + d * ((1 - low) * w * (g if b < .5 else 1 + .7 * hit(b, .5, .3)))[..., None]
         if b >= .44:
-            w = ramp(x - 2100 * part(b, .44, .17), 260); im = im + d * (low * (1 - tail) * w * (1 + 1.3 * hit(b, .5, .35)))[..., None]; fx = s.run(b)[0]; near_ = np.exp(-np.maximum(fx - x, 0) / 260); im = im + d * (tail * ramp(x - fx, 70) * (1 + 1.6 * near_ * (b < .95)))[..., None]
+            w = ramp(x - 2100 * part(b, .44, .17), 260); im = im + d * (low * (1 - tail) * w * (1 + 1.3 * hit(b, .5, .35)))[..., None]; fx = s.run(b)[0]; near_ = np.exp(-np.maximum(fx - x, 0) / 260); im = im + d * (tail * mixf(ramp(x - fx + 150, 420), ramp(x - fx, 60), s.own("way", s.way)) * (1 + 1.6 * near_ * (b < .95)))[..., None]  # the line ends at the dot, its light on the floor fades out before it
         return im
+    def way(s):
+        """1 on the line that the dot draws, 0 away from it."""
+        x, y = grid(); p = np.float64([s.run(.44 + .40 * i / 200)[:2] for i in range(201)]); return np.exp(-((y - np.interp(x, p[:, 0], p[:, 1])) / 42) ** 2).astype(F)
     def halo(s, b): return both(part(b, .80, .05))
     def cam(s, b): h = last(b, 0, .5, .84); k = hit(b, h, .3); x, y = quake(b, h, {0: 8, .5: 14, .84: 8}[h], 65); return Cam(1.012 + .05 * k, x, y, (.8 if h == .5 else -.6) * k, 960, 520)
 
@@ -580,7 +583,8 @@ class NotHere(Shot):
         return a
     def look(s, b):
         night = s.own("night", lambda: mix(pic(s.name, 0), pic(s.name, 2), np.maximum(disc(*s.ONE[:2], s.ONE[2] + 30, 30), disc(*s.TWO[:2], s.TWO[2] + 30, 30)))); wall, x = pic(s.name, 1), grid()[0]; m = 0.
-        for i in range(6): m = np.maximum(m, 0) + np.minimum(1, sum(disc(cx, cy, r, 9) for cx, cy, r in s.spots(b + .047 * i / 5))) / 6
+        way = [s.spots(b + .047 * i / 48) for i in range(49)]; far = max(sum(np.abs(np.subtract(p[k], q[k])).sum() for p, q in zip(way, way[1:]) if len(p) > k and len(q) > k) for k in range(len(way[-1]))); way = way[::max(1, int(48 / clip(far / 3, 1, 48)))]
+        for spots in way: m = m + np.minimum(1, sum(disc(cx, cy, r, 9) for cx, cy, r in spots)) / len(way)
         up = s.own("up", lambda: ramp(grid()[1] - 971, 3)); g = 1 + .55 * hit(b, last(b, 0, .5), .3); im = mix(night, wall * g, m * up); lo = (1 - up) * np.where(x < 1180, part(b, .1, .08), part(b, .52, .05)); return mix(im, pic(s.name, 0) * g, lo.astype(F))
     def ball(s, b):
         x, y, r = s.place(); x0, y0, r0 = s.entry()
@@ -626,7 +630,7 @@ class Watching(Shot):
     def rows(s):
         def make():
             x, y = grid(); a, c = under(s.A, 2.5), under(s.B, 2.5); beam = ramp(x - 513, 2) * ramp(345 - x, 2); text = np.clip((luma(pic(s.name, 0)) - luma(pic(s.name, 3))) * 1.4, 0, 1) * ramp(345 - x, 2); rows = [(1 - a), a * (1 - c), c]; got = []
-            for h, r, u, v in s.WORDS: m = rows[r] * ramp(u - x, 2) * ramp(x - v, 2); m = np.maximum(m, beam) if h == .5 else m * (1 - beam); got.append(text * m)
+            for h, r, u, v in s.WORDS: m = rows[r] * ramp(u - x, 2) * ramp(x - v, 2); got.append(text * (np.maximum(m, beam * a) if h == 1.5 else m * (1 - beam * a)))  # the root of the beam comes with the second line
             return got
         return s.own("rows", make)
     def eye(s, b):
@@ -642,7 +646,7 @@ class Watching(Shot):
                 if b < h - .02: break
                 t = part(b, h - .02, .13)
                 if t >= 1: light_ = np.maximum(light_, m * (1 + .55 * hit(b, h + .11, .3))); continue
-                zs = [.25 + .75 * out(part(b + .047 * j / 9, h - .02, .13), 2) for j in range(10)]; light_ = np.maximum(light_, sum(move(m, z=z, cx=s.TIP[0], cy=s.TIP[1], x=0) for z in zs) / 10 * 1.5)
+                z0, z1 = (.25 + .75 * out(part(q, h - .02, .13), 2) for q in (b, b + .047)); light_ = np.maximum(light_, burst(m, z0, z1, *s.TIP, cv2.BORDER_CONSTANT) * 1.5)
             if b >= 3.: light_ = light_ * .5 * ramp(x - 1920 * (1 - part(b, 3., .07)), 400)
             im = im + light_[..., None] * F([1.02, 1.0, .98])
         return im
@@ -677,7 +681,7 @@ class Funny(Shot):
     def look(s, b):
         lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); up = ramp(850 - y, 3)[..., None]; on = s.on(b); flick = 1 - .35 * (b > 1.14) * (math.sin(b * 50) > .2); light = lambda a: dark + (lit - dark) * (.09 + .91 * a * flick)[..., None]
         floor = light(cv2.GaussianBlur(np.repeat(on, 3, 0), (0, 0), 46 * N.K, borderType=cv2.BORDER_REFLECT)[1:2]); im = light(on) * (1 - s.own("below", lambda: under(s.EDGE, 12) * ramp(np.abs(x - 960) - 780, 230)))[..., None]; u = np.clip((x - 960) / 890, -1, 1); yc = 665 - 535 * u * u; got = 0.
-        K = [s.smile(b + .047 * i / 7) for i in range(8)]; K = K if abs(K[0][0] - K[-1][0]) + abs(K[0][1] - K[-1][1]) > .01 else K[:1]
+        K = [s.smile(b + .047 * i / 96) for i in range(97)]; far = sum(abs(p[0] - q[0]) * 350 + abs(p[1] - q[1]) for p, q in zip(K, K[1:])); K = K[::max(1, int(97 / clip(far / 3, 1, 97)))]  # a step every three pixels
         for k, dy in K: Y = y - (480 + (yc - 480) * k + dy - yc); got = got + cv2.remap(im, F(x * N.K - .5), F(np.minimum(Y, 847) * N.K - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * ((Y < 847) | (y < 0))[..., None] / len(K)
         return mix(got, floor, up)
     def ball(s, b):
@@ -707,20 +711,20 @@ class Laughing(Shot):
 class Talks(Shot):
     """A hand makes the shadow of a wolf, and the shadow speaks: THIS ISN'T. Then its jaws snap shut, and the sentence goes on without it: ME TALKING. The dot is its eye."""
     name, at, bloom, glow, near = "talking", (165, 2), .05, .0, 2.6
-    WORDS, TIP = ((0, -20, 583), (.5, 583, 866), (1., 866, 1062), (1.5, 1062, 1960)), (425, 585)
+    WORDS, TIP, ROOM = ((0, -20, 583), (.5, 583, 866), (1., 866, 1062), (1.5, 1062, 1960)), (425, 585), .945
     def jaw(s, b):
         h = last(b, 0, .5, 1., 1.5); t = b - h
         if h >= 1.: return 2 if h == 1. and t < .05 else 0
         return 1 if t < .03 else 4 if t < .07 else 8 if t < (.30 if h < .5 else .60) else 4 if t < .34 else 1 if t < .38 else 0
     def look(s, b):
-        x, y = grid(); wall = between(s.name, s.jaw(b)); dark = s.own("dark", lambda: (ramp(luma(pic(s.name, 0)) / np.maximum(luma(pic(s.name, 3)), .01) - .62, .7) * ramp(.10 - luma(pic(s.name, 3)), .08))[..., None] * F([.985] * 3)); up = ramp(y - 984, 4); im = wall * (1 + .5 * hit(b, last(b, 0, .5, 1., 1.5), .3))
+        x, y = grid(); wall = between(s.name, s.jaw(b)); dark = s.own("dark", lambda: (ramp(luma(pic(s.name, 0)) / np.maximum(luma(pic(s.name, 3)), .01) - .62, .7) * ramp(.10 - luma(pic(s.name, 3)), .08))[..., None] * F([.985] * 3)); up = ramp(y - 984, 4); ink = np.ones_like(wall)
         for h, u, v in s.WORDS:
             if b < h - .02: break
             m = ramp(u - x, 4) * ramp(x - v, 4); t = part(b, h - .02, .13); w = dark * (m * up)[..., None]
-            if t < 1: w = sum(move(w, z=.3 + .7 * out(part(b + .047 * j / 9, h - .02, .13), 2), cx=s.TIP[0], cy=s.TIP[1]) for j in range(10)) / 10
-            im = im * (1 - w) * (1 - dark * (m * (1 - up) * t)[..., None])
-        return im
-    def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y, r), 0, .24)
+            if t < 1: w = burst(w, *(.3 + .7 * out(part(q, h - .02, .13), 2) for q in (b, b + .047)), *s.TIP, cv2.BORDER_CONSTANT)
+            ink = ink * (1 - w) * (1 - dark * (m * (1 - up) * t)[..., None])
+        small = Cam(s.ROOM, 0, 0, 0, 0, 1080).m(); return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (1 + .5 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - warp(1 - ink, small, cv2.BORDER_CONSTANT))
+    def ball(s, b): x, y, r = s.place(); k = s.ROOM; return s.travel(b, (x * k, 1080 - (1080 - y) * k, r * k), 0, .24)
     def halo(s, b): return both(part(b, .2, .05))
     def cam(s, b): h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .32); x, y = quake(b, h, 15 if h == 1.5 else 8, 73); return Cam(1.014 + .05 * k, x, y, (-.5 if h == 1.5 else 0) * k, *{0: (480, 560), .5: (720, 560), 1.: (960, 560), 1.5: (760, 560)}[h])
 
@@ -749,8 +753,9 @@ class NoDoor(Shot):
         wall = pic(s.name, 2)
         if b > 1.36: return wall * (1 + .5 * hit(b, 1.33, .3))
         size = s.own("size", lambda: (int(1200 * N.K), int(1000 * N.K))); tex = s.own("tex", lambda: flat(pic(s.name, 0), s.SHUT, size)); hole = s.own("bare", lambda: mix(wall, F([.001, .002, .007]), poly([(-90, -330), (464, 258), (464, 930), (-90, 1070)], 20))); im = 0.
-        for i in range(18):
-            t = both(part(b + .047 * i / 17, .985, .36)) ** .8; q = [(mixf(u, m, t) + 60 * math.sin(math.pi * t) * (j in (1, 2)) * .5, mixf(v, n, t) + (-70, 70)[j > 1] * math.sin(math.pi * t) * (j in (1, 2))) for j, ((u, v), (m, n)) in enumerate(zip(s.SHUT, s.OPEN))]; cov = stand(s.own("one", lambda: np.ones((size[1], size[0]), F)), q); im = im + (hole * (1 - cov[..., None]) + stand(tex, q)) / 18
+        def at(b): t = both(part(b, .985, .36)) ** .8; k = math.sin(math.pi * t); return np.float64([(mixf(u, m, t) + 30 * k * (j in (1, 2)), mixf(v, n, t) + (-70, 70)[j > 1] * k * (j in (1, 2))) for j, ((u, v), (m, n)) in enumerate(zip(s.SHUT, s.OPEN))])
+        n = int(clip(np.abs(at(b + .047) - at(b)).max() / 2.5, 1, 80)); one = s.own("one", lambda: np.ones((size[1], size[0]), F))
+        for i in range(n): q = at(b + .047 * (i + .5) / n); im = im + (hole * (1 - stand(one, q)[..., None]) + stand(tex, q)) / n
         return im * (1 + .25 * hit(b, .99, .4))
     def ball(s, b):
         x, y, r = s.place()
