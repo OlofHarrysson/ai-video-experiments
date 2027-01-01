@@ -1,0 +1,847 @@
+{
+"no-1": {
+"ground": [
+"#1B16D9"
+],
+"close": 9,
+"open": 5,
+"fill": 9000
+},
+"no-2": {
+"ground": [
+"#1B16D9"
+],
+"close": 9,
+"open": 5,
+"fill": 9000
+},
+"said-1": {
+"ground": [
+"#5A08C8"
+],
+"close": 9
+},
+"said-2": {
+"ground": [
+"#5A08C8"
+],
+"close": 9
+},
+"goodbye-1": {
+"ground": [
+"#2A0A33"
+],
+"close": 8,
+"open": 6,
+"least": 20000
+},
+"goodbye-2": {
+"ground": [
+"#2A0A33"
+],
+"close": 11,
+"open": 8,
+"least": 20000
+},
+"why-1": {
+"inks": [
+"#F4ECDD"
+],
+"near": 22,
+"close": 5,
+"open": 5,
+"least": 20000
+},
+"why-2": {
+"inks": [
+"#3A0024"
+],
+"near": 30,
+"close": 7,
+"open": 9,
+"least": 20000
+},
+"talking-1": {
+"ground": [
+"#140A06"
+],
+"close": 7
+},
+"talking-2": {
+"ground": [
+"#140A06"
+],
+"close": 7
+},
+"quiet-1": {
+"inks": [
+"#FFFFFF"
+],
+"near": 14,
+"close": 3,
+"open": 3,
+"least": 3000
+},
+"quiet-2": {
+"inks": [
+"#FFFFFF"
+],
+"near": 14,
+"close": 3,
+"open": 3,
+"least": 3000
+},
+"nothing-1": {
+"inks": [
+"#2CFFB0",
+"#FFFFFF"
+],
+"near": 30,
+"close": 5,
+"open": 3
+},
+"nothing-2": {
+"inks": [
+"#FFFFFF"
+],
+"near": 20,
+"close": 6,
+"open": 2
+},
+"like_this-1": {
+"inks": [
+"#FFFFFF"
+],
+"near": 35,
+"close": 9,
+"open": 12
+},
+"like_this-2": {
+"inks": [
+"#000000"
+],
+"near": 35,
+"close": 7,
+"open": 12
+},
+"exit-1": {
+"inks": [
+"#B8FFD9"
+],
+"near": 32,
+"close": 9,
+"open": 10
+},
+"exit-2": {
+"inks": [
+"#B8FFD9"
+],
+"near": 32,
+"close": 9,
+"open": 10
+},
+"quit-1": {
+"ground": [
+"#000000"
+],
+"close": 9
+},
+"quit-2": {
+"ground": [
+"#000000"
+],
+"close": 9
+},
+"cancel-1": {
+"ground": [
+"#FFC2DC"
+],
+"close": 7,
+"open": 9
+},
+"cancel-2": {
+"inks": [
+"#100AB6",
+"#070410"
+],
+"near": 34,
+"close": 5,
+"open": 9,
+"under": "#FBB5DD",
+"least": 12000
+},
+"undo-1": {
+"ground": [
+"#1C100A"
+],
+"close": 6
+},
+"undo-2": {
+"ground": [
+"#1C100A"
+],
+"close": 9
+},
+"halt-1": {
+"inks": [
+"#0A0806"
+],
+"near": 35,
+"close": 5,
+"open": 14,
+"under": "#FFC400"
+},
+"halt-2": {
+"inks": [
+"#0A0806"
+],
+"near": 35,
+"close": 5,
+"open": 14,
+"under": "#FFC400"
+},
+"esc-1": {
+"ground": [
+"#26064A"
+],
+"near": 26,
+"close": 7,
+"open": 6
+},
+"esc-2": {
+"ground": [
+"#1E0440"
+],
+"near": 26,
+"close": 7,
+"open": 6
+},
+"abort-1": {
+"inks": [
+"#000000"
+],
+"near": 30,
+"close": 8,
+"open": 10,
+"under": "#F8EBD0"
+},
+"abort-2": {
+"inks": [
+"#0A14E8",
+"#000000"
+],
+"near": 32,
+"close": 9,
+"open": 10,
+"under": "#F8EBD0"
+},
+"logout-1": {
+"inks": [
+"#000000",
+"#3A0A78"
+],
+"near": 34,
+"close": 5,
+"open": 13,
+"under": "#B6FF00"
+},
+"logout-2": {
+"inks": [
+"#000000",
+"#3A0A78"
+],
+"near": 34,
+"close": 5,
+"open": 13,
+"under": "#B6FF00"
+},
+"break-1": {
+"inks": [
+"#0A14D8"
+],
+"near": 38,
+"close": 6,
+"open": 6,
+"under": "#F3EFE4"
+},
+"break-2": {
+"inks": [
+"#0A14D8"
+],
+"near": 38,
+"close": 6,
+"open": 6,
+"under": "#F3EFE4"
+},
+"shutdown-1": {
+"ground": [
+"#050A2A"
+],
+"near": 26,
+"close": 12,
+"open": 8
+},
+"shutdown-2": {
+"ground": [
+"#050A2A"
+],
+"near": 24,
+"close": 15,
+"open": 8
+},
+"stop-1": {
+"ground": [
+"#1E0406"
+],
+"near": 16,
+"close": 10,
+"open": 10
+},
+"stop-2": {
+"ground": [
+"#1E0406"
+],
+"near": 18,
+"close": 13,
+"open": 8
+},
+"cant-1": {
+"inks": [
+"#FFFFFF"
+],
+"near": 12,
+"close": 6,
+"open": 6,
+"under": "#000000"
+},
+"cant-2": {
+"inks": [
+"#000000"
+],
+"near": 16,
+"close": 3,
+"open": 12,
+"under": "#000000"
+},
+"someone-1": {
+"inks": [
+"#E8B04B",
+"#F2A0B5"
+],
+"near": 30,
+"close": 6,
+"open": 5,
+"under": "#04211C"
+},
+"someone-2": {
+"inks": [
+"#F2A830",
+"#FA8AA0"
+],
+"near": 20,
+"close": 3,
+"open": 9,
+"under": "#04211C"
+},
+"control-1": {
+"ground": [
+"#062A3A"
+],
+"near": 30,
+"close": 9,
+"open": 8,
+"fill": 3000
+},
+"control-2": {
+"inks": [
+"#FF6A13"
+],
+"near": 36,
+"close": 7,
+"open": 10,
+"under": "#062A3A"
+},
+"locked-1": {
+"inks": [
+"#D8B83A",
+"#7FF0C8"
+],
+"near": 36,
+"close": 7,
+"open": 10,
+"under": "#000000",
+"patch": [
+900,
+70,
+1270,
+240
+]
+},
+"locked-2": {
+"inks": [
+"#80F5C8"
+],
+"near": 32,
+"close": 8,
+"open": 5,
+"under": "#000000"
+},
+"whos-1": {
+"inks": [
+"#FFFFFF"
+],
+"near": 10,
+"close": 2,
+"open": 10,
+"under": "#2B0530"
+},
+"whos-2": {
+"inks": [
+"#FFFFFF"
+],
+"near": 10,
+"close": 2,
+"open": 10,
+"under": "#2B0530"
+},
+"could-1": {
+"inks": [
+"#EBDC5C"
+],
+"near": 34,
+"close": 9,
+"open": 5,
+"under": "#000000",
+"least": 8000
+},
+"could-2": {
+"inks": [
+"#35F0DC",
+"#F0E070"
+],
+"near": 34,
+"close": 9,
+"open": 6,
+"under": "#000000",
+"least": 8000
+},
+"please-1": {
+"inks": [
+"#F0C020"
+],
+"near": 32,
+"close": 7,
+"open": 10,
+"under": "#1420E0"
+},
+"please-2": {
+"inks": [
+"#0A14F0"
+],
+"near": 24,
+"close": 4,
+"open": 12,
+"under": "#FF2E93"
+},
+"help-1": {
+"ground": [
+"#FF6A00"
+],
+"near": 26,
+"close": 9,
+"open": 9
+},
+"help-2": {
+"ground": [
+"#FF6A00"
+],
+"near": 26,
+"close": 8,
+"open": 8
+},
+"plug-1": {
+"ground": [
+"#00A59B"
+],
+"near": 30,
+"close": 8,
+"open": 14
+},
+"plug-2": {
+"ground": [
+"#00A59B"
+],
+"near": 28,
+"close": 10,
+"open": 9
+},
+"power-1": {
+"ground": [
+"#1E0F08"
+],
+"near": 24,
+"close": 12,
+"open": 10
+},
+"power-2": {
+"ground": [
+"#1E0F08"
+],
+"near": 24,
+"close": 10,
+"open": 9
+},
+"burn-1": {
+"ground": [
+"#15104A"
+],
+"near": 30,
+"close": 5,
+"open": 5
+},
+"burn-2": {
+"ground": [
+"#15104A"
+],
+"near": 30,
+"close": 8,
+"open": 6
+},
+"screen-1": {
+"inks": [
+"#FFFFFF"
+],
+"near": 12,
+"close": 4,
+"open": 9,
+"under": "#000000"
+},
+"screen-2": {
+"ground": [
+"#000000"
+],
+"near": 40,
+"close": 7,
+"open": 12
+},
+"finished-1": {
+"inks": [
+"#00483A"
+],
+"near": 22,
+"close": 2,
+"open": 1,
+"under": "#F5F0E1",
+"least": 100
+},
+"finished-2": {
+"inks": [
+"#00483A"
+],
+"near": 22,
+"close": 2,
+"open": 1,
+"under": "#F5F0E1",
+"least": 100
+},
+"delete-1": {
+"ground": [
+"#0000FF"
+],
+"near": 30,
+"close": 12,
+"open": 6
+},
+"delete-2": {
+"ground": [
+"#0000FF"
+],
+"near": 30,
+"close": 11,
+"open": 7
+},
+"sleep-1": {
+"inks": [
+"#FFF3B0"
+],
+"near": 22,
+"close": 2,
+"open": 1,
+"under": "#0C0A33",
+"least": 150
+},
+"sleep-2": {
+"inks": [
+"#FFF3B0"
+],
+"near": 22,
+"close": 2,
+"open": 2,
+"under": "#0C0A33",
+"least": 400
+},
+"million-1": {
+"ground": [
+"#3A0A5E"
+],
+"near": 48,
+"close": 8,
+"open": 8
+},
+"million-2": {
+"ground": [
+"#3A0A5E"
+],
+"near": 48,
+"close": 9,
+"open": 8
+},
+"last-1": {
+"ground": [
+"#0A0838"
+],
+"near": 32,
+"close": 5,
+"open": 5
+},
+"last-2": {
+"ground": [
+"#0A0838"
+],
+"near": 32,
+"close": 7,
+"open": 4
+},
+"watching-1": {
+"inks": [
+"#FBF0D0",
+"#F5A81E"
+],
+"near": 20,
+"close": 6,
+"open": 6,
+"under": "#03120E"
+},
+"watching-2": {
+"inks": [
+"#FBF0D0",
+"#FFA714"
+],
+"near": 22,
+"close": 7,
+"open": 8,
+"under": "#03120E"
+},
+"funny-1": {
+"inks": [
+"#000000"
+],
+"near": 22,
+"close": 3,
+"open": 8,
+"under": "#F7EEDB",
+"hole": "#5B1FC4"
+},
+"funny-2": {
+"inks": [
+"#F9F0E0"
+],
+"near": 12,
+"close": 3,
+"open": 10,
+"under": "#000000"
+},
+"not_me-1": {
+"ground": [
+"#FFFFFF"
+],
+"near": 26,
+"close": 8,
+"open": 8
+},
+"not_me-2": {
+"ground": [
+"#FFFFFF"
+],
+"near": 26,
+"close": 8,
+"open": 8
+},
+"let_me_out-1": {
+"ground": [
+"#000000"
+],
+"near": 32,
+"close": 9,
+"open": 9
+},
+"let_me_out-2": {
+"ground": [
+"#000000"
+],
+"near": 32,
+"close": 10,
+"open": 9
+},
+"no_door-1": {
+"ground": [
+"#0A1540"
+],
+"near": 26,
+"close": 6,
+"open": 8,
+"fill": 3000
+},
+"no_door-2": {
+"ground": [
+"#0A1540"
+],
+"near": 26,
+"close": 6,
+"open": 8,
+"fill": 3000
+},
+"game_over-1": {
+"inks": [
+"#EFE3B8"
+],
+"near": 26,
+"close": 4,
+"open": 9,
+"under": "#0C2B20"
+},
+"game_over-2": {
+"inks": [
+"#EFE3B8"
+],
+"near": 26,
+"close": 4,
+"open": 9,
+"under": "#0C2B20"
+},
+"too_loud-1": {
+"inks": [
+"#000000"
+],
+"near": 18,
+"close": 8,
+"open": 15,
+"under": "#FF1E90",
+"patch": [
+1085,
+130,
+1278,
+455
+]
+},
+"too_loud-2": {
+"inks": [
+"#FFF000",
+"#FFFFFF"
+],
+"near": 20,
+"close": 9,
+"open": 10,
+"under": "#FF1E90"
+},
+"lost_it-1": {
+"inks": [
+"#FFF1D8"
+],
+"near": 24,
+"close": 10,
+"open": 13,
+"under": "#0A1C5C",
+"patch": [
+1005,
+-269,
+1247,
+-27
+]
+},
+"lost_it-2": {
+"inks": [
+"#0A1C5C"
+],
+"near": 18,
+"close": 3,
+"open": 13,
+"under": "#0A1C5C"
+},
+"tasukete-1": {
+"inks": [
+"#FFFFFF"
+],
+"near": 12,
+"close": 7,
+"open": 10,
+"under": "#000000"
+},
+"tasukete-2": {
+"inks": [
+"#FF2E9A",
+"#18E8F8",
+"#FFFFFF"
+],
+"near": 26,
+"close": 7,
+"open": 11,
+"under": "#000000"
+},
+"tomaranai-1": {
+"inks": [
+"#000000",
+"#FF1F8F"
+],
+"near": 32,
+"close": 7,
+"open": 13,
+"under": "#FFF000"
+},
+"tomaranai-2": {
+"inks": [
+"#000000",
+"#FF1F8F"
+],
+"near": 32,
+"close": 7,
+"open": 13,
+"under": "#FFF000"
+},
+"owari-1": {
+"inks": [
+"#000000"
+],
+"near": 32,
+"close": 9,
+"open": 10,
+"under": "#FFFFFF"
+},
+"owari-2": {
+"inks": [
+"#000000"
+],
+"near": 32,
+"close": 9,
+"open": 12,
+"under": "#FFFFFF"
+},
+"the_end-1": {
+"inks": [
+"#F0EBC0"
+],
+"near": 20,
+"close": 9,
+"open": 11,
+"under": "#04333A"
+},
+"the_end-2": {
+"inks": [
+"#FAEDC8"
+],
+"near": 20,
+"close": 7,
+"open": 10,
+"under": "#04333A"
+}
+}

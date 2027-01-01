@@ -627,3 +627,16 @@ By number in the grid of `tools/grid.py`. Too simple or boring: 2, 3, 7, 8, 9, 1
 - "The visuals look a little bit like a kids' movie or something."
 - Words may stay on screen as phrases: "It can be phrases sometimes and sometimes it can just be one word. Variation".
 - Assistant's reading, not confirmed: amount of movement does not separate liked from disliked pictures; fine line work, light, a material or a clear link between word and picture does.
+
+### 2027-01-01, The End: three style tests for version 4
+
+On the [three tests](../apps/canvas-animation/projects/just-text/studies/end-7/README.md): A pencil drawings, B fine lines and glow on black, C both:
+
+- "I don't see a difference between A and C but I think B is the closest one."
+- **Reference:** Enter the Void (dictated as "Enter Devote") "is a good reference".
+- **B:** "it doesn't just have to be glow on back but I do like that this one has more details in it. It's not just these super simple, kind of bright neon colors. We can still use bright neon colors but I think it would be good to keep searching a little bit for a good style because I don't think B is perfect." It "looks a little bit uniform".
+- **Liked most:** QUIET, "with this kind of blue, or light blue and purple things. There are a lot of details in that."
+- **Turned down:** the small typed line at the bottom.
+- **Colours:** of the style before, "with this neon thing, I think the colors, etc., were pretty interesting there. It's just that we're not looking for a very diverse look." The assistant reads "not" as a dictated "now": he asks for more variety in the same message.
+- **How to ask him:** "it's hard for me to explain it, since I can only tell you what I like and when I see it." Show many options to point at.
+- Assistant's reading, not confirmed: at full speed the drawings covered the light in C, so the contrast that carried its idea was not seen.

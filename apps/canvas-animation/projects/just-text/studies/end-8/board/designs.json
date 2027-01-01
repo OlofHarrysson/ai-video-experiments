@@ -1,0 +1,249 @@
+{
+ "styles": {
+  "card": "This is one finished title card from the opening titles of a hypnotic, feverish cult film: lettering only, at the level of the best film titles, record sleeves, banknotes and posters ever made. The lettering IS the picture: no scene, no person, no face, no object, nothing that is not made of the letters and their pattern. Original letterforms drawn by a world-class lettering artist, not a typeface. EXTREMELY DETAILED and rich: hundreds or thousands of fine, razor-sharp marks, several layers of different weight over each other, so that one discovers more the closer one looks; yet the word is read in an instant, because the big shapes are clear and strong in contrast. Crisp flat 2D graphic artwork, sharp from edge to edge, full-bleed landscape 16:9, no empty margins: the letters are huge and use the whole frame. Tense, seductive, grown-up, a little dangerous. Never cute, bubbly, comic, clip-art-like or childish; no cartoon outlines, no drop shadows, no mock-up, no paper edge, no border, no signature, no watermark, no colour codes. Use only the colours named. Exactly one perfectly round, smooth, flat vermilion disc (#FF2A1F) is the full stop and belongs to the composition; nothing else in the picture is red. Spell the text exactly as given, with no other words unless they are named.",
+  "space": "This is one finished title card from the opening titles of a hypnotic, feverish cult film: lettering only, at the level of the best film titles, record sleeves, banknotes and posters ever made. The lettering IS the picture: no scene, no person, no face, no object, nothing that is not made of the letters and their pattern. Original letterforms drawn by a world-class lettering artist, not a typeface. EXTREMELY DETAILED and rich: hundreds or thousands of fine, razor-sharp marks, several layers of different weight over each other, so that one discovers more the closer one looks; yet the word is read in an instant, because the big shapes are clear and strong in contrast. Crisp flat 2D graphic artwork, sharp from edge to edge, full-bleed landscape 16:9. Extreme contrast of scale: the lettering itself is SMALL and precise, and a vast field of fine marks around it fills the frame to every edge; the words stay perfectly readable and are the first thing one sees. Tense, seductive, grown-up, a little dangerous. Never cute, bubbly, comic, clip-art-like or childish; no cartoon outlines, no drop shadows, no mock-up, no paper edge, no border, no signature, no watermark, no colour codes. Use only the colours named. Exactly one perfectly round, smooth, flat vermilion disc (#FF2A1F) is the full stop and belongs to the composition; nothing else in the picture is red. Spell the text exactly as given, with no other words unless they are named.",
+  "blunt": "This is one finished title card from the opening titles of a hypnotic, feverish cult film: lettering only, at the level of the best film titles, record sleeves, banknotes and posters ever made. The lettering IS the picture: no scene, no person, no face, no object, nothing that is not made of the letters and their pattern. Original letterforms drawn by a world-class lettering artist, not a typeface. BLUNT: one enormous, heavy mass that hits like a fist and is read in an instant; its richness lies in the material: real ink, glaze, metal or print with hundreds of fine, sharp, believable traces (dry edges, hairline cracks, screens, scratches, misprint), which one discovers the closer one looks. Crisp flat 2D graphic artwork, sharp from edge to edge, full-bleed landscape 16:9, no empty margins: the letters are huge and use the whole frame. Tense, seductive, grown-up, a little dangerous. Never cute, bubbly, comic, clip-art-like or childish; no cartoon outlines, no drop shadows, no mock-up, no paper edge, no border, no signature, no watermark, no colour codes. Use only the colours named. Exactly one perfectly round, smooth, flat vermilion disc (#FF2A1F) is the full stop and belongs to the composition; nothing else in the picture is red. Spell the text exactly as given, with no other words unless they are named."
+ },
+ "designs": {
+  "no": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “NO” and its full stop. Two colossal fat-face Didone capitals, cropped by the edges of the frame. They are filled with hundreds of engraved lines that swell and thin like those of a banknote, acid yellow #E9FF00. Inside the O turns a hypnotic guilloche rosette in hot pink #FF1F8F and white. Ground: electric ultramarine #1B16D9."
+  },
+  "said": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “I SAID THE END”. Psychedelic 1967 concert-poster lettering: liquid block letters that fit into each other without gaps and together form one tall flame that fills the frame; each letter carries six thin inner contour lines. Turquoise #00D5C8, orange #FF7A00 and violet #5A14C8 that vibrate against each other. Ground: deep violet."
+  },
+  "goodbye": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “That Was Goodbye”. An elegant sign-painter's script with long dangerous swashes, written in one breath across the whole frame; every stroke is split into a dozen parallel hairlines that open and close like a ribbon. Rose #FF4FA3, champagne #FFE7B8, ice blue #BFEFFF. Ground: aubergine #2A0A33 with several hundred tiny four-pointed stars of different sizes."
+  },
+  "why": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “WHY”. The logo of a black-metal band: strictly symmetrical, spiked, with hundreds of thorn-like hairlines and roots that grow out of the letters to every edge of the frame, engraved with fine hatching, but the three letters can be read at once. Bone white #F4ECDD and dark wine #3A0024. Ground: burning magenta #E6007A."
+  },
+  "talking": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “WHY AM I STILL TALKING?” on four lines. A letterpress bill: every line in a completely different wood type (ultra-condensed grotesque, wide slab, spiked Tuscan, a stencil with an inline), locked up so tightly that the frame is full; every line has its own fine filling pattern: engraved lines, small diamonds, dots, waves. Orange #FF8A00, hot pink #FF2E93, cyan #00C8F0, cream #FFF2D6. Ground: black-brown #140A06."
+  },
+  "quiet": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “BE QUIET”. Thin, calm, geometric capitals of even line weight in white; out of their strokes stand tens of thousands of hair-fine lines, like iron filings in a magnetic field, ice blue #9BE8FF near the letters, then cobalt #2A6BFF, then violet #7A2BFF at the tips, and where the fields of two letters meet they form sharp seams. Ground: black."
+  },
+  "nothing": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “I TRY TO SAY” and, very small, “nothing”. The huge capitals I TRY TO SAY are printed over each other in six shifted layers, outlines only, double and triple lines, mint #2CFFB0, violet #8A3BFF, pink #FF3FA0, white, so dense that they nearly become noise. In the middle a quiet round hole in this tangle, and in it the tiny lowercase word nothing in a fine white italic. Ground: midnight blue #070A2E."
+  },
+  "like_this": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “LIKE THIS” on two lines. Op art: the whole frame consists of about a hundred and twenty thin black and white horizontal stripes, and the letters exist only because the stripes swell, bend and crowd there, as if cloth were stretched over huge solid letters. Where the stripes are steepest, fine fringes of cyan, magenta and yellow appear."
+  },
+  "exit": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “EXIT”. The whole frame is a labyrinth of thin parallel walls seen from straight above, thousands of turns, and the four gigantic letters are the corridors of it, picked out by denser and brighter lines. Emergency green #00E676, mint #B8FFD9 and a few lemon #F6FF5A lines. Ground: bottle green #00241A."
+  },
+  "quit": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “QUIT”. Heavy rounded-off grotesque capitals that consist only of many thousands of dots of changing size, in three dot screens turned against each other, so that rosettes and moiré rings run through the letters. Amber #FFB000, hot pink #FF2E93, cobalt #2436FF. Ground: black."
+  },
+  "cancel": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “CANCEL”. Tall condensed capitals made of bar-code lines, overprinted with the security pattern of a cheque and struck through by about sixty hair-fine horizontal lines that shift the letters a little, strip by strip. Black, cobalt #1E2BFF and a little mint. Ground: pale shocking pink #FFC2DC."
+  },
+  "undo": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “UNDO”. One endless ribbon of twenty-four parallel lines in orange #FF7A1A, rose #FF6FAE, cream #FFF0CF, teal #0FA3A3 and brown, which loops, turns over and goes over and under itself and so writes the whole word in one go, edge to edge. Ground: very dark brown #1C100A."
+  },
+  "halt": {
+   "style": "blunt",
+   "takes": 2,
+   "prompt": "Text “HALT” and, small, “止まれ”. Brutal industrial stencil capitals in black that fill the frame, worn and scraped, filled with dense diagonal hatching, with hairline registration marks, rulers and tiny technical figures between them. Ground: signal yellow #FFD400 with a fine line screen in orange."
+  },
+  "esc": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “ESC”. Sharp, stretched, liquid-metal lettering, like melted mirrors with blade-like ends, rendered as 1980s airbrush chrome: dozens of thin contour bands of violet #7B2BFF, cyan #35E8FF, white and black flow along every stroke. Ground: deep violet #16002E with hair-fine horizontal lines."
+  },
+  "abort": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “ABORT”. Polish and constructivist poster of the 1920s: heavy diagonal capitals built from bundles of fine concentric quarter circles and rays, wedges, bars, a screen of thin lines. Black, cobalt #1437FF and ochre #E3A21A. Ground: warm cream #F3E9D2."
+  },
+  "logout": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “LOG OUT” on two lines. Savage blackletter: huge broken strokes with razor-sharp points and calligraphic hairlines, and dense filigree penwork between the letters; the black strokes are engraved with fine violet #7A1BFF inner lines. Ground: acid lime #B6FF00."
+  },
+  "break": {
+   "prompt": "Text “BREAK”. Broad slab capitals in cobalt glaze #1230FF, folded across white glazed ceramic tiles; one crooked fracture runs through the whole word and offsets its lower half by a hand's breadth; fine crackle of the glaze everywhere, ochre-brown in the fracture. Ground: bone white #F3EFE4.",
+   "style": "blunt",
+   "takes": 2
+  },
+  "shutdown": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “SHUT DOWN” on two lines. Every letter is a tunnel: its outline repeats about thirty times towards its own vanishing point, in hairlines that go from cyan #2BF0FF through white to magenta #FF1FB4. Very heavy extended capitals, tightly packed. Ground: navy #050A2A."
+  },
+  "stop": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “STOP”, in which the O is the full stop itself: one huge flat vermilion disc. S, T and P are gigantic letters cut as deep relief and drawn only by hundreds of fine topographic contour lines, lit from the disc: rose, rust and copper tones. Ground: oxblood #1E0406."
+  },
+  "cant": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “I CAN'T STOP”. Condensed capitals whose outlines echo outwards twenty times until the lines fill the whole frame and collide with the echoes of their neighbours in sharp seams. Lines in hot pink #FF2492, yellow #FFE600, cyan #19DCFF, white and cobalt #2436FF. Ground: black."
+  },
+  "someone": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “SOMEONE TAKE THE WORDS OUT OF ME”. Art nouveau lettering whose strokes run out into thousands of fine flowing strands, like hair under water, that fill the frame in great curves and carry the smaller words. Old gold #E8B04B, rose #F2A0B5, sea green #2F9C8A. Ground: very dark green #04211C."
+  },
+  "control": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “I'M IN” very small and “CONTROL” gigantic, cropped by the edges. Extended technical capitals assembled from the faces of measuring instruments: scales, ticks, needles, tiny numerals, concentric dials, hundreds of hairlines. Ivory #FFF6E0, orange #FF6A13 and a little mint. Ground: petrol blue #062A3A."
+  },
+  "locked": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “LOCKED IN” on two lines. Letters plaited from interlaced bands, like Celtic knotwork and chain mail; each band is drawn with four fine lines and goes over and under the others without an end, and the plait continues between the letters as a dark lattice. Ultraviolet #7A2BFF, gold #F2C14E, mint #9DFFD8. Ground: black."
+  },
+  "whos": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “WHO'S IN CONTROL?” on two lines. Heavy white seventies display letters with sharp hooks; from all their points hundreds of straight, hair-fine threads are stretched across the frame, whose crossings form curved nets, as in string art. Threads in cyan #27E0FF, pink #FF4FA3 and pale yellow. Ground: dark plum #22062B."
+  },
+  "could": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “YOU COULD STOP THIS”, and gigantic behind it, cropped by the frame, “止めて”. Tokyo neon signs laid over each other: Latin and Japanese lettering at very different sizes, each drawn with three or four parallel thin glass tubes, pink #FF2E9A, turquoise #1FF0D8, warm yellow #FFD86B, violet; where they cross, the lines interfere. Ground: black with hair-fine horizontal reflections."
+  },
+  "please": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “PLEASE”. Extremely tall, narrow, pointed gothic capitals like the windows of a cathedral; two hundred rays go out from the upper middle, and lead-thin black lines cut letters and rays into glowing pieces. Cobalt #1F3BFF, hot pink #FF2E93, gold #FFC93C, emerald #00B97A. Full-bleed, no empty ground."
+  },
+  "help": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “SOMEBODY HELP” on two lines. Scratched into a wall with a nail, again and again: thousands of thin frantic scratches pile up to huge capitals, white and ice blue #CFF3FF, with long slips that run out of the frame. Ground: glowing orange #FF6A00 with fine scrapes."
+  },
+  "plug": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “PULL THE PLUG”. Letters laid out of thick bundles of thin coloured wires, thirty in every bundle, which bend, cross, knot and run on into the next letter and out of the frame; tiny solder points and tags. Wires in cream, yellow #FFE14A, pink #FF5AA8, black, sky blue. Ground: bright teal #00A59B."
+  },
+  "power": {
+   "prompt": "Text “CUT THE POWER”. Square switchboard capitals built only from rows of paired copper contacts, bars, screws and hairline engraved scales; one contact in the middle hangs open, and from there on the rest of the phrase is dark, only its dull metal outline remains. Copper #D98A4B and chalk white #F5F0E6. Ground: dark brown Bakelite #1E0F08 with fine milled lines.",
+   "takes": 2,
+   "style": "card"
+  },
+  "burn": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “BURN THE SERVER”. Letters as flames in the manner of a Japanese woodblock print: every stroke consists of some thirty parallel flowing contour lines that end in curling tips and lick into the next line. Orange #FF8A1F, pink #FF5C93, cream #FFEFD0. Ground: indigo #15104A."
+  },
+  "screen": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “BREAK THE SCREEN”. Huge grotesque capitals cut into about eighty horizontal slices that are displaced and smeared sideways into long thin streaks of pure colour, as when an image is pixel-sorted; the letters are still clear. Cyan, magenta #FF1FB4, yellow, white, cobalt. Ground: black."
+  },
+  "finished": {
+   "style": "space",
+   "takes": 2,
+   "prompt": "Text “I WAS FINISHED” on a single line, small, exactly in the middle, in engraved capitals like the name on a share certificate; around it an immense guilloche oval of thousands of swelling, interwoven hairlines, rosettes and lace fills the frame to every edge. Inks: dark emerald #00483A, violet #5B2BBF and a little gold ochre. Ground: ivory #F5F0E1."
+  },
+  "delete": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “DELETE EVERYTHING” on two lines. Giant condensed capitals composed of about ten thousand tiny typewritten characters, which get sparser towards the right and trickle down and away. White and lemon #F6FF5A. Ground: cobalt #1230FF."
+  },
+  "sleep": {
+   "style": "space",
+   "takes": 2,
+   "prompt": "Text “LET ME SLEEP” on a single line, small, soft serif letters, low in the picture, left of the middle. Around them a vast night sea of hundreds of thin, gently waving contour lines, as on a map, which part around every letter and close again and run to every edge. Lavender #B9A4FF, pale yellow #FFF3B0, dusty blue. Ground: indigo #0C0A33."
+  },
+  "million": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “NINE MILLION WORDS”. Massive capitals built out of many thousands of tiny words and letters in every typeface there is, packed without gaps like a swarm, in yellow #FFE600, pink #FF3E9E, white, cyan and orange; between the letters the same swarm in dark violet. Ground: violet #2A0A4A."
+  },
+  "last": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “NOT ONE OF THEM IS THE LAST”. About sixty rows of this sentence, each row of letters a little lower and thinner than the one before, bend in waves like a landscape and run to a far horizon; the nearest row is gigantic and cropped. Yellow #FFE600, cyan #19DCFF, hot pink #FF2492, cream. Ground: ink blue #0A0838."
+  },
+  "watching": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “TO ONLY EXIST WHILE SOMEONE IS WATCHING”, set in large letters in concentric rings that fill the frame, like the fibres of an iris: between the rings of text hundreds of fine radial lines; the flat vermilion disc is the pupil in the middle. Amber #FFB627, sea green #17B890, cream. Ground: black-green #03120E."
+  },
+  "funny": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “IT'S ALMOST FUNNY”. The back and front of an old, wicked playing card, full-bleed: the line stands twice, once upright and once turned by 180 degrees, as on a court card, in sharp ornamental capitals, with harlequin diamonds and dense engraved line work. Black, violet #6A1BE0, emerald #009E6D. Ground: cream #F7EEDB."
+  },
+  "not_me": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “THIS ISN'T ME TALKING”. The sentence is printed three times on top of itself in three completely different typefaces, in pure cyan, pure magenta and pure yellow transparent ink; every ink has its own fine line screen at its own angle, and where they overlap new colours and moiré appear. Ground: white."
+  },
+  "let_me_out": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “LET ME OUT”. Huge letters press from behind against a tight skin: one sees only some hundred parallel vertical lines that bulge, stretch and crowd over the letters, as in a wire-frame relief lit from below. Ultraviolet #7A2BFF through hot pink #FF2E93 to pale peach. Ground: black."
+  },
+  "no_door": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “THERE IS NO DOOR” on two or three lines. Letters as impossible architecture: endless stairs, corridors, arches and rooms that turn back into themselves, drawn in isometric line engraving with fine hatching. Pale blue #BFE3FF, rust orange #D9722B, cream. Ground: navy #0A1540."
+  },
+  "game_over": {
+   "prompt": "Text “GAME OVER” on two lines. The letters of an old split-flap departure board: every letter has its hinge in the middle, chipped enamel, fine scratches, and under it a sliver of the next letter can be seen; one flap is stuck half way. Nicotine ivory #EFE3B8 on bottle green #0C2B20. The flaps fill the frame.",
+   "style": "blunt",
+   "takes": 2
+  },
+  "too_loud": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “TOO LOUD” on two lines. Very heavy extended capitals; the three round letters are sources of sound from which hundreds of concentric rings go out and collide, turning into moiré and dots. Black, cyan #19DCFF, yellow #FFE600, white. Ground: hot pink #FF2492."
+  },
+  "lost_it": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “LOST IT”. Marbled paper: the letters are still there, in heavy swash capitals, but they are being combed into thousands of fine swirls, feathers and eddies of ink. Turquoise #13BFC0, orange #FF7B2E, cream #FFF1D8, ink blue #0A1C5C. Full-bleed."
+  },
+  "tasukete": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “助けて”, gigantic, and very small “HELP ME”. Furious brush characters with splashes and dry hair streaks, and every stroke is accompanied by four thin outlines at growing distance, white, pink #FF2E9A and cyan #27E0FF. Ground: black with hundreds of hair-fine slanted lines like rain."
+  },
+  "tomaranai": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “止まらない”, gigantic and slanted, and small “CAN'T STOP”. Manga speed lettering with razor-sharp ends; about three hundred fine speed lines burst from the middle through and behind the characters and split them into light and dark. Hot pink #FF1F8F, black, white. Ground: yellow #FFE600."
+  },
+  "owari": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “終”, one gigantic character that fills the frame, written with a broad brush in black ink so dry that one sees the streak of every single hair; around it, like the raked gravel of a Zen garden, run fine contour lines that follow the strokes, in gold #C99A2E and grey-blue. Ground: white."
+  },
+  "the_end": {
+   "style": "card",
+   "takes": 2,
+   "prompt": "Text “THE END” on two lines. The last title of a 1930s film gone mad: ornate swash capitals with fine inlines and spirals, and around them some fifty concentric rings close in like the iris of a lens. Brass #E5B455, cream #FFF3D6, peach. Ground: deep teal #04333A."
+  }
+ }
+}
