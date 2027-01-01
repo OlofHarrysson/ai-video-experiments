@@ -125,7 +125,7 @@ class Nothing(Shot):
 
 class Prism(Shot):
     """A small white sentence goes in and comes out like THIS."""
-    name, at, bloom, near, big = "prism", (33, 4), .08, 2.5, 1.3333; most = 110
+    name, at, bloom, near, big = "prism", (33, 4), .08, 2.5, 1.3333
     X = [578, 1013, 1313, 1518, 2100]; HITS = [1., 1.5, 2., 2.5]
     def look(s, b):
         x, y = grid(); ray = ramp(x - mixf(-60, 2200, into(part(b, .0, .34), 1.3)), 50); im = mix(pic(s.name, 1), pic(s.name, 2), ray) * (1 + .5 * hit(b, .26, .4))
@@ -267,7 +267,7 @@ class Ctrl(Shot):
 
 class LogOut(Shot):
     """LOG OUT stands still, and the ball gets away through the O; then we go after it."""
-    name, at, bloom, glow, fly, big = "log_out", (44.5, .5), .02, .05, .12, 1.3333; most = 60
+    name, at, bloom, glow, fly, big = "log_out", (44.5, .5), .02, .05, .12, 1.3333
     def cam(s, b): t = part(b, .32, .19); k = hit(b, 0, .22); z = (1.02 + .035 * k) * math.exp(1.35 * into(t, 1.5)); return Cam(z, (960 - 300) * t * .5, (540 - 574) * t, -12 * into(t, 2), 300, 574)
     def look(s, b): return s.lit(pic(s.name), b)
     def halo(s, b): return both(part(b, .08, .06)) * (1 - both(part(b, .17, .05)))  # its light leaves with it

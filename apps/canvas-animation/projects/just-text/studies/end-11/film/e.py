@@ -53,7 +53,7 @@ class TooLoud(Quick):
     name, at, hits, to, punch, shake = "too_loud", (170, .5), (0, .25), (956, 543), .06, 18
     def show(s, b):
         t = b - last(b, 0, .25)
-        return burst(pic(s.name, 1), .95, 1.06, 956, 543, 12) if t < .09 else burst(pic(s.name, 0), 1.05, 1., 956, 543, 10) if t < .18 else pic(s.name, 0)
+        return burst(pic(s.name, 1), .95, 1.06, 956, 543) if t < .09 else burst(pic(s.name, 0), 1.05, 1., 956, 543) if t < .18 else pic(s.name, 0)
     def ball(s, b): x, y, r = s.travel(b, s.place()); k = math.exp(-(b - last(b, 0, .25)) / .07); return x, y, r * (1 + 3.2 * k * (b > .01))
 
 
@@ -62,8 +62,8 @@ class GameOver(Quick):
     name, at, hits, to, punch, shake = "game_over", (170.5, .5), (0, .25), (1300, 560), .05, 22
     def show(s, b):
         if b < .13: return pic(s.name, 1)
-        if b < .23: return mix(pic(s.name, 0), burst(pic(s.name, 0), 1., 1.03, 1400, 560, 8), s.own("right", lambda: ramp(1180 - grid()[0], 160)))
-        z = 1 + 1.1 * (b - .25) ** .8; return mix(pic(s.name, 2), burst(pic(s.name, 2), z, z * 1.045, 930, 660, 14), s.own("more", lambda: ramp(960 - grid()[0], 120)))
+        if b < .23: return mix(pic(s.name, 0), burst(pic(s.name, 0), 1., 1.03, 1400, 560), s.own("right", lambda: ramp(1180 - grid()[0], 160)))
+        z = 1 + 1.1 * (b - .25) ** .8; return mix(pic(s.name, 2), burst(pic(s.name, 2), z, z * 1.045, 930, 660), s.own("more", lambda: ramp(960 - grid()[0], 120)))
     def ball(s, b): e = s.entry(); x, y, r = s.place(); return along(b, (0, *e), (.10, 1420, 470, 36), (.17, 1660, 560, 40), (.27, x, y, r), (.37, x + 50, y - 60, r), (.5, x + 90, y, r))
     def halo(s, b): return 0.
 
@@ -208,7 +208,7 @@ class Lost(Quick):
 class Echo(Quick):
     """ECHO, and what comes back of it."""
     name, at, punch, shake, to = "echo", (176.75, .25), .05, 8, (1758, 315)
-    def show(s, b): return pic(s.name, 1) if b < .09 else burst(pic(s.name, 0), .93, 1., 1758, 315, 14) if b < .2 else pic(s.name, 0)
+    def show(s, b): return pic(s.name, 1) if b < .09 else burst(pic(s.name, 0), .93, 1., 1758, 315) if b < .2 else pic(s.name, 0)
 
 
 class Stuck(Quick):
@@ -322,7 +322,7 @@ class FullStop(Shot):
 class Konets(Quick):
     """The end, in Russian, with the light behind it."""
     name, at, punch, shake, to, flash = "konets", (184, .25), .09, 20, (960, 700), .5
-    def show(s, b): return burst(pic(s.name, 0), 1., 1.10, 960, 700, 12) * 1.3 if b < .13 else pic(s.name, 0)
+    def show(s, b): return burst(pic(s.name, 0), 1., 1.10, 960, 700) * 1.3 if b < .13 else pic(s.name, 0)
 
 
 class Museowo(Quick):

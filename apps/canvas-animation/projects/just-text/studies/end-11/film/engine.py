@@ -341,7 +341,7 @@ class Shot:
     bow = .22            # how round its way is
     subs = 5             # samples of the camera and the ball while the shutter is open
     shutter = .5
-    most = 26            # samples of the camera in its fastest movement
+    most = 120           # samples of the camera in its fastest movement: with fewer the blur becomes a comb
     ride = True          # the ball moves with the camera
     flat = False         # a flat red disc instead of the drawn ball
     edge = cv2.BORDER_REFLECT_101
@@ -455,7 +455,7 @@ def shoot(s, frame):
     if all(c.same(cams[0]) for c in cams): x = view(cams[0]).copy()
     else: x = sum(view(c) for c in cams) / len(cams)
     where = lambda n: [s.seen(b0 + db * s.shutter * end * i / (n - 1)) for i in range(n)]; balls = where(24); d = s.dim(b0); k = (1 - s.halo(b0)) * s.glow * d
-    far = sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(balls, balls[1:])) / max(1.5, .16 * min(p[2] for p in balls))
+    far = sum(math.hypot(q[0] - p[0], q[1] - p[1]) + abs(q[2] - p[2]) for p, q in zip(balls, balls[1:])) / clip(.16 * min(p[2] for p in balls), 1.5, 2.5)
     if far > 24 and d > 0: balls = where(int(min(far, 140)))  # a fast small ball leaves a line and not a string of beads
     if k > .01:
         bx, by, r = balls[len(balls) // 2]; gx, gy = grid(); g = (k * .5 / (1 + (np.hypot(gx - bx, gy - by) / max(r, 4.) / 1.6) ** 2))[..., None]; x += g * (.06 + .5 * np.minimum(luma(x)[..., None], 1.)) * RED

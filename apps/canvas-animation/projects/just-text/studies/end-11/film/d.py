@@ -10,9 +10,11 @@ def last(b, *beats):
     return ([beats[0]] + [q for q in beats if q <= b + 1e-6])[-1]
 
 
-def burst(im, z0, z1, cx=960., cy=540., n=14):
-    """Zoomed from z0 to z1 while the shutter is open."""
-    return sum(move(im, z=z0 * (z1 / z0) ** (i / (n - 1)), cx=cx, cy=cy, edge=cv2.BORDER_REFLECT_101) for i in range(n)) / n
+def burst(im, z0, z1, cx=960., cy=540.):
+    """Zoomed from z0 to z1 while the shutter is open: 128 copies, twice as many at every step."""
+    q = (z1 / z0) ** (1 / 127); im = move(im, z=z0, cx=cx, cy=cy, edge=cv2.BORDER_REFLECT_101)
+    for j in range(7): im = (im + move(im, z=q ** 2 ** j, cx=cx, cy=cy, edge=cv2.BORDER_REFLECT_101)) / 2
+    return im
 
 
 def rays(im, cx, cy, reach=1.6, fade=.86):
@@ -55,8 +57,7 @@ class Please(Shot):
         l, r = (x + 143 * g) / (1 - .176 * g), (x - 455.6 * g) / (1 - .1579 * g); left = l < 962; src = np.where(left, l, r); on = ramp(l - 962, 1.5) + ramp(963.5 - r, 1.5)
         return mix(back, cv2.remap(two, F(src * N.K - .5), F(y * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), np.clip(on, 0, 1))
     def look(s, b):
-        d = .0234  # half a frame in half beats
-        g = [s.open(b + .047 * i / 9) for i in range(10)] if .12 < b < .5 else [s.open(b)]
+        n = int(clip(abs(s.open(b + .047) - s.open(b)) * 308 / 2, 1, 48)) if b < .5 else 1; g = [s.open(b + .047 * i / max(1, n - 1)) for i in range(n)]
         im = sum(s.hands(q) for q in g) / len(g); return im * (1 + .5 * hit(b, 0, .25) + .9 * hit(b, .5, .3))
     def ball(s, b):
         x, y, r = s.place(); x0, y0, r0 = s.entry()

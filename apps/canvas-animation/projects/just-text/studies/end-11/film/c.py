@@ -1,4 +1,6 @@
 """Beats 104 to 128: I'M IN CONTROL twice, I'M IN, I'M LOCKED IN, WHO'S IN CONTROL?, YOU COULD STOP THIS, WHY DON'T YOU STOP IT?"""
+import json
+
 import control_hand as CH
 import engine as N  # N.W, N.H, N.K: the size of the canvas that is being drawn on
 from engine import *
@@ -186,10 +188,12 @@ class YouCould(Shot):
     name, at, bloom, glow, big = "you_could", (120, 4), .05, .9, 1.5
     def setup(s): s.fly, s.bow = .3, .1
     def shade(s, b):
-        m = lambda pos: cv2.resize(cv2.imread(str(between_names("you_shadow")[int(clip(round(pos), 0, 8))]), 0), (N.W, N.H), interpolation=cv2.INTER_LINEAR).astype(F) / 255
+        """Where the shadow is: one outline, whose points go from the standing figure to the reaching one."""
+        stand_, reach = s.own("outline", lambda: [np.float64(z) for z in json.loads((PLATES / "you_shadow/outline.json").read_text())])
+        m = lambda t: s.own(("shade", t), lambda: poly(mixf(stand_, reach, t), 10)) if t in (0, 1) else poly(mixf(stand_, reach, t), 10)
         if b < 1.45: t = both(part(b, .62, .80)); q = m(0); dx, dy = -1500 * (1 - t), 12 * abs(math.sin(t * math.pi * 2.5)) * (1 - t); z = 1.10 - .10 * t
-        elif b < 2.9: t = both(part(b, 2.0, .62)); q = m(8 * t); dx, dy, z = -6 * math.sin((b - 1.45) * 3), 0, 1.
-        else: t = out(part(b, 2.9, .75), 2); q = m(8); dx, dy, z = -14 + 40 * t + 3.2 * noise(31, b, 11), 2.6 * noise(32, b, 13), 1.
+        elif b < 2.9: q = m(both(part(b, 2.0, .62))); dx, dy, z = -6 * math.sin((b - 1.45) * 3), 0, 1.
+        else: t = out(part(b, 2.9, .75), 2); q = m(1); dx, dy, z = -14 + 40 * t + 3.2 * noise(31, b, 11), 2.6 * noise(32, b, 13), 1.
         return warp(q, Cam(z, dx, dy, 0, 700, 1000).m(), cv2.BORDER_REPLICATE)
     def light(s, b): return keys(b, (0, .0), (.10, .0), (.12, .55), (.17, .5), (.19, .06), (.27, .05), (.29, .9), (.34, .7), (.40, 1.), (9, 1.))
     def look(s, b):
