@@ -640,3 +640,14 @@ On the [three tests](../apps/canvas-animation/projects/just-text/studies/end-7/R
 - **Colours:** of the style before, "with this neon thing, I think the colors, etc., were pretty interesting there. It's just that we're not looking for a very diverse look." The assistant reads "not" as a dictated "now": he asks for more variety in the same message.
 - **How to ask him:** "it's hard for me to explain it, since I can only tell you what I like and when I see it." Show many options to point at.
 - Assistant's reading, not confirmed: at full speed the drawings covered the light in C, so the contrast that carried its idea was not seen.
+
+### 2027-01-01, The End: the style board and its film
+
+On the [style board](../apps/canvas-animation/projects/just-text/studies/end-8/README.md), 95 finely drawn lettering cards, 48 of them moving to the song:
+
+- **Style turned down:** "No I don't think this is the style that I'm going for. It's too much of these small lines. [...] what I see here now is pretty uniform. [...] It's rather complex but it doesn't have this striking poster look that I'm going for. It's a bit too cluttery. I want something cleaner I would say. There are good things in here but most of it is not so good."
+- **What he wants:** "Maybe instead we can try to create images, almost like posters, like really captivating posters".
+- **One of his favourites:** number 47 (WHO'S IN CONTROL? in big solid white letters with thorns on a slant, coloured threads only behind them).
+- **Movement:** "The video, though, looks pretty good - so I think the pacing is pretty good and the animation and the movement were pretty enjoyable to watch. But I think I would like to have it a bit more intense, intensive towards the end".
+- **Order of work:** "let's first try to fix the kind of style references so that we can, because it's hard to say something about animations before you're kind of happy with the style references, right?"
+- Assistant's reading, not confirmed: his favourites in version 3 and number 47 share big, solid, clean letters, one idea, few colours and a red full stop that is part of the idea. "Too simple" was answered with more lines; what was missing was light, depth, paint and mystery.

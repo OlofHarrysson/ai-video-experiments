@@ -6,7 +6,7 @@
 
     uv run --script tools/drawings.py FOLDER [name ...]
 
-FOLDER/designs.json: {"styles": {"flat": "..."}, "designs": {"please": {"prompt": "...", "style": "flat", "takes": 3}}}
+FOLDER/designs.json: {"styles": {"flat": "..."}, "designs": {"please": {"prompt": "...", "style": "flat", "takes": 3}}}; "artists" says who is asked, "lettering artists" if left out.
 Each name gets `takes` clearly different versions in FOLDER/output-takes/NAME-1.png and on, 2560x1440, and one sheet per name (NAME.jpg) to choose from.
 Copy the chosen one to FOLDER/output-designs/NAME.png. Names that already have takes are skipped; run again with a changed name for more.
 """
@@ -42,7 +42,7 @@ def make(name):
     n = d.get("takes", 3)
     if (takes_dir / f"{name}.jpg").exists():
         return f"{name}: already there"
-    brief = (f"Make {n} separate images, one image_gen call each. They are {n} competing answers by {n} different world-class lettering artists to the same brief: "
+    brief = (f"Make {n} separate images, one image_gen call each. They are {n} competing answers by {n} different world-class {spec.get('artists', 'lettering artists')} to the same brief: "
              "each has its own clearly different idea, letter construction and composition, and each goes further than the expected solution. "
              f"Each is landscape 16:9 and as large as possible.\n\nBrief: {d['prompt'].strip()}\n\n{spec['styles'][d.get('style', 'flat')].strip()}")
     with slot(), tempfile.TemporaryDirectory() as tmp:
