@@ -623,4 +623,7 @@ By number in the grid of `tools/grid.py`. Too simple or boring: 2, 3, 7, 8, 9, 1
 - "a lot of these are very simple, I guess, one- or two-color simple SVGs"; wants "more layers with more different textures or different kinds of pencil strokes and sometimes more interesting animation", with the 8-second clip as the measure.
 - Likes "the red dot going through the story". Finds the story hard to follow: the text should be readable until some point in the video, but not in the manic end.
 - Asks for patterns and a plan before anything is built.
-- Assistant's reading, not confirmed: amount of movement does not separate liked from disliked pictures; fine line work, light, a material or a clear link between word and picture does. All disliked ones are in the first 17 seconds.
+- Everything he did not name counts as mediocre or bad: "I just stopped giving feedback on all the mediocre or bad ones and started focusing on what I liked." 29, 129 and 139 are likes. 19 (THIS, from 1 to 9 stripes): "I like the concept", but "it could be done a little bit better".
+- "The visuals look a little bit like a kids' movie or something."
+- Words may stay on screen as phrases: "It can be phrases sometimes and sometimes it can just be one word. Variation".
+- Assistant's reading, not confirmed: amount of movement does not separate liked from disliked pictures; fine line work, light, a material or a clear link between word and picture does.

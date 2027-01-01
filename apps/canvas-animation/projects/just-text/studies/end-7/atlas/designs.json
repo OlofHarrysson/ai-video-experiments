@@ -1,0 +1,69 @@
+{
+ "styles": {
+  "atlas": "Look: a plate from a forgotten nineteenth-century scientific atlas, drawn by hand by a master draughtsman in fine steel-pen lines and coloured pencil on deep black paper. All form is built from visible strokes: dense hatching and cross-hatching that follows the form, hair-thin lines, stippling. You can see every single pencil stroke and the tooth of the paper. Light comes out of the dark. Few colours, rich and muted like old lithographic inks. Serious, unsettling and beautiful, made for adults. Never cute, not a cartoon, not a comic, no fat outlines, no flat vector shapes, no smooth digital gradients, no glow effects, no photograph. The paper is plain black at the edges: no frame, no border, no caption, no numbers, no signature, no other text. There is no red anywhere in the picture, not even dark red; a red ball is added later. The lettering IS the picture: the word is huge, reaches from edge to edge of the 16:9 frame and can be read at one glance in a third of a second. It is spelled exactly as given.",
+  "ball": "Look: drawn by hand by a master draughtsman with sharp red coloured pencils on deep black paper, as in a nineteenth-century scientific atlas. The form is built from visible strokes: dense hatching and cross-hatching that follows the curve of the ball, so that you see every stroke and the tooth of the paper. The only colour is one strong warm red (about #FF2A1F), lighter where the light hits and darker, but still clearly red, towards the edge; the outline is crisp and exactly round. No shadow on the ground, no reflection of a room, no shiny highlight, no glow, no digital gradient, no other object, no text. The paper round it is plain black.",
+  "paper": "Look: a real sheet of matte black drawing paper photographed straight from above in hard raking light from the upper left. The paper is deep black; only the edges of the folds and the slopes that face the lamp are dark grey to pale grey, the slopes that face away are pure black. You can see the tooth of the paper. No colour, no text, no object, no border, no table: the paper fills the frame from edge to edge.",
+  "plate": "Look: a plate from a forgotten nineteenth-century scientific atlas, drawn by hand by a master draughtsman in fine steel-pen lines and coloured pencil on deep black paper. All form is built from visible strokes: dense hatching and cross-hatching that follows the form, hair-thin lines, stippling. You can see every single pencil stroke and the tooth of the paper. Light comes out of the dark. Few colours, rich and muted like old lithographic inks. Serious, unsettling and beautiful, made for adults. Never cute, not a cartoon, not a comic, no fat outlines, no flat vector shapes, no smooth digital gradients, no glow effects, no photograph. The paper is plain deep black, with no frame, no border, no caption, no numbers, no signature, no text. There is no red anywhere in the picture, not even dark red; a red ball is added later."
+ },
+ "designs": {
+  "why": {
+   "style": "atlas",
+   "takes": 3,
+   "prompt": "The word “WHY”, three colossal capital letters. Each letter is a nerve cell as Santiago Ramón y Cajal drew them: its strokes are thick living trunks that swell into cell bodies where they meet, and from every end and every side of them grow hundreds of dendrites that fork, and fork again, always in the shape of a small Y, into finer and finer hairs, until they fill the whole black frame like a winter forest and reach into the neighbouring letters. The three letters stay by far the brightest and heaviest shapes, the branches are thin and dimmer, so that WHY is read at once. Bone white and pale Prussian blue, with a little ochre in the cell bodies."
+  },
+  "am-i": {
+   "style": "atlas",
+   "takes": 4,
+   "prompt": "The words “AM I”. One enormous human eye, seen from so near that it fills the frame from edge to edge, wide open, with every lash. The pupil is not round: the pupil is the capital letter I, pitch black, tall and heavy with broad slab serifs, standing in the middle of the iris. The iris is large and stands right of the middle of the frame, with hundreds of radiating fibres in gold, moss green and grey blue. Left of it, on the white of the eye and exactly as tall as the letter I, stands the word AM in the same heavy slab-serif capitals, pitch black. A M I stand on one line, equally large, and read AM I at once. The eyelids are drawn in violet grey and bone."
+  },
+  "still": {
+   "style": "atlas",
+   "takes": 4,
+   "prompt": "The word “STILL”. A giant night moth, pinned down with its wings spread, seen exactly from above and exactly symmetrical in its pose, fills the frame from wing tip to wing tip like an entomologist’s specimen. The five letters are built into the animal and stand on one line in reading order: the furry body in the middle is the letter I; the left wings carry the huge letters S and T, the right wings carry the huge letters L and L, made by the pale pattern of scales on the dark wings, following the veins. The letters are far lighter than the wings and read STILL at once. Bone, ochre and dusky violet; feathered antennae; every scale and hair drawn."
+  },
+  "talking": {
+   "style": "atlas",
+   "takes": 4,
+   "prompt": "The word “TALKING?”. A phonetician’s chart of the mouth in speech: eight human mouths in two even rows of four, very large, close together, filling the frame, each wide open in a different way, with lips, teeth and tongue drawn in full anatomical detail. In the black opening of each mouth, held between the teeth, stands one big bone-white capital letter that fills the opening: T A L K in the upper row, I N G ? in the lower row. The letters are by far the brightest things in the picture and read TALKING? at once. Lips in dusky rose, plum and ochre."
+  },
+  "be-quiet": {
+   "style": "atlas",
+   "takes": 4,
+   "prompt": "The words “BE QUIET” tattooed on the fingers of two clenched fists. The two fists are pressed side by side, thumbs hidden, seen straight from the front, so near that they fill the frame from edge to edge; the eight fingers stand next to each other like eight thick columns, with every crease, hair, scar and nail. Each finger carries one letter between its knuckles, large, in old blue-black tattoo ink with rough blurred edges: on the four fingers of the left fist B, E, Q, U, on the first three fingers of the right fist I, E, T. The eighth and last finger carries nothing. From left to right it reads B E Q U I E T. The skin is light, in bone, grey and ochre pencil, so that the dark letters stand out strongly."
+  },
+  "be": {
+   "style": "atlas",
+   "takes": 4,
+   "refs": [
+    "output-takes/be-quiet-3.png"
+   ],
+   "prompt": "The word “BE” tattooed on two fingers of a clenched fist, seen from extremely near. The attached picture shows the same two fists from further away: come so close to the first two fingers of the left fist that these two fingers alone fill the whole frame from edge to edge, like two mountains of skin side by side: the left one carries the letter B, the right one the letter E, both in the same old blue-black blackletter tattoo ink, each more than half as tall as the frame. At this distance you see everything: pores, single hairs with their shadows, wrinkles over the joint like a dry river bed, a scar, how the ink has bled into the skin. Light skin in bone, grey and ochre pencil, black between the fingers. It reads BE at once."
+  },
+  "ball": {
+   "style": "ball",
+   "takes": 4,
+   "prompt": "One perfectly round red ball, exactly in the middle of the frame, seen from the front. Its diameter is exactly four fifths of the height of the frame. All competing answers have the ball at the same place and in the same size; they differ only in how the hatching runs."
+  },
+  "be-dots": {
+   "style": "atlas",
+   "takes": 4,
+   "refs": [
+    "output-takes/be-quiet-4.png"
+   ],
+   "prompt": "The word “BE” tattooed on two fingers of a clenched fist, seen from extremely near. The attached picture shows the same two fists from further away: come so close to the first two fingers of the left fist that these two fingers alone fill the whole frame from edge to edge, like two hills of skin side by side: the left one carries the letter B, the right one the letter E, each more than two thirds as tall as the frame. The letters are the same plain, round-ended capitals as in the attached picture, and they are made of nothing but hundreds of blue-black ink dots, large and small, pricked into the skin by hand, dense in the middle of each stroke and looser at its edges. At this distance you see everything: pores, single hairs with their shadows, wrinkles over the joint like a dry river bed, how each dot has bled into the skin. Light skin in bone, grey and ochre pencil, black between the fingers. No blackletter, no ornament. It reads BE at once."
+  },
+  "crumple": {
+   "style": "paper",
+   "takes": 4,
+   "prompt": "A sheet of black paper that has been torn at with great force while one pin held it down. The pin, which is not shown, was in the middle of the width and exactly one quarter down from the top edge. Around this point the paper has buckled: about a dozen long, sharp, irregular folds run from there like cracks to all edges of the frame, some straight, some broken, with many smaller crumples between them; close to the point they are densest. The pattern is dramatic and can be read at one glance."
+  },
+  "eye": {
+   "style": "plate",
+   "takes": 4,
+   "refs": [
+    "output-takes/am-i-3.png"
+   ],
+   "prompt": "One single human eye, drawn by the same hand as the attached plate, which shows the iris and the lids from too near. Now the eye is whole: seen straight from the front, wide open, almond-shaped, with both wrinkled lids, the tear duct and every single lash, long lashes above and short ones below. It lies exactly in the middle of the frame and is two thirds as wide as the frame. The iris is large and completely visible as a full circle, with hundreds of radiating fibres in gold, moss green and grey blue, exactly as in the attached plate. The pupil is not round: it is the capital letter I, pitch black, tall and heavy with broad slab serifs, upright in the middle of the iris, and it reaches from the top of the iris almost to its bottom. The skin of the lids, violet grey and bone, ends a short way above and below the eye in loose hatching that dissolves into the black of the paper; everything round it is empty and pure black. No eyebrow, no face, no other letter. Variation between the takes: how the lids fold, how old the skin is, how the lashes stand."
+  }
+ }
+}

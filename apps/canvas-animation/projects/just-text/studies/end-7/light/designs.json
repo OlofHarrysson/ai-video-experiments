@@ -1,0 +1,33 @@
+{
+ "styles": {
+  "flat": "This is finished lettering by a world-class lettering artist. Flat 2D artwork, razor-sharp edges, pure white #FFFFFF on a pure black #000000 background that runs to every edge. No greys, no gradients, no shading, no glow, no shadows, no outlines, no texture, no frame, no extra words, no signature. Every letter is one solid white shape with thin black gaps to its neighbours. Spell the text exactly as given. Elegant, tense and grown-up; never round, bubbly or cute. Not a normal typeface.",
+  "glass": "Look: a macro photograph of real, dirty glass on pure black, lit only by one hard light that grazes it from the side, so that everything on the glass shines white or pale grey and the glass itself is black. Extremely fine real detail, sharp from edge to edge. No colour, no text, no letters, no frame, no screen content, no reflection of a room or a person."
+ },
+ "designs": {
+  "why-tall": {
+   "style": "flat",
+   "takes": 3,
+   "prompt": "The text “WHY”, one word on one line, three extremely tall, narrow capitals that fill the frame: 1930s cinema art deco crossed with a cathedral: razor-thin and very heavy strokes next to each other, W and Y with long blade-like points, a very low crossbar in the H."
+  },
+  "still-serif": {
+   "style": "flat",
+   "takes": 3,
+   "prompt": "The text “STILL”, one word on one line, 2400 pixels wide and rather low (a third of the height of the frame), in the vertical middle of the frame. Very high-contrast Didone capitals, as in the masthead of a fashion magazine: heavy stems, serifs as thin as hairs, generous spacing, perfectly calm."
+  },
+  "talking-block": {
+   "style": "flat",
+   "takes": 3,
+   "prompt": "The text “TALKING?”, one word with its question mark on one line, eight very heavy, condensed capitals that fill the frame from edge to edge, with sharp cuts and slightly irregular heights, like wood type from a 19th-century poster."
+  },
+  "am-i-deco": {
+   "style": "flat",
+   "takes": 3,
+   "prompt": "The text “AM I”, two words on one line with a clear word space, three large capitals drawn with one line of even thickness (about a twelfth of their height), round line ends, wide elegant 1950s motel-sign proportions, as if bent from glass tube. The I has two short serifs."
+  },
+  "glass": {
+   "style": "glass",
+   "takes": 4,
+   "prompt": "The front glass of an old tube monitor, seen straight from the front and filling the frame: hundreds of hair-fine scratches in long arcs, dust, a few fibres, dried cleaning streaks. On the right half of it the greasy print of one whole human hand with spread fingers, every ridge of the skin visible, slightly smeared downwards, as if somebody had pressed the hand against it from the inside. Two thirds of the glass stay nearly black."
+  }
+ }
+}

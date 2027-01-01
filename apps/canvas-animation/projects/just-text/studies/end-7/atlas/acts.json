@@ -1,0 +1,64 @@
+{
+ "look": "Look: a plate from a forgotten nineteenth-century scientific atlas, drawn by hand by a master draughtsman in fine steel-pen lines and coloured pencil on deep black paper. All form is built from visible strokes: dense hatching and cross-hatching that follows the form, hair-thin lines, stippling. You can see every single pencil stroke and the tooth of the paper. Light comes out of the dark. Few colours, rich and muted like old lithographic inks. Serious, unsettling and beautiful, made for adults. Never cute, not a cartoon, not a comic, no fat outlines, no flat vector shapes, no smooth digital gradients, no glow effects, no photograph. The paper is plain black at the edges: no frame, no border, no caption, no numbers, no signature, no other text. There is no red anywhere in the picture, not even dark red; a red ball is added later.",
+ "acts": {
+  "why": {
+   "from": "output-takes/why-3.png",
+   "takes": 2,
+   "keys": [
+    "The thin branches have pulled back: only short thick stumps with a few forks stand on the three letters, the black between the letters is empty. The three letters W, H and Y with their cell bodies stay exactly as they are.",
+    "The branches have shot out again on completely different ways, like lightning that strikes a second time: other forks, other directions, reaching to every edge of the frame. The three letters stay exactly as they are.",
+    "Once more completely different branches, twice as many and thicker, crossing in front of the edges of the letters and into each other; the whole frame is a storm of branches. The three letters stay exactly as they are, and WHY is still read at once."
+   ]
+  },
+  "am-i": {
+   "from": "output-takes/am-i-3.png",
+   "takes": 2,
+   "keys": [
+    "The lids are falling: the wrinkled upper lid hangs down so far that it covers the upper third of the iris and the tops of the letters, the lower lid has come up to the feet of the letters. The lashes point down. A, M and I stand exactly where they stood.",
+    "The eye is shut tight. The two lids have met in one long dark seam that runs through the middle of the frame from edge to edge, the lashes cross each other over it like stitches. Above and below it nothing but the wrinkled, hatched, veined skin of the lids. No eyeball, no iris, no letters.",
+    "The eye is torn open far wider than in drawing 1: the lids have almost left the frame, the white is crowded with branching blue-grey veins, and the pupil, the capital letter I, has grown so fat that only a burning ring of gold fibres is left of the iris around it. A and M stand exactly where they stood. It reads AM I."
+   ]
+  },
+  "talking": {
+   "from": "output-takes/talking-4.png",
+   "takes": 2,
+   "keys": [
+    "All eight mouths bite: the upper and the lower teeth have closed on the letters, the lips are drawn back from the teeth in a snarl, each in its own way. The letters stand where they stood, partly behind the teeth, and can still be read.",
+    "All eight mouths are shut tight, each exactly in its place: the lips are pressed together, wrinkled like the mouth of an old purse, some pulled up, some down, some to one side. No teeth, no tongues, no letters at all.",
+    "All eight mouths scream, far wider open than ever, the lips stretched thin, the tongues shot out past the letters. The letters T A L K and I N G ? stand where they stood, uncovered."
+   ]
+  },
+  "fists": {
+   "from": "output-takes/be-quiet-3.png",
+   "takes": 2,
+   "keys": [
+    "The two fists are clenched with all their strength: the fingers are pressed against each other until they are narrow, tendons and thick veins stand out on the backs of the hands, the knuckles are white, deep creases. The tattooed letters B E Q U I E T are squeezed narrower with the skin. The last finger is still without a letter.",
+    "The two fists have loosened and slid apart by half a finger, the fingers swell and lean outwards, each at its own angle, the tattooed letters lean with them. It still reads B E Q U I E T, and the last finger is still without a letter."
+   ]
+  },
+  "hush": {
+   "from": "output-takes/be-quiet-4.png",
+   "takes": 3,
+   "keys": [
+    "The two fists clench with all their strength: the fingers are pressed flat against each other, thick veins and tendons stand out on the backs of the hands, the knuckles are white. The skin of the fingers begins to fold: deep horizontal creases push in from above and below and already swallow parts of the tattooed letters, which are squeezed together. B E Q U I E T can still just be read. The last finger on the right is still smooth and without a letter.",
+    "The fists clench even harder. The folds of the skin have closed over the tattoo: on the seven fingers there are only thick rolls and deep creases of skin, with a few single blue-black dots left at the edges of the folds. No letter can be read any more. The last finger on the right alone is still smooth, bare and stretched."
+   ]
+  },
+  "creep": {
+   "from": "output-takes/why-a3.png",
+   "takes": 4,
+   "keys": [
+    "The letters W and Y are gone completely, with their cell bodies and their round cores: where they stood there is only empty, pure black paper. The letter H stays exactly where it is, as large and as detailed as it is. Out of the round core in the crossbar of the H come about twenty strong, gnarled roots; they wind round the two uprights of the H and run from there in long searching curves over the whole frame to all four edges, left and right too, and fork again and again into hair-thin ends like fingers that feel their way over a pane of glass. The fine net of branches in the background is gone: between the roots the paper is pure black and empty."
+   ]
+  },
+  "eye": {
+   "from": "output-takes/eye-2.png",
+   "takes": 3,
+   "keys": [
+    "The eye is shut tight. The two lids have met in one long, dark, almost straight seam that runs from the left corner to the right corner of the eye exactly at half the height of the frame; the long lashes of both lids cross each other over it like stitches. Above and below the seam there is only the wrinkled, finely hatched violet-grey skin of the two lids, swollen over the eyeball behind it. No white, no iris, no letter. The corners of the eye stay where they are, everything round it stays empty and pure black.",
+    "The eye opens: between the lids there is a slit, about a quarter as high as the open eye in drawing 1. In the slit one sees the white, the middle of the iris with its gold, green and grey-blue fibres and the black stem of the letter I. The heavy upper lid with its long lashes hangs deep over it. The corners of the eye stay where they are, everything round it stays empty and pure black.",
+    "The eye is torn open much wider than in drawing 1: the upper lid is pulled up and the lower lid is pulled down so far that the white shows all the way round the iris, crowded with branching blue-grey veins; the lids are stretched thin and every lash stands on end. The iris is a full circle with burning gold fibres, and the pupil is still the same tall black capital letter I with slab serifs, complete, in the middle of the iris, exactly as large as in drawing 1. The corners of the eye stay where they are, everything round it stays empty and pure black."
+   ]
+  }
+ }
+}
