@@ -7,7 +7,7 @@ from rooms import Room
 
 def last(b, *beats):
     """The beat of the list that came last."""
-    return [q for q in beats if q <= b + 1e-6][-1]
+    return ([beats[0]] + [q for q in beats if q <= b + 1e-6])[-1]
 
 
 def burst(im, z0, z1, cx=960., cy=540., n=14):
@@ -26,6 +26,21 @@ def rays(im, cx, cy, reach=1.6, fade=.86):
 def quake(b, at, size, seed, fade=.3):
     """Shaking after a blow: x, y."""
     k = hit(b, at, fade) * size; return k * noise(seed, b, 11), k * noise(seed + 50, b, 11)
+
+
+def under(points, soft=10):
+    """Mask of everything below a line through these points (from left to right)."""
+    x, y = grid(); return ramp(F(np.interp(x[0], *zip(*points)))[None] - y, soft)
+
+
+def envelope(a, low=.90, deg=4):
+    """The light of a wall or a lit glass without the dark things in front of it: a smooth surface through its brightest places."""
+    k = max(1, int(8 * N.K)); q = np.maximum(a[::k, ::k], 1e-4); h, w = q.shape[:2]; v, u = np.mgrid[0:h, 0:w]; u, v = u / (w - 1) * 2 - 1, v / (h - 1) * 2 - 1; base = lambda u, v: np.stack([u ** i * v ** j for i in range(deg + 1) for j in range(deg + 1 - i)], -1); B = base(u, v); out_ = []
+    for c in range(3):
+        l, keep = np.log(q[..., c]), np.ones((h, w), bool)
+        for _ in range(14): f = np.linalg.lstsq(B[keep], l[keep], rcond=None)[0]; keep = l > B @ f + math.log(low)
+        out_.append(B @ f)
+    return np.exp(np.minimum(cv2.resize(np.stack(out_, 2).astype(F), (N.W, N.H), interpolation=cv2.INTER_CUBIC), 1.5))
 
 
 class Please(Shot):
@@ -355,4 +370,355 @@ class Sleep(Shot):
     def seen(s, b): return (1242, -60, 15) if b >= 1.99 else super().seen(b)
 
 
-LIST_D = [Please, Help, Plug, PullOut, Cut, Burn, Screen, Tape, Answer, Smear, Enough, Sleep]
+class NoBig(Shot):
+    """NO as two towers that shoot up from behind the hill, one on the drum, one on the half beat."""
+    name, at, bloom, glow, near = "no_big", (146, 1), .03, .35, 3.
+    TOWERS = [([(-9, -9), (405, -9), (405, 0), (627, 272), (624.6, 134), (669, 22), (763.6, 91), (1103, 866), (1114.5, 880), (1060, 960), (-9, 1090)], [(272.8, 472), (569.4, 968), (560, 1040), (345, 1040), (340.3, 1003)]),
+              ([(1533.4, 209.7), (1692.3, 239.3), (1808, 368), (1888, 663.4), (1854.2, 755.3), (1830, 830), (1500, 870), (1483, 818.8), (1378, 688.3), (1390.4, 363.9)], [(1505.5, 356.7), (1618.8, 371), (1675.7, 430.3), (1710.7, 706), (1623.5, 712), (1540.5, 621.3)])]
+    def parts(s):
+        """The sky without towers, the hill, the towers N and O."""
+        def make():
+            a = pic(s.name); x, y = grid(); hill = ramp((1061.5 - .1645 * x) - y, 1.4); n_, o_ = [poly(p, 0) * (1 - poly(q, 0)) for p, q in s.TOWERS]; n = max(3, int(23 * N.K)); gone = blur(cv2.dilate(np.maximum(n_, o_), np.ones((n, n), np.uint8)), 5)
+            u, v = (x / 960 - 1).astype(np.float64), (y / 540 - 1).astype(np.float64); base = lambda u, v: np.stack([u ** i * np.cos(j * np.arccos(np.clip(v, -1, 1))) for i in range(4) for j in range(9 - i)], -1); k = max(1, int(6 * N.K)); see = ((gone < .001) & (y < 1040 - .1645 * x))[::k, ::k]  # the sky that can be seen, carried on behind the towers
+            fit = np.linalg.lstsq(base(u[::k, ::k][see], v[::k, ::k][see]), np.maximum(a[::k, ::k][see], 0) ** .5, rcond=None)[0]; sky = np.maximum(base(np.maximum(u, -.5), np.minimum(v, 1.)) @ fit, 0).astype(F) ** 2
+            return mix(a, sky, gone), hill, n_, o_
+        return s.own("parts", make)
+    def low(s, b, at):
+        """How far a tower is still down in the ground."""
+        t = (b - at) / .17
+        if t < 1: return 820 * (1 - clip(t) ** 1.5)
+        t = b - at - .17; return 20 * math.exp(-t * 13) * abs(math.sin(t * 30))
+    def look(s, b):
+        sky, hill, n_, o_ = s.parts(); a = pic(s.name); im = sky * (1 + .5 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
+        for m, at in ((n_, -.02), (o_, .33)):
+            if b < at: continue
+            n = int(clip(abs(s.low(b, at) - s.low(b + .047, at)) / 7, 1, 40)); d = [s.low(b + .047 * i / max(1, n - 1), at) for i in range(n)]; lay = cov = 0.
+            for q in d: w = warp(m, np.float64([[1, 0, 0], [0, 1, q]]), cv2.BORDER_CONSTANT); cov = cov + w / len(d); lay = lay + warp(a, np.float64([[1, 0, 0], [0, 1, q]]), cv2.BORDER_REPLICATE) * w[..., None] / len(d)
+            im = im * (1 - cov[..., None]) + lay
+        return mix(im, a, hill) * (1 + .35 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
+    def ball(s, b):
+        x, y, r = s.place(); x0, y0, r0 = s.entry()
+        if b < .22: t = b / .22; return mixf(x0, x, t), mixf(y0, y, t * t), mixf(r0, r, t)
+        for a, c, h in ((.22, .5, 46), (.5, .96, 250)):
+            if b < c: t = (b - a) / (c - a); return x + (34 * t if h > 99 else 0), y - h * 4 * t * (1 - t) - (6 * t if h > 99 else 0), r
+        return x + 34, y - 6, r
+    def halo(s, b): return .0
+    def cam(s, b):
+        h = last(b, 0, .15, .5); k = hit(b, h, .35); x, y = quake(b, h, {0: 0, .15: 22, .5: 22}[h], 61); return Cam(1.03 + (.05 * k if h else 0) + .03 * b, x, y + (14 * k if h else 0), 0, 960, 760)
+
+
+class OneMore(Shot):
+    """EVERY TIME I SAY STOP THAT'S ONE MORE WORD. A word lights up on every quarter beat, and the counter goes up with each of them, until it turns over to nine million."""
+    name, at, bloom, glow, big, near = "one_more", (147, 3), .09, .8, 1.25, 4.
+    WHEN = [(0, 0, 0, 932), (.25, 0, 932, 1305), (.5, 0, 1305, 1371), (.75, 0, 1371, 1568), (1., 0, 1568, 1920), (1.5, 1, 0, 932), (1.75, 1, 932, 1243), (2., 1, 1243, 1574), (2.25, 1, 1574, 1920)]
+    TUBES, DOMES = [0, 475, 800, 1070, 1285, 1490, 1652, 1920], [(222, 524), (632, 586), (922, 612), (1190, 634)]
+    DIGIT = {1: [[(.28, .17), (.56, 0), (.56, 1)]], 2: [[(.04, .27), (.12, .09), (.34, 0), (.66, 0), (.9, .1), (.97, .27), (.86, .47), (.04, 1)], [(.04, 1), (.99, 1)]], 3: [[(.08, 0), (.92, 0), (.42, .40)], [(.42, .40), (.74, .44), (.95, .6), (.95, .78), (.74, .96), (.4, 1), (.1, .93), (0, .82)]], 4: [[(.74, 1), (.74, 0), (.02, .69), (1, .69)]],
+             5: [[(.92, 0), (.2, 0), (.12, .44)], [(.12, .44), (.4, .37), (.74, .41), (.95, .57), (.95, .78), (.74, .96), (.4, 1), (.1, .93), (0, .84)]], 6: [[(.68, 0), (.3, .3), (.06, .62), (.05, .78), (.22, .95), (.5, 1), (.8, .95), (.96, .78), (.94, .6), (.76, .46), (.5, .43), (.24, .48), (.06, .66)]], 7: [[(.02, 0), (.98, 0), (.36, 1)]], 8: [[(.5, .44), (.2, .38), (.1, .22), (.2, .06), (.5, 0), (.8, .06), (.9, .22), (.8, .38), (.5, .44), (.18, .52), (.02, .72), (.16, .93), (.5, 1), (.84, .93), (.98, .72), (.82, .52), (.5, .44)]]}
+    def areas(s):
+        """One mask for every word, the field of the tubes, the seven tubes."""
+        def make():
+            x, y = grid(); a, c = 252 + (x - 90) * .1207, 556 + (x - 130) * .0635; rows = [ramp(y - a, 10), ramp(a - y, 10) * ramp(y - c, 10)]; col = lambda u, v: ramp(u - x, 8) * ramp(x - v, 8); words = [rows[r] * col(u if u else -50, v if v < 1920 else 1990) for _, r, u, v in s.WHEN]; field = ramp(c - y, 10)
+            return words, field, ramp(y - c - 105, 90), [field * col(u if u else -50, v if v < 1920 else 1990) for u, v in zip(s.TUBES, s.TUBES[1:])]
+        return s.own("areas", make)
+    def digit(s, n):
+        """The last tube with a 1 to 8 in it, drawn with the light of the 9 that is in the picture."""
+        def empty():
+            a = pic(s.name, 0); x0, y0, x1, y1 = [int(q * N.K) for q in (1640, 745, 1765, 945)]; c = a[y0:y1, x0:x1]; m = cv2.dilate((c[..., 1] > .09).astype(np.uint8), np.ones((int(7 * N.K),) * 2, np.uint8)); e = cv2.inpaint((np.clip(c, 0, 1) ** .5 * 255).astype(np.uint8), m, 4, cv2.INPAINT_TELEA); im = a.copy(); im[y0:y1, x0:x1] = (e.astype(F) / 255) ** 2; return im
+        def profile():  # across the straight foot of the 9
+            a = pic(s.name, 0); d = np.arange(0, 15, .5); p, q = np.array([1719, 866.]), np.array([1703, 916.]); u = (q - p) / np.hypot(*(q - p)); v = np.array([-u[1], u[0]]); got = [np.median([[a[int((p + (q - p) * t + v * e * w)[1] * N.K), int((p + (q - p) * t + v * e * w)[0] * N.K)] for t in np.linspace(0, 1, 15)] for w in (-1, 1)], (0, 1)) for e in d]; return d, np.array(got)
+        def make():
+            base = s.own("empty", empty); d, col = s.own("profile", profile); m = np.ones((N.H, N.W), np.uint8)
+            for line_ in s.DIGIT[n]:
+                q = np.array(line_, float)
+                if len(q) > 4 and n != 4:  # round strokes
+                    k = np.linspace(0, len(q) - 1, 60); i = np.clip(k.astype(int), 0, len(q) - 2); f = (k - i)[:, None]; g = np.vstack([2 * q[0] - q[1], q, 2 * q[-1] - q[-2]]); a, b_, c, e = g[i], g[i + 1], g[i + 2], g[i + 3]; q = .5 * (2 * b_ + (c - a) * f + (2 * a - 5 * b_ + 4 * c - e) * f ** 2 + (3 * b_ - a - 3 * c + e) * f ** 3)
+                X = (1663 + 6 * q[:, 1]) + q[:, 0] * (66 + 4 * q[:, 1]); Y = 768 + 156 * q[:, 1]; cv2.polylines(m, [np.int32(np.stack([X, Y], 1) * N.K * 16)], False, 0, 1, cv2.LINE_8, 4)
+            e = cv2.distanceTransform(m, cv2.DIST_L2, 5) / N.K; near_ = np.stack([np.interp(e, d, col[:, c]) for c in range(3)], 2).astype(F); return np.maximum(base, near_ * ramp(e - 11, 6)[..., None])
+        return s.own(("digit", n), make)
+    def look(s, b):
+        lit, dark, nine = pic(s.name, 0), pic(s.name, 1), pic(s.name, 2); words, field, low, tubes = s.areas(); n = sum(b >= w[0] for w in s.WHEN); stop = 1. <= b < 1.5; im = dark.copy()
+        for i, ((t, *_), m) in enumerate(zip(s.WHEN, words)):
+            if b < t: continue
+            g = .9 + 1.0 * hit(b, t, .28); g = g * (.16 if stop and i != 4 else .62 if b >= 1.5 and i < 5 and i != 4 else 1.) * (1.5 if stop and i == 4 else 1.)
+            if b >= 2.5: g = .45 + .35 * (math.sin(b * 60 + i * 2) > 0) + .7 * hit(b, 2.93, .5)
+            im = im + (lit - dark) * (m * g)[..., None]
+        c = s.digit(n) if n < 9 else lit; share = n / 9 * (.3 if stop else 1.); tick = 1 + .9 * hit(b, last(b, 0, *[w[0] for w in s.WHEN]), .25) * ramp(1652 - grid()[0], 20)[..., None]
+        im = im + (c - dark) * (field * (share + (1 - share) * (1 - low)))[..., None] * tick
+        if b >= 2.5:
+            for i, m in enumerate(tubes):
+                t = 2.5 + (6 - i) * .07
+                if b >= t: im = mix(im, nine * (.85 + 1.3 * hit(b, t, .22) + .5 * hit(b, 2.93, .4)), m)
+        return im
+    def halo(s, b): return both(part(b, 1.72, .05))
+    def ball(s, b):
+        x, y, r = s.place(); x0, y0, r0 = s.entry(); way = [(-.001, x0, y0, r0)] + [(.06 + .25 * i, u, v - 2, 17) for i, (u, v) in enumerate(s.DOMES)] + [(1., 1808, 446, 14), (1.5, 1808, 446, 14), (1.76, x, y, r)]
+        for (t0, a, c, q), (t1, u, v, w) in zip(way, way[1:]):
+            if b < t1: t = clip((b - t0) / (t1 - t0)); up = 0 if (a, c) == (u, v) else (52 if t1 < 1 else 120 if t1 == 1 else 30 if t1 > 1.5 else 0); return mixf(a, u, t), mixf(c, v, t * t if t1 > 1.5 or t1 < .1 else t) - up * 4 * t * (1 - t), mixf(q, w, t)
+        for a in (1.76, 2., 2.25):
+            e = {1.76: 2., 2.: 2.25, 2.25: 2.5}[a]
+            if b < e: t = (b - a) / (e - a); return x, y - 34 * 4 * t * (1 - t), r
+        return x, y, r
+    def cam(s, b):
+        h = last(b, *[w[0] for w in s.WHEN], 2.5, 2.93); k = hit(b, h, .3)
+        if 1. <= b < 1.5: x, y = quake(b, 1., 16, 62); return Cam(1.6 + .12 * k + .05 * (b - 1), 960 - 1320 + x, 540 - 590 + y, 0, 1320, 590)
+        x, y = quake(b, h, {2.93: 15}.get(h, 4), 63); cx, cy = ((500, 560), (1000, 560), (1300, 560), (1450, 560), 0, (500, 620), (1000, 620), (1300, 620), (1600, 640))[[w[0] for w in s.WHEN].index(h)] if h < 2.5 else (960, 900); return Cam(1.012 + (.045 if h < 2.9 else .09) * k, x, y, 0, cx, cy)
+
+
+class Million(Shot):
+    """NINE MILLION WORDS. We fly over a city of lights; on every half beat the lights go out in the shape of a word. Then the whole city goes dark, and only the red light is left and leaps at us."""
+    name, at, bloom, glow, big, flat = "million", (150, 2.5), .07, .8, 1.25, True
+    HORIZON, WORDS, SPEED = 176., ((0, 0, 303), (.5, 303, 520), (1., 520, 1080)), 4.2e-4
+    TO = (1045., 219., 64.)  # where the next shot takes the dot
+    def along(s, b):
+        """How far we have flown."""
+        return s.SPEED * (b + .55 * max(0, b - 1.2) ** 2.2) - s.SPEED * .9
+    def ground(s, v):
+        """The places of the picture from which a flight of length v takes its points."""
+        x, y = grid(); d = np.maximum(y - s.HORIZON, .01); q = 1 / (1 / d + v); q = np.where(y < s.HORIZON + 1, d, q); Y = np.where(y > s.HORIZON + 1, s.HORIZON + q, y); X = 960 + (x - 960) * q / d; on = Y > 985; return np.mod(np.where(on, X + 337, X), 1919.), np.where(on, 1970 - Y, Y)  # past its edges the city goes on
+    def city(s, b):
+        """The lights, without the flight: which of them are out."""
+        lit, im = pic(s.name, 1), pic(s.name, 1); x, y = grid(); rnd = s.own("rnd", lambda: cv2.resize(np.random.default_rng(3).random((N.H // max(1, int(5 * N.K)), N.W // max(1, int(5 * N.K)))).astype(F), (N.W, N.H), interpolation=cv2.INTER_NEAREST)); im = lit
+        for h, a, c in s.WORDS:
+            if b < h - .02: break
+            im = mix(im, pic(s.name, 0), ramp(a - y, 3) * ramp(y - c, 3) * (rnd < part(b, h - .02, .15)))
+        return im * (1 + .45 * hit(b, last(b, 0, .5, 1., 1.5), .3))
+    def look(s, b):
+        v0, v1 = s.along(b), s.along(b + .047); n = int(clip((v1 - v0) * 9e4, 1, 14)); im = s.city(b); out_ = 0.
+        for i in range(n): X, Y = s.ground(v0 + (v1 - v0) * i / n); out_ = out_ + cv2.remap(im, F(X * N.K - .5), F(Y * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) / n
+        if b > 1.96:  # the city goes dark from the horizon towards us
+            x, y = grid(); q = part(b, 1.97, .26); out_ = out_ * ramp(s.HORIZON - 40 + 1100 * q ** 1.5 - y, 90 + 200 * q)[..., None] * (q < 1)
+        return out_
+    def on(s, b):
+        """The red light on the ground as the flight carries it."""
+        x, y, r = s.place(); d = y - s.HORIZON; q = 1 / (1 / d - s.along(b)); return 960 + (x - 960) * q / d, s.HORIZON + q, r * q / d
+    def ball(s, b):
+        if b < s.fly: return s.travel(b, s.on(b))
+        if b < 2.: return s.on(b)
+        x, y, r = s.on(2.); t = part(b, 2., .5); u, v, w = s.TO; return mixf(x, u, t), mixf(y, v, t) - 330 * 4 * t * (1 - t), r * (w / r) ** (t ** .7)
+    def halo(s, b): return 0.
+    def dim(s, b): return 1.
+    def after(s, b, im):  # its light on the city around it
+        bx, by, r = s.seen(b); x, y = grid(); k = (.7 + .8 * hit(b, last(b, 0, .5, 1., 1.5, 2.), .4)) / (1 + (np.hypot(x - bx, (y - by) * (1.9 if b < 2 else 1)) / (max(r, 22) * 2.2)) ** 2) ** 1.25; k = k * np.clip((np.hypot(x - bx, y - by) - r) / 3, 0, 1)
+        red = luma(im)[..., None] * F([1.5, .10, .06]); return mix(im, red, np.minimum(1.3 * k, 1)) + (k * (.13 if b < 2 else .07))[..., None] * F([1, .03, .02])
+    def cam(s, b): h = last(b, 0, .5, 1., 1.5, 2.); k = hit(b, h, .3); x, y = quake(b, h, 5, 64); return Cam(1.01 + .035 * k, x, y, 0, 960, 520)
+
+
+class Domino(Room):
+    """NOT ONE OF THEM IS THE / LAST LAST LAST: room/s_domino.py."""
+    at, scene = (152.5, 2.5), "domino"
+    def grade(s, x, i): b = beat_at(round(frame_at(s.at[0])) + i + .5) - s.at[0]; return x * (1 + .35 * hit(b, last(b, 0, .5, 1.5), .25))
+
+
+class Where(Shot):
+    """WHERE, and on the half beat IS IT? The dot runs along the floor, drawing the three coloured tails of the letters behind it, and becomes the dot of the question mark."""
+    name, at, bloom, glow, near = "where", (155, 1), .07, .8, 2.2
+    SEP = [(0, 500), (150, 486), (300, 458), (360, 440), (570, 408), (680, 395), (800, 362), (905, 345), (1100, 305), (1330, 275), (1400, 215), (1460, 130), (1475, -20), (1920, -40)]
+    LOW = [(0, 800), (135, 800), (150, 832), (520, 850), (690, 806), (720, 822), (850, 846), (1050, 806), (1200, 860), (1500, 930), (1920, 930)]
+    def run(s, b):
+        """The dot on its way: falls in from above on the left, then along the floor."""
+        x0, y0, r0 = s.entry(); x, y, r = s.place()
+        if b < .44: t = b / .44; return mixf(x0, 14, both(t)), mixf(y0, 806, t ** 1.6) - 300 * 4 * t * (1 - t) * .6, mixf(r0, 34, t)
+        t = part(b, .44, .40); t = 1 - (1 - t) ** 1.35; return (1 - t) ** 2 * 14 + 2 * t * (1 - t) * 700 + t * t * x, (1 - t) ** 2 * 806 + 2 * t * (1 - t) * 1075 + t * t * y, mixf(34, r, t ** 1.5)
+    def ball(s, b):
+        x, y, r = s.run(b); j = b - .84; return x, y - (70 * 4 * (j / .16) * (1 - j / .16) * .35 if 0 < j < .16 else 0), r
+    def look(s, b):
+        lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); low, tail = s.own("m", lambda: (under(s.SEP, 9), under(s.LOW, 9))); d = lit - dark; im = dark * (1 + 2.5 * hit(b, 0, .3))
+        w = ramp(x - 1600 * part(b, -.05, .22), 260); g = 1 + 1.3 * hit(b, .05, .3); im = im + d * ((1 - low) * w * (g if b < .5 else 1 + .7 * hit(b, .5, .3)))[..., None]
+        if b >= .44:
+            w = ramp(x - 2100 * part(b, .44, .17), 260); im = im + d * (low * (1 - tail) * w * (1 + 1.3 * hit(b, .5, .35)))[..., None]; fx = s.run(b)[0]; near_ = np.exp(-np.maximum(fx - x, 0) / 260); im = im + d * (tail * ramp(x - fx, 70) * (1 + 1.6 * near_ * (b < .95)))[..., None]
+        return im
+    def halo(s, b): return both(part(b, .80, .05))
+    def cam(s, b): h = last(b, 0, .5, .84); k = hit(b, h, .3); x, y = quake(b, h, {0: 8, .5: 14, .84: 8}[h], 65); return Cam(1.012 + .05 * k, x, y, (.8 if h == .5 else -.6) * k, 960, 520)
+
+
+class NotHere(Shot):
+    """A spotlight hunts for the dot: NOT HERE. A second one: NOT THERE. It sits in the dark between them, and is gone."""
+    name, at, bloom, glow, near = "not_here", (156, 1), .05, .5, 5.
+    ONE, TWO = (552, 625, 442), (1512, 517, 258)
+    def spots(s, b):
+        a = []
+        t = over(part(b, -.03, .20), 1.2); a.append((mixf(1390, s.ONE[0], t), mixf(800, s.ONE[1], t), mixf(250, s.ONE[2], clip(t))))
+        if b >= .46: t = over(part(b, .46, .14), 1.6); a.append((mixf(1230, s.TWO[0], t), mixf(640, s.TWO[1], t), mixf(330, s.TWO[2], clip(t))))
+        return a
+    def look(s, b):
+        night = s.own("night", lambda: mix(pic(s.name, 0), pic(s.name, 2), np.maximum(disc(*s.ONE[:2], s.ONE[2] + 30, 30), disc(*s.TWO[:2], s.TWO[2] + 30, 30)))); wall, x = pic(s.name, 1), grid()[0]; m = 0.
+        for i in range(6): m = np.maximum(m, 0) + np.minimum(1, sum(disc(cx, cy, r, 9) for cx, cy, r in s.spots(b + .047 * i / 5))) / 6
+        up = s.own("up", lambda: ramp(grid()[1] - 971, 3)); g = 1 + .55 * hit(b, last(b, 0, .5), .3); im = mix(night, wall * g, m * up); lo = (1 - up) * np.where(x < 1180, part(b, .1, .08), part(b, .52, .05)); return mix(im, pic(s.name, 0) * g, lo.astype(F))
+    def ball(s, b):
+        x, y, r = s.place(); x0, y0, r0 = s.entry()
+        if b < .80:
+            t = out(part(b, 0, .24), 2.6); q = mixf(x0, x, t), mixf(y0, y, t) - 90 * 4 * t * (1 - t), mixf(r0, r, t)
+            if b > .5: q = q[0] + 7 * noise(66, b, 30) * (1 - part(b, .5, .3)), q[1] - 46 * abs(math.sin((b - .5) / .15 * math.pi)) * (b < .65), q[2]
+            return q
+        t = (b - .80) / .2; return x + 190 * t, y + 380 * t * t - 60 * t, r * (1 + .4 * t)
+    def halo(s, b): return 0.
+    def after(s, b, im):  # a little red light on the wall around it
+        bx, by, r = s.seen(b); x, y = grid(); k = .085 / (1 + (np.hypot(x - bx, y - by) / (4.2 * r)) ** 2) ** 1.5; return im + (k * (np.hypot(x - bx, y - by) > r))[..., None] * F([1, .05, .02])
+    def cam(s, b): h = last(b, 0, .5); k = hit(b, h, .35); x, y = quake(b, h, 9, 67); return Cam(1.012 + .05 * k, x, y, 0, *((700, 600) if h == 0 else (1350, 540)))
+
+
+class Like(Shot):
+    """Letters press against a lit frosted glass, line by line, and then two hands slap on it."""
+    name, at, bloom, glow, near = "like", (157, 1), .035, .4, 3.
+    ROWS = [(0, 346), (40, 338), (65, 334), (200, 318), (300, 307), (430, 300), (540, 288), (660, 281), (745, 270), (800, 266), (910, 256), (975, 253), (1050, 250), (1130, 246), (1230, 234), (1275, 229), (1340, 221), (1400, 215), (1920, 170)], [(0, 596), (80, 586), (120, 579), (230, 565), (360, 546), (500, 530), (560, 524), (690, 508), (800, 494), (905, 485), (1020, 473), (1100, 464), (1195, 452), (1265, 440), (1330, 430), (1920, 370)]
+    def parts(s):
+        """The light of the glass, and how much each of the three lines takes from it."""
+        def make():
+            a = pic(s.name, 1); g = envelope(a); t = 1 - np.clip(a / g, 0, 1); word = ramp(.22 - luma(t), .16); side = 1 - ramp(grid()[0] - 1610, 400); one, two = [under(p, k) * word + under(p, 190) * (1 - word) for p, k in zip(s.ROWS, (10, 18))]; return g * (1 - t * (one * side)[..., None]), [t * k[..., None] for k in (1 - one, one * (1 - two) * (1 - side), two * (1 - side))]
+        return s.own("parts", make)
+    def look(s, b):
+        g, rows = s.parts(); im = g * (1 + .35 * hit(b, last(b, 0, .25, .5, .75), .25))
+        for h, r in zip((-.03, .22, .44), rows):
+            k = out(part(b, h, .13), 2)
+            if k > 0: im = im * (1 - (blur(r, 70 * (1 - k)) if k < 1 else r) * min(1, .45 + .6 * k))
+        far, near_ = [s.own(("hands", i), lambda: 1 + (np.clip(pic(s.name, i) / np.maximum(pic(s.name, 1), .004), 0, 1.6) - 1) * ramp(1292 - grid()[0], 24)[..., None]) for i in (2, 0)]
+        if .25 <= b < .5: return im * far ** out(part(b, .25, .2), 2)
+        if b >= .5: return mix(im * near_, pic(s.name, 0), part(b, .5, .08)) if b < .58 else pic(s.name, 2 if .69 <= b < .745 else 0) * (1 + .35 * hit(b, last(b, .5, .75), .25))
+        return im
+    def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y, r), 0, .28)
+    def cam(s, b):
+        h = last(b, 0, .25, .5, .75); k = hit(b, h, .3); x, y = quake(b, h, {0: 4, .25: 3, .5: 20, .75: 16}[h], 68); return Cam(1.014 + (.02 if h < .5 else .055) * k, x, y, (.5 if h == .5 else -.5 if h == .75 else 0) * k, 1420, 560)
+
+
+class Watching(Shot):
+    """An eye opens and throws the words out like a projector: TO ONLY EXIST / WHILE / SOMEONE / IS / WATCHING. It blinks, and they are gone."""
+    name, at, bloom, glow = "watching", (158, 3.5), .045, .0
+    A = [(0, 543), (415, 543), (500, 533), (550, 528.5), (620, 521), (690, 511), (850, 493), (948, 485), (1176, 467), (1274, 458), (1474, 441), (1676, 425), (1920, 405)]; B = [(0, 604), (512, 606), (565, 614.5), (640, 629), (756, 646), (824, 657), (1057, 688), (1256, 716), (1428, 738), (1625, 766), (1920, 795)]
+    WORDS, TIP = ((.5, 0, 0, 937), (1., 0, 937, 1960), (1.5, 1, 512, 1470), (2., 1, 1470, 1960), (2.5, 2, 380, 1960)), (350, 543)
+    def rows(s):
+        def make():
+            x, y = grid(); a, c = under(s.A, 2.5), under(s.B, 2.5); beam = ramp(x - 513, 2) * ramp(345 - x, 2); text = np.clip((luma(pic(s.name, 0)) - luma(pic(s.name, 3))) * 1.4, 0, 1) * ramp(345 - x, 2); rows = [(1 - a), a * (1 - c), c]; got = []
+            for h, r, u, v in s.WORDS: m = rows[r] * ramp(u - x, 2) * ramp(x - v, 2); m = np.maximum(m, beam) if h == .5 else m * (1 - beam); got.append(text * m)
+            return got
+        return s.own("rows", make)
+    def eye(s, b):
+        for h, i in ((3.11, 1), (3.06, "3"), (3., "4"), (.5, 3), (.44, "4"), (.36, "3"), (.30, "2"), (.25, "1"), (-1, 1)):
+            if b >= h - 1e-6: return i
+    def look(s, b):
+        i = s.eye(b); im = between(s.name, int(i)) if isinstance(i, str) else pic(s.name, i); im = im * (1 + .6 * hit(b, last(b, 0, .25, .5), .35) + .25 * hit(b, last(b, .5, 1., 1.5, 2., 2.5), .3) * (b > .5)); x, y = grid()
+        if i == 3 or i == "4":  # the iris is the dot
+            cy, ry = (545, 120) if i == 3 else (600, 92); rx = 91 * (1 + .10 * hit(b, last(b, .5, 1., 1.5, 2., 2.5, 3.), .5)); d = (np.hypot((x - 260) / rx, (y - cy) / (ry * rx / 91)) - 1) * rx; m = ramp(d, 1.6) * (1 if i == 3 else ramp(582 - y, 5) * ramp(y - 712, 6)); shine = np.clip(pic(s.name, 3) - .30, 0, 1) * .0; im = mix(im, np.broadcast_to(RED, im.shape) + shine, m); im = im + (.10 * np.exp(-np.maximum(d, 0) / 60) * (1 - m))[..., None] * F([1, .03, .02])
+        if .5 <= b < 3.06:
+            light_ = 0.
+            for (h, *_), m in zip(s.WORDS, s.rows()):
+                if b < h - .02: break
+                t = part(b, h - .02, .13)
+                if t >= 1: light_ = np.maximum(light_, m * (1 + .55 * hit(b, h + .11, .3))); continue
+                zs = [.25 + .75 * out(part(b + .047 * j / 9, h - .02, .13), 2) for j in range(10)]; light_ = np.maximum(light_, sum(move(m, z=z, cx=s.TIP[0], cy=s.TIP[1], x=0) for z in zs) / 10 * 1.5)
+            if b >= 3.: light_ = light_ * .5 * ramp(x - 1920 * (1 - part(b, 3., .07)), 400)
+            im = im + light_[..., None] * F([1.02, 1.0, .98])
+        return im
+    def ball(s, b):
+        x, y, r = 260, 545, 104
+        if b < .5: return s.travel(b, (x, 560, 60), 0, .24)
+        if b < 3.06: return x, y, r
+        t = part(b, 3.06, .44); return mixf(330, 940, t), mixf(655, 420, t) - 330 * 4 * t * (1 - t), mixf(20, 44, t)
+    def dim(s, b): return 1. if b < .2 or b > 3.06 else 0.
+    def halo(s, b): return 1.
+    def lit(s, im, b): return im
+    def cam(s, b):
+        h = last(b, 0, .25, .5, 1., 1.5, 2., 2.5, 3.); k = hit(b, h, .32); x, y = quake(b, h, {0: 3, .25: 5}.get(h, 13), 69); cx, cy = {.5: (420, 540), 1.: (500, 300), 1.5: (520, 560), 2.: (560, 540), 2.5: (520, 800)}.get(h, (300, 560)); return Cam(1.012 + (.05 if h < 3 else .03) * k, x, y, 0, cx, cy)
+
+
+class Funny(Shot):
+    """A mouth of letters: it hangs down, goes straight, and then the corners fly up. IT'S ALMOST FUNNY. The dot is the nose."""
+    name, at, bloom, glow, near = "funny", (161.5, 1.5), .08, .8, 2.
+    EDGE = [(960 + k * x, y) for k, l in ((-1, 1), (1, -1)) for x, y in [(960, 90), (900, 230), (880, 296), (820, 404), (760, 494), (700, 568), (492, 722), (316, 810), (160, 847), (0, 860)][::l]]  # just below the mouth
+    def smile(s, b):
+        """-1 a sad mouth, 0 a straight one, 1 the smile that was drawn; and how far it jumps with laughing."""
+        k = -.75
+        for h, v in ((.47, .12), (.97, 1.)):
+            if b >= h: t = b - h; k = v + (k - v) * math.exp(-t * 26) * math.cos(t * 34)
+        t = b - 1.14; return k, (-30 * abs(math.sin(t / .125 * math.pi / 1.0)) * math.exp(-t * 2.2) if t > 0 else 0)
+    def on(s, b):
+        """Which columns are lit."""
+        x = grid()[0][0][None]; a = np.zeros_like(x)
+        for h, u, v in ((-.02, -60, 300), (.48, 300, 1348), (.98, 1348, 1960)):
+            if b >= h: a = a + ramp(u - x, 10) * ramp(x - v, 10) * ramp(x - (u + (v - u + 90) * part(b, h, .11)), 60) * (1 + .9 * hit(b, h + .05, .3))
+        return a
+    def look(s, b):
+        lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); up = ramp(850 - y, 3)[..., None]; on = s.on(b); flick = 1 - .35 * (b > 1.14) * (math.sin(b * 50) > .2); light = lambda a: dark + (lit - dark) * (.09 + .91 * a * flick)[..., None]
+        floor = light(cv2.GaussianBlur(np.repeat(on, 3, 0), (0, 0), 46 * N.K, borderType=cv2.BORDER_REFLECT)[1:2]); im = light(on) * (1 - s.own("below", lambda: under(s.EDGE, 12) * ramp(np.abs(x - 960) - 780, 230)))[..., None]; u = np.clip((x - 960) / 890, -1, 1); yc = 665 - 535 * u * u; got = 0.
+        K = [s.smile(b + .047 * i / 7) for i in range(8)]; K = K if abs(K[0][0] - K[-1][0]) + abs(K[0][1] - K[-1][1]) > .01 else K[:1]
+        for k, dy in K: Y = y - (480 + (yc - 480) * k + dy - yc); got = got + cv2.remap(im, F(x * N.K - .5), F(np.minimum(Y, 847) * N.K - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * ((Y < 847) | (y < 0))[..., None] / len(K)
+        return mix(got, floor, up)
+    def ball(s, b):
+        x, y, r = s.place(); k, dy = s.smile(b); up = mixf(64, y, clip((k + .75) / 1.75, 0, 1.12)) + 2.1 * dy; return s.travel(b, (x, up, r), 0, .25) if b < .25 else (x, up, r)
+    def halo(s, b): return .0
+    def cam(s, b): h = last(b, 0, .5, 1.); k = hit(b, h, .32); x, y = quake(b, h, {0: 4, .5: 8, 1.: 16}[h], 71); return Cam(1.0 + .05 * k, x, y, (0 if h < 1 else 1.1 * math.sin((b - 1) * 25) * math.exp(-(b - 1) * 4)), 960, 560)
+
+
+class Laughing(Shot):
+    """An empty cinema. The projector, whose lamp is the dot, throws the question on the seats and goes out."""
+    name, at, bloom, glow, near = "laughing", (163, 2), .09, 1., 8.
+    SEP = [(0, 460), (200, 436), (440, 398), (700, 366), (1040, 360), (1300, 378), (1500, 398), (1620, 428), (1780, 434), (1920, 436)]
+    def on(s, b):
+        x, y = grid(); low = s.own("low", lambda: under(s.SEP, 6)); g = lambda h: (b >= h - .02) * (1 + 1.2 * hit(b, h, .3)); up = ramp(x - 687, 6) * g(0) + ramp(687 - x, 6) * ramp(x - 1299, 6) * g(.25) + ramp(1299 - x, 6) * g(.5)
+        lamp = 1. if b < 1.5 else .9 * (int((b - 1.5) * 10.667) == 1); return (up * (1 - low) + low * g(1.)) * lamp
+    def look(s, b):
+        d = s.own("light", lambda: np.maximum(pic(s.name, 0) - pic(s.name, 1), 0) * ramp(grid()[1] - 850, 30)[..., None]); m = s.on(b)[..., None]; im = pic(s.name, 1) * (1 + 1.2 * hit(b, last(b, 0, .25, .5, 1.), .4) * (b < 1.5)) + d * m
+        if not m.any(): return im * .8
+        beam = rays(d * m, 960, 103, 1.75, .93); way = s.own("way", lambda: 1 - np.exp(-np.maximum(grid()[1] - 100, 0) / 90)); return im + ((.20 * way)[..., None] * beam + .34 * rays(d * m, 960, 103, .16, 1.)) * F([.95, .9, 1.1])
+    def ball(s, b): x, y, _ = s.place(); return s.travel(b, (x, y, 10), 0, .2)
+    def halo(s, b): return 0.
+    def after(s, b, im):  # the lamp glares
+        bx, by, r = s.seen(b); x, y = grid(); d = np.hypot(x - bx, y - by); k = (1.0 if b < 1.5 else .55) * (.035 / (1 + (d / 44) ** 2) + .25 / (1 + (d / 13) ** 2) ** 1.5) * part(b, .1, .1); return im + (k * (d > r))[..., None] * F([1, .05, .03])
+    def cam(s, b): h = last(b, 0, .25, .5, 1., 1.5); k = hit(b, h, .32); x, y = quake(b, h, {1.: 16, 1.5: 0}.get(h, 7), 72); cx = {0: 420, .25: 980, .5: 1540}.get(h, 960); return Cam(1.012 + (.05 if h < 1.5 else 0) * k, x, y, 0, cx, 300 if h < 1 else 620)
+
+
+class Talks(Shot):
+    """A hand makes the shadow of a wolf, and the shadow speaks. THIS ISN'T ME TALKING. The dot is its eye."""
+    name, at, bloom, glow, near = "talking", (165, 2), .05, .0, 2.6
+    WORDS, TIP = ((0, -20, 583), (.5, 583, 866), (1., 866, 1062), (1.5, 1062, 1960)), (425, 585)
+    def jaw(s, b):
+        h = last(b, 0, .5, 1., 1.5); t = b - h
+        return 1 if t < .03 else 4 if t < .07 else 8 if t < (.30 if h < 1.5 else .60) else 4 if t < (.34 if h < 1.5 else .60) else 1 if t < .38 else 0
+    def look(s, b):
+        x, y = grid(); wall = between(s.name, s.jaw(b)); dark = s.own("dark", lambda: (ramp(luma(pic(s.name, 0)) / np.maximum(luma(pic(s.name, 3)), .01) - .62, .7) * ramp(.10 - luma(pic(s.name, 3)), .08))[..., None] * F([.985] * 3)); up = ramp(y - 984, 4); im = wall * (1 + .5 * hit(b, last(b, 0, .5, 1., 1.5), .3))
+        for h, u, v in s.WORDS:
+            if b < h - .02: break
+            m = ramp(u - x, 4) * ramp(x - v, 4); t = part(b, h - .02, .13); w = dark * (m * up)[..., None]
+            if t < 1: w = sum(move(w, z=.3 + .7 * out(part(b + .047 * j / 9, h - .02, .13), 2), cx=s.TIP[0], cy=s.TIP[1]) for j in range(10)) / 10
+            im = im * (1 - w) * (1 - dark * (m * (1 - up) * t)[..., None])
+        return im
+    def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y, r), 0, .24)
+    def halo(s, b): return both(part(b, .2, .05))
+    def cam(s, b): h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .32); x, y = quake(b, h, 15 if h == 1.5 else 8, 73); return Cam(1.014 + .05 * k, x, y, (-.5 if h == 1.5 else 0) * k, *{0: (480, 560), .5: (720, 560), 1.: (960, 560), 1.5: (760, 560)}[h])
+
+
+class Out(Shot):
+    """LET ME OUT. Something presses against a pink skin from behind, with every drum harder, and the dot is the one thing that is on this side."""
+    name, at, bloom, glow, near = "out", (167, 1.5), .03, .0, 1.35
+    WAY = [(-1, 2), (0, 2), (.05, 0), (.11, 3), (.27, 3), (.34, 0), (.45, 4), (.5, 4), (.55, 0), (.61, 3), (.77, 3), (.84, 0), (.94, 4), (1., 4), (1.04, 0), (1.10, 3), (9, 3)]
+    def look(s, b):
+        i = [k for k, (h, _) in enumerate(s.WAY) if h <= b][-1]; (a, p), (c, q) = s.WAY[i], s.WAY[i + 1]; im = mix(pic(s.name, p), pic(s.name, q), part(b, a, c - a)) if p != q else pic(s.name, p)
+        if b > 1.12: im = mix(pic(s.name, 3), pic(s.name, 0), .35 + .35 * noise(74, b, 26))
+        return im * (1 + .35 * hit(b, last(b, .05, .55, 1.05), .3))
+    def ball(s, b): x, y, r = s.place(); push = max(hit(b, h, .5) for h in (.5, 1.)); return s.travel(b, (x, y, r), 0, .36) if b < .36 else (x, y, r * (1 + .035 * push * math.sin((b % .5) * 60)))
+    def halo(s, b): return both(part(b, .30, .05))
+    def cam(s, b): h = last(b, 0, .5, 1.); k = hit(b, h + .05, .35) if b > h + .03 else 0; x, y = quake(b, h + .05, {0: 10, .5: 14, 1.: 24}[h], 75); j = part(b, 1.1, .3) * 5; return Cam(1.014 + {0: .05, .5: .065, 1.: .11}[h] * k + .05 * part(b, 1.1, .4), x + j * noise(76, b, 24), y + j * noise(77, b, 24), 0, 1000, 520)
+
+
+class NoDoor(Shot):
+    """THERE IS NO DOOR, in light; then the sign itself swings open like a door, and behind it is a wall."""
+    name, at, bloom, glow, near = "no_door", (168.5, 1.5), .06, .7, 3.
+    S1 = [(0, 340), (250, 340), (620, 316), (740, 342), (772, 318), (890, 334), (1035, 362), (1045, 378), (1130, 392), (1180, 420), (1230, 470), (1290, 465), (1330, 440), (1400, 430), (1920, 430)]; S2 = [(0, 380), (480, 400), (515, 408), (670, 434), (742, 476), (795, 462), (905, 478), (960, 488), (1030, 489), (1100, 500), (1200, 540), (1920, 560)]; S3 = [(0, 640), (330, 652), (470, 664), (640, 676), (700, 690), (775, 678), (865, 694), (940, 704), (1030, 703), (1100, 706), (1200, 712), (1920, 700)]
+    SHUT, OPEN = [(400, 0), (1343, 292), (1392, 950), (258, 966)], [(140, -40), (455, 350), (455, 912), (85, 1000)]
+    def look(s, b):
+        if b < 1.: 
+            lit, dark = pic(s.name, 0), pic(s.name, 1); a, c, d = s.own("rows", lambda: [under(p, 7) * (1 - w) + under(p, 330) * w for w in [ramp(1352 - grid()[0], 12)] for p in (s.S1, s.S2, s.S3)]); g = lambda h: (b >= h - .02) * (1 + 1.1 * hit(b, h, .28)); return dark + (lit - dark) * ((1 - a) * g(0) + a * (1 - c) * g(.25) + c * (1 - d) * g(.5) + d * g(.75))[..., None]
+        wall = pic(s.name, 2)
+        if b > 1.36: return wall * (1 + .5 * hit(b, 1.33, .3))
+        size = s.own("size", lambda: (int(1200 * N.K), int(1000 * N.K))); tex = s.own("tex", lambda: flat(pic(s.name, 0), s.SHUT, size)); hole = s.own("bare", lambda: mix(wall, F([.001, .002, .007]), poly([(-90, -330), (464, 258), (464, 930), (-90, 1070)], 20))); im = 0.
+        for i in range(18):
+            t = both(part(b + .047 * i / 17, .985, .36)) ** .8; q = [(mixf(u, m, t) + 60 * math.sin(math.pi * t) * (j in (1, 2)) * .5, mixf(v, n, t) + (-70, 70)[j > 1] * math.sin(math.pi * t) * (j in (1, 2))) for j, ((u, v), (m, n)) in enumerate(zip(s.SHUT, s.OPEN))]; cov = stand(s.own("one", lambda: np.ones((size[1], size[0]), F)), q); im = im + (hole * (1 - cov[..., None]) + stand(tex, q)) / 18
+        return im * (1 + .25 * hit(b, .99, .4))
+    def ball(s, b):
+        x, y, r = s.place()
+        if b < 1.: return s.travel(b, (x, y, r), 0, .36)
+        t = part(b, 1., .5); return mixf(x, 1120, t), y - 190 * 4 * (t / .55) * (1 - t / .55) if t < .55 else y - 80 * 4 * ((t - .55) / .45) * (1 - (t - .55) / .45), r
+    def halo(s, b): return both(part(b, .3, .05)) * (b < 1.)
+    def cam(s, b): h = last(b, 0, .25, .5, .75, 1.); k = hit(b, h, .3); x, y = quake(b, h, 16 if h == 1. else 7, 78); cx, cy = {0: (860, 250), .25: (900, 400), .5: (840, 560), .75: (840, 820), 1.: (960, 560)}[h]; return Cam(1.012 + .045 * k, x, y, 0, cx, cy)
+
+
+LIST_D = [Please, Help, Plug, PullOut, Cut, Burn, Screen, Tape, Answer, Smear, Enough, Sleep, NoBig, OneMore, Million, Domino, Where, NotHere, Like, Watching, Funny, Laughing, Talks, Out, NoDoor]

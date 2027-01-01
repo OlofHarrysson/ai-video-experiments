@@ -10,3 +10,5 @@ def face(quad,rect,w,h,name,soft,lo=.30,only=(0,0,1,1)):
     for i in range(1,n): keep[i]=st[i,4]>900 and x0*W-W*.03<c[i][0]<x1*W+W*.03 and y0*H-H*.02<c[i][1]<y1*H+H*.02
     ink=ink*cv2.dilate(keep[lab].astype(np.uint8),np.ones((9,9),np.uint8)); a0,b0,a1,b1=(int(v*q) for v,q in zip(only,(W,H,W,H))); z=np.zeros_like(ink); z[b0:b1,a0:a1]=1; ink*=z; cv2.imwrite(str(HERE/name),(cv2.resize(ink,(w,h),interpolation=cv2.INTER_AREA)*255+.5).astype(np.uint8))
 face([(901,318),(1318,251),(1948,801),(1376,1048)],(0,0,1,1),1500,2040,"domino-first.png",2.2); face([(677,470),(893,392),(848,592),(613,692)],(.09,.27,.91,.88),1100,1550,"domino-last.png",3.2,.27,(0,.262,.935,1))
+for name,wall in (("domino-first",11),("domino-last",17)):              # how deep the letters are cut: the walls slope down over `wall` pixels
+    a=cv2.imread(str(HERE/f"{name}.png"),0); d=cv2.distanceTransform((a>127).astype(np.uint8),cv2.DIST_L2,5); t=np.clip(d/wall,0,1); cv2.imwrite(str(HERE/f"{name}-cut.png"),(cv2.GaussianBlur(t*t*(3-2*t),(0,0),1.6)*255+.5).astype(np.uint8))
