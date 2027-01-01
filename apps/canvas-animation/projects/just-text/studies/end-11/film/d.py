@@ -145,7 +145,6 @@ class Cut(Shot):
         half, lit, dark = pic(s.name, 0), pic(s.name, 1), pic(s.name, 2); u, d = s.along(); f = s.front(b); up = ramp(-d, 2.)
         if b < .5: return lit * (1 + .9 * hit(b, 0, .35))
         q = np.clip((1.45 * f - u) / .45, 0, 1); gone = q * q * (3 - 2 * q); low = half; n = (-.4460, -.8950)
-        if b > .74: low = mix(half, lit, .85) if .80 < b < .86 else half
         top = half * (1 + .7 * hit(b, .7, .3) + .5 * hit(b, 1., .3))
         if b > 1.5: top = top if 1.58 < b < 1.63 else dark  # and then the rest as well
         if b > .95:

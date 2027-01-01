@@ -156,17 +156,14 @@ class LightsOut(Quick):
 
 
 class Scream(Quick):
-    """The R opens its mouth: its hole is torn into a throat as high as the picture, the other letters bend away from it, and we go down after the dot."""
-    name, at, hits, punch, shake, flash, flat, glow = "scream_r", (173.5, .5), (0, .16, .25), .035, 24, .8, True, .9
+    """The word stands there for two pictures, and its R opens its mouth. Then its hole is torn into a throat as high as the picture, the other letters bend away from it, and we go down after the dot, faster and faster."""
+    name, at, hits, punch, shake, flash, flat, glow = "scream_r", (173.5, .5), (0, .25), .02, 12, .6, True, .9
     HOLE = [(-1, 767, 389, 9), (.13, 767, 389, 9), (.17, 767, 548, 12), (.24, 825, 752, 16), (.40, 825, 752, 19), (.5, 825, 752, 44)]
     def show(s, b):
-        im = pic(s.name, 0 if b < .14 else 2 if b < .23 else 3)
-        if b < .1: return burst(im, 1.17, 1.04, 767, 389)
-        if .23 < b < .33: return burst(im, 1., 1.13, 825, 752)
-        return burst(im, 1.22, 1.75, 825, 752) if b > .41 else move(im, z=1.10 if b > .23 else 1., cx=825, cy=752)
+        z = lambda b: math.exp(5.07 * max(0, b - .2) ** 1.57); return pic(s.name, 0 if b < .1 else 2) if b < .2 else burst(pic(s.name, 3), z(b), z(b + .047), 825, 752)
     def ball(s, b): x, y, r = along(b, *s.HOLE); return s.travel(b, (x, y, r), 0, .1) if b < .1 else (x, y, r)
     def halo(s, b): return 0.
-    def cam(s, b): h = last(b, *s.hits); k = hit(b, h, .26); x, y = quake(b, h, s.shake, 86); return Cam(1.012 + s.punch * k, x, y, 0, 800, 600)
+    def cam(s, b): x, y = quake(b, 0, s.shake, 86); return Cam(1.012 + s.punch * hit(b, 0, .2), x, y, 0, 800, 600)
 
 
 class Fall(Quick):
