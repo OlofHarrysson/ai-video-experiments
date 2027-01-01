@@ -1,4 +1,5 @@
 """Beats 16 to 48: NO. to STOP."""
+import engine as N  # N.W, N.H, N.K: the size of the canvas that is being drawn on
 from engine import *
 
 
@@ -7,7 +8,7 @@ class No(Shot):
     name, at, bloom, fly, bow, near = "no_first", (16, 1), .07, .5, .05, 2.2
     def look(s, b):
         if b < .06: im = mix(pic(s.name, 1), pic(s.name, 2), 1.) * 1.3
-        else: im = pic(s.name) * (1 + 1.7 * hit(b, .1, .55)) * (1 - .55 * (.80 < b < .88))
+        else: im = pic(s.name) * (1 + 1.7 * hit(b, .1, .55)) * ember(1 - .55 * (.80 < b < .88), 2.6, 1.35, 1)
         return s.lit(im, b)
     def cam(s, b):
         k = hit(b, .08, .5); return Cam(1.004 + .09 * k, 14 * k * noise(1, b, 9), 10 * k * noise(2, b, 9), 0, 620, 720)
@@ -90,36 +91,60 @@ class Quiet(Shot):
 
 
 class Nothing(Shot):
-    """A white wall. Every letter that is pushed out of it pushes us back."""
+    """A white wall, seen square: I TRY TO SAY, small words that come out of it one by one. Then the camera tips over until it looks along the wall, and NOTHING rises out of it, and every one of its letters pushes us further back."""
     name, at, bloom, glow, big = "nothing", (28, 5), .02, .12, 1.3333
     EDGE = [(60, 90), (193, 200), (322, 330), (472, 466), (682, 678), (822, 824), (1188, 1196), (1990, 1990)]
     HITS = [1.5, 2., 2.5, 3., 3.5, 4., 4.5]
-    def setup(s): s.fly = .4
+    SAID = [(0., 440, 544), (.35, 544, 893), (.75, 893, 1148), (1.02, 1148, 1500)]                          # the small words: when, and where they stand on the wall
+    TIP, LONG = 1.40, .30                                                                             # when the camera tips over
+    SQUARE, SLANT = [(480, 470.2), (1440, 470.2), (1440, 609.8), (480, 609.8)], [(117, 562.5), (354, 438.6), (341.4, 491.4), (113.4, 596.4)]  # the small line: seen square, and in the big picture
+    def setup(s): s.fly = .3
     def zone(s, i):
         def make():
             (a, c), (d, e) = s.EDGE[i], s.EDGE[i + 1]; a, c = (-400, -400) if i == 0 else (a, c); m = poly([(a + 26, -60), (d + 26, -60), (e, 1160), (c, 1160)], 58)
             return m * (1 - s.line_()) if i < 3 else m
         return s.own(i, make)
     def line_(s): return s.own("line", lambda: poly([(60, 566), (360, 424), (392, 500), (106, 634)], 10))
-    def look(s, b):
+    def square(s, b):
+        """The wall from the front."""
+        def make():
+            a = pic("nothing_line", 0); m = blur(box(446, 436, 1484, 660, 12), 8)[..., None]; wall = blur(a * (1 - m), 70) / np.maximum(blur(1 - m[..., 0], 70), 1e-3)[..., None]; grain = a - blur(a, 5); k = int(236 * N.K); bare = a + (wall + np.roll(grain, -k, 0) - a) * m; return bare, a - bare
+        bare, line = s.own("square", make); x, _ = grid(); k = sum(ramp(u - x, 10) * ramp(x - v, 10) * over(part(b, h - .03, .22), 3.) for h, u, v in s.SAID); return np.maximum(bare + line * (1.6 * k)[..., None], 0)
+    def along(s, b):
+        """The wall as we look along it."""
         a, c = pic(s.name, 1), pic(s.name, 0); d = s.own("d", lambda: c - a); k = np.zeros(d.shape[:2], F)
-        x, _ = grid(); steps = [(0, 128), (.35, 196), (.75, 258), (1.02, 372)]; front = 90
-        for t, e in steps: front = mixf(front, e, out(part(b, t, .18)))
         for i, h in enumerate(s.HITS):
             if b > h - .1: k += s.zone(i) * over(part(b, h - .1, .36), 2.6)
-        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3)
-        return s.lit(np.maximum(a + d * k[..., None] + small * ramp(x - front, 14)[..., None], 0), b)
-    def cam(s, b):
+        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3); return np.maximum(a + d * k[..., None] + small, 0)
+    def tip(s, b):
+        """The camera tipping over: what it does to the wall seen square, 3 x 3 (1920), and how far it is."""
+        t = both(part(b, s.TIP, s.LONG)); end = np.vstack([s.back(b).m(), [0, 0, 1]]) @ np.c_[np.float64(s.SLANT), np.ones(4)].T; p = np.float64(s.SQUARE) * (1 - t) + end[:2].T * t; return cv2.getPerspectiveTransform(np.float32(s.SQUARE), np.float32(p)), t
+    def look(s, b):
+        if b < s.TIP - .047: return s.square(b)
+        if b >= s.TIP + s.LONG: return s.lit(s.along(b), b)
+        one, two = s.square(b), s.along(b); S = np.diag([N.K, N.K, 1.]); back = np.linalg.inv(cv2.getPerspectiveTransform(np.float32(s.SQUARE), np.float32(s.SLANT))); show = lambda im, m: cv2.warpPerspective(im, S @ m @ np.linalg.inv(S), (N.W, N.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); got = 0.
+        for i in range(24): m, t = s.tip(b + .047 * (i + .5) / 24); got = got + mix(show(one, m), show(two, m @ back), both(part(t, .12, .6))) / 24
+        return got
+    def back(s, b):
+        """The camera that looks along the wall, and is pushed back."""
         zs = [2.5, 2.2, 1.95, 1.72, 1.5, 1.32, 1.14, 1.]; z = zs[0]; n = 0
         for i, h in enumerate(s.HITS): z = mixf(z, zs[i + 1], out(part(b, h - .04, .24), 4)); n = h if b >= h - .04 else n
         q = (z - 1) / 1.5; k = hit(b, n, .25) if b > 1.4 else 0
         return Cam(z, (960 - 215) * q * .62, -18 * q + 7 * k * noise(9, b, 9), 0, 215 + 30 * (1 - q), 600 + 110 * (1 - q))
-    def ball(s, b):  # every letter knocks it on
-        xs = [(386, 474, 9), (300, 770, 17), (420, 842, 21), (566, 896, 28), (762, 922, 35), (930, 930, 42), (1300, 944, 53), s.place()]; x, y, r = s.travel(b, xs[0])
+    def cam(s, b):
+        if b >= s.TIP + s.LONG: return s.back(b)
+        if b >= s.TIP - .047: return Cam()
+        h = [h for h, *_ in s.SAID if h <= b + 1e-6][-1]; return Cam(1. + .035 * hit(b, h, .3) * part(s.TIP - .05 - b, 0, .1), 0, 0, 0, 960, 540)
+    def ball(s, b):
+        xs = [(386, 474, 9), (300, 770, 17), (420, 842, 21), (566, 896, 28), (762, 922, 35), (930, 930, 42), (1300, 944, 53), s.place()]; x, y, r = xs[0]  # every letter knocks it on
         for i, h in enumerate(s.HITS):
             t = part(b, h - .06, .34)
             if t > 0: u = out(t, 2); q = xs[i + 1]; x, y, r = mixf(x, q[0], u), mixf(y, q[1], u) - 4 * t * (1 - t) * (26 + 16 * i), mixf(r, q[2], u)
-        return x, y, r
+        if b >= s.TIP + s.LONG: return x, y, r
+        px_ = [(0., 556), (.35, 906), (.75, 1160), (1.02, 1498)]; u, v, w = s.travel(b, (px_[0][1], 590, 19))  # the full stop behind the small words
+        for h, e in px_[1:]: t = part(b, h - .03, .2); u = mixf(u, e, out(t, 2)); v -= 46 * 4 * t * (1 - t)
+        if b < s.TIP - .047: return u, v, w
+        m, t = s.tip(b); q = m @ [u, v, 1]; c = s.back(b); z = c.m() @ [x, y, 1]; return mixf(q[0] / q[2], z[0], t), mixf(q[1] / q[2], z[1], t), mixf(w, r * c.z, t)
     def halo(s, b): return both(part(b, 4.72, .12))
 
 
@@ -167,20 +192,26 @@ class Quit(Shot):
 
 
 class Cancel(Shot):
-    """Paint rolls over the word; the ball rides on its front."""
-    name, at, bloom, glow, shutter = "cancel", (39, 1), .02, .0, .32
-    def front(s, b): return -140 + 2240 * both(part(b, .02, .98)) ** 1.05
+    """Thick paint rolls over the word, with a lip that hangs over and throws its shadow ahead; the ball is driven along in front of it."""
+    name, at, bloom, glow, shutter = "cancel", (39, 1), .02, .0, .12
+    def front(s, b): return -190 + 2330 * both(part(b, .02, .98)) ** 1.05
+    def edge_(s, b):
+        """How far the paint has come in every row: broad tongues, each at a speed of its own."""
+        def make(): rng = np.random.default_rng(12); y = np.arange(-400, 1500); f = lambda q: (lambda v: v / np.abs(v).max())(np.convolve(rng.standard_normal(len(y) + 6 * q), np.exp(-(np.arange(-3 * q, 3 * q + 1) / q) ** 2), "valid")); return y, f(150), f(66), f(150)
+        y, slow, fine, late = s.own("tongues", make); k = clip(b); return lambda q: np.interp(q, y, s.front(b) + 96 * (slow * (1 - k) + late * k) + 30 * fine)
+    def paint(s, b):
+        """The wall with the paint on it, at one instant."""
+        x, y = grid(); dry, wet = pic(s.name, 1), pic(s.name, 4); face = s.own("face", lambda: blur(ramp(luma(pic(s.name, 1)) - .035, .03), 1.5)); rows = y[:, 0]; e = s.edge_(b); at = F(e(rows))[:, None]; lean = F(np.gradient(e(rows), rows))[:, None]; go = 1 / np.sqrt(1 + lean * lean)
+        d = (at + 17 * face - x) * go; R = 30.; u = np.clip(d / R, 0, 40); h = np.where(u < 1, np.sqrt(np.clip(u * (2 - u), 0, 1)), .30 + .70 * np.exp(-((u - 1) / 1.5) ** 2))  # a round lip that sinks into the coat behind it
+        hx = np.gradient(h * R, axis=1) * N.K; hy = np.gradient(blur(h * R, 1.2), axis=0) * N.K; n = 1 / np.sqrt(hx * hx + hy * hy + 1); light_ = (.52 * hx + .58 * hy + .63) * n; half = (.30 * hx + .36 * hy + .885) * n  # the lamp hangs at the upper left
+        bare = np.clip(light_ / .63, .10, 1.45); shine = np.clip(half, 0, 1) ** 70 * (u > .02) * (u < 4.5); coat = wet * mixf(1, bare, np.exp(-np.maximum(u - 3, 0) / 1.2))[..., None] + (1.5 * shine)[..., None] * F([.80, 1., .97])
+        reach = F(e(rows - 46))[:, None]; fall = lambda far, soft: ramp(x - reach - far + 14 * face, soft); dark = .46 * fall(104 - 40 * face, 46) + .40 * fall(50 - 14 * face, 24); return mix(dry * (1 - dark)[..., None], coat, ramp(-d, 2.))
     def look(s, b):
-        x, y = grid(); f = s.front(b); e = f + 46 * np.sin(y / 74 + b * 7) + 26 * np.sin(y / 31 - b * 9) + 13 * np.sin(y / 15.5 + 2 + b * 13); d = e - x  # > 0: under the paint
-        dry, wet = pic(s.name, 1), pic(s.name, 4); body = ramp(-d, 2.5)
-        bulge = np.exp(-((d - 13) / 9) ** 2) * 1.0 + np.exp(-((d - 34) / 20) ** 2) * .30; edge = np.exp(-np.maximum(d, 0) / 9) * (d > 0) * .45
-        slope = np.clip(.55 + .45 * np.sin(y / 74 + b * 7 + 1.2), 0, 1)
-        im = wet * (1 - edge[..., None]) + (bulge * slope)[..., None] * F([.55, .95, .85]); shade = 1 - .62 * np.exp(-np.maximum(-d, 0) / 34) * (d <= 0)
-        return mix(dry * shade[..., None], im, body)
+        n = int(clip((s.front(b + .010) - s.front(b)) / 2.5, 1, 20)); return sum(s.paint(b + .010 * (i + .5) / n) for i in range(n)) / n
     def cam(s, b): k = hit(b, 0, .35); return Cam(1.0 + .06 * k, 8 * part(b, .1, .8), 0, 0, 200, 540)
     def ball(s, b):
-        x0, y0, r0 = s.entry(); t = out(part(b, 0, .3)); f = s.front(b + .02) + 34; w = 46 * math.sin(560 / 74 + b * 7)
-        return mixf(x0, max(f + w, 60), t), mixf(y0, 590 - 190 * abs(math.sin(b * 9.4)), t), mixf(r0, 52, t)
+        x0, y0, r0 = s.entry(); t = out(part(b, 0, .3)); y = 590 - 190 * abs(math.sin(b * 9.4)); f = float(s.edge_(b + .005)(y)) + 62
+        return mixf(x0, max(f, 60), t), mixf(y0, y, t), mixf(r0, 52, t)
     def halo(s, b): return 0
 
 
@@ -300,7 +331,7 @@ class Off(Shot):
             around = lambda m: blur(m, 40) + .03 * blur(m, 260) + 1e-4; l = around(on * near) / s.own("all", lambda: around(near)); on = l + (on - l) * near
         on = on * (1 + .22 * np.sin(q * 50 + b * 40) * near * (b > .4)) * (1 + .5 * hit(b, .5, .3))
         if b > .7: on = on * math.exp(-(b - .7) / .045) + .10 * math.exp(-(b - .7) / .2)
-        return s.lit(pic(s.name, 1) + (pic(s.name, 0) - pic(s.name, 1)) * on[..., None], b)
+        return s.lit(pic(s.name, 1) + (pic(s.name, 0) - pic(s.name, 1)) * ember(on, 1, 1.45, 2.4), b)
     def halo(s, b): return both(part(b, .36, .08)) * (b < .7)
     def cam(s, b): k = hit(b, 0, .3) + .7 * hit(b, .5, .3); return Cam(1.01 + .05 * k, 0, 0, -.8 * k, 1714, 974)
 

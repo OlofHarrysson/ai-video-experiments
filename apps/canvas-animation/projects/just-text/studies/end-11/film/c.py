@@ -136,7 +136,7 @@ class Locked(Shot):
             else: ink = warp(row, Cam(z, 0, 0, 0, 956, 372).m(), cv2.BORDER_CONSTANT)
             im = im * (1 - ink)
         n = max(q for q in (0, .5, 1, 1.5, 2, 2.5) if q <= b); k = s.over_(b); im = im * (1 + .75 * hit(b, n, .35)) if b < 2. else im * (1 + 1.5 * (b > 2.5))
-        return s.wide(mix(im, pic(s.name, 2), min(1., k * 1.02) ** .8))
+        k = min(1., k * 1.02) ** .8; return s.wide(im * ember(1 - k, 2.2, 1.25, 1) + pic(s.name, 2) * k)
     SMALL = .962
     def wide(s, im):
         """The keyhole was drawn against the upper edge: the whole picture smaller, with more wall above it and more floor at the sides."""
@@ -208,58 +208,55 @@ class YouCould(Shot):
 
 
 class WhyDont(Shot):
-    """The light of the switch is a big red button now, and it glows with the voice. A cold beam rakes over the metal and finds the words. A hand comes in to press it, hesitates with its finger on the glass, and will not."""
+    """The light of the switch is a big red button now, and it glows with the voice. A cold beam rakes over the metal and finds the words. Then we are close: a finger comes up to the glass, waits, touches it, and curls back into the hand."""
     name, at, bloom, glow, big = "why_dont", (124, 4), .07, .7, 1.3333
-    SAID, NO = (0., .88, 1.88, 3.), 3.38          # when the voice begins a word; there is nothing else to hear. Then the hand says no
+    SAID, NEAR, TOUCH, NO, OFF = (0., .88), 1.86, 2.98, 3.33, 3.74          # when the voice begins the two lines; what the hand does; when the light goes
     CX, CY = 932, 507.5
-    # where the hand is free to be seen: between the lower edge of the upper words and the upper edge of the lower ones
-    GAP = [(1152, 200), (1213, 200), (1213, 323), (1279, 344), (1279, 200), (1401, 200), (1401, 372), (1481, 402), (1481, 250), (1528, 250), (1530, 361), (1549, 406), (1588, 436), (1635, 449), (1676, 433), (1694, 393), (1706, 330), (1710, 411), (1738, 465), (1795, 510), (1849, 534), (1884, 514), (1899, 465), (1903, 375), (1930, 375),
-           (1930, 780), (1907, 636), (1878, 582), (1811, 560), (1733, 562), (1671, 586), (1635, 622), (1620, 618), (1365, 688), (1235, 714), (1152, 744)]
+    ROOM = [(1100, 900), (1372, 870), (1376, 838), (1400, 832), (1440, 813), (1500, 786), (1560, 766), (1640, 753), (1700, 749), (1760, 737), (1830, 706), (1922, 651)], [(1100, 300), (1380, 300), (1440, 325), (1545, 322), (1580, 328), (1630, 350), (1690, 372), (1740, 387), (1800, 399), (1860, 409), (1922, 414)]  # the hand lies between these two lines
     def setup(s): s.fly, s.bow = .24, .12
     def voice(s, b): return max(level("voice", s.now(b)), .8 * level("voice", s.now(b - .09)))
-    def power(s, b): return 0. if b >= 3.74 else .30 + .85 * s.voice(b) if b > .05 else 0.
-    def close(s, b): return 3. <= b < s.NO
+    def power(s, b): return 0. if b >= s.OFF else .30 + .85 * s.voice(b) if b > .05 else 0.
+    def near(s, b): return s.NEAR <= b < s.OFF
     def layers(s):
         def make():
-            lit, dark = pic(s.name, 1), pic(s.name, 3); pale = np.minimum(lit[..., 1], lit[..., 2]); pale = np.maximum(pale - np.minimum(dark[..., 1], dark[..., 2]), 0); red = np.maximum(lit - dark - pale[..., None], 0); hands = []
-            gap = poly(s.GAP, 5)
-            for i in (0, 2):
-                d = pic(s.name, i) - lit; m = np.clip((np.abs(d).max(2) - .012) / .05, 0, 1); k = int(15 * N.K) | 1; m = blur(np.minimum(m, cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))), np.ones((k, k)))), 3) * gap; x, y = grid(); m = m * ramp(1120 - x, 20); p = np.maximum(np.minimum(d[..., 1], d[..., 2]), 0) * m; hands.append((p, np.maximum(d[..., 0] - p, 0) * m, m))
+            lit, dark = pic(s.name, 1), pic(s.name, 3); pale = np.minimum(lit[..., 1], lit[..., 2]); pale = np.maximum(pale - np.minimum(dark[..., 1], dark[..., 2]), 0); red = np.maximum(lit - dark - pale[..., None], 0)
             x, y = grid(); up = np.clip(.5 - (y - (566 - .012 * x)) / (10 + 330 * np.exp(-((x - 940) / 560) ** 4)), 0, 1)
-            return dark, pale, red, hands, gap, up
+            return dark, pale, red, up
         return s.own("layers", make)
-    def hand(s, b):
-        """Which hand, how far to the right of where it was drawn, and down."""
-        shake = lambda k: k * noise(33, b, 13)
-        if b < 1.88: return None
-        if b < 2.45: t = out(part(b, 1.88, .30), 3); return 0, mixf(900, 205, t) + shake(3), 30 * (1 - t)
-        if b < 3.: t = over(part(b, 2.45, .16), 1.5); return 0, mixf(205, 64, t) + shake(4), 0
-        if b < s.NO: t = both(part(b, 3.02, .2)); return 0, mixf(40, -52, t) + shake(7), 3 * noise(35, b, 15)
-        t = part(b, s.NO + .12, .24); return 1, 640 * t ** 1.8, -20 * t
+    def cutout(s, i):
+        """One of the drawn hands without the wall behind it: how much it covers, and the hand."""
+        def make():
+            a, wall = pic("why_hand", i), pic("why_hand", 1); disk = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(r * N.K) * 2 + 1,) * 2); m = (blur(np.abs(np.sqrt(a) - np.sqrt(wall)).max(2), 1.2) > .045).astype(np.uint8); m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_CLOSE, disk(12)), cv2.MORPH_OPEN, disk(13))
+            m = m * (ramp(grid()[1] - F(np.interp(grid()[0][0], *zip(*s.ROOM[0])))[None], 1) * ramp(F(np.interp(grid()[0][0], *zip(*s.ROOM[1])))[None] - grid()[1], 1) > .5); m = cv2.erode(m.astype(np.uint8), disk(2)); _, lab, st, _ = cv2.connectedComponentsWithStats(m); m = blur((lab == 1 + int(np.argmax(st[1:, 4]))).astype(F), 1.3); return m, a * m[..., None]
+        return s.own(("cutout", i), make)
+    def finger(s, b):
+        """Which drawing of the hand (0 stretched, 2 on the glass, 3 half bent, 4 closed), and where it is beside its place."""
+        shake = lambda k: k * noise(33, b, 11)
+        if b < 2.42: t = out(part(b, s.NEAR - .03, .56), 3); return 0, mixf(1080, 82, t) + shake(3), 46 * (1 - t)
+        if b < s.TOUCH - .06: return 0, mixf(82, 24, both(part(b, 2.42, .46))) + shake(7), 4 * noise(35, b, 9)
+        if b < s.TOUCH: return 0, mixf(24, -124, part(b, s.TOUCH - .06, .06)), 0
+        if b < s.NO: return 2, 0, 0
+        t = b - s.NO; return (3, mixf(-96, 0, clip(t / .05)), 0) if t < .09 else (4, 22 * math.exp(-(t - .09) / .05), -5 * math.exp(-(t - .09) / .06))
+    def close(s, b):
+        i, *_ = s.finger(b); wall = pic("why_hand", 1); p = (.58 + .62 * s.voice(b) + .55 * hit(b, s.TOUCH, .3) * (b >= s.TOUCH))
+        if i == 2: im = pic("why_hand", 2)
+        else:
+            q0, q1 = s.finger(b), s.finger(b + .047); q1 = q1 if q1[0] == i else q0; n = int(clip(math.hypot(q1[1] - q0[1], q1[2] - q0[2]) / 2.5, 1, 110)); m, hand = s.cutout(i); way = [(mixf(q0[1], q1[1], (k + .5) / n), mixf(q0[2], q1[2], (k + .5) / n)) for k in range(n)]
+            put = lambda a: sum(move(a, u, v, edge=cv2.BORDER_REPLICATE) for u, v in way) / n; cover = put(m); shade = blur(move(cover, 26, 44, edge=cv2.BORDER_REPLICATE), 26); im = wall * (1 - .55 * shade * (1 - cover))[..., None] * (1 - cover)[..., None] + put(hand) * (1.1 - .55 * part(way[0][0], 60, 700))
+        red = np.maximum(im[..., 0] - np.maximum(im[..., 1], im[..., 2]), 0) / np.maximum(im[..., 0], 1e-4); im = im * (1 + (p - 1) * red)[..., None]; m = im.max(2); return im * mixf(1, 1.25 * (1 - np.exp(-m / 1.25)) / np.maximum(m, 1e-4), red)[..., None]  # a lamp with more power does not turn white
     def look(s, b):
-        dark, pale, red, hands, gap, up = s.layers(); p = s.power(b); x, y = grid(); low = both(part(b, .86, .05))
+        if s.near(b): return s.close(b)
+        dark, pale, red, up = s.layers(); p = s.power(b); x, y = grid(); low = both(part(b, .86, .05))
         if p <= 0: return dark
         beam = lambda at, long, y0: np.exp(-((x + .55 * (y - y0) - (-350 + 2700 * part(b, at, long))) / 330) ** 2)
-        cold = (1.3 + 1.7 * s.voice(b)) * both(part(b, .02, .3)); cold = up * (cold + 15 * beam(.02, .62, 200)) + (1 - up) * low * (cold + 15 * beam(.84, .62, 850)) + 6 * beam(1.88, .6, 540)
-        if s.close(b): cold = 1.2 + 1.7 * s.voice(b)
-        im = dark + red * (p * both(part(b, .16, .14)) * (up + (1 - up) * low))[..., None] + (pale * cold)[..., None] * F([.70, .92, 1.25]); h = s.hand(b)
-        if h:
-            i, dx, dy = h; db = .047; n = 9; 
-            at = [s.hand(min(b + db * j / (n - 1), s.NO - .001 if b < s.NO else 9)) for j in range(n)]; at = at if abs(at[-1][1] - at[0][1]) > 1 else at[:1]; q = lambda a: sum(move(a, u, v, edge=cv2.BORDER_REPLICATE) for _, u, v in at) / len(at)
-            bone, warm, mask = (q(a) for a in hands[i]); over_button = ramp(np.hypot(x - s.CX, y - s.CY) - 204, 4); free = np.maximum(gap, ramp(np.hypot(x - s.CX, y - s.CY) - 260, 6) * ramp(1000 - x, 30)); near = 1.35 - .9 * part(dx, 40, 520)
-            im = im * (1 - mask * over_button * .93)[..., None] + ((warm * p * (1.5 if i == 0 else 1.) * near)[..., None] * F([1., .10, .05]) + (bone * (.5 + 2.4 * p))[..., None] * F([1.15, .86, .74])) * free[..., None] * (1 - .55 * over_button * mask)[..., None]
-        return im
+        cold = (1.3 + 1.7 * s.voice(b)) * both(part(b, .02, .3)); cold = up * (cold + 15 * beam(.02, .62, 200)) + (1 - up) * low * (cold + 15 * beam(.84, .62, 850))
+        return dark + red * (p * both(part(b, .16, .14)) * (up + (1 - up) * low))[..., None] + (pale * cold)[..., None] * F([.70, .92, 1.25])
     def lit(s, im, b): return im
     def halo(s, b): return both(part(b, .3, .1))
-    def dim(s, b): return 1. if b < .34 else min(1.25, .42 + .75 * s.voice(b)) if b < 3.74 else max(0., 1 - (b - 3.74) / .1)
-    def after(s, b, im):  # the finger is in front of the button
-        h = s.hand(b)
-        if not h or h[0] or h[1] > 20 or b >= 3.74: return im
-        hands = s.layers()[3]; m = warp(move(hands[0][2], h[1], h[2], edge=cv2.BORDER_REPLICATE), s.cam(b).m(), cv2.BORDER_CONSTANT); x, y = grid(); u, v, r = s.seen(b); ins = ramp(np.hypot(x - u, y - v) - r, 3)
-        return im * (1 - m * ins * .80)[..., None]
+    def dim(s, b): return 0. if s.near(b) else 1. if b < .34 else min(1.25, .42 + .75 * s.voice(b)) if b < s.OFF else max(0., 1 - (b - s.OFF) / .1)
     def cam(s, b):
-        if s.close(b): k = hit(b, 3., .3); return Cam(2.02 + .10 * k, 960 - 1180, 540 - 505, -2., 1180, 505)
-        h = last_(b, *s.SAID, s.NO); k = hit(b, h, .4); return Cam(1.006 + {0.: .05, .88: .05, 1.88: .03}.get(h, .05) * k, 0, 0, 0, s.CX, s.CY)
+        if s.near(b): h = last_(b, s.NEAR, s.TOUCH, s.NO); k = hit(b, h, .3); return Cam(1.012 + {s.NEAR: .05, s.TOUCH: .035, s.NO: .02}[h] * k, 5 * k * noise(36, b, 12) * (h > s.NEAR), 5 * k * noise(37, b, 12) * (h > s.NEAR), 0, 820, 520)
+        h = last_(b, *s.SAID); k = hit(b, h, .4); return Cam(1.006 + .05 * k, 0, 0, 0, s.CX, s.CY)
 
 
 def last_(b, *at): return [q for q in at if q <= max(b, 0)][-1]

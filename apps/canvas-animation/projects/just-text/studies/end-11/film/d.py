@@ -125,27 +125,35 @@ class PullOut(Shot):
 
 
 class Cut(Shot):
-    """The dot runs along a slanting line and cuts the light in two; what lies below it goes dark and slips."""
+    """The dot runs along a slanting line and cuts the letters in two. For a moment nothing moves, only what lies below goes dark; then the upper part slides down along the cut and the lower one sags."""
     name, at, bloom, glow, fly = "cut", (133, 1.75), .09, .8, .42
     A, B = (70., 1028.), (1866., 133.)
     def front(s, b): return part(b, .5, .20)
     def along(s):
         def make(): x, y = grid(); (x0, y0), (x1, y1) = s.A, s.B; l = math.hypot(x1 - x0, y1 - y0); return ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / l / l, ((x - x0) * (y1 - y0) - (y - y0) * (x1 - x0)) / l  # 0..1 along the cut, pixels above it
         return s.own("along", make)
+    def slip(s, b):
+        """How far the upper part has slid, and how many degrees the lower one hangs down."""
+        t = b - 1.
+        if t <= 0: return 0., 0.
+        d = 118 * (t / .36) ** 2 if t < .36 else 118 - 9 * abs(math.sin((t - .36) * 30)) * math.exp(-(t - .36) * 14); return d, 1.55 * out(t / .16) + .22 * math.cos(t * 38) * math.exp(-t * 9)
+    def halves(s, b, top, low):
+        """Both parts where they are at that instant, and the cut itself: lit glass above, dark glass below."""
+        d, turn = s.slip(b); u, h = s.along(); (x0, y0), (x1, y1) = s.A, s.B; l = math.hypot(x1 - x0, y1 - y0); a = warp(top, np.float64([[1, 0, -(x1 - x0) / l * d], [0, 1, -(y1 - y0) / l * d]]), cv2.BORDER_REPLICATE); M = Cam(1, 0, 0, turn, x0, y0).m(); c = warp(low, M, cv2.BORDER_REPLICATE)
+        c = c * ramp(h + math.radians(turn) * np.maximum(u, 0) * l, 2)[..., None]; up = ramp(-h, 2)[..., None]; lit = np.exp(-((h - 4) / 3.) ** 2)[..., None] * blur(a, 6) * 1.6; return (a + lit) * up + c * (1 - up)
     def look(s, b):
-        half, lit, dark = pic(s.name, 0), pic(s.name, 1), pic(s.name, 2); u, d = s.along(); f = s.front(b); up = ramp(-d, 2.) if False else ramp(-d, 2.)
+        half, lit, dark = pic(s.name, 0), pic(s.name, 1), pic(s.name, 2); u, d = s.along(); f = s.front(b); up = ramp(-d, 2.)
         if b < .5: return lit * (1 + .9 * hit(b, 0, .35))
         q = np.clip((1.45 * f - u) / .45, 0, 1); gone = q * q * (3 - 2 * q); low = half; n = (-.4460, -.8950)
-        if b > .74: low = mix(half, lit, .85) if .80 < b < .86 else half * (1 + 1.2 * (1.13 < b < 1.18))
+        if b > .74: low = mix(half, lit, .85) if .80 < b < .86 else half
         top = half * (1 + .7 * hit(b, .7, .3) + .5 * hit(b, 1., .3))
-        if b > 1.45: top = top if 1.55 < b < 1.60 else dark  # and then the rest as well
-        open_ = 13 * out(part(b, 1., .12)) + 5 * hit(b, 1., .25) * math.cos((b - 1) * 40) if b >= 1. else 0.
-        if open_ > .2:
-            a = warp(top, np.float64([[1, 0, n[0] * open_ * .5], [0, 1, n[1] * open_ * .5]]), cv2.BORDER_REPLICATE); c = warp(low, np.float64([[1, 0, -n[0] * open_], [0, 1, -n[1] * open_]]), cv2.BORDER_REPLICATE); im = a * ramp(open_ * .5 - d, 2)[..., None] + c * ramp(d + open_, 2)[..., None]
-        else: im = mix(low, top, up)
+        if b > 1.5: top = top if 1.58 < b < 1.63 else dark  # and then the rest as well
+        if b > .95:
+            way = abs(s.slip(b + .047)[0] - s.slip(b)[0]) + 1800 * math.radians(abs(s.slip(b + .047)[1] - s.slip(b)[1])); k = int(clip(way / 2.5, 1, 40)); return sum(s.halves(b + .047 * (i + .5) / k, top, low) for i in range(k)) / k
+        im = mix(low, top, up)
         if f < 1: im = mix(lit, im, np.maximum(gone, up * (u < f)))
-        edge = np.exp(-(d / (3.5 + 16 * hit(b, .5, .5))) ** 2) * (u < f) * hit(b, .55 + 0 * f, .55) * 5.; return im + edge[..., None] * np.float32([.75, 1., 1.])
-    def halo(s, b): return both(part(b, .96, .04))
+        edge = np.exp(-(d / (3.5 + 16 * hit(b, .5, .5))) ** 2) * (u < f) * hit(b, .55, .55) * 5.; return im + edge[..., None] * np.float32([.75, 1., 1.])
+    def halo(s, b): return both(part(b, .96, .04)) * (b < 1.)
     def ball(s, b):
         x, y, r = s.place(); (x0, y0), (x1, y1) = s.A, s.B
         if b < .5: return s.travel(b, (x0 - 40, y0 + 22, 30), 0, .46)
@@ -153,9 +161,9 @@ class Cut(Shot):
         if f < 1: return mixf(x0 - 40, x1 + 30, f), mixf(y0 + 22, y1 - 15, f), 30
         t = part(b, .70, .30)
         if t < 1: return mixf(x1 + 30, x, t), mixf(y1 - 15, y, t * t), mixf(30, r, t)
-        t = b - 1.; h = 62 * 4 * (t / .3) * (1 - t / .3) if t < .3 else 15 * 4 * ((t - .3) / .15) * (1 - (t - .3) / .15) if t < .45 else 0; return x, y - h, r
+        t = b - 1.; h = 62 * 4 * (t / .3) * (1 - t / .3) if t < .3 else 15 * 4 * ((t - .3) / .15) * (1 - (t - .3) / .15) if t < .45 else 0; a = math.radians(s.slip(b)[1]); return x, y - h + math.sin(a) * (x - x0), r
     def cam(s, b):
-        h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .3); x, y = quake(b, h, {0: 4, .5: 8, 1.: 17, 1.5: 3}[h], 45); return Cam(1.008 + .045 * k, x, y, (-.5 if h == 1. else 0) * k)
+        h = last(b, 0, .5, 1., 1.36); k = hit(b, h, .3); x, y = quake(b, h, {0: 4, .5: 8, 1.: 9, 1.36: 20}[h], 45); return Cam(1.008 + .045 * k * (h != 1.), x, y, (-.5 if h == 1.36 else 0) * k)
 
 
 class Burn(Shot):
@@ -261,24 +269,25 @@ class Tape(Shot):
 
 
 class Answer(Shot):
-    """A small case opens, and the light in it throws the words against the wall."""
+    """Light leaks out of a small case; it opens, and its light throws the words against the wall. Then the lid falls shut, and THE ANSWER goes on burning without it."""
     name, at, bloom, glow, near = "answer", (139, 1), .10, .5, 2.
     edge = cv2.BORDER_REPLICATE
-    def power(s, b):  # 0 shut, 1 a hand's width, 2 open
-        for h, v in ((.94, 0), (.57, 2), (.47, 1), (.16, 2), (.06, 1), (-1, 0)):
-            if b >= h: return v
+    def power(s, b): return next(v for h, v in ((.47, 3), (.22, 2), (-1, 1)) if b >= h)  # 1 a hand's width open, 2 open, 3 shut, and the words burn
     def look(s, b):
-        v = s.power(b); g = 1 + 1.1 * hit(b, last(b, .0, .16, .57), .4) * (v == 2)
-        if v == 0: return pic(s.name, 1) * 2.2
+        v = s.power(b)
+        if v == 3: return s.own("words", s.words) * (.86 + 1.1 * hit(b, .5, .3) + .08 * noise(54, b, 14))
         im = pic(s.name, 2 if v == 1 else 0); ray = s.own(("ray", v), lambda: rays(np.maximum(im - .12, 0) * ramp(grid()[1] - 840, 90)[..., None], 955, 872, 1.9, .9))
         air = s.own(("air", v), lambda: (.16 + .84 * np.clip(blur(luma(im), 3) * 3.2, 0, 1))[..., None])  # before the letters there is only a little haze
-        if v == 1: return im * (1.5 if b < .2 else 1.) + .35 * ray * air
-        return im * F([1, g ** .25, 1]) * g ** .5 + ray * air * (.22 + .75 * hit(b, last(b, .16, .57), .55))
+        if v == 1: return im * (.55 + 1.3 * part(b, 0, .2)) + .35 * ray * air
+        g = 1 + 1.1 * hit(b, .25, .4); return im * F([1, g ** .25, 1]) * g ** .5 + ray * air * (.22 + .75 * hit(b, .25, .55))
+    def words(s):
+        """The letters as an open furnace: gold at their edges, white-hot inside."""
+        a = pic("answer_words", 0); m = ramp(.40 - a.min(2), .5); d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5) / N.K; core = blur(np.clip(d / 52, 0, 1) ** .7, 5); return mix(np.minimum(a, 1.) * F([1.1, .80, .40]), mix(F([1.25, .60, .06]), F([2.0, 1.66, .98]), core), m)
     def halo(s, b): return 0.
     def dim(s, b): return .8 + .6 * hit(b, last(b, 0, .5), .3)
-    def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y, 12), 0, .16)
+    def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y - 5 * (b >= .47), 12), 0, .16)
     def cam(s, b):
-        h = last(b, 0, .16, .57); k = hit(b, h, .35); x, y = quake(b, h, 0 if h == 0 else 11, 53); return Cam(1.006 + .055 * k, x, y, 0, 955, 760).back(.96)
+        h = last(b, 0, .22, .47); k = hit(b, h, .35); x, y = quake(b, h, {0: 0, .22: 8, .47: 20}[h], 53); return Cam(1.006 + .055 * k * (h > 0), x, y, 0, 955, 760).back(.96)
 
 
 class Smear(Shot):
@@ -672,7 +681,7 @@ class Funny(Shot):
             if b >= h: a = a + ramp(u - x, 10) * ramp(x - v, 10) * ramp(x - (u + (v - u + 90) * part(b, h, .11)), 60) * (1 + .9 * hit(b, h + .05, .3))
         return a
     def look(s, b):
-        lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); up = ramp(850 - y, 3)[..., None]; on = s.on(b); flick = 1 - .35 * (b > 1.14) * (math.sin(b * 50) > .2); light = lambda a: dark + (lit - dark) * (.09 + .91 * a * flick)[..., None]
+        lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); up = ramp(850 - y, 3)[..., None]; on = s.on(b); flick = 1 - .35 * (b > 1.14) * (math.sin(b * 50) > .2); light = lambda a: dark + (lit - dark) * ember(.09 + .91 * a * flick, 1, 1.5, 1)
         floor = light(cv2.GaussianBlur(np.repeat(on, 3, 0), (0, 0), 46 * N.K, borderType=cv2.BORDER_REFLECT)[1:2]); im = light(on) * (1 - s.own("below", lambda: under(s.EDGE, 12) * ramp(np.abs(x - 960) - 780, 230)))[..., None]; u = np.clip((x - 960) / 890, -1, 1); yc = 665 - 535 * u * u; got = 0.
         K = [s.smile(b + .047 * i / 96) for i in range(97)]; far = sum(abs(p[0] - q[0]) * 350 + abs(p[1] - q[1]) for p, q in zip(K, K[1:])); K = K[::max(1, int(97 / clip(far / 3, 1, 97)))]  # a step every three pixels
         for k, dy in K: Y = y - (480 + (yc - 480) * k + dy - yc); got = got + cv2.remap(im, F(x * N.K - .5), F(np.minimum(Y, 847) * N.K - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * ((Y < 847) | (y < 0))[..., None] / len(K)
@@ -702,24 +711,45 @@ class Laughing(Shot):
 
 
 class Talks(Shot):
-    """A hand makes the shadow of a wolf, and the shadow speaks: THIS ISN'T. Then its jaws snap shut, and the sentence goes on without it: ME TALKING. The dot is its eye."""
+    """A hand makes the shadow of a wolf, and the shadow speaks: THIS ISN'T. Then its jaws snap shut, the words are thrown off them, and the sentence goes on without it, in mid-air: ME TALKING. The dot is its eye, and it cannot believe it."""
     name, at, bloom, glow, near = "talking", (165, 2), .05, .0, 2.6
-    WORDS, TIP, ROOM = ((0, -20, 583), (.5, 583, 866), (1., 866, 1062), (1.5, 1062, 1960)), (425, 585), .945
+    WORDS, TIP, ROOM = ((0, -20, 583), (.5, 583, 866), (1., 866, 1062)), (425, 585), .945
+    LETTERS = (1062, 1156, 1263, 1341, 1472, 1535, 1714, 1960)
     def jaw(s, b):
         h = last(b, 0, .5, 1., 1.5); t = b - h
         if h >= 1.: return 2 if h == 1. and t < .05 else 0
         return 1 if t < .03 else 4 if t < .07 else 8 if t < (.30 if h < .5 else .60) else 4 if t < .34 else 1 if t < .38 else 0
+    def parts(s):
+        """Every word, and every letter of the last one: on the wall, on the floor, its middle."""
+        def make():
+            x, y = grid(); lit, wall = (blur(luma(pic(s.name, i)), 1) for i in (0, 3)); ink = ramp(lit / np.maximum(wall, .004) - .62, .7) * np.maximum(ramp(.10 - wall, .08), ramp(1500 - x, 60)); ink = np.clip((ink - .12) / .8, 0, 1); up = ramp(y - 984, 4)
+            cols = [(u, v) for _, u, v in s.WORDS] + list(zip(s.LETTERS, s.LETTERS[1:])); lean = (y - 560) * -.04; got = []
+            for u, v in cols: m = ramp(u + lean * (u == 1156) - x, 2) * ramp(x - v - lean * (v == 1156), 2) * ink; u, v = max(u, 430), min(v, 1914); got.append((m * up, m * (1 - up), ((u + v) / 2, 560 - .045 * (u + v - 860))))
+            return got
+        return s.own("parts", make)
+    def group(s, b):
+        """Where the sentence hangs, picture to screen: in the mouth; then it is thrown off, a hand's width in front of the shut lips; and it draws together to make room for the last word."""
+        k = mixf(s.ROOM, .768, out(part(b, 1.47, .12))); t = part(b, .98, .2); return np.float64([[k, 0, mixf(396, 716, over(t, 1.1)) - k * 419], [0, k, mixf(601, 492, out(t)) - k * 573]])
+    def since(s, j): return s.WORDS[j][0] - .02 if j < 3 else 1.48 + .032 * (j - 3)
+    def ink(s, b, still):
+        """How much of the lamp the letters keep off the wall and the floor, at one instant. still: how many of them do not grow any more."""
+        G = s.group(b); q = G.copy(); q[1] = 0, s.ROOM, 1080 * (1 - s.ROOM); parts = s.parts(); put = lambda im, m: cv2.warpAffine(im, px(m), (N.W, N.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); got = np.zeros((N.H, N.W), F)
+        if still: up, low = s.own(("done", still), lambda: [np.maximum.reduce([p[i] for p in parts[:still]]) for i in (0, 1)]); got = np.maximum(put(up, G), put(low, q))
+        for j in range(still, len(parts)):
+            t = part(b, s.since(j), .13 if j < 3 else .09)
+            if t <= 0: break
+            g = mixf(.3, 1, out(t, 2)) if j < 3 else .5 + .5 * over(t, 2.2); c = s.TIP if j < 3 else parts[j][2]; A = np.float64([[g, 0, c[0] * (1 - g)], [0, g, c[1] * (1 - g)], [0, 0, 1]]); got = np.maximum(got, put(parts[j][0], G @ A) * min(1, t * 3)); got = np.maximum(got, put(parts[j][1], q) * t)
+        return got
     def look(s, b):
-        x, y = grid(); wall = between(s.name, s.jaw(b)); dark = s.own("dark", lambda: (ramp(luma(pic(s.name, 0)) / np.maximum(luma(pic(s.name, 3)), .01) - .62, .7) * ramp(.10 - luma(pic(s.name, 3)), .08))[..., None] * F([.985] * 3)); up = ramp(y - 984, 4); ink = np.ones_like(wall)
-        for h, u, v in s.WORDS:
-            if b < h - .02: break
-            m = ramp(u - x, 4) * ramp(x - v, 4); t = part(b, h - .02, .13); w = dark * (m * up)[..., None]
-            if t < 1: w = burst(w, *(.3 + .7 * out(part(q, h - .02, .13), 2) for q in (b, b + .047)), *s.TIP, cv2.BORDER_CONSTANT)
-            ink = ink * (1 - w) * (1 - dark * (m * (1 - up) * t)[..., None])
-        small = Cam(s.ROOM, 0, 0, 0, 0, 1080).m(); return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (1 + .5 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - warp(1 - ink, small, cv2.BORDER_CONSTANT))
-    def ball(s, b): x, y, r = s.place(); k = s.ROOM; return s.travel(b, (x * k, 1080 - (1080 - y) * k, r * k), 0, .24)
-    def halo(s, b): return both(part(b, .2, .05))
-    def cam(s, b): h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .32); x, y = quake(b, h, 15 if h == 1.5 else 8, 73); return Cam(1.014 + .05 * k, x, y, (-.5 if h == 1.5 else 0) * k, *{0: (480, 560), .5: (720, 560), 1.: (960, 560), 1.5: (760, 560)}[h])
+        x, y = grid(); wall = between(s.name, s.jaw(b)); small = Cam(s.ROOM, 0, 0, 0, 0, 1080).m(); still = sum(b >= s.since(j) + (.13 if j < 3 else .09) for j in range(10)); grows = still < 10 and b + .047 > s.since(still); D = np.abs((s.group(b + .047) - s.group(b)) @ F([[430, 1060], [560, 560], [1, 1]])).max()
+        n = int(clip((D + grows * (190 if b < 1.4 else 70)) / 3, 1, 90)); ink = sum(s.ink(b + .047 * (i + .5) / n, still) for i in range(n)) / n
+        return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (1 + .5 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - .985 * ink)[..., None]
+    def ball(s, b):
+        x, y, r = s.place(); k = s.ROOM
+        if b < .24: return s.travel(b, (x * k, 1080 - (1080 - y) * k, r * k), 0, .24)
+        return x * k + 11 * out(part(b, 1.06, .1)), 1080 - (1080 - y) * k + 3 * out(part(b, 1.06, .1)), r * k * (1 + .30 * over(part(b, 1.5, .14), 2.5))
+    def halo(s, b): return both(part(b, .2, .05)) * (b < 1.)
+    def cam(s, b): h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .32); x, y = quake(b, h, {1.: 18, 1.5: 15}.get(h, 8), 73); return Cam(1.014 + .05 * k, x, y, (-.5 if h == 1.5 else 0) * k, *{0: (480, 560), .5: (720, 560), 1.: (640, 430), 1.5: (760, 480)}[h])
 
 
 class Out(Shot):

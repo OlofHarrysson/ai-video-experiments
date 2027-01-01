@@ -1,5 +1,33 @@
-{"artists": "film title designers and lighting designers",
- "styles": {"plate": "ALL VERSIONS show the same thing in the same place; only the drawing of it differs a little. THE PICTURE: one full-bleed film still (16:9), extremely polished, for a hypnotic cult music film. No words, no letters, no red, no ball, no ribbon, no other objects, no logo, no border, no watermark, no fine line work, no clutter."},
+{
+ "artists": "film title designers and lighting designers",
+ "styles": {
+  "plate": "ALL VERSIONS show the same thing in the same place; only the drawing of it differs a little. THE PICTURE: one full-bleed film still (16:9), extremely polished, for a hypnotic cult music film. No words, no letters, no red, no ball, no ribbon, no other objects, no logo, no border, no watermark, no fine line work, no clutter.",
+  "light": "ALL VERSIONS keep the idea of this brief; camera, composition and the drawing of the letters differ. THE PICTURE: one full-bleed film still (16:9) from the title sequence of an extremely polished, hypnotic cult music film, made of light, darkness and huge lettering, as if months of work had gone into this one frame. ONE idea, understood in one second. The words are the main actor: gigantic, solid, perfectly clean letters with a character of their own, designed for this picture, readable at once, and physically there: as lamps, holes, walls or shadows they give light, block it or catch it. Real depth in layers (something close, the words, something far behind them); real light that falls off, spills onto floor and walls, mirrors itself in dark, glossy surfaces and wraps round edges; rich, smooth gradients, deep clean blacks, a faint photographic grain. Few elements, big calm areas, strong contrast of large and small, a bold camera. Grown-up, seductive, tense; never cute, bubbly, comic or clip-art-like, never gory or ugly. No fine line work, no line patterns, no clutter, no sparks, no splashes, no clouds of smoke, no lens flare, no brick wall, no glitch, no other words, no small print, no logo, no border, no mock-up, no watermark. There is exactly one perfectly round vermilion red (#FF2A1F) full stop, glowing like a small lamp that cannot be switched off, with the job described; nothing else in the picture is red. Spell the text exactly as given."
+ },
  "designs": {
-  "head_big": {"style": "plate", "takes": 3, "refs": ["../end-10/output-takes/ribbon-1.png"], "prompt": "Image 1 is a wide shot of a film; now we make its close-up of the head. The same calm, beautiful human profile, facing right, very large: from the forehead to the base of the throat it fills the whole height of the frame, and it stands in the left third, cut off by the left edge. It is a clean, smooth, almost black silhouette with the same soft edge of light-blue light along forehead, nose, lips, chin and throat; the eyes are closed. The mouth is wide open, as if singing one long, high note: a clear opening between the lips in the outline of the profile, at 45 percent of the height of the frame. The right two thirds of the frame are nothing but the smooth, saturated ultramarine ground."},
-  "snow_sky": {"style": "plate", "takes": 2, "refs": ["../end-10/output-takes/help_snow-2.png"], "prompt": "Image 1 is a wide shot of letters pressed into a snow field in low, rose and blue evening light. Now we have risen far, far above the same snow field: one vast, smooth, untouched white plain with long, soft, rose-coloured crests and blue hollows, seen straight from above, without any letters or tracks, without trees, people or horizon; the middle of the frame is calm and even, with the same colours and the same direction of the light as in image 1."}}}
+  "head_big": {
+   "style": "plate",
+   "takes": 3,
+   "refs": [
+    "../end-10/output-takes/ribbon-1.png"
+   ],
+   "prompt": "Image 1 is a wide shot of a film; now we make its close-up of the head. The same calm, beautiful human profile, facing right, very large: from the forehead to the base of the throat it fills the whole height of the frame, and it stands in the left third, cut off by the left edge. It is a clean, smooth, almost black silhouette with the same soft edge of light-blue light along forehead, nose, lips, chin and throat; the eyes are closed. The mouth is wide open, as if singing one long, high note: a clear opening between the lips in the outline of the profile, at 45 percent of the height of the frame. The right two thirds of the frame are nothing but the smooth, saturated ultramarine ground."
+  },
+  "snow_sky": {
+   "style": "plate",
+   "takes": 2,
+   "refs": [
+    "../end-10/output-takes/help_snow-2.png"
+   ],
+   "prompt": "Image 1 is a wide shot of letters pressed into a snow field in low, rose and blue evening light. Now we have risen far, far above the same snow field: one vast, smooth, untouched white plain with long, soft, rose-coloured crests and blue hollows, seen straight from above, without any letters or tracks, without trees, people or horizon; the middle of the frame is calm and even, with the same colours and the same direction of the light as in image 1."
+  },
+  "scream_throat": {
+   "style": "light",
+   "takes": 3,
+   "refs": [
+    "../end-11/output-plates/scream/0.png"
+   ],
+   "prompt": "Text “SCREAM”. Image 1 shows the word as it looks now; it is too plain, like the bars of a level meter: take only its colours from it, deep violet at the foot through hot pink to glaring white at the top, on black. Draw the word anew: six tall, heavy letters of thick, glossy glass lit from inside stand side by side and fill the frame from edge to edge, and the R, the third letter, screams. Its hole is torn wide open into a gigantic oval throat, almost as tall as the frame, and the strokes of the R are stretched round it like the lips of a screaming mouth; the other letters are bent and squeezed away from it, as if by the sound. In the throat we look down a deep tunnel, ring behind ring of pink and violet light, each smaller and darker than the one before, and far back in the black middle hangs the small, glowing red full stop. Elegant, abstract, made of lettering and light only: no teeth, no tongue, no face, no anatomy."
+  }
+ }
+}

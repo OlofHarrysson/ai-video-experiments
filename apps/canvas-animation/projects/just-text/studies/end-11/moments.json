@@ -581,6 +581,26 @@
    "there is no writing: only the empty background with its light."
   ]
  },
+ "why_hand": {
+  "from": "output-moments/why_close-a0.png",
+  "moments": [
+   "there is no hand at all: the whole metal wall and all the letters that were behind it are there, complete, in the red light of the button.",
+   "the finger touches the button: the whole hand has moved a finger's breadth further to the left, and the pad of the index finger is pressed flat against the curved edge of the glass, a little broader and squashed by the pressure, the nail paler at its tip; a small, soft reflection of the fingertip shows in the glass.",
+   "the index finger is being drawn back from the button: the wrist, the back of the hand, the thumb and the other fingers stay in exactly the same place as in image 1; only the index finger is bent at both joints, its tip points down to the floor; there is a wide gap between the button and the hand.",
+   "the index finger is curled back into the palm: the wrist, the back of the hand and the thumb stay in exactly the same place as in image 1; the hand is a loose, closed fist now, its knuckles towards the button, the thumb in front of the fingers; there is a wide gap between the button and the hand."
+  ],
+  "but": " (except the big round red button on the left, which is part of the scene and stays exactly as it is)",
+  "takes": 2
+ },
+ "scream_r": {
+  "from": "output-takes/scream_throat-3.png",
+  "moments": [
+   "the R is silent: its hole is the small, narrow hole of an ordinary letter R, its strokes are broad and close together, the glass of the R fills the space where the throat was; the letters beside it stand upright and a little closer to it. No tunnel can be seen.",
+   "the scream has just begun: the hole of the R is half as wide and half as high as in image 1, an upright oval with the first two rings of the tunnel in it.",
+   "the scream at its loudest: the throat of the R has been torn open so wide that it is as high as the frame and takes up the middle third of it; the strokes of the R are stretched thin round it, and all the other letters lean and bend away from it towards the edges of the frame; deep in the throat the rings of light run into the black."
+  ],
+  "takes": 2
+ },
  "puppet_disc1": {
   "from": "output-moments/puppet-a1.png",
   "edit": "behind the hand there is now one flat red disc, exactly the disc of image 2: the same red, the same size (its diameter is 71 percent of the height of the frame) and exactly the same place (its centre at 49.6 percent of the width and 33 percent of the height, its top cut off by the frame).\nThe hand, the cuffs, the strings and the letters lie in front of the disc. In image 1 the black shadows of the hand cannot be told from the black background; now they are seen against the red, and they are drawn exactly the way image 2 draws them: a firm, solid black shadow all along the right-hand side and the underside of every finger and fingertip, so that each finger is a full, round finger and not a notched one; black under and behind every white cuff; black in the folds between the fingers; black under the wide cuff at the wrist; and the sleeve is solid black between its white stripes, with the disc seen only on the left and the right of the sleeve.\nFlat red, flat black, flat light blue and white, nothing else: no outline round the disc, no glow, no gradient, no texture, no red spots between the lines of the hand.",
@@ -608,6 +628,27 @@
  "control_bare": {
   "from": "output-plates/control_a/0.png",
   "edit": "the hand and the arm are gone, all of it: the fingers, the thumb, the back of the hand with its turquoise light, and the wrist at the right edge of the frame. What was behind them is there, as if they had never been in front of it: the whole foot of the big glowing L with its straight lower edge and its pointed end, the dark wall to the right of it, the metal table top with its golden light, and the whole big round black knob with its thin golden rim all the way round and its side. There is no red light and no red dot.",
+  "versions": 3
+ },
+ "why_close": {
+  "from": "output-guides/why_close.png",
+  "edit": "the blurred hand is filmed in perfect focus now, and it is nearer to us: a real, slim, grown-up human hand, life-like down to the pores. It comes in from the right edge of the frame, IN FRONT of the metal wall and in front of the letters, and fills the right half of the picture. The index finger is stretched out to the left, straight towards the big red glass button; its tip stands a finger's breadth away from the edge of the glass, at half the height of the frame, and does not touch it yet. The other three fingers are loosely bent, the thumb lies under them, the wrist leaves the frame on the right.\nEverything on the hand is pin-sharp: the fingernail, the wrinkles of the knuckles, the fine lines of the skin. The light on it: the red glow of the button lies strongly on the fingertip, the nail and the undersides of the fingers and gets weaker towards the wrist; from above a cold, pale blue light runs as a clear, bright edge along the top of the index finger, the back of the hand and the wrist; the rest of the hand lies in deep, soft shadow. A beautiful, calm, tense hand in an expensive film; nothing on it is wet, dirty or hurt.",
+  "versions": 3,
+  "takes": 2
+ },
+ "answer_words": {
+  "from": "output-plates/answer/0.png",
+  "edit": "the lid of the case has just fallen shut. The case stands in exactly the same place with its lid closed, a low, black box; no light comes out of it any more, and the round pool of light on the wall, the beams and the haze are gone. But the two words THE ANSWER go on burning by themselves: the same letters, in exactly the same place and size, are not dark any more, they are solid light, white-hot in the middle and golden yellow towards their edges, overbright like a furnace seen through a stencil; they throw a deep amber glow on the nearly black wall around them and long golden mirror images on the dark glossy floor, and their light lies as a thin golden edge on the top of the closed lid. The small line I GAVE YOU above stays black and can just be read against the amber glow. There is no red light and no red dot.",
+  "versions": 3
+ },
+ "nothing_line": {
+  "from": "output-guides/nothing_line.png",
+  "edit": "it is in perfect focus and has real material now: the line I TRY TO SAY, the same letters in exactly the same place and size, stands a finger's breadth out of a smooth, matt white wall of fine plaster, letters and wall cast in one piece; seen exactly from the front. Every letter has a flat, pale front, clean, narrow bevelled edges, a thin warm-white gleam along its upper and right edges and a soft, blue-violet shadow that falls to the lower left. The wall has a very fine, even grain; the light on it, pale blue at the upper left, lilac in the middle, a breath of warm white at the upper right, stays as it is. Nothing else is on the wall.",
+  "versions": 3
+ },
+ "scream_throat": {
+  "from": "output-plates/scream/0.png",
+  "edit": "the R, the third letter, screams. Its hole has been torn open into a gigantic, tall, oval black throat that reaches from just under the top of the letter almost down to the floor; the strokes of the R are stretched round it like the lips of a screaming mouth, and the letters beside it, C and E, are pushed aside and bent away from it, while S, A and M stand almost as before. In the throat you look down a deep tunnel: ring behind ring of the same hot pink and violet light, each smaller and darker than the one before, until it is black in the middle. Elegant, abstract, made of lettering and light only: no teeth, no tongue, no face. The word SCREAM can still be read at once. There is no red light and no red dot.",
   "versions": 3
  }
 }

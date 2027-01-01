@@ -156,16 +156,17 @@ class LightsOut(Quick):
 
 
 class Scream(Quick):
-    """Letters that go up and down like the lamps of a loudness meter."""
-    name, at, hits, to, punch, shake = "scream", (173.5, .5), (0, .25), (960, 900), .05, 20
-    LETTERS = (0, 360), (360, 616), (616, 889), (889, 1138), (1138, 1488), (1488, 1920)
-    def tall(s, i, b): u = part(b, .025 * i - .02, .15); return mixf(.02, 1, over(u, 4.2)) + (.34, -.3, .22, .8, -.22, .3)[i] * hit(b, .25, .26) * (1 if b > .24 else 0)
+    """The R opens its mouth: its hole is torn into a throat as high as the picture, the other letters bend away from it, and we go down after the dot."""
+    name, at, hits, punch, shake, flash, flat, glow = "scream_r", (173.5, .5), (0, .16, .25), .035, 24, .8, True, .9
+    HOLE = [(-1, 767, 389, 9), (.13, 767, 389, 9), (.17, 767, 548, 12), (.24, 825, 752, 16), (.40, 825, 752, 19), (.5, 825, 752, 44)]
     def show(s, b):
-        x, y = grid(); who = s.own("who", lambda: np.digitize(x[0], [q for _, q in s.LETTERS[:-1]]))
-        def one(t): k = F([max(.02, s.tall(i, t)) for i in range(6)])[who][None]; return cv2.remap(pic(s.name, 0), F(x * N.K - .5), F((921 + (y - 921) / k) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        u = [b + OPEN * i / 12 for i in range(13)]; return spread(b, 830 * max(sum(abs(s.tall(i, q) - s.tall(i, p)) for p, q in zip(u, u[1:])) for i in range(6)), one)
-    def ball(s, b): x, y, r = s.place(); top = 921 - 814 * max(.05, s.tall(2, b)) - 40; q = s.travel(b, (x, min(top, 880), r), 0, .1); return q[0], q[1] - 120 * math.sin(math.pi * part(b, .25, .24)), q[2]
+        im = pic(s.name, 0 if b < .14 else 2 if b < .23 else 3)
+        if b < .1: return burst(im, 1.17, 1.04, 767, 389)
+        if .23 < b < .33: return burst(im, 1., 1.13, 825, 752)
+        return burst(im, 1.22, 1.75, 825, 752) if b > .41 else move(im, z=1.10 if b > .23 else 1., cx=825, cy=752)
+    def ball(s, b): x, y, r = along(b, *s.HOLE); return s.travel(b, (x, y, r), 0, .1) if b < .1 else (x, y, r)
     def halo(s, b): return 0.
+    def cam(s, b): h = last(b, *s.hits); k = hit(b, h, .26); x, y = quake(b, h, s.shake, 86); return Cam(1.012 + s.punch * k, x, y, 0, 800, 600)
 
 
 class Fall(Quick):
@@ -458,7 +459,7 @@ class Kietakunai(Shot):
     ON, OFF, ENDS = (0, .125, .25, .375, .5, .5), (1.72, 1.52, 1.36, 1.24, 1.12, 1.02), [655, 1000, 1275, 1430, 1630]
     def show(s, b):
         who, _ = s.own("signs", lambda: strokes(s.SIGNS)); x, y = grid(); who = s.own("who", lambda: np.where(y > 800, np.digitize(x, s.ENDS), who)); d = s.own("light", lambda: np.maximum(pic(s.name, 0) - pic(s.name, 1), 0)); f = 1 if b < .7 or b > 1 else .35 if int((b - .7) * 10.7) % 2 == 0 and b < .9 else 1
-        k = F([0. if b < a - .02 else (1 + 1.1 * hit(b, a, .25)) * f if b < z else .9 * hit(b, z, .12) for a, z in zip(s.ON, s.OFF)]); k = k * F([1, 1.1, 1.3, 2., 2.6, 3.4]); return pic(s.name, 1) + d * blur(k[who].astype(F), 8)[..., None]
+        k = F([0. if b < a - .02 else (1 + 1.1 * hit(b, a, .25)) * f if b < z else .9 * hit(b, z, .12) for a, z in zip(s.ON, s.OFF)]); k = k * F([1, 1.1, 1.3, 2., 2.6, 3.4]); return pic(s.name, 1) + d * ember(blur(k[who].astype(F), 8), 1, 2.2, 1.3)
     def look(s, b): return s.lit(s.show(b), b)
     def ball(s, b):
         x, y, r = s.place()

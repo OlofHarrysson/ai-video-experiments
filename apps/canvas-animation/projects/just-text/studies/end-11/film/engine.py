@@ -160,6 +160,11 @@ def luma(x):
     return x @ F([.2126, .7152, .0722])
 
 
+def ember(k, *deep):
+    """A lamp turned down to k (a number, or one per pixel): factors for its red, green and blue. It gets deeper in colour and not grey; deep: how much faster than its own colour (1) each of them goes."""
+    k = np.maximum(F(k), 0)[..., None]; return np.where(k < 1, k ** F(deep), k).astype(F)
+
+
 # ---- shapes of light and masks (one number per pixel, 0..1) ---------------------------------------------------------------------------
 @cached(2)
 def grid():
