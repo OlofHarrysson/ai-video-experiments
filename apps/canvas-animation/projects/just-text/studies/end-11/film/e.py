@@ -301,7 +301,9 @@ class Storm(Shot):
         """Frame k of a shot without its dot, in linear light."""
         import shots
         c = next(q for q in shots.LIST if type(q).__name__ == name); f = round(frame_at(c.at[0])) + k; im = c.raw(k, f) if hasattr(c, "raw") else develop(shoot(c, f), c.bloom, grain=0)
-        x, y, r = c.seen(beat_at(f + .5) - c.at[0]); m = (disc(x, y, r * 1.35 + 5, 1) > .01).astype(np.uint8); return light(cv2.inpaint(im, m, 5, cv2.INPAINT_TELEA) if m.any() else im)
+        x, y, r = c.seen(beat_at(f + .5) - c.at[0]); m = (disc(x, y, r * 1.35 + 5, 1) > .01).astype(np.uint8); im = light(cv2.inpaint(im, m, 5, cv2.INPAINT_TELEA) if m.any() else im)
+        if name == "Esc": im[..., 0] = np.minimum(im[..., 0], im[..., 1:].max(2) * .8 + .004)  # its red light would be a second dot
+        return im
     def seen(s, b):
         x0, y0, r0 = s.before.seen(s.before.at[1]); t = out(part(b, 0, .34), 2); return mixf(x0, 839, t), mixf(y0, 540, t), mixf(mixf(r0, 58, t), 46, part(b, .9, .6))
     def hole(s, i): return (1.55 + .09 * i) * 52 if i < 12 else (190, 330, 590, 1010)[i - 12]
