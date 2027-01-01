@@ -427,6 +427,9 @@ class Shot:
         return box_[key]
 
     def now(s, b): return s.at[0] + b
+    def on(s, h):
+        """The moment b at which the picture nearest to beat h of this shot is taken. What is to be seen with a drum has to be there by then, and not one picture sooner."""
+        return beat_at(round(frame_at(s.at[0] + h)) + .5) - s.at[0]
     def drum(s, b, part_="kick"): return level(part_, s.now(b))
     def dim(s, b): return 1.  # how bright the ball itself is
 

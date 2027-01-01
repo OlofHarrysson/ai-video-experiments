@@ -125,16 +125,16 @@ class PullOut(Shot):
 
 
 class Cut(Shot):
-    """The dot runs along a slanting line and cuts the letters in two. For a moment nothing moves, only what lies below goes dark; then the upper part slides down along the cut and the lower one sags."""
+    """The dot runs along a slanting line and cuts the letters in two with the half beat. What lies below goes dark; the upper part slides down along the cut and lands with the next drum, and the lower one sags."""
     name, at, bloom, glow, fly = "cut", (133, 1.75), .09, .8, .42
     A, B = (70., 1028.), (1866., 133.)
-    def front(s, b): return part(b, .5, .20)
+    def front(s, b): return part(b, .36, .16)
     def along(s):
         def make(): x, y = grid(); (x0, y0), (x1, y1) = s.A, s.B; l = math.hypot(x1 - x0, y1 - y0); return ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / l / l, ((x - x0) * (y1 - y0) - (y - y0) * (x1 - x0)) / l  # 0..1 along the cut, pixels above it
         return s.own("along", make)
     def slip(s, b):
         """How far the upper part has slid, and how many degrees the lower one hangs down."""
-        t = b - 1.
+        t = b - .66
         if t <= 0: return 0., 0.
         d = 118 * (t / .36) ** 2 if t < .36 else 118 - 9 * abs(math.sin((t - .36) * 30)) * math.exp(-(t - .36) * 14); return d, 1.55 * out(t / .16) + .22 * math.cos(t * 38) * math.exp(-t * 9)
     def halves(s, b, top, low):
@@ -143,26 +143,26 @@ class Cut(Shot):
         c = c * ramp(h + math.radians(turn) * np.maximum(u, 0) * l, 2)[..., None]; up = ramp(-h, 2)[..., None]; lit = np.exp(-((h - 4) / 3.) ** 2)[..., None] * blur(a, 6) * 1.6; return (a + lit) * up + c * (1 - up)
     def look(s, b):
         half, lit, dark = pic(s.name, 0), pic(s.name, 1), pic(s.name, 2); u, d = s.along(); f = s.front(b); up = ramp(-d, 2.)
-        if b < .5: return lit * (1 + .9 * hit(b, 0, .35))
+        if b < .36: return lit * (1 + .9 * hit(b, 0, .35))
         q = np.clip((1.45 * f - u) / .45, 0, 1); gone = q * q * (3 - 2 * q); low = half; n = (-.4460, -.8950)
-        top = half * (1 + .7 * hit(b, .7, .3) + .5 * hit(b, 1., .3))
-        if b > 1.5: top = top if 1.58 < b < 1.63 else dark  # and then the rest as well
-        if b > .95:
+        top = half * (1 + .9 * hit(b, .5, .3) + 1.3 * hit(b, 1., .35))
+        if b >= 1.5: top = dark  # and then the rest as well
+        if b > .61:
             way = abs(s.slip(b + .047)[0] - s.slip(b)[0]) + 1800 * math.radians(abs(s.slip(b + .047)[1] - s.slip(b)[1])); k = int(clip(way / 2.5, 1, 40)); return sum(s.halves(b + .047 * (i + .5) / k, top, low) for i in range(k)) / k
         im = mix(low, top, up)
         if f < 1: im = im + (lit - im) * ember(1 - np.maximum(gone, up * (u < f)), 4., 1.6, 1.)
-        edge = np.exp(-(d / (3.5 + 16 * hit(b, .5, .5))) ** 2) * (u < f) * hit(b, .55, .55) * 5.; return im + edge[..., None] * np.float32([.75, 1., 1.])
-    def halo(s, b): return both(part(b, .96, .04)) * (b < 1.)
+        edge = np.exp(-(d / (3.5 + 20 * hit(b, .5, .4))) ** 2) * (u < f) * hit(b, .5, .45) * 5. * (1 if b >= .5 else 18); return im + edge[..., None] * np.float32([.75, 1., 1.])
+    def halo(s, b): return both(part(b, .62, .04)) * (b < .66)
     def ball(s, b):
         x, y, r = s.place(); (x0, y0), (x1, y1) = s.A, s.B
-        if b < .5: return s.travel(b, (x0 - 40, y0 + 22, 30), 0, .46)
-        f = (b - .5) / .20
+        if b < .36: return s.travel(b, (x0 - 40, y0 + 22, 30), 0, .34)
+        f = (b - .36) / .16
         if f < 1: return mixf(x0 - 40, x1 + 30, f), mixf(y0 + 22, y1 - 15, f), 30
-        t = part(b, .70, .30)
-        if t < 1: return mixf(x1 + 30, x, t), mixf(y1 - 15, y, t * t), mixf(30, r, t)
+        t = part(b, .52, .48)
+        if t < 1: return mixf(x1 + 30, x, t), mixf(y1 - 15, y, t * t) - 120 * 4 * t * (1 - t) * (1 - t), mixf(30, r, t)
         t = b - 1.; h = 62 * 4 * (t / .3) * (1 - t / .3) if t < .3 else 15 * 4 * ((t - .3) / .15) * (1 - (t - .3) / .15) if t < .45 else 0; a = math.radians(s.slip(b)[1]); return x, y - h + math.sin(a) * (x - x0), r
     def cam(s, b):
-        h = last(b, 0, .5, 1., 1.36); k = hit(b, h, .3); x, y = quake(b, h, {0: 4, .5: 8, 1.: 9, 1.36: 20}[h], 45); return Cam(1.008 + .045 * k * (h != 1.), x, y, (-.5 if h == 1.36 else 0) * k)
+        h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .3); x, y = quake(b, h, {0: 4, .5: 12, 1.: 30, 1.5: 6}[h], 45); return Cam(1.008 + {0: .045, .5: .06, 1.: .075, 1.5: .02}[h] * k, x, y + (26 * k if h == 1. else 0), (-.7 if h == 1. else 0) * k)
 
 
 class Server(Room):
@@ -376,14 +376,14 @@ class OneMore(Shot):
         for i, ((t, *_), m) in enumerate(zip(s.WHEN, words)):
             if b < t: continue
             g = .9 + 1.0 * hit(b, t, .28); g = g * (.16 if stop and i != 4 else .62 if b >= 1.5 and i < 5 and i != 4 else 1.) * (1.5 if stop and i == 4 else 1.)
-            if b >= 2.5: g = .45 + .35 * (math.sin(b * 60 + i * 2) > 0) + .7 * hit(b, 2.67, .5)
+            if b >= 2.5: g = .45 + .35 * (math.sin(b * 60 + i * 2) > 0) + .9 * hit(b, 2.75, .5)
             im = im + (lit - dark) * (m * g)[..., None]
         c = s.digit(n) if n < 9 else lit; share = n / 9 * (.3 if stop else 1.); tick = 1 + .9 * hit(b, last(b, 0, *[w[0] for w in s.WHEN]), .25) * ramp(1652 - grid()[0], 20)[..., None]
         im = im + (c - dark) * (field * (share + (1 - share) * (1 - low)))[..., None] * tick
         if b >= 2.5:
             for i, m in enumerate(tubes):
-                t = 2.5 + (6 - i) * .024
-                if b >= t: im = mix(im, nine * (.85 + 1.3 * hit(b, t, .22) + .9 * hit(b, 2.67, .4)), m)
+                t = 2.5 + (6 - i) * .036
+                if b >= t: im = mix(im, nine * (.85 + 1.3 * hit(b, t, .22) + 1.1 * hit(b, 2.75, .4)), m)
         return im
     def halo(s, b): return both(part(b, 1.72, .05))
     def ball(s, b):
@@ -396,9 +396,9 @@ class OneMore(Shot):
             if b < e: t = (b - a) / (e - a); return x, y - 34 * 4 * t * (1 - t), r
         return x, y, r
     def cam(s, b):
-        h = last(b, *[w[0] for w in s.WHEN], 2.5, 2.67); k = hit(b, h, .3)
+        h = last(b, *[w[0] for w in s.WHEN], 2.5, 2.75); k = hit(b, h, .3)
         if 1. <= b < 1.5: x, y = quake(b, 1., 16, 62); return Cam(1.6 + .12 * k + .05 * (b - 1), 960 - 1320 + x, 540 - 590 + y, 0, 1320, 590)
-        x, y = quake(b, h, {2.67: 15}.get(h, 4), 63); cx, cy = ((500, 560), (1000, 560), (1300, 560), (1450, 560), 0, (500, 620), (1000, 620), (1300, 620), (1600, 640))[[w[0] for w in s.WHEN].index(h)] if h < 2.5 else (960, 900); return Cam(1.012 + (.045 if h < 2.6 else .09) * k, x, y, 0, cx, cy)
+        x, y = quake(b, h, {0: 14, 1.5: 8, 2.: 18, 2.75: 20}.get(h, 4), 63); cx, cy = ((500, 560), (1000, 560), (1300, 560), (1450, 560), 0, (500, 620), (1000, 620), (1300, 620), (1600, 640))[[w[0] for w in s.WHEN].index(h)] if h < 2.5 else (960, 900); return Cam(1.012 + {0: .09, 1.5: .06, 2.: .10, 2.75: .10}.get(h, .035) * k, x, y, 0, cx, cy)
 
 
 class Million(Shot):
@@ -416,9 +416,9 @@ class Million(Shot):
         """The lights, without the flight: which of them are out."""
         lit, im = pic(s.name, 1), pic(s.name, 1); x, y = grid(); rnd = s.own("rnd", lambda: cv2.resize(np.random.default_rng(3).random((N.H // max(1, int(5 * N.K)), N.W // max(1, int(5 * N.K)))).astype(F), (N.W, N.H), interpolation=cv2.INTER_NEAREST)); im = lit
         for h, a, c in s.WORDS:
-            if b < h - .02: break
-            im = mix(im, pic(s.name, 0), ramp(a - y, 3) * ramp(y - c, 3) * (rnd < part(b, h - .02, .15)))
-        return im * (1 + .45 * hit(b, last(b, 0, .5, 1., 1.5), .3))
+            if b < h - .07: break
+            im = mix(im, pic(s.name, 0), ramp(a - y, 3) * ramp(y - c, 3) * (rnd < part(b, h - .07, .10)))
+        return im * (1 + 1.1 * hit(b, last(b, 0, .5, 1., 1.5), .3))
     def look(s, b):
         v0, v1 = s.along(b), s.along(b + .047); n = int(clip((v1 - v0) * 9e4, 1, 14)); im = s.city(b); out_ = 0.
         for i in range(n): X, Y = s.ground(v0 + (v1 - v0) * i / n); out_ = out_ + cv2.remap(im, F(X * N.K - .5), F(Y * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) / n
@@ -437,7 +437,7 @@ class Million(Shot):
     def after(s, b, im):  # its light on the city around it
         bx, by, r = s.seen(b); x, y = grid(); k = (.7 + .8 * hit(b, last(b, 0, .5, 1., 1.5, 2.), .4)) / (1 + (np.hypot(x - bx, (y - by) * (1.9 if b < 2 else 1)) / (max(r, 22) * 2.2)) ** 2) ** 1.25; k = k * np.clip((np.hypot(x - bx, y - by) - r) / 3, 0, 1)
         red = luma(im)[..., None] * F([1.5, .10, .06]); return mix(im, red, np.minimum(1.3 * k, 1)) + (k * (.13 if b < 2 else .07))[..., None] * F([1, .03, .02])
-    def cam(s, b): h = last(b, 0, .5, 1., 1.5, 2.); k = hit(b, h, .3); x, y = quake(b, h, 5, 64); return Cam(1.01 + .035 * k, x, y, 0, 960, 520)
+    def cam(s, b): h = last(b, 0, .5, 1., 1.5, 2.); k = hit(b, h, .3); x, y = quake(b, h, 16 if h == int(h) else 7, 64); return Cam(1.01 + (.085 if h == int(h) else .04) * k, x, y, 0, 960, 520)
 
 
 class Domino(Room):
@@ -644,13 +644,13 @@ class Talks(Shot):
     def look(s, b):
         x, y = grid(); wall = between(s.name, s.jaw(b)); small = Cam(s.ROOM, 0, 0, 0, 0, 1080).m(); still = sum(b >= s.since(j) + (.13 if j < 3 else .09) for j in range(10)); grows = still < 10 and b + .047 > s.since(still); D = np.abs((s.group(b + .047) - s.group(b)) @ F([[430, 1060], [560, 560], [1, 1]])).max()
         n = int(clip((D + grows * (190 if b < 1.4 else 70)) / 3, 1, 90)); ink = sum(s.ink(b + .047 * (i + .5) / n, still) for i in range(n)) / n
-        return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (.90 + .22 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - .985 * ink)[..., None]
+        return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (.86 + .42 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - .985 * ink)[..., None]
     def ball(s, b):
         x, y, r = s.place(); k = s.ROOM
         if b < .24: return s.travel(b, (x * k, 1080 - (1080 - y) * k, r * k), 0, .24)
         return x * k + 11 * out(part(b, 1.06, .1)), 1080 - (1080 - y) * k + 3 * out(part(b, 1.06, .1)), r * k * (1 + .30 * over(part(b, 1.5, .14), 2.5))
     def halo(s, b): return both(part(b, .2, .05)) * (b < 1.)
-    def cam(s, b): h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .32); x, y = quake(b, h, {1.: 18, 1.5: 15}.get(h, 8), 73); return Cam(1.014 + .05 * k, x, y, (-.5 if h == 1.5 else 0) * k, *{0: (480, 560), .5: (720, 560), 1.: (640, 430), 1.5: (760, 480)}[h])
+    def cam(s, b): h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .32); x, y = quake(b, h, {0: 14, 1.: 26, 1.5: 15}.get(h, 8), 73); return Cam(1.014 + {0: .08, 1.: .10}.get(h, .05) * k, x, y, (-.5 if h == 1.5 else 0) * k, *{0: (480, 560), .5: (720, 560), 1.: (640, 430), 1.5: (760, 480)}[h])
 
 
 class Out(Shot):

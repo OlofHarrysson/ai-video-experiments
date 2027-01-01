@@ -19,7 +19,7 @@ def hand(im):
     cv2.fillPoly(al, [np.int32(np.float32(ribbon) * k)], 0); al[np.hypot(xx - 1652.7 * k, yy - 846 * k) < 24.6 * k] = 0
     dark = cv2.GaussianBlur(x[..., 0], (0, 0), 1.5) < .5 * bg[0]  # below the arm there is nothing but ground
     for q in range(int(1740 * k), w): d = np.nonzero(dark[:, q])[0]; al[d.max() + 3 if len(d) else h:, q] = 0
-    n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0).astype(np.uint8)); al = np.where(np.isin(lab, 1 + np.argsort(-st[1:, 4])[:2]), al, 0)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0).astype(np.uint8)); al = np.where(np.isin(lab, [c for c in range(1, n) if st[c, 4] > 2000]), al, 0)  # no crumbs
     a = np.clip((cv2.GaussianBlur(al.astype(np.float32) / 255, (0, 0), 1.1) - .35) / .5, 0, 1); return np.dstack([im, (a * 255).astype(np.uint8)])
 
 

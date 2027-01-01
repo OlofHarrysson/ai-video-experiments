@@ -8,7 +8,7 @@ class No(Shot):
     name, at, bloom, fly, bow, near = "no_first", (16, 1), .07, .5, .05, 2.2
     def look(s, b):
         if b < .06: im = mix(pic(s.name, 1), pic(s.name, 2), 1.) * 1.3
-        else: im = pic(s.name) * (1 + 1.7 * hit(b, .1, .55)) * ember(1 - .55 * (.80 < b < .88), 2.6, 1.35, 1)
+        else: im = pic(s.name) * (1 + 1.7 * hit(b, .1, .55))
         return s.lit(im, b)
     def cam(s, b):
         k = hit(b, .08, .5); return Cam(1.004 + .09 * k, 14 * k * noise(1, b, 9), 10 * k * noise(2, b, 9), 0, 620, 720)
@@ -45,8 +45,8 @@ class Page(Shot):
             k = math.exp(-(b - i) / .5); hitp, still_ = pic(f"page_hit{i + 1}"), pic("page", 1); near = s.own(("near", i), lambda: blur(np.clip(blur(s.ink(i), 16) * 3, 0, 1), 12)); im = mix(im, mix(still_, hitp, k), near)
         if .60 < b < 1:
             z, h = s.fall(b); z1, h1 = s.fall(min(.999, b + .022)); cx, cy = s.AT[1]; a = s.own("loose", lambda: np.dstack([pic("page", 1) * s.ink(1)[..., None], s.ink(1)]))
-            shade = blur(move(s.ink(1), 300 * h, 420 * h, 1 + .5 * h, cx=cx, cy=cy, edge=cv2.BORDER_REPLICATE), 6 + 150 * h); im = im * (1 - .72 * shade * (1 - .45 * h))[..., None]
-            f = burst(blur(a, 1 + 26 * h), z1, z, cx, cy, cv2.BORDER_CONSTANT); im = im * (1 - f[..., 3:]) + f[..., :3]
+            shade = blur(move(s.ink(1), 120 * h, 200 * h, 1 + .34 * h, cx=cx, cy=cy, edge=cv2.BORDER_REPLICATE), 5 + 44 * h); im = im * (1 - .74 * shade * (1 - .30 * h))[..., None]  # it is behind us at first: then there is only its shadow
+            if h < .40: f = burst(blur(a, 1 + 26 * h), z1, z, cx, cy, cv2.BORDER_CONSTANT); im = im * (1 - f[..., 3:]) + f[..., :3]
         im = im * (.94 + .22 * hit(b, 0, .3) + .30 * hit(b, 1, .3))
         x, y, r, h = s.fly_(b); gx, gy = grid(); u, v = gx - x - (.55 + 1.5 * h) * r, gy - y - (.86 + 2.3 * h) * r; d = np.hypot((u * .9 + v * .3) / 1.35, (v * .95 - u * .22) / .42) / r  # it is glass: a shadow with red light in it
         im = im * (1 - .8 / (1 + 2.5 * h) * np.exp(-(d / (.95 + 1.2 * h)) ** 2)[..., None] * F([.55, .93, .95])) + (.5 / (1 + 5 * h) * np.exp(-(np.hypot(u + .1 * r, (v - .05 * r) / .34) / r / (.5 + .8 * h)) ** 2))[..., None] * F([1., .12, .03])
@@ -130,10 +130,10 @@ class Nothing(Shot):
     name, at, bloom, glow, big = "nothing", (28, 5), .02, .12, 1.3333
     EDGE = [(60, 90), (193, 200), (322, 330), (472, 466), (682, 678), (822, 824), (1188, 1196), (1990, 1990)]
     HITS = [1.5, 2., 2.5, 3., 3.5, 4., 4.5]
-    SAID = [(0., 440, 544), (.35, 544, 893), (.75, 893, 1148), (1.02, 1148, 1500)]                          # the small words: when, and where they stand on the wall
-    TIP, LONG = 1.40, .30                                                                             # when the camera tips over
+    SAID = [(0., 440, 544), (.5, 544, 893), (.75, 893, 1148), (1., 1148, 1500)]                            # the small words: when, and where they stand on the wall
+    TIP, LONG = 1.25, .25                                                                             # when the camera tips over
     SQUARE, SLANT = [(480, 470.2), (1440, 470.2), (1440, 609.8), (480, 609.8)], [(117, 562.5), (354, 438.6), (341.4, 491.4), (113.4, 596.4)]  # the small line: seen square, and in the big picture
-    def setup(s): s.fly = .3
+    def setup(s): s.fly = .3; s.ON = [s.on(h) for h in s.HITS]; s.SAID = [(s.on(h) if h else 0., u, v) for h, u, v in s.SAID]
     def zone(s, i):
         def make():
             (a, c), (d, e) = s.EDGE[i], s.EDGE[i + 1]; a, c = (-400, -400) if i == 0 else (a, c); m = poly([(a + 26, -60), (d + 26, -60), (e, 1160), (c, 1160)], 58)
@@ -144,13 +144,13 @@ class Nothing(Shot):
         """The wall from the front."""
         def make():
             a = pic("nothing_line", 0); m = blur(box(446, 436, 1484, 660, 12), 8)[..., None]; wall = blur(a * (1 - m), 70) / np.maximum(blur(1 - m[..., 0], 70), 1e-3)[..., None]; grain = a - blur(a, 5); k = int(236 * N.K); bare = a + (wall + np.roll(grain, -k, 0) - a) * m; return bare, a - bare
-        bare, line = s.own("square", make); x, _ = grid(); k = sum(ramp(u - x, 10) * ramp(x - v, 10) * over(part(b, h - .03, .22), 3.) for h, u, v in s.SAID); return np.maximum(bare + line * (1.6 * k)[..., None], 0)
+        bare, line = s.own("square", make); x, _ = grid(); k = sum(ramp(u - x, 10) * ramp(x - v, 10) * over(part(b, h - .07 * (h > 0), .20), 3.) for h, u, v in s.SAID); return np.maximum(bare + line * (1.6 * k)[..., None], 0) * (.90 + .17 * hit(b, max(h for h, *_ in s.SAID if h <= b + 1e-6), .3))
     def along(s, b):
         """The wall as we look along it."""
         a, c = pic(s.name, 1), pic(s.name, 0); d = s.own("d", lambda: c - a); k = np.zeros(d.shape[:2], F)
-        for i, h in enumerate(s.HITS):
-            if b > h - .1: k += s.zone(i) * over(part(b, h - .1, .36), 2.6)
-        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3); return np.maximum(a + d * k[..., None] + small, 0)
+        for i, h in enumerate(s.ON):
+            if b > h - .08: k += s.zone(i) * over(part(b, h - .08, .25), 2.6)
+        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3); return np.maximum(a + d * k[..., None] + small, 0) * (.90 + .17 * hit(b, max([h for h in s.ON if h <= b + 1e-6], default=-9), .3))
     def tip(s, b):
         """The camera tipping over: what it does to the wall seen square, 3 x 3 (1920), and how far it is."""
         t = both(part(b, s.TIP, s.LONG)); end = np.vstack([s.back(b).m(), [0, 0, 1]]) @ np.c_[np.float64(s.SLANT), np.ones(4)].T; p = np.float64(s.SQUARE) * (1 - t) + end[:2].T * t; return cv2.getPerspectiveTransform(np.float32(s.SQUARE), np.float32(p)), t
@@ -162,22 +162,22 @@ class Nothing(Shot):
         return got
     def back(s, b):
         """The camera that looks along the wall, and is pushed back."""
-        zs = [2.5, 2.2, 1.95, 1.72, 1.5, 1.32, 1.14, 1.]; z = zs[0]; n = 0
-        for i, h in enumerate(s.HITS): z = mixf(z, zs[i + 1], out(part(b, h - .04, .24), 4)); n = h if b >= h - .04 else n
-        q = (z - 1) / 1.5; k = hit(b, n, .25) if b > 1.4 else 0
-        return Cam(z, (960 - 215) * q * .62, -18 * q + 7 * k * noise(9, b, 9), 0, 215 + 30 * (1 - q), 600 + 110 * (1 - q))
+        zs = [2.5, 2.2, 1.95, 1.72, 1.5, 1.32, 1.14, 1.]; z = zs[0]; n = s.ON[0]
+        for i, h in enumerate(s.ON): z = mixf(z, zs[i + 1], part(b, h - .19, .19) ** 2.2); n = h if b >= h - 1e-6 else n
+        q = (z - 1) / 1.5; k = hit(b, n, .3) * (1.4 if s.ON.index(n) % 2 else .8) if b > s.ON[0] - 1e-6 else 0
+        return Cam(z * (1 + .022 * k), (960 - 215) * q * .62 + 9 * k * noise(8, b, 9), -18 * q + 15 * k * noise(9, b, 9), .35 * k * (1 if k and s.ON.index(n) % 2 else -1), 215 + 30 * (1 - q), 600 + 110 * (1 - q))
     def cam(s, b):
         if b >= s.TIP + s.LONG: return s.back(b)
         if b >= s.TIP - .047: return Cam()
-        h = [h for h, *_ in s.SAID if h <= b + 1e-6][-1]; return Cam(1. + .035 * hit(b, h, .3) * part(s.TIP - .05 - b, 0, .1), 0, 0, 0, 960, 540)
+        h = [h for h, *_ in s.SAID if h <= b + 1e-6][-1]; k = hit(b, h, .3) * part(s.TIP - .05 - b, 0, .1); return Cam(1. + .07 * k, 0, 14 * k * noise(19, b, 9), 0, 960, 540)
     def ball(s, b):
-        xs = [(386, 474, 9), (300, 770, 17), (420, 842, 21), (566, 896, 28), (762, 922, 35), (930, 930, 42), (1300, 944, 53), s.place()]; x, y, r = xs[0]  # every letter knocks it on
-        for i, h in enumerate(s.HITS):
-            t = part(b, h - .06, .34)
-            if t > 0: u = out(t, 2); q = xs[i + 1]; x, y, r = mixf(x, q[0], u), mixf(y, q[1], u) - 4 * t * (1 - t) * (26 + 16 * i), mixf(r, q[2], u)
+        xs = [(386, 474, 9), (300, 770, 17), (420, 842, 21), (566, 896, 28), (762, 922, 35), (930, 930, 42), (1300, 944, 53), s.place()]; x, y, r = xs[0]  # where it lands the next letter comes out of the wall
+        for i, h in enumerate(s.ON):
+            t = part(b, h - .36, .36)
+            if t > 0: u = t; q = xs[i + 1]; x, y, r = mixf(x, q[0], u), mixf(y, q[1], u) - 4 * t * (1 - t) * (26 + 16 * i), mixf(r, q[2], u)
         if b >= s.TIP + s.LONG: return x, y, r
-        px_ = [(0., 556), (.35, 906), (.75, 1160), (1.02, 1498)]; u, v, w = s.travel(b, (px_[0][1], 590, 19))  # the full stop behind the small words
-        for h, e in px_[1:]: t = part(b, h - .03, .2); u = mixf(u, e, out(t, 2)); v -= 46 * 4 * t * (1 - t)
+        px_ = list(zip([h for h, *_ in s.SAID], (556, 906, 1160, 1498))); u, v, w = s.travel(b, (px_[0][1], 590, 19))  # the full stop behind the small words
+        for h, e in px_[1:]: t = part(b, h - .2, .2); u = mixf(u, e, t); v -= 46 * 4 * t * (1 - t)
         if b < s.TIP - .047: return u, v, w
         m, t = s.tip(b); q = m @ [u, v, 1]; c = s.back(b); z = c.m() @ [x, y, 1]; return mixf(q[0] / q[2], z[0], t), mixf(q[1] / q[2], z[1], t), mixf(w, r * c.z, t)
     def halo(s, b): return both(part(b, 4.72, .12))
@@ -199,6 +199,7 @@ class Prism(Shot):
         return s.lit(im, b)
     def turn(s, im, t):  # the rainbow runs through the colours, light and dark stay
         h = cv2.cvtColor(np.clip(im / 3, 0, 1), cv2.COLOR_RGB2HSV); h[..., 0] = (h[..., 0] - 360 * out(t, 1.4) * 1.) % 360; return cv2.cvtColor(h, cv2.COLOR_HSV2RGB) * 3
+    def ball(s, b): x, y, r = s.travel(b, s.place()); return x, y, r * (1 + .45 * hit(b, max((h for h in [*s.HITS, 3., 3.25, 3.5, 3.75] if h <= b), default=-9), .3))
     def cam(s, b):
         n = max((h for h in [*s.HITS, 3., 3.5] if h <= b), default=-9); k = hit(b, n, .3); t = 1 - out(part(b, .84, .3), 4)  # first close to the small sentence
         return Cam(1.005 + .05 * k + 1.5 * t, 10 * k * noise(10, b, 9) + 862 * t - 30 * t * part(b, 0, .84), 6 * k * noise(11, b, 9) - 200 * t, 0, 600, 768)
@@ -361,14 +362,14 @@ class Off(Shot):
         way = np.where(x < 1120, (np.arctan2(y - 480, x - 560) / math.pi + 1) * .30, .62 + (x - 1120) / 2100); q = np.random.default_rng(5).random(n)
         return F(way + q * .12)[t[v]], F(q)[t[v]], ramp(far / K - 5, 5)
     def look(s, b):
-        way, q, near = s.own("bulbs", s.bulbs); front = 1.15 * part(b, .03, .36); on = ramp(way - front, .05) * (1 + .8 * np.exp(-((way - front) / .1) ** 2))
+        way, q, near = s.own("bulbs", s.bulbs); front = 1.15 * part(b, .03, .47); on = ramp(way - front, .05) * (1 + .8 * np.exp(-((way - front) / .1) ** 2))
         if front < 1.14:  # metal and floor are lit by the bulbs around them
             around = lambda m: blur(m, 40) + .03 * blur(m, 260) + 1e-4; l = around(on * near) / s.own("all", lambda: around(near)); on = l + (on - l) * near
-        on = on * (1 + .22 * np.sin(q * 50 + b * 40) * near * (b > .4)) * (1 + .5 * hit(b, .5, .3))
-        if b > .7: on = on * math.exp(-(b - .7) / .045) + .10 * math.exp(-(b - .7) / .2)
+        on = on * (1 + .22 * np.sin(q * 50 + b * 40) * near * (b > .5)) * (1 + 1.3 * hit(b, .5, .3))
+        if b > .75: on = on * math.exp(-(b - .75) / .045) + .10 * math.exp(-(b - .75) / .2)
         return s.lit(pic(s.name, 1) + (pic(s.name, 0) - pic(s.name, 1)) * ember(on, 1, 1.45, 2.4), b)
-    def halo(s, b): return both(part(b, .36, .08)) * (b < .7)
-    def cam(s, b): k = hit(b, 0, .3) + .7 * hit(b, .5, .3); return Cam(1.01 + .05 * k, 0, 0, -.8 * k, 1714, 974)
+    def halo(s, b): return both(part(b, .36, .08)) * (b < .75)
+    def cam(s, b): k = hit(b, 0, .3) + 1.3 * hit(b, .5, .3); return Cam(1.01 + .05 * k, 0, 0, -.8 * k, 1714, 974)
 
 
 class ShutDown(Shot):

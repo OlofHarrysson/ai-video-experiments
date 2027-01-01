@@ -76,7 +76,7 @@ def build(R):
 def pull(t):
     """The hand: a first tug with 73, then twice as hard as it can."""
     if t<9-LEAD: return 0.
-    if t<10-LEAD: e=t-9+LEAD; return .62*out(e/.16,2.6)*(1-.75*ease((e-.25)/.5))-.5*ease((e-.78)/.2)
+    if t<10-LEAD: e=t-9+LEAD; return 1.75*out(e/.17,2.2)*(1-.85*ease((e-.24)/.5))-.56*ease((e-.78)/.2)
     if t<10.5-LEAD: return -.3+26.3*out((t-10+LEAD)/.46,2.3)
     return 26+33*out((t-10.5+LEAD)/.5,1.9)
 def body(A,t):
@@ -129,7 +129,7 @@ def cards(R,t,big):
     for k,q in R.cards.items():
         q.hide_render=not on[k]; s=(1,1,1); q.rotation_euler=(math.pi/2,0,0)
         if k.startswith("big"): q.location=(-5.95,-.06,3.05); w=6.9*4.54/4.6
-        elif k.startswith("head"): q.location=(0,-.06,0); w=19.2*(DIST-.06)/DIST
+        elif k.startswith("head"): q.location=(.16*max(0,go) if t<10-LEAD else .34*math.exp(-(t-10+LEAD)/.16)+.34*math.exp(-(t-10.5+LEAD)/.16)*(t>=10.5-LEAD),-.06,0); w=19.2*(DIST-.06)/DIST
         else: q.location=(far*6.5+go*.996,-.42,-far*1.6-go*.09); w=19.2*(DIST-.42)/DIST
         q.scale=(w,w,w)
         go_on=1 if k.startswith("hand") else -1; q.scale=(w*1.25,w*1.25,w*1.25); q.location=(q.location[0]+go_on*w/8,q.location[1],q.location[2]-go_on*w*9/16/8)      # the head is continued to the left and upwards, the arm to the right and downwards

@@ -1,5 +1,5 @@
 """I'M LOCKED IN. A combination lock as a lantern: three steel drums with words cut out of them and light inside, which sweeps about while they spin.
-The first drum clicks with the first drum beat, the ball stops the second one and drops into the third, which had just come to rest on OUT; its weight turns it on to IN, and there it stays, however it rattles.
+The first drum clicks with the first drum beat. The second one turns word by word, a click on every quarter of the beat, until the ball stops it at LOCKED. The third one clicks on to OUT, the ball drops into it, its weight turns it on to IN, and there it stays, however it rattles.
 f = frame since beat 114, 10.667 to the beat. Shapes come from lock_shapes.py."""
 import bpy, bmesh, json, math, random
 import numpy as np
@@ -74,18 +74,24 @@ def build(R):
     violet="#5A14FF"; R.area("above",(11,1.1),1500,violet,(0,.6,5.2),(0,-1.2,2.)); R.area("below",(11,.8),800,"#3A0CFF",(0,.2,-5.2),(0,-1.1,-2.)); R.area("front",(5,.6),150,"#8A3CFF",(-8.5,-5.5,4.5),(-2,0,.8)); R.click=R.area("flash",(7,.6),0,"#FFC800",(0,-6.4,-4.6),(0,0,-.5))
     red=(1.,.0232,.0137); m,n,L=nodes("red"); e=n.new("ShaderNodeEmission"); e.inputs[0].default_value=(*red,1); lp=n.new("ShaderNodeLightPath"); p=n.new("ShaderNodeMapRange"); L(mat(n,L,"MAXIMUM",lp.outputs["Is Camera Ray"],lp.outputs["Is Glossy Ray"]),p.inputs["Value"]); p.inputs["To Min"].default_value=9.; p.inputs["To Max"].default_value=1.05; L(p.outputs[0],e.inputs[1]); o=n.new("ShaderNodeOutputMaterial"); L(e.outputs[0],o.inputs[0]); R.dot=R.ball("ball",BALL,(0,0,0),m); R.pin=R.ball("pin",BALL,(0,0,0),m); R.pin.parent=R.drums[2]; R.pin.location=spot(0,2,0,HOLE[1])-Vector((X[0],0,0))+Vector((HOLE[0],0,0))
 # ---- how the drums turn: quarters passed; a whole number shows a word. Seen from us the words come down from above
+CLICK=.15                                                                 # how long a drum needs from one word to the next
+def clicks(b,*steps):
+    """Stands still, and goes on to the next word with a click: (beat on which it is there, the word)."""
+    v,t0=steps[0][1],None
+    for t,w in steps[1:]:
+        if b<t-CLICK: break
+        v=v+(w-v)*min(1,(b-t+CLICK)/CLICK)**1.7; t0=t
+    return v,(b-t0 if t0 is not None else 9)
+def rattle(b,*k): return sum(w*math.sin(min(1,(b-at)/.13)*math.pi) for at,w in k if 0<=b-at<.13)
 def turn(i,b):
-    if i==0: return -.055*math.exp(-b*5)*math.cos(b*23)
-    if i==1: return -2.15*(1-b) if b<1 else .075*math.exp(-(b-1)*5.5)*math.sin((b-1)*24)
-    if b<1.42: return 1-1.9*(1-smooth(b/1.42))-.75*(1.42-b)
-    if b<1.76: return 1+.02*math.sin((b-1.42)*30)*math.exp(-(b-1.42)*9)
+    if i==0: return -.055*math.exp(-b*5)*math.cos(b*23)+rattle(b,(2.5,-.05),(2.75,.06))
+    if i==1: v,e=clicks(b,(-1,-4),(0.,-4),(.25,-3),(.5,-2),(.75,-1),(1.,0)); return v+(.075 if b>=1 else .05)*(math.exp(-e*9)*math.sin(e*30) if e>0 else 0)+rattle(b,(2.5,-.09),(2.75,.10))
+    if b<1.76: v,e=clicks(b,(-1,-3),(0.,-3),(.25,-2),(.5,-1.),(1.,-1.),(1.25,0),(1.5,1)); return v+.05*(math.exp(-e*9)*math.sin(e*30) if e>0 else 0)
     if b<2.0: return 1+((b-1.76)/.24)**2.2
-    r=.07*math.exp(-(b-2)*6)*math.sin((b-2)*26)
-    for at,w in ((2.5,-.17),(2.75,.13)): e=b-at; r+=w*math.sin(min(1,e/.11)*math.pi) if 0<=e<.11 else 0
-    return 2+r
+    return 2+.07*math.exp(-(b-2)*6)*math.sin((b-2)*26)+rattle(b,(2.5,-.24),(2.75,.20))
 EYES=[(-.05,Vector((-2.05,-6.55,-.15)),Vector((-2.45,0,.10)),-3.),(1.,Vector((.20,-8.1,.0)),Vector((.25,0,.0)),-4.),(2.,Vector((-.05,-9.45,.0)),Vector((-.05,0,.0)),-3.),(3.1,Vector((-.05,-9.15,.0)),Vector((-.05,0,.0)),-2.5)]
 def eye(b):
-    for (a,p,t,r),(a2,p2,t2,r2),(lo,hi) in zip(EYES,EYES[1:],((.50,1.02),(1.16,1.62),(2.,3.1))):
+    for (a,p,t,r),(a2,p2,t2,r2),(lo,hi) in zip(EYES,EYES[1:],((.78,1.0),(1.27,1.5),(2.,3.1))):
         if b<hi or a2>3: k=smooth((b-lo)/(hi-lo)) if a2<3 else (b-2)/1.1; return p.lerp(p2,k),t.lerp(t2,k),r+(r2-r)*k
 def spot(i,quarter,x,up=0.):
     """A place on the skin of drum i, up metres above the foot of the letters of the word that is so many steps from the front."""
@@ -100,10 +106,10 @@ def ball(R,b):
     far=min(BALL*k/r,3.3) if b<1 else BALL*k/r; return M@Vector(((x-960)/k*far,(540-y)/k*far,-far)),r/(BALL*k/far)   # always in front of the drums
 def act(R,f):
     b=max(0.,beat(f)); p,t,r=eye(b)
-    shake=sum(math.exp(-(b-a)*7)*k for a,k in ((0,.5),(1,.9),(2,1.3),(2.5,.5),(2.75,.5)) if b>=a); R.aim(p+Vector((.03*shake*math.sin(f*2.2),0,.035*shake*math.cos(f*2.9))),t+Vector((0,0,.05*shake*math.sin(f*2.6))),math.radians(r+.7*shake*math.sin(f*1.7)))
+    shake=sum(math.exp(-(b-a)*7)*k for a,k in ((0,.9),(.25,.3),(.5,.4),(.75,.3),(1,1.4),(1.25,.3),(1.5,.9),(2,1.6),(2.5,1.1),(2.75,1.2)) if b>=a); R.aim(p+Vector((.03*shake*math.sin(f*2.2),0,.035*shake*math.cos(f*2.9))),t+Vector((0,0,.05*shake*math.sin(f*2.6))),math.radians(r+.7*shake*math.sin(f*1.7)))
     for i,o in enumerate(R.drums): o.rotation_euler=(turn(i,b)*STEP,0,0)
-    on=[1+1.3*math.exp(-b*4),.85 if b<1 else 1+1.3*math.exp(-(b-1)*4),.80 if b<1.42 else .55 if b<1.9 else 1+1.5*math.exp(-max(0,b-2)*4)]
+    on=[1+1.3*math.exp(-b*4),.55+.5*math.exp(-(b%.25)*14) if b<1 else 1+1.6*math.exp(-(b-1)*4),.38+.3*math.exp(-(b%.25)*14) if b<1.5 else .62+.9*math.exp(-(b-1.5)*6) if b<1.9 else 1+1.5*math.exp(-max(0,b-2)*4)]
     for at in (2.5,2.75): on=[v*(1+.5*math.exp(-(b-at)*9)) if b>=at else v for v in on]
     for m,v in zip(R.lamps,on): m.node_tree.nodes["on"].outputs[0].default_value=v
-    R.click.data.energy=420*sum(math.exp(-(b-a)*6) for a in (0,1,2) if b>=a); bpy.context.view_layer.update(); R.dot.hide_render=b>=1.76; R.pin.hide_render=not R.dot.hide_render
+    R.click.data.energy=420*sum(math.exp(-(b-a)*6) for a in (0,1,1.5,2) if b>=a); bpy.context.view_layer.update(); R.dot.hide_render=b>=1.76; R.pin.hide_render=not R.dot.hide_render
     if b<1.76: R.dot.location,k=ball(R,b); R.dot.scale=(k,k,k)

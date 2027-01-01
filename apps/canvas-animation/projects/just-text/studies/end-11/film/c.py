@@ -41,7 +41,7 @@ class ImIn(Shot):
 class Lock(Room):
     """A lock of three drums, a word of light on each: I'M LOCKED OUT, until the dot drops into the hole and OUT turns into IN. Then it rattles, and does not open."""
     at, scene = (114, 3), "lock"
-    def grade(s, x, i): b = (i + .5) / 32 * 3; return gleam(x, 960, 500, .55 + .5 * max(hit(b, t, .25) for t in (0, 1, 2, 2.5, 2.75)), 2.3, (0, (.16, 0, 1)), (.12, (.55, .01, .95)), (.4, (1, .08, .62)), (.9, (1, .26, .5)))
+    def grade(s, x, i): b = (i + .5) / 32 * 3; return gleam(x, 960, 500, .55 + .5 * max(hit(b, t, .25) for t in (0, 1, 1.5, 2, 2.5, 2.75)), 2.3, (0, (.16, 0, 1)), (.12, (.55, .01, .95)), (.4, (1, .08, .62)), (.9, (1, .26, .5)))
 
 
 class Puppet(Shot):

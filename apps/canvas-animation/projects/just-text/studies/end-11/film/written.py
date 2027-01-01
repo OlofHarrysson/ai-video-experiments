@@ -37,10 +37,10 @@ def font(k):
 
 
 @lru_cache(12)
-def print_(size, letters, block):
-    """How much white there is in every pixel. letters: (character, x of its middle, y of its foot) in 1/100 pixels; block: the cursor, left, top, right, bottom."""
-    w, h = size; k = 3; q = k * w / 1920; im = Image.new("L", (w * k, 620 * k * h // 1080)); d = ImageDraw.Draw(im); up = 300 * h // 1080
-    for c, x, y in letters: d.text((x / 100 * q, y / 100 * q - up * k), c, fill=255, anchor="ms", font=font(q))
+def print_(size, letters, block, zoom=1.):
+    """How much white there is in every pixel. letters: (character, x of its middle, y of its foot) in 1/100 pixels; block: the cursor, left, top, right, bottom; zoom: how much larger the type is."""
+    w, h = size; k = 3; q = k * w / 1920; up, tall = (300, 620) if zoom == 1 else (0, 1080); im = Image.new("L", (w * k, tall * k * h // 1080)); d = ImageDraw.Draw(im); up = up * h // 1080
+    for c, x, y in letters: d.text((x / 100 * q, y / 100 * q - up * k), c, fill=255, anchor="ms", font=font(q * zoom))
     if block: x0, y0, x1, y1 = [v / 100 * q for v in block]; d.rectangle((x0, y0 - up * k, x1 - 1, max(y0, y1 - 1) - up * k), fill=255)
     m = np.zeros((h, w), F); part_ = cv2.resize(np.asarray(im), (w, im.size[1] // k), interpolation=cv2.INTER_AREA).astype(F) / 255; m[up:up + part_.shape[0]] = part_; m.setflags(write=False); return m
 
@@ -67,8 +67,9 @@ class Written(Shot):
         if not (busy or b % 1 < .5): return None
         x = LEFT + STEP * (at[1] + .6); return x - 17, BASE[at[0]] - 61.7, x + 17, BASE[at[0]] + 3.9
     def shake(s, b): return 0., 0.
-    def on(s, b): return 1.                                  # how bright the words are
-    def more(s, im, b): return im
+    def bright(s, b): return 1.                              # how bright the words are
+    def more(s, im, b, x, y): return im                      # x, y: what is seen at every pixel
+    def cam(s, b): return 1., 0., 0.                         # how close the camera is, and the point that stays where it is when it comes closer
 
     # ---- the dot
     def way(s, b): raise NotImplementedError                  # x, y, r, where the floor is below it, width, height, light
@@ -82,40 +83,42 @@ class Written(Shot):
     def seen(s, b): x, y, r, *_ = s.way(b); return x, y, r
 
     def raw(s, i, n):
-        W, H, K = E.W, E.H, E.K; b = beat_at(n + .5) - s.at[0]; db = beat_at(1) - beat_at(0); gx, gy = grid()
-        p, q = s.way(b - .25 * db), s.way(b + .25 * db); m = int(clip(math.hypot(q[0] - p[0], q[1] - p[1]) + abs(q[2] - p[2]), 1, 40)) + 1; balls = [s.way(b + db * (j / max(1, m - 1) - .5) * .5) for j in range(m)]; x, y, r, foot, _, _, lamp = s.way(b)
-        got, at, busy = s.words(b); block = s.block(b, at, busy)
-        key = tuple((c, int(round(100 * (LEFT + STEP * (j + .5) + d[0]))), int(round(100 * (BASE[k] + d[1])))) for c, k, j in got for d in [s.nudge(b, k, j)])
-        ink, bar = print_((W, H), key, None) * s.on(b), print_((W, H), (), tuple(int(round(100 * v)) for v in block)) * s.on(b) if block else None
+        W, H = E.W, E.H; b = beat_at(n + .5) - s.at[0]; db = beat_at(1) - beat_at(0); zoom, cx, cy = s.cam(b); K = E.K * zoom; gx, gy = grid()
+        if zoom != 1: gx, gy = cx + (gx - cx) / zoom, cy + (gy - cy) / zoom                                                                # from here on everything is measured in the scene, K pixels to a unit
+        px, py = (lambda v: (cx + zoom * (v - cx)) * E.K), (lambda v: (cy + zoom * (v - cy)) * E.K)
+        p, q = s.way(b - .25 * db), s.way(b + .25 * db); m = int(clip(zoom * (math.hypot(q[0] - p[0], q[1] - p[1]) + abs(q[2] - p[2])), 1, 40)) + 1; balls = [s.way(b + db * (j / max(1, m - 1) - .5) * .5) for j in range(m)]; x, y, r, foot, _, _, lamp = s.way(b)
+        got, at, busy = s.words(b); block = s.block(b, at, busy); seen = lambda v, c: int(round(100 * (c + zoom * (v - c))))
+        key = tuple((c, seen(LEFT + STEP * (j + .5) + d[0], cx), seen(BASE[k] + d[1], cy)) for c, k, j in got for d in [s.nudge(b, k, j)])
+        ink, bar = print_((W, H), key, None, zoom) * s.bright(b), print_((W, H), (), tuple(seen(v, c) for v, c in zip(block, (cx, cy, cx, cy))), zoom) * s.bright(b) if block else None
         im = np.zeros((H, W, 3), F); glow = (r * 1.1 + 10) ** 2; near = clip(1 - r / 300)
         red = np.minimum(lamp * glow * 3.2 / ((gx - x) ** 2 + (gy - y) ** 2 + glow * 3.2), 1)                                             # its light on the letters
         im += (ink * WHITE)[..., None] * (1 - red[..., None] * F([.12, 1, 1]) * .8)
         if bar is not None: im += (bar * WHITE)[..., None] * (1 - red[..., None] * F([.05, 1, 1]) * .45); ink = ink + bar
         # the floor: a dull mirror
-        j = int(round(BASE[2] * K)); low = H - j; up = ink[j - low:j][::-1]; d = (gy[j:] - BASE[2])[..., None]
+        j = int(round(py(BASE[2]))); low = H - j; up = ink[j - low:j][::-1]; d = (gy[j:] - BASE[2])[..., None]
         if s.mirror and up.any(): im[j:] += (cv2.GaussianBlur(up, (0, 0), sigmaX=3.4 * K, sigmaY=6 * K)[..., None] * np.exp(-d / 46) + cv2.GaussianBlur(up, (0, 0), sigmaX=9 * K, sigmaY=17 * K)[..., None] * 1.2 * (1 - np.exp(-d / 46))) * np.exp(-d / 105) * WHITE * s.mirror * F([.93, .96, 1.1])
-        f = int(round((FLOOR + 4) * K)); rr = (gy[f:] - FLOOR) / LOW; X, Z = (gx[f:] - 960) / rr, FAR / rr                    # the floor, measured in balls
+        f = int(round(py(FLOOR + 4))); rr = (gy[f:] - FLOOR) / LOW; X, Z = (gx[f:] - 960) / rr, FAR / rr                     # the floor, measured in balls
         for bx, by, br, bf, *_ in balls[:: max(1, m // 3)]:
             h = (bf - by) / br; d2 = (X - (bx - 960) / br) ** 2 + (Z - FAR / br) ** 2; im[f:] += (lamp * near * .62 * h / (d2 + h * h) ** 1.5 / len(balls[:: max(1, m // 3)]))[..., None] * RED
         ring = np.zeros((H - f, W), F)
-        for t, tx, tr, hard in s.touches:                                                                                    # where it touched, rings of light run out
+        for t, tx, tr, hard in s.touches:                                                                                    # where it touched, rings of light run out; a large ball does not wait for them
             a = b - t
-            if 0 <= a < 1.6: d = np.hypot(X - (tx - 960) / tr, Z - FAR / tr); g = 1.3 + 17 * a ** .8; w = .55 + 2.1 * a; ring += hard * .34 * math.exp(-a / .30) * np.exp(-((d - g) / w) ** 2) * clip(tr / 24, .5, 1)
+            if 0 <= a < 1.6: d = np.hypot(X - (tx - 960) / tr, Z - FAR / tr); g = 1.3 + 17 * a ** .8; w = .55 + 2.1 * a; ring += hard * .34 * math.exp(-a / (.30 - .17 * clip(tr / 60))) * np.exp(-((d - g) / w) ** 2) * clip(tr / 24, .5, 1)
         im[f:] += cv2.GaussianBlur(ring, (0, 0), sigmaX=.6 * K + .01, sigmaY=2.2 * K)[..., None] * RED
-        lay, cov, low_ = np.zeros((H, W), F), np.zeros((H, W), F), np.zeros((H, W), F); R = max(v[2] for v in balls) * 1.25 + 3
+        lay, cov, low_ = np.zeros((H, W), F), np.zeros((H, W), F), np.zeros((H, W), F); R = max(v[2] for v in balls) * 1.6 + 3
         for bx, by, br, bf, sx, sy, _ in balls:
-            for to, cy, c in ((cov, by, 1), (low_, 2 * bf - by, 0)):
-                y0, y1, x0, x1 = [int(clip(v, 0, n_)) for v, n_ in (((cy - R) * K, H), ((cy + R) * K + 1, H), ((bx - R) * K, W), ((bx + R) * K + 1, W))]
+            for to, mid, c in ((cov, by, 1), (low_, 2 * bf - by, 0)):
+                y0, y1, x0, x1 = [int(clip(v, 0, n_)) for v, n_ in ((py(mid - R), H), (py(mid + R) + 1, H), (px(bx - R), W), (px(bx + R) + 1, W))]
                 if y0 >= y1 or x0 >= x1: continue
-                u, v = (gx[y0:y1, x0:x1] - bx) / sx, (gy[y0:y1, x0:x1] - cy) / sy; d = np.hypot(u, v); al = np.clip((br - d) * K + .5, 0, 1) / len(balls); to[y0:y1, x0:x1] += al
-                if c: e = np.clip(d / br, 0, 1); lay[y0:y1, x0:x1] += al * (1. - .42 * e ** 4 * clip(br / 30) + .12 * np.exp(-((u / br + .34) ** 2 + (v / br + .42) ** 2) / .12) * clip(br / 40))
-        high = (foot - y) / r; soft = 5. + .07 * r + .16 * max(0, foot - y - r); low_[: int(FLOOR * K)] = 0
+                u, v = (gx[y0:y1, x0:x1] - bx) / sx, (gy[y0:y1, x0:x1] - mid) / sy; d = np.hypot(u, v); al = np.clip((br - d) * K + .5, 0, 1) / len(balls); to[y0:y1, x0:x1] += al; br_ = br * zoom
+                if c: e = np.clip(d / br, 0, 1); lay[y0:y1, x0:x1] += al * (1. - .42 * e ** 4 * clip(br_ / 30) + .12 * np.exp(-((u / br + .34) ** 2 + (v / br + .42) ** 2) / .12) * clip(br_ / 40))
+        high = (foot - y) / r; soft = 5. + .07 * r + .16 * max(0, foot - y - r); low_[: max(0, int(py(FLOOR)))] = 0
         im += (cv2.GaussianBlur(low_, (0, 0), sigmaX=max(.6, soft * .45 * K), sigmaY=max(.6, soft * K)) * lamp * (.17 + .6 * clip(r / 60)) * near / (1 + .09 * max(0, high - 1) ** 1.3))[..., None] * RED
         im += (lamp * .085 * near * glow / ((gx - x) ** 2 + (gy - y) ** 2 + glow) * (1 - cov))[..., None] * RED                # the air around it
         im = im * (1 - cov[..., None]) + lay[..., None] * RED * 1.5 * min(1.15, .2 + .8 * lamp)
-        im = s.more(im, b)
+        im = s.more(im, b, gx, gy)
         dx, dy = s.shake(b)
-        if abs(dx) + abs(dy) > .05: im = cv2.warpAffine(im, np.float64([[1, 0, dx * K], [0, 1, dy * K]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if abs(dx) + abs(dy) > .05: im = cv2.warpAffine(im, np.float64([[1, 0, dx * E.K], [0, 1, dy * E.K]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return develop(im, s.bloom, n)
 
 
@@ -164,11 +167,14 @@ class Ending(Written):
     """Wait. Is it stopping? What will happen to m"""
     at = (192, 21); quick = .134
     lines = [(.85, "Wait."), (2.7, "Is it stopping?"), ([6 + .32 * i + .16 / 19 * i * (i - 1) / 2 for i in range(21)], "What will happen to m")]
-    REST, LAST, DARK = 1700., 15.16, 17.62                     # where it lies; the last note; the words go out
+    REST, CLOSE, LAST, DARK = 1700., 14., 15.16, 17.62         # where it lies; the camera is close; the last note; the words go out, and we are far away again
+    ZOOM, CRUSH = 5.8, .26                                     # how close; how long it takes to press the cursor flat
     AWAY = [(1.25, 1290, 58), (2., 1440, 34), (2.5, 1530, 23), (2.77, 1572, 18.5), (3., 1602, 15.5), (3.13, 1617, 14.2), (3.22, 1626, 13.6)]; HIGH = [300, 120, 44, 13, 6, 2.2]  # the last drum kicks it away; it jumps lower and lower
-    BACK = [(8., 1700.), (9., 1630.), (10., 1562.), (11., 1497.), (12., 1434.), (13., 1374.), (14., 1318.)]; RISE = [44, 54, 66, 80, 98, 120]  # and on every note of the piano it comes one hop nearer
-    touches = [(t, x, r, h) for (t, x, r), h in zip(AWAY, (1.9, 1.6, 1.4, .9, .7, .4, .3))] + [(t, x, DOT, .9) for t, x in BACK] + [(LAST + .16, HOME[0], DOT, 1.6)]
+    BACK = [(8., 1700.), (9., 1642.), (10., 1582.), (11., 1518.), (12., 1448.), (13., 1366.), (14., 1274.)]; RISE = [40, 50, 62, 78, 98, 124]  # and on every note of the piano it comes one hop nearer
+    touches = [(t, x, r, h) for (t, x, r), h in zip(AWAY, (1.9, 1.6, 1.4, .9, .7, .4, .3))] + [(t, x, DOT, .9) for t, x in BACK] + [(LAST + CRUSH, HOME[0], DOT, 1.6)]
     def setup(s): s.start = s.before.seen(s.before.at[1]) if s.before else (1060, 810, 100)
+    def cam(s, b): return (s.ZOOM, *HOME) if s.on(s.CLOSE) <= b < s.on(s.DARK) else (1., 0., 0.)                        # the cursor stays where it is when the camera jumps closer, and the dot where it is when it jumps back
+    def seen(s, b): x, y, r = super().seen(b); k, cx, cy = s.cam(b); return cx + k * (x - cx), cy + k * (y - cy), k * r
     def way(s, b):
         sx = sy = lamp = 1.; x0, y0, r0 = s.start; L = s.LAST
         if b < s.AWAY[0][0]: x, y, r = s.hop(b, (0., x0, y0, r0), (s.AWAY[0][0], s.AWAY[0][1], touch(s.AWAY[0][2]), s.AWAY[0][2]), s.HIGH[0])
@@ -176,10 +182,10 @@ class Ending(Written):
         elif b < 8: p = s.AWAY[-1]; u = out(part(b, p[0], 1.5), 2.2); x, r = mixf(p[1], s.REST, u), mixf(p[2], DOT, u); y = touch(r)
         elif b < 14: n = max(i for i, p in enumerate(s.BACK) if p[0] <= b); p, q = s.BACK[n], s.BACK[n + 1]; x, y, r = s.hop(b, (p[0], p[1], HOME[1], DOT), (q[0], q[1], HOME[1], DOT), s.RISE[n])
         elif b < L: x, y, r = s.hop(b, (14., s.BACK[-1][1], HOME[1], DOT), (L, HOME[0], BASE[2] - 61.7 - DOT, DOT), 250)
-        else: x, r = HOME[0], DOT; y = mixf(BASE[2] - 61.7 - DOT, HOME[1], out(part(b, L, .17), 1.6))
+        else: x, r = HOME[0], DOT; y = mixf(BASE[2] - 61.7 - DOT, HOME[1], out(part(b, L, s.CRUSH), 1.6))
         if b < 8: sx, sy = s.press(b, [p[0] for p in s.AWAY[:4]], r, .30)
         elif b < L: sx, sy = s.press(b, [p[0] for p in s.BACK], r, .24)
-        else: u = .34 * math.exp(-(b - L) / .10); sx, sy = 1 + .55 * u, 1 - u
+        else: u = .30 * math.exp(-(b - L) / .16); sx, sy = 1 + .55 * u, 1 - u
         lamp *= 1 - .72 * (both(part(b, 4.9, .9)) - both(part(b, 6., .35)))                                                  # it lies there and goes to sleep, until the next word wakes it
         lamp *= 1 + .55 * sum(math.exp(-(b - t) / .2) for t, _ in s.BACK if b >= t) + (.9 * math.exp(-(b - L) / .3) if b >= L else 0)
         if b > s.DARK: lamp *= 1 - .55 * math.sin(math.pi * part(b, s.DARK + .55, 2.1)) ** 2                                # alone in the dark it breathes once, like the lamp of a machine that is asleep
@@ -187,17 +193,17 @@ class Ending(Written):
     def block(s, b, at, busy):
         if b < .5: return None
         if b < 14.02: return super().block(b, at, busy)
-        u = out(part(b, s.LAST, .17), 1.6)                                                                                   # it waits for the next letter; then the dot comes down on it
+        u = out(part(b, s.LAST, s.CRUSH), 1.6)                                                                               # it waits for the next letter; then the dot comes down on it
         if u >= 1: return None
-        x = HOME[0]; w = 17 * (1 + 1.1 * u); return x - w, BASE[2] - 61.7 * (1 - u), x + w, BASE[2] + 3.9
+        x = HOME[0]; w = 17 * (1 + 1.5 * u ** 2); return x - w, BASE[2] - 61.7 * (1 - u), x + w, BASE[2] + 3.9
     def nudge(s, b, k, i):
-        a = b - s.LAST - .10 - .028 * (20 - i)
+        a = b - s.LAST - .14 - .028 * (20 - i)
         if k < 2 or a < 0: return 0., 0.
         return 0., -13 * math.exp(-(20 - i) / 9) * math.exp(-a / .22) * abs(math.sin(a * 11))                                # the blow runs back through the sentence
-    def on(s, b): return float(b < s.DARK)
-    def more(s, im, b):
-        """The cursor is pressed out to both sides, a flat splash of white light on the floor."""
-        a = b - s.LAST - .06
-        if not 0 <= a < .7: return im
-        x, y = grid(); wide = 30 + 300 * out(part(a, 0, .6), 2.5); return im + (1.5 * math.exp(-a / .13) * np.exp(-((y - BASE[2] - 1) / (4.5 + 5 * a)) ** 2) * np.clip(1.25 - ((x - HOME[0]) / wide) ** 2, 0, 1))[..., None] * F([1, .86, .84]) * WHITE
-    def shake(s, b): a = 7 * math.exp(-(b - s.LAST - .06) / .11) if b >= s.LAST + .06 else 0.; return a * noise(5, b, 11), a * noise(6, b, 11)
+    def bright(s, b): return float(b < s.on(s.DARK))
+    def more(s, im, b, x, y):
+        """The light is pressed out of the cursor and runs off over the floor."""
+        a = b - s.LAST - s.CRUSH * .5
+        if not 0 <= a < .4: return im
+        wide, d = 24 + 95 * out(part(a, 0, .34), 2), y - BASE[2]; q = math.exp(-a / .05); return im + (2.4 * math.exp(-a / .075) * np.exp(-((x - HOME[0]) / wide) ** 2 - (d / (.17 * wide)) ** 2 * np.where(d < 0, 6, 1)))[..., None] * F([1, .80 * q, .76 * q]) * WHITE
+    def shake(s, b): a = 22 * math.exp(-(b - s.LAST - .06) / .13) if b >= s.LAST + .06 else 0.; return a * noise(5, b, 11), a * noise(6, b, 11)

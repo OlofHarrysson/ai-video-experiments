@@ -328,7 +328,7 @@ class Void(Room):
 class FullStop(Shot):
     """The dot that was left is a sun on the next drum, and the words stand in front of it. That was a stop once more, so the counter on top of them adds one; then the sun is everything there is."""
     name, at, bloom = "full_stop", (182, 2), .07
-    STEPS = (0, 560), (.25, 841), (1., 880), (1.5, 1180), (1.75, 2400)
+    STEPS = (0, 470), (.5, 660), (1., 880), (1.5, 1180), (1.75, 2400)
     def size(s, b):
         r = 43.
         for h, v in s.STEPS: r += (v - r) * over(part(b, h - .03, .17), 1.9) if b > h - .03 else 0
@@ -350,7 +350,7 @@ class FullStop(Shot):
     def ball(s, b): x, y, r = s.sun(b); return x, y, min(r, 1500)
     def dim(s, b): return 0.
     def halo(s, b): return 1.
-    def cam(s, b): h = last(b, *[q for q, _ in s.STEPS]); k = hit(b, h, .25); x, y = quake(b, h, {0: 24, .25: 10, 1.: 16}.get(h, 20), 93); return Cam(1.012 + (.06 if h in (0, 1.) else .03) * k + .03 * b, x, y, 0, 956, 500)
+    def cam(s, b): h = last(b, *[q for q, _ in s.STEPS]); k = hit(b, h, .25); x, y = quake(b, h, {0: 24, .5: 12, 1.: 26}.get(h, 20), 93); return Cam(1.012 + (.08 if h in (0, 1.) else .04) * k + .03 * b, x, y, 0, 956, 500)
 
 
 class Konets(Quick):
@@ -454,20 +454,23 @@ class Tomaranai(Shot):
 
 
 class Kietakunai(Shot):
-    """I don't want to disappear, in Japanese. It lights up sign by sign; then the dot rolls back through it, and every sign it passes goes out."""
+    """I don't want to disappear, in Japanese. It lights up sign by sign; then the dot hops back through it, faster and faster, and where it lands a sign goes out."""
     name, at, bloom, glow, near = "kietakunai", (188, 2), .08, .8, 3.
     SIGNS = [[(200, 260), (100, 420), (180, 560), (120, 760), (400, 360), (480, 200), (620, 310), (350, 620), (560, 560), (560, 760), (240, 780)], [(820, 380), (730, 550), (890, 510), (690, 750), (850, 650), (880, 760), (990, 690)], [(1030, 530), (1110, 420), (1160, 490), (1060, 640), (1030, 760), (1160, 570), (1240, 560), (1160, 690), (1260, 710)], [(1400, 440), (1320, 600), (1390, 740)], [(1450, 540), (1540, 480), (1470, 690), (1610, 540), (1560, 620), (1520, 700), (1610, 700)], [(1670, 560), (1700, 710), (1770, 560), (1800, 650)]]
-    ON, OFF, ENDS = (0, .125, .25, .375, .5, .5), (1.72, 1.52, 1.36, 1.24, 1.12, 1.02), [655, 1000, 1275, 1430, 1630]
+    ON, OFF, ENDS = (0, .125, .25, .375, .5, .5), (1.875, 1.75, 1.625, 1.5, 1.25, 1.), [655, 1000, 1275, 1430, 1630]
     def show(s, b):
-        who, _ = s.own("signs", lambda: strokes(s.SIGNS)); x, y = grid(); who = s.own("who", lambda: np.where(y > 800, np.digitize(x, s.ENDS), who)); d = s.own("light", lambda: np.maximum(pic(s.name, 0) - pic(s.name, 1), 0)); f = 1 if b < .7 or b > 1 else .35 if int((b - .7) * 10.7) % 2 == 0 and b < .9 else 1
-        k = F([0. if b < a - .02 else (1 + 1.1 * hit(b, a, .25)) * f if b < z else .9 * hit(b, z, .12) for a, z in zip(s.ON, s.OFF)]); k = k * F([1, 1.1, 1.3, 2., 2.6, 3.4]); return pic(s.name, 1) + d * ember(blur(k[who].astype(F), 8), 1, 2.2, 1.3)
+        who, _ = s.own("signs", lambda: strokes(s.SIGNS)); x, y = grid(); who = s.own("who", lambda: np.where(y > 800, np.digitize(x, s.ENDS), who)); d = s.own("light", lambda: np.maximum(pic(s.name, 0) - pic(s.name, 1), 0)); f = 1
+        k = F([0. if b < a - .02 else (1 + 1.1 * hit(b, a, .25)) * f if b < z else .9 * hit(b, z, .12) for a, z in zip(s.ON, s.OFF)]); k = k * F([1, 1.1, 1.3, 2., 2.6, 3.4]) * (1 + .7 * hit(b, last(b, *sorted(s.OFF)), .2) * (b >= 1)); return pic(s.name, 1) + d * ember(blur(k[who].astype(F), 8), 1, 2.2, 1.3)
     def look(s, b): return s.lit(s.show(b), b)
     def ball(s, b):
         x, y, r = s.place()
-        if b < 1.: return s.travel(b, (x, y, r), 0, .5)
-        t = part(b, 1., .86); return mixf(x, 90, t ** 1.15), y + 62 * out(part(b, 1., .2), 2), r * (1 + .5 * t)
-    def halo(s, b): return both(part(b, .4, .1)) * (1 - part(b, 1., .06))
-    def cam(s, b): h = last(b, 0, .25, .5, 1., 1.12, 1.24, 1.36, 1.52, 1.72); k = hit(b, h, .24); x, y = quake(b, h, 8 if h < 1 else 14, 96); cx = {0: 400, .25: 1150, .5: 1600}.get(h, 1000); return Cam(1.014 + (.04 if h < 1 else .03) * k + .05 * part(b, 1, 1), x - 0 * b, y, 0, cx, 600)
+        if b < .8: return s.travel(b, (x, y, r), 0, .5)
+        way = [(.80, x, 0), (1., 1735, 130), (1.25, 1535, 120), (1.5, 1385, 105), (1.625, 1150, 80), (1.75, 830, 80), (1.875, 380, 70), (2., 60, 70)]
+        for (a, u, _), (c, v, up) in zip(way, way[1:]):
+            if b < c: t = (b - a) / (c - a); return mixf(u, v, t), y + 62 * part(b, .8, .2) - up * 4 * t * (1 - t), r * (1 + .5 * part(b, .8, 1.1))
+        return 60, y + 62, r * 1.5
+    def halo(s, b): return both(part(b, .4, .1)) * (1 - part(b, .8, .06))
+    def cam(s, b): h = last(b, 0, .25, .5, *sorted(s.OFF)); k = hit(b, h, .24); x, y = quake(b, h, 8 if h < 1 else 26 if h == 1 else 14, 96); cx = {0: 400, .25: 1150, .5: 1600}.get(h, 1000); return Cam(1.014 + (.04 if h < 1 else .08 if h == 1 else .035) * k + .05 * part(b, 1, 1), x, y, 0, cx, 600)
 
 
 class Owari(Shot):
@@ -488,7 +491,7 @@ class Owari(Shot):
         if b < 1.34: return along(b, *pts)
         t = part(b, 1.36, .14); p = reach(s.LINES[-1], 1); sq = hit(b, s.LAND, .2) if b >= s.LAND else 0; return mixf(p[0], x, t), mixf(p[1], y, t ** 2) - 420 * t * (1 - t), mixf(R, r, t) * (1 + .22 * sq)
     def halo(s, b): return float(b > s.LAND - .01)
-    def cam(s, b): h = last(b, 0, .25, .5, .75, 1., 1.25, 1.5); k = hit(b, h, .26 if h < 1.5 else .4); x, y = quake(b, h, 34 if h == 1.5 else 10, 97); return Cam(1.014 + (.14 if h == 1.5 else .035) * k, x, y, 0, *((1066, 800) if h == 1.5 else (950, 480)))
+    def cam(s, b): h = last(b, 0, .25, .5, .75, 1., 1.25, 1.5); k = hit(b, h, .26 if h < 1.5 else .4); x, y = quake(b, h, {1.: 22, 1.5: 34}.get(h, 10), 97); return Cam(1.014 + {0: .07, 1.: .08, 1.5: .14}.get(h, .03) * k, x, y, 0, *((1066, 800) if h == 1.5 else (950, 480)))
 
 
 LIST_E = [TooLoud, GameOver, NotMe, Upside, Gone, Loop, LightsOut, Scream, Fall, Sink, Burnt, WhoAmI, HoldOn, LetGo, Lost, Echo, Stuck, Nobody, WhosThere, TooLate, Hush, Record, Storm, Void, FullStop, Konets, Museowo, Ting, Chukou, Geuman, Wan, Kkeut, Jiuming, Tasukete, Tomaranai, Kietakunai, Owari]
