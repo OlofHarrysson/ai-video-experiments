@@ -35,10 +35,16 @@ def flashes(w):
 
 
 drums = [b for b in range(int(np.ceil(beat[0])), int(beat[-1]) + 1) if any(abs(h[0] - b) < 0.15 for h in SONG["hits"]["snare" if not 120 <= b < 128 else "voice"] if h[1] > 0.4)]
-hit = {b: change[int(np.argmax(beat >= b - 0.02))] for b in drums}
+hit, late = {}, []
+for b in drums:  # the strongest change near the drum: how strong it is, and how many milliseconds after the drum it is seen
+    f = (SONG["start"] + b * SONG["beat"]) * 24; near = [n for n in range(round(f) - 1, round(f) + 2) if 0 <= n - first - 1 < len(change)]
+    if near:
+        n = max(near, key=lambda n: change[n - first - 1]); hit[b] = change[n - first - 1]
+        if hit[b] > 2 * np.median(change): late.append((n - f) / 24 * 1000)
 if hit:
     typical = np.median(change)
     print(f"change on a drum {np.mean(list(hit.values())):.2f}, normally {typical:.2f}: {np.mean(list(hit.values())) / max(typical, 1e-3):.1f} times (aim for 2)")
+    if late: print(f"seen after the drum: median {np.median(late):+.0f} ms, nine of ten between {np.percentile(late, 5):+.0f} and {np.percentile(late, 95):+.0f} ms (good: -60 to +30)")
     print("drums that do not show:", [b for b, v in hit.items() if v < 1.2 * typical])
 print("almost still from frame:", [first + 1 + int(i) for i in np.where(change < 0.004)[0]][:40])
 per = [(round(float(beat[min(i, len(beat) - 1)]), 1), float(flashes(light[i:i + 25]))) for i in range(0, max(1, len(light) - 24), 6)]

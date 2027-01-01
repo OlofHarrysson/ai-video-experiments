@@ -383,6 +383,14 @@
    "takes": 2,
    "prompt": "Text “出口?” (Chinese and Japanese: exit?), written exactly and correctly. A long, completely dark corridor; at its end, over nothing, hangs the lit green sign of an emergency exit, large, with the characters 出口 and a question mark in clean, heavy white strokes; its green light runs along the floor, the ceiling and the walls towards us. Under the sign there is no door, only the red full stop on the wall."
   },
+  "where_rich": {
+   "style": "light",
+   "takes": 3,
+   "prompt": "Text “WHERE IS IT?”. Image 1 is an earlier picture of this film the client likes very much (its words are WHO'S IN CONTROL?): keep its world exactly: the huge, slanted, swelling letters of pearly white, softly glowing glass with their sharp, flame-like points, the deep purple darkness, the glossy floor, and the smooth ribbons of magenta, cyan and white light. Now draw WHERE IS IT? in it, in two lines, WHERE above IS IT?, filling the frame. From the feet of the letters run the ribbons of light, all to one single point at the lower right: the glowing red full stop, which at the same time is the point of the question mark. So every line in the picture shows where it is.",
+   "refs": [
+    "../end-9/output-takes/../../end-10/output-takes/who_rich-1.png"
+   ]
+  },
   "nothing_white": {
    "style": "day",
    "takes": 3,

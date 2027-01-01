@@ -1,0 +1,201 @@
+"""The other moments of each picture (see tools/moments.py): python3 moments.py writes moments.json."""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+P = lambda name: f"../end-9/output-takes/{name[2:]}.png" if name.startswith("9:") else f"../end-10/output-takes/{name}.png"
+M = {
+ # 16-37
+ "no_first": ("no_first-2", [
+  "the light inside the letters is off: N and O are only dark glass blocks that can just be made out against the black, there is no beam and no light on the floor.",
+  "only the N is lit, as bright as in image 1, with its own small pool of light on the floor; the O is still dark glass and there is no beam."]),
+ "page": ("said_end_page-2", [
+  "the page lies flat and closed: the whole creamy page is smooth up to all four edges of the frame, nothing of the blue below can be seen, the sentence stands in exactly the same place.",
+  "the page is being turned: its right side has lifted far up and bends over towards the left in one big, smooth, shining curve whose underside is creamy white too; END already stands almost upright and is bent with the paper; a broad area of bright blue has opened on the right.",
+  "the page is almost over: it stands as one high, steep wave at the left third of the frame, we see mostly its empty underside and its glowing edge; the rest of the frame is the saturated blue below."]),
+ "page8": ("said_end_page-2", [f"the page is being turned, step {i} of 7 of one even, flowing movement, as a fast camera would catch it. The sheet bends over from the lower right corner and its right edge towards the upper left. In this step the fold line (the highest, rounded part of the bending sheet) crosses the middle of the frame at {x} percent of its width; right of it we see the saturated blue below with the soft shadow of the sheet, at the fold the smooth, creamy, empty underside of the paper; left of it the page still lies as it did. The black letters are printed on the paper: where the sheet bends, they bend with it, and where it has been turned over, they are gone from sight." for i, x in enumerate((88, 76, 64, 52, 40, 28, 14), 1)]),
+ "talking_mic": ("still_talking-1", [
+  "the wall is empty: none of the words are there, neither on the wall nor in the reflection on the floor; only the violet wall with its glow along the floor, and the microphone.",
+  "the wall is empty as well, and its light is almost off: a deep, dark violet room with only the thin glowing line where the wall meets the floor, and the black outline of the microphone."]),
+ "quiet": ("9:quiet-1", [
+  "there is no finger: the gap between QU and ET is empty and shows the face behind. The mouth is wide open, shouting, lips stretched, the inside of the mouth dark violet.",
+  "there is no finger: the gap between QU and ET is empty and shows the face behind. The mouth is half open in the middle of a word, the upper teeth just visible.",
+  "the mouth is almost closed. The finger is on its way up: only its tip has come into the picture, in the gap between QU and ET, its nail at the height of the lower third of the letters."]),
+ "nothing": ("nothing_white-2", [
+  "the wall is completely smooth, even and white with the same soft light: no letters, no small line of text, no bulges at all.",
+  "the wall is smooth; only the small line I TRY TO SAY is there, in the same place and size as in image 1; NOTHING is not there at all."]),
+ "prism": ("like_this-1", [
+  "there is no light yet: no white ray, no small line of text, no rainbow. Only the clear glass prism with faint edges; the letters T H I S are unlit black glass that can just be made out; the floor is black.",
+  "the thin white ray with its small line of text comes in from the left and hits the prism, whose edges shine white; but nothing comes out yet: there is no rainbow and T H I S are unlit black glass.",
+  "image 1 at far too much power: the rainbow and the letters glow overbright and wide, with white-hot cores in every stripe and long coloured streaks over the floor."]),
+ # 37-48
+ "exit": ("9:exit-2", ["the light is off: black, only the faintest dark green hint of the letters E X I T."]),
+ "quit": ("quit_switch-1", [
+  "the big rocker of the switch has been flipped to the other side: now its left end with the Q is pressed deep down into the frame and its right end with the T stands up high, with a thick, visible edge and a new, longer shadow; the letters are tilted with the rocker.",
+  "the rocker is exactly in the middle of flipping: it lies level, slightly blurred by its own speed."]),
+ "cancel": ("cancel_paint-1", [
+  "no paint at all yet: all six glossy black letters C A N C E L stand free on the pink wall, with the same hard shadows as the last three letters have.",
+  "the thick turquoise paint has just begun to roll in from the left edge: it covers only the C; its glossy, bulging front edge stands right behind the C. A N C E L are free, glossy black, with their shadows.",
+  "the paint has rolled on over two more letters: everything up to and including the second E is covered, bulging under the paint; only the L is still free and black.",
+  "the paint covers the whole wall from edge to edge: CANCEL is only a soft relief of six letters under glossy turquoise paint."]),
+ "undo": ("undo-1", ["the light trails are gone: no light in the letters at all; where they were, only the faint, dark grey track of an empty mountain road in the shape of the word; the mountains lie in deep blue night."]),
+ "esc": ("esc-1", [
+  "the key is being pressed: the whole big key with its letters has sunk about a tenth of the picture's height deeper between its neighbours, the gap under it is closed, and turquoise light bursts out flat and bright on all sides along the floor.",
+  "the light is off: the key, its letters and its neighbours are dark, only faint grey-turquoise edges can be seen."]),
+ "abort": ("abort_chute-2", [
+  "the parachute has not opened yet: it is a long, narrow, tightly crumpled, fluttering bundle of orange and white cloth that streams diagonally through the frame from the grip at the lower right to the upper right, in the open blue sky; no readable letters, only torn pieces of them in the folds.",
+  "the parachute is just opening: the cloth is billowing out on the left, half its final size, with deep wild folds; the word ABORT is crumpled in them and only partly readable."]),
+ "close": ("close-1", ["the two halves of the steel door are completely shut: no slit, no pink light between L and S, only a hairline of pink along the joint; the floor is dark."]),
+ "ctrl": ("ctrl_c-1", ["the white plus sign is not there and its light is off: between the two blue blocks there is only darkness."]),
+ "log_out": ("log_out_sky-2", []),
+ "break_it": ("break_it-2", [
+  "before the blow: all letters are whole, solid, unbroken black steel; there are no cracks and no yellow light, only a dim grey light from above on their tops; the floor is almost black.",
+  "the blow goes on: the cracks have opened much wider, the letters have burst into several big pieces each that are flying apart with yellow light blazing out between them; the word can still just be read."]),
+ "off": ("off-1", ["all the bulbs are off: the letters are the same brass shells with rows of dark, grey glass bulbs in front of black, only faint cold glints on the metal; the floor is black."]),
+ "shut_down": ("9:shut_down-2", ["the light is off: black; only the thin bright line on the floor is still there, and the letters can just be made out as dark brown shapes."]),
+ # 104-128
+ "control_a": ("control_1-2", [
+  "the knob is turned all the way back and the hand has only just taken hold of it, its wrist turned further to the left; all the letters are dark, unlit, only just visible as dark bronze shapes; the floor is black; the hand has only a faint turquoise edge light.",
+  "the knob has been turned a quarter of its way, the hand has turned a little with it; only the word I'M glows, weakly and deep orange; IN and CONTROL are still dark.",
+  "the knob has been turned half of its way, the hand has turned with it; I'M IN glows warm and bright, CONTROL is just beginning to glow deep orange from its left side."]),
+ "control_b": ("control_2-3", [
+  "the hand still holds the knob at the lower right, its fingers around it; the light is warm and golden but not blinding: the wall is deep amber, the letters glow clearly.",
+  "the hand has just let go, as if it had burnt itself: fingers spread, a hand's width above the knob; the light has become much brighter.",
+  "the hand is gone; everything is almost swallowed by white light: wall and floor are blinding white, the letters are only pale yellow outlines."]),
+ "im_in": ("im_in-1", [
+  "the glass box is not there: the tall white letters I'M IN stand free in the dark on the reflecting floor, lit white, without any turquoise.",
+  "the glass box is coming down over the letters from above like the glass cover of a museum case: its lower edge is at half the height of the letters; its edges shine; the turquoise light only begins where the glass is."]),
+ "locked": ("locked_in-1", [
+  "nothing blocks the keyhole: it is a bright light-blue keyhole-shaped opening. There are no letters on the floor: only the bright light-blue fan of light on the floor and the dark around it.",
+  "the keyhole is completely blocked and dark: the whole room is black, only a hair-thin blue ring of light shows the edge of the round part of the keyhole."]),
+ "puppet": ("9:puppet-1", [
+  "the red disc behind the hand is gone too: behind the hand is only black. The hand has pulled up its thumb side: the strings on the left are pulled up, so that WHO'S has been jerked up and hangs crooked, higher than the rest; IN and CONTROL? hang slack and tilted, lower. The fingers have moved to fit.",
+  "the red disc behind the hand is gone too: behind the hand is only black. The hand has pulled up its little-finger side: the strings on the right are tight, CONTROL? has been jerked up and hangs crooked, higher than the rest; WHO'S IN hangs slack and tilted, lower. The fingers have moved to fit.",
+  "the red disc behind the hand is gone too: behind the hand is only black. All fingers have let go: the hand is open, the strings are slack curves, and all the letters have tumbled into a heap along the lower edge, each turned a different way, still whole."]),
+ "you_could": ("you_could-2", [
+  "there is no shadow of a person on the wall: the wall is evenly lit by the warm light with all the words in it, the switch on the right.",
+  "the shadow of the person is only just coming in from the left edge of the frame: its shoulder and the edge of its head; the rest of the wall is lit.",
+  "the shadow has come close: bigger, further to the right, and its long arm reaches over the words along the wall towards the switch; the shadow of its stretched finger ends a hand's width before the switch."]),
+ "why_dont": ("why_dont_you-1", [
+  "the big button is lit exactly as in image 1, but there is no hand behind the glass.",
+  "the big button is lit exactly as in image 1. The hand has come closest: its flat palm and all five fingertips press against the glass from behind, pale red and sharp where they touch, right beside the button, not on it.",
+  "the big button is not lit: dark red glass without any glow; the room is black and the letters can just be made out by thin grey edges; no hand."], {"but": " (except the big round button in the middle, which is part of the scene and stays as each moment says)"}),
+ # 128-157
+ "please": ("9:please-1", [
+  "the praying hands are apart: both hands stand a good way from each other, each leaning outwards, palms facing; P L E on the left and S E on the right have moved outwards with them, towards the edges of the frame; yellow shows between them.",
+  "the hands are just about to meet: a narrow yellow gap between the palms."]),
+ "help_snow": ("help_snow-2", []),
+ "pull_out": ("pull_out-2", [
+  "the letters do not stick out at all: they lie flat and black in a dark wall, and only a hair-thin line of orange light shows around their edges.",
+  "the letters have come out halfway: their black faces are smaller than in image 1, the shining violet and orange sides behind them are only half as long."]),
+ "cut": ("cut-1", [
+  "nothing is cut: all the glass letters CUT THE POWER are fully lit in turquoise from left to right, top to bottom; there is no diagonal line.",
+  "everything is off: all the letters are dark, clear glass with faint turquoise edges; there is no diagonal line."]),
+ "burn": ("burn_paper-3", [
+  "the sheet of blue paper is still whole and clean, evenly lit from the front; no letters, no holes, no scorching, no rays of light.",
+  "the very first instant: at the places where the letters will be the paper turns brown from behind, and a few small glowing holes with white-yellow edges have just opened inside the strokes; the words can only be guessed.",
+  "half burnt: every letter is open in the middle of its strokes and can already be read, but the strokes are only half as wide as in image 1, with bright white-yellow glowing edges that are eating outwards; sparks fly off.",
+  "far too much: the holes have grown into each other, most of the paper between the letters is gone, only scorched, glowing, curling scraps of blue paper hang in front of a wall of orange fire."]),
+ "screen": ("screen-1", [
+  "the screen is whole: one flat, shining blue glass screen with the words BREAK THE SCREEN in white; no cracks, no hole, no gaps.",
+  "the very instant of the blow: the screen is still in place, but a fine, dense, bright star of cracks runs from the middle to all edges.",
+  "a moment later: the shards are flying towards the camera, turned in space, big and sharp, with pieces of the white letters on them and blue light on their edges; the black behind them is open."]),
+ "tape": ("finish_tape-2", [
+  "the ball is not there yet and the white finishing tape is stretched straight and taut across the track, from the left edge of the frame to the upper right corner, with the words I WAS FINISHED readable on it and its shadow on the ground.",
+  "the ball is gone; the tape has been torn in two: both ends whip through the air to the left and to the right, with pieces of the words on them."]),
+ "answer": ("answer-1", [
+  "the suitcase is closed and the room is dark: only a thin golden line of light comes out of the gap between its lid and its bottom; the letters can only just be made out as black shapes.",
+  "the suitcase is open only a hand's width: a flat golden fan of light comes out of it and lights the lower half of the wall behind THE ANSWER."]),
+ "smear": ("9:smear-3", [
+  "the face is whole and clean, an invented person who looks straight at us; nothing is smeared; the big thumb is only just coming in from the right edge and does not touch the face yet.",
+  "the thumb has wiped over the right half of the face only: one broad smear begins there; the left half of the face is still clean.",
+  "the thumb has wiped everything: the whole head is only broad, horizontal, black and white smears on the pink; the thumb has reached the left side of the shape."]),
+ "enough": ("enough-2", [
+  "all the letters of ENOUGH? are empty clear glass vessels with only thin green light along their edges; there is no liquid and no puddle.",
+  "the letters are half full: luminous green liquid stands in every letter up to half its height, with a tilted, moving surface and small bubbles; no puddle.",
+  "every letter is full to the brim, the liquid bulges over the upper edges and the first thick tongue is just starting to run down from U and G; no puddle on the floor yet.",
+  "far too much: thick green liquid pours down over all the letters and the floor is one rising, shining green flood that already stands a third of the way up the letters."]),
+ "sleep": ("9:open_eye-1", [
+  "the eye is closed: the upper and the lower lid meet in one curved line of dark lashes; both fingertips only rest on the lids. The words are in the same place.",
+  "the fingertips have pulled the lids a third of the way open: a narrow slit of the pale violet eyeball shows; no iris, no pupil.",
+  "the lids are as wide open as in image 1; the eyeball is empty: only pale violet with its fine veins, no iris, no pupil."]),
+ "no_big": ("9:no-3", []),
+ "one_more": ("one_more-1", [
+  "all light is off: the words are unlit dark amber glass, the seven number tubes are dark with only thin grey wires; faint cold edges on the glass.",
+  "the words are lit as in image 1, and the seven number tubes now show 9 0 0 0 0 0 0, glowing brighter than before."]),
+ "million": ("million-1", [
+  "there are no words: the sea of small golden lights runs unbroken over the whole plain to the horizon."]),
+ "where": ("where_rich-1", ["the light is off: the letters are dark, glossy glass with thin violet edges, and the coloured light trails on the floor are not there."]),
+ "not_here": ("where-1", [
+  "the whole wall is evenly lit by the same warm light, without any circles: all the words on it can be seen at once in the same places: WHERE IS IT? at the top, NOT HERE, NOT THERE.",
+  "the whole wall is in the dark: no circles of light; the words are only just visible as darker shapes on dark green."]),
+ "like": ("like-1", [
+  "there are no hands behind the glass: only the words and the soft pink and turquoise light.",
+  "the hands are further back behind the frosted glass: two big, soft, blurred shadows of hands that are just coming towards us."]),
+ # 158-170
+ "watching": ("9:watching-1", [
+  "the eye is shut: the lid with its lashes is down; there are no words at all, everything else is black.",
+  "the eye is half open; there are no words at all, the rest of the frame is black.",
+  "the eye is as wide open as in image 1, but there are no words at all: the rest of the frame is black."]),
+ "funny": ("funny-1", ["the light is off: the curved band of letters is dark, only just visible by thin yellow edges; the floor is black."]),
+ "laughing": ("laughing-1", ["there are no words and no light on the seats: only the rows of dark violet empty seats in the dim theatre."]),
+ "talking": ("talking-1", [
+  "the shadow animal has its mouth closed: a long closed snout; the real hand at the lower left has its fingers closed to fit; there are no words on the wall, only the orange light.",
+  "the shadow animal has its mouth half open; the real hand fits; there are no words on the wall, only the orange light.",
+  "the shadow animal has its mouth as wide open as in image 1; there are no words on the wall, only the orange light."]),
+ "out": ("9:let_me_out-3", [
+  "the pink rubber skin is still completely smooth and taut, with only the faintest soft shading where the letters will press; no hands.",
+  "from behind, the first soft bumps press into the skin: the letters LET ME and UT can be guessed as low, blurred hills, and in the two corners fingertips just begin to show.",
+  "letters and hands press much harder than in image 1: the skin is stretched thin and shiny over sharp letter edges and over every finger joint, with long tight folds between them, as if it will tear in the next instant.",
+  "one instant later the whole skin has snapped back: letters and hands are only shallow, trembling dents, with round waves running outwards through the skin."]),
+ "no_door": ("no_door-2", [
+  "the light behind the letters and in the frame is off: the letters are dark blue, unlit shapes on a dark wall.",
+  "the whole sign with its letters has swung open to the left like a door on its left edge, seen at a steep angle; behind it, lit by the same cold light, is nothing but a bare, closed concrete wall."]),
+ # 170-184
+ "too_loud": ("too_loud-1", ["the loudspeaker has thrown its cone towards us: the letters bulge out much further, are bigger and bent more strongly around the middle, with longer sides; the whole picture is a little blurred towards its edges by the vibration."]),
+ "game_over": ("game_over-2", [
+  "the word is whole: GAME OVER stands complete, built of its glowing cubes; no cube is missing, none is falling, none is in the foreground.",
+  "the word is coming apart: the R and the E and half of the V have burst into dozens of glowing cubes that fly towards the camera, some of them very big and blurred in the foreground."]),
+ "me_shadow": ("9:me_shadow-2", ["the light stands higher: the black shadow NOT ME on the wall is much shorter and smaller, just above the small white ME."]),
+ "upside": ("upside-1", []),
+ "gone": ("gone_sand-1", [
+  "the word is whole: GONE stands complete in solid sandstone, sharp edges, no sand in the air.",
+  "almost everything is gone: only the left half of the G still stands; the other letters are low stumps of sand from which long veils of glowing sand blow to the right."]),
+ "loop": ("loop-2", ["the light is off: the tube is clear, dark glass with faint grey reflections; the floor is black."]),
+ "lights_out": ("9:lights_out-2", ["just before: all lights are on, the letters LIGHTS OUT stand in blinding white light on white, with pale grey edges."]),
+ "scream": ("scream-1", []),
+ "fall": ("9:fall-1", []),
+ "sink": ("sink_sea-3", [
+  "the letters stand much higher out of the water: only their lowest quarter is under water.",
+  "the letters have gone under completely: the whole word SINK is under water, seen through green water, with rows of bubbles rising from it; above the surface is only the yellow sky."]),
+ "burnt": ("burnt_out-2", ["the filament has burnt out: the letters are thin, dark grey, broken wire, a little white smoke curls in the bulb; only a faint warm gleam on the glass."]),
+ "who_am_i": ("who_am_i-2", ["the person is not there: between AM and the question mark is an empty place."]),
+ "hold_on": ("hold_balloon-2", ["the string has slipped out of the hand: the hand reaches after it with stretched fingers, the end of the string and the balloon letters have risen a little towards the upper right."]),
+ "let_go": ("let_go_rich-1", ["the pointed claws of the letters have let go: they have sprung back outwards, away from the middle, and leave a big empty dark space there."]),
+ "lost": ("9:marbles-3", ["the head is whole: the upper part of the skull sits exactly on the head, without any gap."]),
+ "echo": ("9:echo-3", ["there is no echo: only the flat pink letters ECHO on black, without any violet or blue copies behind them; the O is an open ring."]),
+ "nobody": ("9:nobody-2", []),
+ "stuck": ("stuck-1", ["the two white walls stand further apart: there is clear air on both sides of the letters, which are not squeezed yet and a little loosely stacked."]),
+ "whos_there": ("9:whos_there-3", ["the door is shut: no light; the letters are only just visible as very dark violet shapes; where the door is, only a hair-thin pink line."]),
+ "too_late": ("too_late-1", ["the last light is gone: deep blue-violet night, the letters are black against it, with one thin dark red line along the horizon."]),
+ "record": ("round_record-1", []),
+ "hush": ("hush-1", []),
+ "snap": ("snap-1", ["the tube is whole: the N and the A are connected by one unbroken, softly curved glowing tube; nothing is broken."]),
+ "blank": ("blank-2", []),
+ # 184-192
+ "konets": ("konets-1", ["the light is off: black; the letters can only just be made out by thin turquoise edges."]),
+ "museowo": ("museowo_sheet-2", ["the cloth has nothing behind it: it hangs in smooth, loose, empty folds; no letter shapes press through."]),
+ "ting": ("ting_pool-2", []),
+ "chukou": ("chukou-1", ["the sign is off: a dark box whose writing can only just be made out; the corridor is almost black, with one faint green gleam on the floor."]),
+ "geuman": ("geuman-1", ["the light is off: the letter shapes are dark, clear glass with faint green edges."]),
+ "wan": ("wan_sky-2", ["the sky is empty: only the deep blue gradient, no cloud."]),
+ "kkeut": ("kkeut_cut-3", []),
+ "jiuming": ("jiuming-2", ["the light is off: the letters are dark bronze shapes that can only just be made out; the floor is almost black."]),
+ "kietakunai": ("kietakunai-1", ["the light is off: all the letters are dark red-violet glass with thin edges; the floor is almost black."]),
+ "tasukete": ("tasukete_rich-2", ["there is no writing: only the deep blue space with its dark reflecting floor."]),
+ "tomaranai": ("tomaranai_rich-1", ["the light is off: the letters are dark, clear glass with thin golden edges, the floor is black."]),
+ "owari": ("owari_rich-1", ["there is no writing: only the empty background with its light."]),
+}
+if __name__ == "__main__":
+    json.dump({k: {"from": P(a), "moments": m, **(x[0] if x else {})} for k, (a, m, *x) in M.items()}, open(HERE / "moments.json", "w"), ensure_ascii=False, indent=1)
+    print(len(M), "pictures,", sum(len(v[1]) + 1 for v in M.values()), "drawings")
