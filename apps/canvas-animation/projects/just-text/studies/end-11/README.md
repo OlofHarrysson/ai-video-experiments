@@ -3,7 +3,7 @@
 The whole film in the look Olof chose: letters as lamps, holes, glass, shadows and paint in lit rooms, and a red full stop that runs away through all of them. 1:35, 97 scenes, cut to the song.
 
 - **From:** the numbered pictures in [end-10](../end-10/README.md). His verdict on them: "Okay I think this looks much better. I like a lot of these", brush words "deep more than the simple", motion "looks pretty good but maybe there are a couple of things we can improve on later". All his words: [learning journal](../../../../../../docs/olof-learning-journal.md).
-- **Look at it** (local, not in Git): `output-film/the-end-v4-2.mp4`. The first complete version, without the changes listed below, is `output-film/the-end-v4.mp4`.
+- **Look at it** (local, not in Git): `output-film/the-end-v4-4.mp4`. The first complete version, without the changes listed below, is `output-film/the-end-v4.mp4`.
 
 ## What happens
 
@@ -67,9 +67,21 @@ cd ../film && uv run --no-project --with opencv-python-headless,numpy,OpenEXR py
 - **The end had two endings** and its fastest place too early. Now the speed goes up to one picture a frame, then VOID stands still, and the counter gets its last laugh.
 - LOG OUT stands still before the dot gets away; the wolf shuts its jaws and the sentence goes on without it; I CAN'T STOP starts in the dark with the dot striking the line; 9 000 000 stays long enough to be read.
 
+## The third pass
+
+Every frame was looked at, one by one, and then Astra once more at the whole film. Its word on the last twenty seconds: yes. Changed since then:
+
+- **What tore or jumped between two drawings now moves as a shape:** the hand on the knob, the shadow's arm, the lids of the eye, the thumb that rubs out, the liquid of ENOUGH, the letters that burn.
+- **The Chinese and Japanese words are written by a brush.** Their strokes were measured in the pictures, and every hair of the brush ends at a place of its own.
+- **Nine gestures got one change that is seen at a glance.** I TRY TO SAY stands square on the wall before the camera tips over. CANCEL is covered by paint with a thick lip that climbs over the letters. In ME one piece of glass is knocked out of the M, sticks in the E and leaves a hole. The finger touches the button, curls up and pulls back. The plug lands on its own two pins beside the empty socket. The upper half of CUT slides off along the cut. THE ANSWER burns above a case that is shut again. The wolf shuts its jaws and the sentence goes on without it. SCREAM opens its mouth until the camera falls down the throat, into the tunnel of the next scene.
+
 ## Worth knowing next time
 
 - The drawings hold more than a dark scene shows. Taking the light apart into the red of the lamp and the white of the metal, each with its own strength, was worth more than any new picture.
 - A light that follows the voice reads as intention; a light that pulses on beats nobody hears reads as a mistake.
 - One good idea a scene, told by one change that is seen, beats three small movements.
-- Motion blur needs as many samples as a thing moves pixels, divided by two; fewer leave combs.
+- A gesture that did not read was mostly helped by taking something away at that instant: a gap between the jaws and the words, an empty socket, a missing piece of glass.
+- Motion blur needs one sample for every 2.5 to 3 pixels of the longest way anything goes while the shutter is open, counted anew for every frame; fewer leave combs.
+- Calculated in-between pictures (FILM) tear where something appears, disappears or goes far. Better there: move the layers yourself, give every place its own moment (a map of "when"), or just cut. At 24 pictures a second two drawn moments in a row already read as movement.
+- A lamp that is turned down gets deeper in colour. Multiplied down it goes grey (`ember` in `engine.py`).
+- The image tool can also change a frame of the film itself: put it in `output-guides/`, order it under `E` in `moments.py`, and the answer has the same light and the same place.

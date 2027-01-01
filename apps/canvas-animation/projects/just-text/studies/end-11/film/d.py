@@ -151,7 +151,7 @@ class Cut(Shot):
         if b > .95:
             way = abs(s.slip(b + .047)[0] - s.slip(b)[0]) + 1800 * math.radians(abs(s.slip(b + .047)[1] - s.slip(b)[1])); k = int(clip(way / 2.5, 1, 40)); return sum(s.halves(b + .047 * (i + .5) / k, top, low) for i in range(k)) / k
         im = mix(low, top, up)
-        if f < 1: im = mix(lit, im, np.maximum(gone, up * (u < f)))
+        if f < 1: im = im + (lit - im) * ember(1 - np.maximum(gone, up * (u < f)), 4., 1.6, 1.)
         edge = np.exp(-(d / (3.5 + 16 * hit(b, .5, .5))) ** 2) * (u < f) * hit(b, .55, .55) * 5.; return im + edge[..., None] * np.float32([.75, 1., 1.])
     def halo(s, b): return both(part(b, .96, .04)) * (b < 1.)
     def ball(s, b):
@@ -743,7 +743,7 @@ class Talks(Shot):
     def look(s, b):
         x, y = grid(); wall = between(s.name, s.jaw(b)); small = Cam(s.ROOM, 0, 0, 0, 0, 1080).m(); still = sum(b >= s.since(j) + (.13 if j < 3 else .09) for j in range(10)); grows = still < 10 and b + .047 > s.since(still); D = np.abs((s.group(b + .047) - s.group(b)) @ F([[430, 1060], [560, 560], [1, 1]])).max()
         n = int(clip((D + grows * (190 if b < 1.4 else 70)) / 3, 1, 90)); ink = sum(s.ink(b + .047 * (i + .5) / n, still) for i in range(n)) / n
-        return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (1 + .5 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - .985 * ink)[..., None]
+        return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (.90 + .22 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - .985 * ink)[..., None]
     def ball(s, b):
         x, y, r = s.place(); k = s.ROOM
         if b < .24: return s.travel(b, (x * k, 1080 - (1080 - y) * k, r * k), 0, .24)
