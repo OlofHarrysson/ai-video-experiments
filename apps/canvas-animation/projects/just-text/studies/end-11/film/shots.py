@@ -8,6 +8,7 @@ from a import *
 from b import *
 from c import *
 from d import *
+from e import *
 from rooms import Room
 
 
@@ -23,6 +24,7 @@ class Typed(Shot):
 class Typed0(Typed): at, part = (0, 16), 0
 class Typed48(Typed): at, part, last = (48, 8), 48, (391, -40, 22)  # it falls out at the bottom and comes in again from above
 class Typed84(Typed): at, part, last = (84, 20), 84, (-40, 503, 22)  # it runs out on the right and comes in again from the left
+class Typed192(Typed): at, part = (192, 20.4), 192
 
 
 class Train(Room):
@@ -37,7 +39,7 @@ class Halt(Room):
     at, scene = (41, 1), "halt1"
 
 
-ORDER = [Typed0, No, Page, Train, Talking, Quiet, Nothing, Prism, Exit, Quit, Cancel, Undo, Halt, Esc, Abort, Close, Ctrl, LogOut, Break, Off, ShutDown, Stop, Typed48, CantStop, Ribbon, Me, Typed84, *LIST_C, *LIST_D]
+ORDER = [Typed0, No, Page, Train, Talking, Quiet, Nothing, Prism, Exit, Quit, Cancel, Undo, Halt, Esc, Abort, Close, Ctrl, LogOut, Break, Off, ShutDown, Stop, Typed48, CantStop, Ribbon, Me, Typed84, *LIST_C, *LIST_D, *LIST_E, Typed192]
 LIST, before = [], Fixed(1010, 540, 890)
 for c in ORDER:
     LIST.append(c(before)); before = LIST[-1]

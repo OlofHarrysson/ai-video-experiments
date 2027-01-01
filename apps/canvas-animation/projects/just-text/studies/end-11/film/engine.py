@@ -449,9 +449,11 @@ def shoot(s, frame):
         return cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_AREA if math.hypot(m[0, 0], m[0, 1]) < .8 else cv2.INTER_CUBIC, borderMode=s.edge)
     if all(c.same(cams[0]) for c in cams): x = view(cams[0]).copy()
     else: x = sum(view(c) for c in cams) / len(cams)
-    balls = [s.seen(b0 + db * s.shutter * end * i / 23) for i in range(24)]; d = s.dim(b0); k = (1 - s.halo(b0)) * s.glow * d
+    where = lambda n: [s.seen(b0 + db * s.shutter * end * i / (n - 1)) for i in range(n)]; balls = where(24); d = s.dim(b0); k = (1 - s.halo(b0)) * s.glow * d
+    far = sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(balls, balls[1:])) / max(1.5, .16 * min(p[2] for p in balls))
+    if far > 24 and d > 0: balls = where(int(min(far, 140)))  # a fast small ball leaves a line and not a string of beads
     if k > .01:
-        bx, by, r = balls[12]; gx, gy = grid(); g = (k * .5 / (1 + (np.hypot(gx - bx, gy - by) / max(r, 4.) / 1.6) ** 2))[..., None]; x += g * (.06 + .5 * np.minimum(luma(x)[..., None], 1.)) * RED
+        bx, by, r = balls[len(balls) // 2]; gx, gy = grid(); g = (k * .5 / (1 + (np.hypot(gx - bx, gy - by) / max(r, 4.) / 1.6) ** 2))[..., None]; x += g * (.06 + .5 * np.minimum(luma(x)[..., None], 1.)) * RED
     if max(abs(p[0] - balls[0][0]) + abs(p[1] - balls[0][1]) + abs(p[2] - balls[0][2]) for p in balls) < .05: balls = balls[:1]
     if balls[0][2] > 0 and d > 0:
         got = ball_layer(balls, None if s.flat else s.cut(), d)
