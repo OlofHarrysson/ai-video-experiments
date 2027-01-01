@@ -2,7 +2,7 @@
 import engine as N  # N.W, N.H, N.K: the size of the canvas that is being drawn on
 from engine import *
 from c import keys
-from rooms import Room
+from rooms import Room, gleam
 
 
 def last(b, *beats):
@@ -165,40 +165,9 @@ class Cut(Shot):
         h = last(b, 0, .5, 1., 1.36); k = hit(b, h, .3); x, y = quake(b, h, {0: 4, .5: 8, 1.: 9, 1.36: 20}[h], 45); return Cam(1.008 + .045 * k * (h != 1.), x, y, (-.5 if h == 1.36 else 0) * k)
 
 
-class Burn(Shot):
-    """The words burn themselves through blue paper, one line on every drum."""
-    name, at, bloom, near = "burn", (134.75, 2.25), .07, 3.
-    edge = cv2.BORDER_REPLICATE
-    def line_(s, b, start, long): t = part(b, start, long); return 4 + 20 * t ** .8
-    def look(s, b):
-        x, y = grid(); pos = [s.line_(b, .0, .9), s.line_(b, .25, .9), s.line_(b, .75, 1.)]; hard, wide = [], []
-        low_ = 662 - 50 * np.clip((np.abs(x - 940) - 455) / 40, 0, 1)  # the S and the last R reach higher up than the letters between them
-        for soft, w in ((26, hard), (330, wide)): a, c = ramp(y - 346, soft), ramp(y - low_, soft); w += [a, (1 - a) * c, (1 - a) * (1 - c)]
-        im = 0.
-        for p, h, w in zip(pos, hard, wide):  # every line has its own time; the light around them flows together
-            p = min(p, 23.999); q = s.scorch((p - 3.2) / 4.8) if p < 8 else mix(between(s.name, math.floor(p)), between(s.name, math.floor(p) + 1), p - math.floor(p)) if p < 23.9 else pic(s.name, 0); low = blur(q, 48); im = im + low * w[..., None] + (q - low) * h[..., None]
-        fire = np.clip((im[..., 0] - 1.15 * im[..., 2] - .12) * 3, 0, 1)[..., None]; hot = im * fire; n = .5 + .5 * noise(46, b, 13); g = .1 + .3 * n + .55 * hit(b, last(b, 0, .25, .75, 1.25, 1.75), .4) + 1.2 * into(part(b, 1.7, .6))
-        flick = s.own("flick", lambda: [blur(np.random.default_rng(q).random((N.H, N.W)).astype(F), 40) for q in (1, 2, 3)]); w = [max(0., math.sin(b * 21 + q * 2.1)) for q in range(3)]; f = sum(a * k for a, k in zip(flick, w)) / sum(w); f = np.clip((f - .5) * 26 + .5, 0, 1)[..., None]
-        im = im * (1 - .25 * fire * (1 - f)) + hot * (g + .5 * f) * F([.35, 1.15, .2]); ray = rays(hot * F([1., .9, .2]), 960, -260, 1.5 + .4 * part(b, 1.7, .5), .8); return rim(im * (1 - .35 * np.minimum(ray[..., :1], 1)) + (.34 + .3 * n + .6 * into(part(b, 1.7, .6))) * ray) + s.sparks(b)
-    SEEDS = (419, 112), (775, 304), (1494, 154), (534, 401), (1270, 517), (168, 817), (1051, 876)
-    def scorch(s, t):
-        """The paper turns brown along the letters, outward from the seven places where it will catch fire."""
-        def make():
-            x, y = grid(); d = np.min([np.hypot(x - u, (y - v) * 1.6) for u, v in s.SEEDS], 0); r = np.random.default_rng(3); n = sum(blur(r.standard_normal((N.H, N.W)).astype(F), q) * q for q in (5, 14, 40)); return np.clip(d / 560, 0, 1) * .8 + .16 * n / n.std() * .5 + .1
-        return mix(between(s.name, 0), between(s.name, 8), np.clip((t * 1.45 - s.own("order", make)) / .38, 0, 1) * both(min(1, t * 1.6)))
-    def sparks(s, b):
-        """Burning flakes that rise out of the lines."""
-        lay = np.zeros((N.H, N.W, 3), F); r = np.random.default_rng(7)
-        for i in range(190):
-            t0, row = r.uniform(.1, 2.1), r.integers(0, 3); x0 = r.uniform(*((360, 1560), (500, 1380), (80, 1780))[row]); y0 = (230, 560, 900)[row] + r.uniform(-90, 90); vx, vy, sw, ph, size, life = r.uniform(-130, 130), r.uniform(-950, -380), r.uniform(10, 46), r.uniform(0, 6), r.uniform(1.2, 3.6), r.uniform(.3, .8)
-            t = b - t0 - (0, .2, .7)[row]
-            if not 0 < t < life: continue
-            p = lambda q: (x0 + vx * q + sw * math.sin(ph + q * 9), y0 + vy * q * (1 - .25 * q)); a, c = p(t), p(t + .045); k = (1 - t / life) ** .6 * 3.2
-            cv2.line(lay, tuple(int(v * N.K * 16) for v in a), tuple(int(v * N.K * 16) for v in c), (k, k * .42, k * .05), max(1, int(size * N.K)), cv2.LINE_AA, 4)
-        return blur(lay, 1.) + .5 * blur(lay, 7)
-    def halo(s, b): return both(part(b, .2, .2))
-    def cam(s, b):
-        h = last(b, 0, .25, .75, 1.25, 1.75); k = hit(b, h, .35); cy = {0: 180, .25: 500, .75: 820}.get(h, 540); x, y = quake(b, h, 6, 47); return Cam(1.01 + .05 * k + .03 * into(part(b, 1.25, 1.)), x, y, 0, 960, cy).back(.97)
+class Server(Room):
+    """BURN THE SERVER: racks as tall as towers, and BURN THE in flames above them. The dot is the last lamp that works."""
+    at, scene = (134.75, 2.25), "server"
 
 
 class Screen(Shot):
@@ -320,52 +289,9 @@ class Smear(Shot):
         h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .3); d = {0: 0, .5: -1, 1.: 1, 1.5: -1}[h]; j = part(b, .1, .3); return Cam(1.016 + .035 * k, 26 * d * k + 2.5 * noise(54, b, 11) * j, 2 * noise(55, b, 11) * j, -.8 * d * k)
 
 
-class Enough(Shot):
-    """Glass letters fill up to the brim with every drum, run over, and flood the floor. The dot floats on top until it is washed away."""
-    name, at, bloom, glow, near = "enough", (142, 2), .10, .55, 3.
-    TOP = [(40, 192), (250, 196), (420, 218), (620, 242), (890, 268), (1180, 292), (1440, 316), (1760, 326), (1920, 340)]; LOW = [(0, 372), (90, 398), (220, 452), (420, 512), (580, 602), (860, 716), (1070, 824), (1330, 912), (1600, 992), (1920, 1060)]
-    def full(s, b):
-        f = 0.
-        for h, v in ((.02, .45), (.5, .82), (.90, 1.03)):
-            if b >= h: t = b - h; f = f + (v - f) * (1 - math.exp(-t * 11) * math.cos(t * 15))
-        return f
-    def edges(s):
-        def make(): x, y = grid(); q = x[0]; return F(np.interp(q, *zip(*s.TOP)))[None], F(np.interp(q, *zip(*s.LOW)))[None]
-        return s.own("edges", make)
-    def level(s, b):
-        top, low = s.edges(); x = grid()[0][0][None]; sl = sum(math.exp(-(b - h) * 4) for h in (.02, .5, .90) if b >= h); return low + s.full(b) * (top - low) + sl * 7 * np.sin(x * .021 + b * 23) + 2 * np.sin(x * .05 - b * 17)
-    def look(s, b):
-        if b < 1.04:
-            empty, brim = pic(s.name, 1), pic(s.name, 3); x, y = grid(); top, low = s.edges(); lv = s.level(b); glass = s.own("glass", lambda: np.clip((brim - empty).max(2) * 5, 0, 1)); f = clip(s.full(b))
-            wet = ramp(lv - y, 3) * (y < low + 12) + f * np.clip((y - low - 12) / 40, 0, 1); im = mix(empty, brim, wet.astype(F)); line_ = np.exp(-((y - lv) / 4.) ** 2) * glass * (y < low); im = im + (line_ * (f < .99) * 1.6)[..., None] * F([.75, 1., .15])
-            return (im + s.bubbles(b, lv[0], low[0]) * (glass * (y < low) * (y > lv))[..., None]) * (1 + .5 * hit(b, last(b, 0, .5, 1.), .3))
-        im = s.pour(pic(s.name, 3), pic(s.name, 0), "first", part(b, 1.02, .46)) if b < 1.5 else s.pour(pic(s.name, 0), pic(s.name, 4), "all", part(b, 1.46, .38))
-        if b > 1.5:  # waves run over the floor
-            x, y = grid(); _, low = s.edges(); d = np.clip((y - low - 20) / 120, 0, 1) * part(b, 1.5, .2); u, v = 9 * d * np.sin(y * .05 + x * .012 - b * 26), 7 * d * np.sin(x * .016 + y * .03 + b * 31); im = cv2.remap(im, F((x + u) * N.K - .5), F((y + v) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        return im * (1 + .55 * hit(b, last(b, 1., 1.5), .35))
-    def pour(s, dry, wet, which, t):
-        """From one picture to the next along the way of the liquid: down the letters, and from their feet out over the floor."""
-        def make():
-            x, y = grid(); top, low = s.edges(); r = np.random.default_rng(4); n = sum(blur(r.standard_normal((N.H, N.W)).astype(F), q) * q ** 1.3 for q in (22, 55)); n = n / n.std()
-            if which == "all": down, out_, feet = (y - top) / (low - top), (y - low) / 430, low
-            else: feet = np.interp(x, (0, 640, 700, 900, 1010, 1100, 1920), (715, 744, 744, 860, 864, 864, 900)); down, out_ = (y - 300) / (feet - 300), np.minimum(np.hypot(x - 650, y - 744), np.hypot(x - 1010, y - 880)) / 720
-            return np.where(y < feet, .34 * np.clip(down, 0, 1), .34 + .66 * np.clip(out_ + .07 * n, 0, 1)).astype(F), ramp(feet - y, 12)
-        if t <= 0: return dry
-        way, floor = s.own(("way", which), make); m = np.clip((t * 1.16 - way) / .16, 0, 1); m = m * m * (3 - 2 * m); return mix(dry, wet, m) * (1 + 1.6 * (m * (1 - m) * floor)[..., None])
-    def bubbles(s, b, lv, low):
-        lay, r = np.zeros((N.H, N.W, 3), F), np.random.default_rng(9)
-        for i in range(150):
-            x = r.uniform(40, 1800); q = int(clip(x * N.K, 0, N.W - 1)); top, bot = lv[q], low[q]; t = (r.uniform(0, 1) + b * r.uniform(.7, 1.6)) % 1; y = bot + (top - bot) * t; cv2.circle(lay, (int(x * N.K * 16 + 40 * math.sin(t * 20 + i)), int(y * N.K * 16)), int(r.uniform(2.2, 6.5) * (.5 + x / 1900) * N.K * 16), (.35, .6, .05), max(1, int(1.6 * N.K)), cv2.LINE_AA, 4)
-        return lay
-    def halo(s, b): return 0.
-    def ball(s, b):
-        x, r = 1338, 23; lv = lambda q: float(s.level(q)[0, int(x * N.K)]) if q < 1.04 else 322.
-        if b < 1.04: p = (x + 5 * math.sin(b * 9), min(892., lv(b) + 6), r); return s.travel(b, p, 0, .34) if b < .34 else p
-        if b < 1.40: t = b - 1.04; return x + 5 * math.sin(b * 9), 326 + (lv(1.0399) + 6 - 326) * math.exp(-t * 9) * math.cos(t * 16) + 4 * math.sin(t * 20) - 10 * t, r
-        t = part(b, 1.40, .34); q = mixf(x, 1180, t), 322 + (905 - 322) * t * t - 60 * 4 * t * (1 - t) * .5, mixf(r, 30, t)
-        return q if t < 1 else (1180 - 90 * (b - 1.74), 905 + 9 * math.sin((b - 1.74) * 19), 30)
-    def cam(s, b):
-        h = last(b, 0, .5, 1., 1.5); k = hit(b, h, .35); x, y = quake(b, h, 5 if h < 1. else 10, 56); return Cam(1.01 + .045 * k, x, y, 0, 1180, 600)
+class Seesaw(Room):
+    """WHY ISN'T THAT ENOUGH? The whole word weighs less than a full stop."""
+    at, scene = (142, 2), "seesaw"
 
 
 class Sleep(Shot):
@@ -409,41 +335,12 @@ class Sleep(Shot):
     def seen(s, b): return (1242, -60, 15) if b >= 1.99 else super().seen(b)
 
 
-class NoBig(Shot):
-    """NO as two towers that shoot up from behind the hill, one on the drum, one on the half beat."""
-    name, at, bloom, glow, near = "no_big", (146, 1), .03, .35, 3.
-    TOWERS = [([(-9, -9), (405, -9), (405, 0), (627, 272), (624.6, 134), (669, 22), (763.6, 91), (1103, 866), (1114.5, 880), (1060, 960), (-9, 1090)], [(272.8, 472), (569.4, 968), (560, 1040), (345, 1040), (340.3, 1003)]),
-              ([(1533.4, 209.7), (1692.3, 239.3), (1808, 368), (1888, 663.4), (1854.2, 755.3), (1830, 830), (1500, 870), (1483, 818.8), (1378, 688.3), (1390.4, 363.9)], [(1505.5, 356.7), (1618.8, 371), (1675.7, 430.3), (1710.7, 706), (1623.5, 712), (1540.5, 621.3)])]
-    def parts(s):
-        """The sky, the hill and where it is, the towers N and O."""
-        def make():
-            a = pic(s.name); x, y = grid(); hill = ramp((1061.5 - .1645 * x) - y, 1.4); n_, o_ = [poly(p, 0) * (1 - poly(q, 0)) for p, q in s.TOWERS]; n = max(3, int(23 * N.K)); gone = blur(cv2.dilate(np.maximum(n_, o_), np.ones((n, n), np.uint8)), 5)
-            u, v = (x / 960 - 1).astype(np.float64), (y / 540 - 1).astype(np.float64); base = lambda u, v: np.stack([u ** i * np.cos(j * np.arccos(np.clip(v, -1, 1))) for i in range(4) for j in range(9 - i)], -1); k = max(1, int(6 * N.K)); see = ((gone < .001) & (y < 1040 - .1645 * x))[::k, ::k]  # the sky that can be seen, carried on behind the towers
-            fit = np.linalg.lstsq(base(u[::k, ::k][see], v[::k, ::k][see]), np.maximum(a[::k, ::k][see], 0) ** .5, rcond=None)[0]; sky = np.maximum(base(np.maximum(u, -.5), np.minimum(v, 1.)) @ fit, 0).astype(F) ** 2
-            ridge = 1061.5 - .1645 * x; a = cv2.remap(a, F(x * N.K - .5), F(np.where(y < ridge + 7, ridge + 7, y) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return sky, a, hill, n_, o_  # the ridge without the dark seams where the towers stood
-        return s.own("parts", make)
-    def low(s, b, at):
-        """How far a tower is still down in the ground."""
-        t = (b - at) / .17
-        if t < 1: return 820 * (1 - clip(t) ** 1.5)
-        t = b - at - .17; return 20 * math.exp(-t * 13) * abs(math.sin(t * 30))
-    def look(s, b):
-        sky, ground, hill, n_, o_ = s.parts(); a = pic(s.name); im = sky * (1 + .5 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
-        for m, at in ((n_, -.02), (o_, .33)):
-            if b < at: continue
-            d = [s.low(b + .047 * i / 12, at) for i in range(13)]; cut = s.own(("tower", at), lambda: np.dstack([a * m[..., None], m])); lay = 0.
-            for p, q in zip(d, d[1:]): lay = lay + cv2.blur(warp(cut, np.float64([[1, 0, 0], [0, 1, (p + q) / 2]]), cv2.BORDER_CONSTANT), (1, max(1, int(round(abs(q - p) * N.K))) | 1), borderType=cv2.BORDER_REPLICATE) / 12  # each step drawn out to the next
-            im = im * (1 - lay[..., 3:]) + lay[..., :3]
-        return mix(im, ground, hill) * (1 + .35 * hit(b, .15, .3) + .35 * hit(b, .5, .3))
-    def ball(s, b):
-        x, y, r = s.place(); x0, y0, r0 = s.entry()
-        if b < .22: t = b / .22; return mixf(x0, x, t), mixf(y0, y, t * t), mixf(r0, r, t)
-        for a, c, h in ((.22, .5, 46), (.5, .96, 250)):
-            if b < c: t = (b - a) / (c - a); return x + (34 * t if h > 99 else 0), y - h * 4 * t * (1 - t) - (6 * t if h > 99 else 0), r
-        return x + 34, y - 6, r
-    def halo(s, b): return .0
-    def cam(s, b):
-        h = last(b, 0, .15, .5); k = hit(b, h, .35); x, y = quake(b, h, {0: 0, .15: 22, .5: 22}[h], 61); return Cam(1.03 + (.05 * k if h else 0) + .03 * b, x, y + (14 * k if h else 0), 0, 960, 760)
+class Clash(Room):
+    """NO: two black blocks crash together, and what is between them shoots out."""
+    at, scene = (146, 1), "clash"
+    def grade(s, x, i):
+        k = np.clip(luma(x) / .75, 0, 1); green = 1 - np.clip(x[..., 0] / (2.2 * x[..., 1] + 1e-4) - 1, 0, 1); x = x * (1 - green[..., None] * (1 - np.stack([mixf(.10, 1, k ** 1.3), np.ones_like(k), mixf(.04, 1, k ** 1.5)], -1)))  # its light is green where it is weak, never khaki
+        return x if i < 3 else gleam(x, 960, 640, .30 + .22 * math.exp(-(i - 3) / 1.6), 2.3, (0, (.01, .5, 0)), (.15, (.10, 1, .02)), (.5, (.7, 1, .25)))
 
 
 class OneMore(Shot):
@@ -787,4 +684,4 @@ class NoDoor(Shot):
     def cam(s, b): h = last(b, 0, .25, .5, .75, 1.); k = hit(b, h, .3); x, y = quake(b, h, 16 if h == 1. else 7, 78); cx, cy = {0: (860, 250), .25: (900, 400), .5: (840, 560), .75: (840, 820), 1.: (960, 560)}[h]; return Cam(1.012 + .045 * k, x, y, 0, cx, cy)
 
 
-LIST_D = [Please, Help, Plug, PullOut, Cut, Burn, Screen, Tape, Answer, Smear, Enough, Sleep, NoBig, OneMore, Million, Domino, Where, NotHere, Like, Watching, Funny, Laughing, Talks, Out, NoDoor]
+LIST_D = [Please, Help, Plug, PullOut, Cut, Server, Screen, Tape, Answer, Smear, Seesaw, Sleep, Clash, OneMore, Million, Domino, Where, NotHere, Like, Watching, Funny, Laughing, Talks, Out, NoDoor]

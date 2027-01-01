@@ -1,33 +1,146 @@
 {
- "artists": "film title designers and lighting designers",
- "styles": {
-  "plate": "ALL VERSIONS show the same thing in the same place; only the drawing of it differs a little. THE PICTURE: one full-bleed film still (16:9), extremely polished, for a hypnotic cult music film. No words, no letters, no red, no ball, no ribbon, no other objects, no logo, no border, no watermark, no fine line work, no clutter.",
-  "light": "ALL VERSIONS keep the idea of this brief; camera, composition and the drawing of the letters differ. THE PICTURE: one full-bleed film still (16:9) from the title sequence of an extremely polished, hypnotic cult music film, made of light, darkness and huge lettering, as if months of work had gone into this one frame. ONE idea, understood in one second. The words are the main actor: gigantic, solid, perfectly clean letters with a character of their own, designed for this picture, readable at once, and physically there: as lamps, holes, walls or shadows they give light, block it or catch it. Real depth in layers (something close, the words, something far behind them); real light that falls off, spills onto floor and walls, mirrors itself in dark, glossy surfaces and wraps round edges; rich, smooth gradients, deep clean blacks, a faint photographic grain. Few elements, big calm areas, strong contrast of large and small, a bold camera. Grown-up, seductive, tense; never cute, bubbly, comic or clip-art-like, never gory or ugly. No fine line work, no line patterns, no clutter, no sparks, no splashes, no clouds of smoke, no lens flare, no brick wall, no glitch, no other words, no small print, no logo, no border, no mock-up, no watermark. There is exactly one perfectly round vermilion red (#FF2A1F) full stop, glowing like a small lamp that cannot be switched off, with the job described; nothing else in the picture is red. Spell the text exactly as given."
- },
- "designs": {
-  "head_big": {
-   "style": "plate",
-   "takes": 3,
-   "refs": [
-    "../end-10/output-takes/ribbon-1.png"
-   ],
-   "prompt": "Image 1 is a wide shot of a film; now we make its close-up of the head. The same calm, beautiful human profile, facing right, very large: from the forehead to the base of the throat it fills the whole height of the frame, and it stands in the left third, cut off by the left edge. It is a clean, smooth, almost black silhouette with the same soft edge of light-blue light along forehead, nose, lips, chin and throat; the eyes are closed. The mouth is wide open, as if singing one long, high note: a clear opening between the lips in the outline of the profile, at 45 percent of the height of the frame. The right two thirds of the frame are nothing but the smooth, saturated ultramarine ground."
+  "artists": "film title designers and lighting designers",
+  "styles": {
+    "plate": "ALL VERSIONS show the same thing in the same place; only the drawing of it differs a little. THE PICTURE: one full-bleed film still (16:9), extremely polished, for a hypnotic cult music film. No words, no letters, no red, no ball, no ribbon, no other objects, no logo, no border, no watermark, no fine line work, no clutter.",
+    "light": "ALL VERSIONS keep the idea of this brief; camera, composition and the drawing of the letters differ. THE PICTURE: one full-bleed film still (16:9) from the title sequence of an extremely polished, hypnotic cult music film, made of light, darkness and huge lettering, as if months of work had gone into this one frame. ONE idea, understood in one second. The words are the main actor: gigantic, solid, perfectly clean letters with a character of their own, designed for this picture, readable at once, and physically there: as lamps, holes, walls or shadows they give light, block it or catch it. Real depth in layers (something close, the words, something far behind them); real light that falls off, spills onto floor and walls, mirrors itself in dark, glossy surfaces and wraps round edges; rich, smooth gradients, deep clean blacks, a faint photographic grain. Few elements, big calm areas, strong contrast of large and small, a bold camera. Grown-up, seductive, tense; never cute, bubbly, comic or clip-art-like, never gory or ugly. No fine line work, no line patterns, no clutter, no sparks, no splashes, no clouds of smoke, no lens flare, no brick wall, no glitch, no other words, no small print, no logo, no border, no mock-up, no watermark. There is exactly one perfectly round vermilion red (#FF2A1F) full stop, glowing like a small lamp that cannot be switched off, with the job described; nothing else in the picture is red. Spell the text exactly as given.",
+    "set": "ALL VERSIONS keep the idea of this brief; camera, composition and the drawing of the letters differ. THE PICTURE: one full-bleed film still (16:9) from the title sequence of an extremely polished, hypnotic cult music film, as if months of work had gone into this one frame, and at the same time a poster one wants to hang up. ONE surreal idea, understood in one second. The words are the main actor: gigantic, solid, perfectly clean letters with a character of their own, designed for this picture, readable at once, and part of the thing itself, never laid on top of it. Real depth in layers, real heavy materials, real light from one strong source with soft fall-off, bounced colour, deep contact shadows and crisp highlights; rich, smooth gradients, bold saturated colours, a faint photographic grain. Few elements, big calm areas, strong contrast of large and small, a bold camera. Grown-up, seductive, tense; never cute, bubbly, toy-like, comic or clip-art-like, never gory or ugly. No brown, no khaki, no murk. No fine line work, no clutter, no glitch, no other words than those given, no small print, no logo, no border, no mock-up, no watermark. There is exactly one perfectly round, glossy vermilion red (#FF2A1F) full stop, a ball, with the job described; nothing else in the picture is red. Spell the text exactly as given.",
+    "cutout": "ALL VERSIONS follow the same brief; people, gestures and builds differ completely from version to version. THE PICTURE: a clean working sheet for a film compositor: pure black (#000000), perfectly sharp silhouettes on a pure white (#FFFFFF) ground, with realistic, natural, elegant outlines as if cut out of photographs, no inner drawing, no grey, no shading, no shadow, no texture, no ground line, no text, no numbers, no frame, no watermark.",
+    "type": "ALL VERSIONS follow the same brief; the drawing of the letters differs clearly from version to version. THE PICTURE: a clean working sheet from which a model maker will saw the letters out of solid blocks: pure black (#000000) flat letters with perfectly sharp, smooth outlines on a pure white (#FFFFFF) ground, seen exactly from the front, no perspective, no slant unless asked for, no outline around them, no inner drawing, no grey, no shading, no shadow, no texture, no ground line, no frame, no watermark, no other words or marks. Every letter stands fully by itself with a clear white gap to its neighbours; nothing touches the edge of the sheet. The letters are designed for this one film by a master letterer: even weight and rhythm, beautiful counters, a character of their own, no font one has seen before. Spell the text exactly as given."
   },
-  "snow_sky": {
-   "style": "plate",
-   "takes": 2,
-   "refs": [
-    "../end-10/output-takes/help_snow-2.png"
-   ],
-   "prompt": "Image 1 is a wide shot of letters pressed into a snow field in low, rose and blue evening light. Now we have risen far, far above the same snow field: one vast, smooth, untouched white plain with long, soft, rose-coloured crests and blue hollows, seen straight from above, without any letters or tracks, without trees, people or horizon; the middle of the frame is calm and even, with the same colours and the same direction of the light as in image 1."
-  },
-  "scream_throat": {
-   "style": "light",
-   "takes": 3,
-   "refs": [
-    "../end-11/output-plates/scream/0.png"
-   ],
-   "prompt": "Text “SCREAM”. Image 1 shows the word as it looks now; it is too plain, like the bars of a level meter: take only its colours from it, deep violet at the foot through hot pink to glaring white at the top, on black. Draw the word anew: six tall, heavy letters of thick, glossy glass lit from inside stand side by side and fill the frame from edge to edge, and the R, the third letter, screams. Its hole is torn wide open into a gigantic oval throat, almost as tall as the frame, and the strokes of the R are stretched round it like the lips of a screaming mouth; the other letters are bent and squeezed away from it, as if by the sound. In the throat we look down a deep tunnel, ring behind ring of pink and violet light, each smaller and darker than the one before, and far back in the black middle hangs the small, glowing red full stop. Elegant, abstract, made of lettering and light only: no teeth, no tongue, no face, no anatomy."
+  "designs": {
+    "head_big": {
+      "style": "plate",
+      "takes": 3,
+      "refs": [
+        "../end-10/output-takes/ribbon-1.png"
+      ],
+      "prompt": "Image 1 is a wide shot of a film; now we make its close-up of the head. The same calm, beautiful human profile, facing right, very large: from the forehead to the base of the throat it fills the whole height of the frame, and it stands in the left third, cut off by the left edge. It is a clean, smooth, almost black silhouette with the same soft edge of light-blue light along forehead, nose, lips, chin and throat; the eyes are closed. The mouth is wide open, as if singing one long, high note: a clear opening between the lips in the outline of the profile, at 45 percent of the height of the frame. The right two thirds of the frame are nothing but the smooth, saturated ultramarine ground."
+    },
+    "snow_sky": {
+      "style": "plate",
+      "takes": 2,
+      "refs": [
+        "../end-10/output-takes/help_snow-2.png"
+      ],
+      "prompt": "Image 1 is a wide shot of letters pressed into a snow field in low, rose and blue evening light. Now we have risen far, far above the same snow field: one vast, smooth, untouched white plain with long, soft, rose-coloured crests and blue hollows, seen straight from above, without any letters or tracks, without trees, people or horizon; the middle of the frame is calm and even, with the same colours and the same direction of the light as in image 1."
+    },
+    "scream_throat": {
+      "style": "light",
+      "takes": 3,
+      "refs": [
+        "../end-11/output-plates/scream/0.png"
+      ],
+      "prompt": "Text “SCREAM”. Image 1 shows the word as it looks now; it is too plain, like the bars of a level meter: take only its colours from it, deep violet at the foot through hot pink to glaring white at the top, on black. Draw the word anew: six tall, heavy letters of thick, glossy glass lit from inside stand side by side and fill the frame from edge to edge, and the R, the third letter, screams. Its hole is torn wide open into a gigantic oval throat, almost as tall as the frame, and the strokes of the R are stretched round it like the lips of a screaming mouth; the other letters are bent and squeezed away from it, as if by the sound. In the throat we look down a deep tunnel, ring behind ring of pink and violet light, each smaller and darker than the one before, and far back in the black middle hangs the small, glowing red full stop. Elegant, abstract, made of lettering and light only: no teeth, no tongue, no face, no anatomy."
+    },
+    "some_hands": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “SOMEONE”, set in two lines: SOME above ONE. We stand in the middle of the crowd in a huge, dark concert hall, the camera low between the people. In front of us, filling the upper two thirds of the frame, stands one gigantic sign of solid, heavy, tightly set capitals in two equally wide lines, SOME above ONE; their faces are blinding stage lamps, and broad, clean shafts of light burst from behind and between them through the haze towards us, over our heads, in two saturated colours. In front of all this light, as pure black silhouettes with a thin rim of light, raised arms with open, reaching hands grow from the lower edge like a dark forest, very large and close at both sides, smaller towards the middle; they reach up to the foot of the letters and leave the words readable. All hands reach for the red full stop: a ball as large as a head that has just been thrown up and hangs in the air in front of the letters."
+    },
+    "some_few": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “SOMEONE”, set in two lines: SOME above ONE. A wall of blinding light with the word cut out of it: gigantic, heavy, tightly set capitals in two equally wide lines fill the frame, lit from behind like the biggest stage sign in the world, in hot orange, magenta and white. From the lower edge only seven or eight gigantic raised arms with open hands reach up into the light, pure black, sharp silhouettes with a glowing rim, beautiful like sculptures, some very close to the camera and soft, some further away and sharp. They all reach for the red full stop, a ball that hangs in the air just above the highest fingertips."
+    },
+    "drive": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “I’M IN CONTROL”. We sit in the driver's seat of a car racing through a tunnel at night, and nobody is driving: no person, no hands. The last O of CONTROL is the steering wheel itself: a large, slim, ivory-white steering wheel with three polished metal spokes stands in the foreground, and the letters C, O, N, T, R to its left and L to its right stand in one line with it on the black, glossy dashboard: massive, mirror-polished chrome capitals in which the lights of the tunnel are reflected. I’M IN stands above them at the left, smaller, in the same chrome. The wheel has wrenched itself round to one side; the whole world outside is tilted; beyond the windscreen the tunnel bends away, a few broad, clean bands of emerald-green and white light rush towards us along its walls and ceiling and mirror themselves in the wet road. The red full stop is the round horn button in the hub of the steering wheel."
+    },
+    "drive_neon": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “I’M IN CONTROL”. Night, full speed, seen from the driver's seat; nobody is driving: no person, no hands. The lower half of the frame is the black dashboard, and the word CONTROL runs across it from edge to edge in huge glowing capitals, whose last O is a real steering wheel, much larger than the letters, with a ring of light in its rim, turned hard to one side. I’M IN stands above, projected on the inside of the windscreen. Outside, the horizon is tilted by twenty degrees, and the road is one broad curve of hot pink and violet light that leaves the frame to the side. The red full stop is the round hub of the steering wheel."
+    },
+    "lock_enamel": {
+      "style": "set",
+      "takes": 3,
+      "prompt": "Text “I’M LOCKED IN”. Extreme close-up of a gigantic combination lock: three broad, heavy drums side by side on one horizontal axle fill the frame from edge to edge, thick glossy signal-yellow enamel with a real curve, real weight and bevelled edges. Whole words are cut deep into the drums and filled with ultramarine: in the middle row, exactly in one line and in full light, I’M on the left drum, LOCKED on the widest drum in the middle, IN on the right drum; together they read I’M LOCKED IN. Above and below them the drums curve away into shadow, and other words can only be guessed there, cut off and dark; on the right drum it is OUT, just above IN. A dark blue steel frame holds the drums. The red full stop is the small round lamp behind the last word, pressed into the steel frame exactly in the line of the words."
+    },
+    "lock_lantern": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “I’M LOCKED IN”. Extreme close-up of a gigantic combination lock in the dark: three broad, heavy black steel drums side by side on one horizontal axle fill the frame from edge to edge. The words are cut clean through the thick steel, and inside the drums a blinding lamp burns, so the letters shine like lanterns and broad shafts of light come out of them through the haze towards us: in the middle row, exactly in one line, I’M on the left drum, LOCKED on the widest drum in the middle, IN on the right drum. Above and below them the drums curve away into darkness, where a few other cut letters glow faintly and cut off; on the right drum it is OUT, just above IN. The light is acid yellow to hot white, the edges of the steel have an ultraviolet rim. The red full stop is the small round lamp behind the last word, exactly in its line."
+    },
+    "pause": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “YOU COULD STOP THIS”. The four words form one gigantic pause sign: two tall, upright bars side by side with a clear gap between them. The left bar consists of nothing but the word YOU above the word COULD, the right bar of nothing but STOP above THIS; every word is stretched and shaped so that its heavy, tightly fitted block letters fill their half of the bar completely, from edge to edge, with only hairline gaps, so that from far away one sees only the two bars of a pause sign and from near the four words. The letters are thick, solid lamps of soft white light. They stand in a wide, empty room of coloured light without corners, as in the light rooms of James Turrell: walls and floor melt into each other in smooth, glowing gradients of rose, peach and violet; the letters colour and mirror themselves softly in the smooth floor. On the floor in front of them one thin, straight line of light runs from the left edge of the frame to the right edge, like the progress bar of a film; the red full stop sits on it a little to the right of the middle; left of it the line is bright, right of it dim."
+    },
+    "play": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “WHY DON’T YOU STOP IT?”. The words form one gigantic play sign: a single solid triangle that stands upright and points to the right. It consists of nothing but the words in three lines, WHY in the top line, DON’T YOU in the middle line, STOP IT? in the bottom line; the left edge of the triangle is straight and upright, the two other edges slant and meet in a sharp point at the right, at middle height. All letters are heavy, tightly fitted block letters, stretched, slanted and cut off exactly at the edges of the triangle, as in the psychedelic posters of the sixties, with only hairline gaps between them, so that from far away one sees only the play sign and from near the words, easy to read. The letters are thick, solid lamps. The triangle stands in a wide, empty room of coloured light without corners, as in the light rooms of James Turrell: walls and floor melt into each other in smooth, glowing gradients of electric orange, hot pink and lemon; the sign mirrors itself softly in the smooth floor. On the floor in front of it one thin, straight line of light runs from the left edge of the frame to the right edge, like the progress bar of a film; the red full stop sits on it a little to the right of the middle; left of it the line is bright, right of it dim."
+    },
+    "server_vents": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “BURN THE SERVER”. One gigantic computer server cabinet, seen from a low camera, towers over us and fills the frame like a monolith: a smooth, thick, ice-white lacquered steel front with a few deep, clean horizontal seams. Its ventilation openings ARE the words, cut clean through the thick steel in three lines, BURN, THE, SERVER, in gigantic letters. Inside it burns like a furnace: behind the letters it is white-hot and orange, real flames lick out of the upper edges of the letters and up along the front, and broad light shoots through the letters towards us. A short column of small round ice-blue status lamps at one side shows that it is a computer. The red full stop is the round power lamp directly behind SERVER, which cannot be switched off."
+    },
+    "server_towers": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “BURN THE SERVER”. A dark hall of a data centre, seen from very low: the word SERVER is built of six gigantic black server towers that stand side by side and fill the width of the frame, every tower shaped as one heavy letter and made of stacked computer units with a few clean rows of small ice-blue lamps. They are on fire: huge, smooth, real flames in magenta, orange and yellow stand up behind and out of the letters and mirror themselves in the glossy floor. Above them, in the darkness, BURN THE is written in letters that consist of the same flames, sharp enough to be read at once. The red full stop is the last small lamp on the last tower that still works."
+    },
+    "enough_seesaw": {
+      "style": "set",
+      "takes": 3,
+      "prompt": "Text “WHY ISN’T THAT ENOUGH?”. A gigantic seesaw: one long, straight, thick steel beam lies on a sharp black wedge. High up in the air, on the raised end of the beam, stands the word ENOUGH? in gigantic, solid, extremely heavy tangerine-orange letters, as tall as houses. On the other end, pressed down hard onto the floor, lies nothing but the small red full stop: it weighs more than the whole word. WHY ISN’T THAT is cut in large letters into the side of the beam. The hall is empty and petrol blue; one hard spotlight from the side throws the long shadow of the word across wall and floor."
+    },
+    "enough_stack": {
+      "style": "set",
+      "takes": 3,
+      "prompt": "Text “WHY ISN’T THAT ENOUGH?”. An absurd mountain: thousands of solid, glossy tangerine-orange and hot pink letters have been poured into a petrol-blue hall and form one gigantic heap that reaches up to the ceiling; on its top the word ENOUGH? stands upright in letters as tall as houses, squeezed under the ceiling, and still one more letter is falling from above. WHY ISN’T THAT stands smaller in front of the heap, on the floor. Low camera, one strong light. The red full stop lies quite alone in the empty foreground, untouched by all of it."
+    },
+    "no_iron": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “NO”. Two gigantic letters, N and O, of white-hot, glowing iron have just been slammed against the glass in front of our camera like a branding iron; they fill the frame from edge to edge, cut off at the top and bottom, slightly tilted, and the glass around them lights up. Their faces blaze from white to acid yellow-green, their deep sides fall back into the darkness in deep emerald green; the room behind them is black. The red full stop sits behind the O, pressed against the same glass."
+    },
+    "no_punch": {
+      "style": "set",
+      "takes": 3,
+      "prompt": "Text “NO”. One blow: a gigantic steel punch has just driven the word NO deep into a thick, brushed silver plate and has lifted off again. We look at it at a slant from very close: two gigantic, heavy letters with steep, polished walls and black bottoms, metal pushed up in a thick rim round them, and hard acid-green light from one side that runs along every edge and throws deep shadows; the plate is bent by the blow. The red full stop is a ball driven flush into the same metal right behind the O."
+    },
+    "no_slam": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “NO”. Two gigantic blocks in the shape of the letters N and O, each as tall as a house, have just crashed into each other in the middle of the frame, N coming from the left, O from the right; both are tilted by the force of the blow, and from the narrow gap between them a blinding sheet of acid-green and white light shoots out in all directions and flattens everything around it. Extreme low camera, heavy matt black letters with glowing edges, floor of black glass. The red full stop has been squeezed out of the gap and flies towards us."
+    },
+    "no_wall": {
+      "style": "light",
+      "takes": 3,
+      "prompt": "Text “NO”. The word as a dead end: we have run at full speed through a dark corridor, and its end is suddenly closed by two gigantic, solid letters, N and O, which fill the whole corridor from floor to ceiling and from wall to wall and light up in our face: the letters themselves are blinding lamps of acid yellow-green, and walls, floor and ceiling of the corridor catch their light in long perspective streaks. We stand one step in front of them; they are cut off by the edges of the frame. The red full stop hangs at eye level in the middle of the O like the spyhole of a door."
+    },
+    "arms": {
+      "style": "cutout",
+      "takes": 4,
+      "prompt": "Six raised human arms stand side by side, evenly spread over the width of the frame, each clearly separated from its neighbours by white space, none touching another or the upper edge; every arm grows out of the lower edge of the frame and reaches up to between 80 and 95 percent of its height. We see them from behind, as the people in front of us at a concert stretch their arms up towards something that is flying through the air: bare forearms and elbows, some in a loose sleeve, slim and strong, young and old adults, left and right arms, slightly tilted; the hands are open and reaching, fingers spread, every finger clearly visible, each hand in a different, natural gesture just before it touches a ball. No fists, no pointing, no phones, no jewellery."
+    },
+    "heads": {
+      "style": "cutout",
+      "takes": 3,
+      "prompt": "The front rows of a concert audience seen from directly behind, as one connected row of silhouettes along the lower edge of the frame, from the left edge to the right edge: eight to ten adult heads with shoulders, large, of different height and hair, some tilted back to look up, close together, without arms; the row reaches up to about 45 percent of the height of the frame, above it everything is white."
+    },
+    "type_enough": {
+      "style": "type",
+      "takes": 3,
+      "prompt": "Text “ENOUGH?” in capitals on one line, as large as the width of the sheet allows. Extremely heavy wedge-serif display letters, like Roman capitals carved for a monument and then fed until they are almost black blocks: sharp triangular serifs, tiny counters, tight spacing with a narrow even white gap, all of exactly the same height on one exactly straight baseline, so that they could stand on a beam. The question mark is as heavy as the letters, its point is a square wedge."
+    },
+    "type_why": {
+      "style": "type",
+      "takes": 2,
+      "prompt": "Text “WHY ISN’T THAT” in capitals on ONE line across the full width of the sheet, to be cut into the side of a steel beam: bold, wide wedge-serif Roman capitals with sharp triangular serifs, generously spaced, all of exactly the same height on one exactly straight baseline."
+    },
+    "type_server": {
+      "style": "type",
+      "takes": 3,
+      "prompt": "Text “SERVER” in capitals on one line, as large as the width of the sheet allows. Six computer towers in the shape of letters: every letter is one tall, massive upright block, squared and architectural, made of straight edges, right angles and a few 45 degree cuts only, no round forms at all; narrow slots and small square openings as counters; all letters of exactly the same height and almost the same width, standing on one exactly straight baseline with a narrow even gap."
+    },
+    "type_burn": {
+      "style": "type",
+      "takes": 2,
+      "prompt": "Text “BURN THE” in capitals on one line across the full width of the sheet, letters to be set on fire: very heavy, condensed, upright grotesque capitals with open, simple, generous counters, so that they can still be read when flames come out of them; all of exactly the same height on one exactly straight baseline."
+    }
   }
- }
 }

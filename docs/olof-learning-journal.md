@@ -676,3 +676,13 @@ On the [97 pictures in the order of the film and the light test](../apps/canvas-
 - **29 or 30 for WHO'S IN CONTROL?:** both liked, "maybe 29 is better here and maybe we can use the 30 concept for some other one". 30 went to WHERE IS IT?
 - **Movement:** "I think the motion looks pretty good but maybe there are a couple of things we can improve on later. We'll see. I think it's hard for me to say right now. A lot of it looks good but I'm sure there are things that I would like to change."
 - **How to ask him:** "I do not understand what this daylight or lamp decision you want me to take is." Ask about one thing he can see, in plain words, or decide it.
+
+### 2027-01-01, The End: the whole film in version 4
+
+On [version 4](../apps/canvas-animation/projects/just-text/studies/end-11/README.md) (`the-end-v4-4.mp4`), the first version he saw from start to end in the new look:
+
+- **Verdict:** "It's really good and a lot of it is actually super nice."
+- **To be replaced, eight scenes:** ME at 0:35 ("Just not super interesting I guess"), I'M IN CONTROL twice ("I don't get it. They're turning a little knob"), I'M LOCKED IN, YOU COULD STOP THIS with the light switch ("also pretty bad"), WHY DON'T YOU STOP IT? ("also not so good"), BURN THE SERVER, WHY ISN'T THAT ENOUGH?, NO.
+- **Music and picture at 0:35–0:39:** "try to have it really sync up with the beat there because the beat goes from high music to low music. [...] the beat stops and then there are a few more piano notes and I feel like the black background and the white text should start around 0:39. [...] Before that it should still be like the previous scene. That scene should have something happening when the beat disappears but then there's a small bridge, I guess, before we transition to the black scene."
+- **How to work:** "I don't want to give you new ideas or a plan or anything. I just want you to think about these ones and come up with replacements and make a new movie. You can change other parts in the movie if you want but these are the ones that I want changed".
+- Assistant's reading, not confirmed: what he turned down shares a small lifelike hand gesture that has to be understood first, or a brown, murky picture. What he keeps works at first sight: the words themselves are the event.

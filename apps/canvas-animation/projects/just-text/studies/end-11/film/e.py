@@ -295,7 +295,7 @@ class Record(Quick):
 class Storm(Shot):
     """The whole film once more, one picture to a frame, in the order of the rainbow, and all of it goes down the drain around the dot. The dot is the only thing that stands still. In the end the drain is as big as the picture, and that is the O of VOID."""
     at = 178.5, 1.5
-    FILM = ("Talks", 9), ("Talks", 9), ("ControlA", 34), ("ControlA", 34), ("Off", 8), ("Answer", 7), ("Break", 3), ("Enough", 15), ("Loop", 4), ("Cut", 6), ("Esc", 7), ("Screen", 7), ("Ctrl", 4), ("Talking", 36), ("Where", 10), ("Out", 11)
+    FILM = ("Talks", 9), ("Talks", 9), ("PullOut", 8), ("PullOut", 8), ("Server", 12), ("Answer", 7), ("Break", 3), ("Clash", 5), ("Loop", 4), ("Cut", 6), ("Esc", 7), ("Screen", 7), ("Ctrl", 4), ("Talking", 36), ("Where", 10), ("Out", 11)
     DRUMS, ASIDE = (0, 5, 11), {"Talks": (150, 60, 1), "Talking": (-60, 60, 1)}  # which place of a picture lies under the dot, and how much closer it is
     def old(s, name, k):
         """Frame k of a shot without its dot, in linear light."""

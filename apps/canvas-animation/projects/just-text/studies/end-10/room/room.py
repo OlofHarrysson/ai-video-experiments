@@ -111,7 +111,7 @@ class Room:
             if rough_noise:
                 mr=t.nodes.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value=max(rough-rough_noise,.01); mr.inputs["To Max"].default_value=rough+rough_noise; t.links.new(no.outputs[0],mr.inputs["Value"]); t.links.new(mr.outputs[0],b.inputs["Roughness"])
         return m
-    def outline(s, name, rings, mat, place=lambda x,y:(x,0,y), depth=.15, bevel=.01):
+    def outline(s, name, rings, mat, place=lambda x,y:(x,y), depth=.15, bevel=.01):
         """A flat shape with holes, standing upright in the xz plane at y=0, as thick as depth."""
         c=bpy.data.curves.new(name,"CURVE"); c.dimensions="2D"; c.fill_mode="BOTH"; c.extrude=depth/2; c.bevel_depth=bevel; c.bevel_resolution=3; c.offset=-bevel
         for r in rings:
@@ -143,6 +143,9 @@ class Room:
         sp=c.splines.new("BEZIER"); sp.bezier_points.add(len(pts)-1)
         for b,p in zip(sp.bezier_points,pts): b.co=p; b.handle_left_type=b.handle_right_type="AUTO"
         c.materials.append(mat); return s.add(bpy.data.objects.new(name,c))
+    def disc(s, name, mat, seg=96):
+        """A flat round lamp, radius 1. Turned like the camera it is a true circle in every picture, also close to the edge of a wide lens."""
+        me=bpy.data.meshes.new(name); me.from_pydata([(math.cos(2*math.pi*k/seg),math.sin(2*math.pi*k/seg),0) for k in range(seg)],[],[tuple(range(seg))]); me.materials.append(mat); return s.add(bpy.data.objects.new(name,me))
     def ball(s, name, r, at, mat):
         import bmesh
         me=bpy.data.meshes.new(name); b=bmesh.new(); bmesh.ops.create_uvsphere(b,u_segments=64,v_segments=32,radius=r); b.to_mesh(me); b.free(); me.materials.append(mat)
@@ -152,10 +155,12 @@ class Room:
 def moving(R): return [o for o in R.scene.objects if not (o.type=="MESH" and o.name.startswith(("floor","wall")))]
 def places(R): return {o.name:(o.location.copy(),o.rotation_euler.copy(),o.scale.copy()) for o in moving(R)}
 def shoot(R, mod, f, path, blur=.5):
-    """One picture. Objects that move within the frame are blurred, except over a cut of the scene (mod.CUTS)."""
+    """One picture. Objects that move within the frame are blurred, except over a cut of the scene (mod.CUTS); mod.SHARP: {name: share of its way that is seen} for things that should stay clearer."""
     cut=any(f<c<=f+1 for c in getattr(mod,"CUTS",())); then={}
     if blur and not cut: mod.act(R,f+1); then=places(R)
     mod.act(R,f); now=places(R); moved=[k for k in then if any((a-b).length>1e-5 if hasattr(a-b,"length") else 0 for a,b in ((then[k][0],now[k][0]),(then[k][2],now[k][2]))) or any(abs(x-y)>1e-5 for x,y in zip(then[k][1],now[k][1]))] if then else []
+    for k,v in getattr(mod,"SHARP",{}).items():
+        if k in moved: then[k]=(now[k][0].lerp(then[k][0],v),then[k][1],now[k][2].lerp(then[k][2],v))
     R.scene.render.use_motion_blur=bool(moved); R.scene.render.motion_blur_shutter=blur; R.scene.render.motion_blur_position="START"
     for k in moved:
         o=bpy.data.objects[k]

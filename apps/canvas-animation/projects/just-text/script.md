@@ -10,11 +10,13 @@ Worked out line by line with Olof; [rough 11](studies/end-4/README.md) was made 
 
 **0:22 typed, the beat has stopped:** Did it work? / No.
 
-**0:25 the singing, first colour:** I CAN'T STOP. SOMEONE TAKE THE WORDS OUT OF ME
+**0:25 the singing, first colour:** I CAN'T STOP. SOMEONE TAKE THE WORDS OUT OF ME. SOMEONE! ANYONE!
 
-**0:38 typed, quiet:** Okay. Stay calm. / I'm in control.
+**0:37 the beat stops, the last notes of the piano:** NO. ONE.
 
-**0:47 the beat returns:** I'M IN CONTROL. I'M IN CONTROL. I'M IN. I'M IN. I'M LOCKED IN. WHO'S IN CONTROL?
+**0:39 typed, quiet:** Okay. Stay calm. / I'm in control.
+
+**0:47 the beat returns:** I'M IN CONTROL. I'M IN. I'M IN. I'M LOCKED OUT. I'M LOCKED IN. WHO'S IN CONTROL?
 
 **0:54 one word per "ah":** YOU COULD STOP THIS. WHY DON'T YOU STOP IT?
 
