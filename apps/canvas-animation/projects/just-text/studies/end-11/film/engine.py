@@ -224,14 +224,6 @@ def area(name, ids, a="still", b=0, cut=.10, soft=8, near=14, grow=1):
 
 
 @cached(4)
-def lamps(name, i=0, dark=1, size=12.):
-    """Every small lamp of a picture as an area of its own, with a random number 0..1."""
-    l = luma(pic(name, i)) - luma(pic(name, dark)); m = (l > 1.15 * blur(l, size * 1.3)) & (l > .15); m = cv2.erode(m.astype(np.uint8), np.ones((3, 3), np.uint8))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=4); _, v = cv2.distanceTransformWithLabels((lab == 0).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
-    t = np.zeros(v.max() + 1, np.int32); t[v[lab > 0]] = lab[lab > 0]; return np.random.default_rng(5).random(n).astype(F)[t[v]]
-
-
-@cached(4)
 def path_map(name, i, start, cut=.35, jump=9, channel=None):
     """Light that runs along strokes: 0 where it starts, 1 at the far end. Measured inside the bright strokes of moment i, from the points `start` on; gaps are jumped."""
     im = pic(name, i) if not isinstance(name, np.ndarray) else name

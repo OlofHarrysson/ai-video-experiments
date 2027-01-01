@@ -21,7 +21,12 @@ class Typed(Shot):
     def seen(s, b): return s.last
 
 
-class Typed0(Typed): at, part = (0, 16), 0
+class Typed0(Typed):
+    """Starts with the song, ten frames before the first drum."""
+    at, part = (-.929, 16.929), 0
+    def raw(s, i, n): return super().raw(max(0, i - 1), n)
+
+
 class Typed48(Typed): at, part, last = (48, 8), 48, (391, -40, 22)  # it falls out at the bottom and comes in again from above
 class Typed84(Typed): at, part, last = (84, 20), 84, (-40, 503, 22)  # it runs out on the right and comes in again from the left
 class Typed192(Typed): at, part = (192, 20.4), 192

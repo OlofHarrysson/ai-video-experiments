@@ -1,6 +1,6 @@
 # The End, version 4 as pictures: light, and a way out of the black room
 
-The whole film in order as still pictures, and six of them moving to the song. **Waiting for Olof:** which numbers are right or wrong, whether the brush words stay simple or get depth, and whether the moving light keeps what the stills promise. Nothing else is built before that.
+The whole film in order as still pictures, and six of them moving to the song. **Olof's verdict:** "much better", no number turned down, brush words "deep more than the simple", 29 stays for WHO'S IN CONTROL? and the idea of 30 goes to another question. Built from these as [end-11](../end-11/README.md).
 
 - **Why:** of the nine styles in [end-9](../end-9/README.md) he chose light: "I think light is my favorite. I think this has a lot of potential." Flat lettering is "too simple"; "I want the movie to look extremely polished. Basically a lot of work has gone into it." Photos only "a little bit clean". His words in full: [learning journal](../../../../../../docs/olof-learning-journal.md).
 - **What that means here:** letters are things in a real room: they are lamps, holes, walls or shadows. Polish comes from depth, real light and real materials, never from lines. One idea a picture, understood in a second. The red full stop is a small lamp that cannot be switched off; it is in every picture, once, with a job.

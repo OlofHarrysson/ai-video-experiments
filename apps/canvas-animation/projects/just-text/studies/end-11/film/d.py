@@ -102,21 +102,14 @@ class Help(Shot):
 
 
 class Plug(Room):
-    """PULL, THE, PLUG as rooms of light, and then the plug is torn out. The dot hops along with the words until it is the lamp in the plug."""
-    at, scene, subs = (130.5, 1.5), "plug", 1
-    SPOT = [(0, 1786, 676, 27), (.25, 1842, 744, 29), (.5, 1856, 872, 31)]
-    def take(s, i): return [0, 1, 2, 11, 12, 13, 22, 23, 24, 25, 26, 36, 38, 39, 40, 41, 42][min(i, 16)]
-    def dot(s, b):
-        x0, y0, r0 = s.before.seen(s.before.at[1])
-        if b >= .98: t = out(part(b, .98, .2)); q = s.seen(1.18); return mixf(1856, q[0], t), mixf(872, q[1], t), mixf(31, q[2], t)
-        for h, x, y, r in s.SPOT:
-            if b >= h: t = part(b, h, .19); p = (mixf(x0, x, out(t, 2)), mixf(y0, y, t) - 130 * 4 * t * (1 - t), mixf(r0, r, out(t, 2))); x0, y0, r0 = x, y, r
-        return p
+    """PULL THE PLUG. The words burn and the plug is in the wall; it is torn out, and the lamp in it is the only light there is; and there are the words again, and the plug lies on the floor. The dot is that lamp."""
+    at, scene = (130.5, 1.5), "plug2"
     def grade(s, x, i):
-        b = beat_at(round(frame_at(s.at[0])) + i + .5) - s.at[0]; x = x * (1 + 1.1 * hit(b, last(b, 0, .25, .5, 1.), .22))
-        if b < 1.13:
-            pl = [s.dot(b + .047 * j / 23 * .5) for j in range(24)]; bx, by, r = pl[12]; gx, gy = grid(); x = x + (.16 / (1 + (np.hypot(gx - bx, gy - by) / (1.5 * r)) ** 2))[..., None] * RED; got = ball_layer(pl, None, 1.05)
-            if got: (X0, Y0, X1, Y1), col, cov = got; x[Y0:Y1, X0:X1] = x[Y0:Y1, X0:X1] * (1 - cov[..., None]) + col
+        if i > 1: return x
+        e = s.before.seen(s.before.at[1]); b = beat_at(round(frame_at(s.at[0])) + i + .5) - s.at[0]; lamp = json.loads((END11 / "ball-rooms.json").read_text())[s.scene]["2"]
+        def fly(b): t = part(b, 0, .19); return mixf(e[0], lamp[0], t), mixf(e[1], lamp[1], t) - 420 * t * (1 - t), mixf(e[2], lamp[2], out(t, 2))
+        pl = [fly(b + .047 * j / 23) for j in range(24)]; bx, by, r = pl[12]; gx, gy = grid(); x = x + (.16 / (1 + (np.hypot(gx - bx, gy - by) / (1.5 * r)) ** 2))[..., None] * RED; got = ball_layer(pl, None, 1.05)
+        if got: (X0, Y0, X1, Y1), col, cov = got; x[Y0:Y1, X0:X1] = x[Y0:Y1, X0:X1] * (1 - cov[..., None]) + col
         return x
 
 
@@ -440,14 +433,14 @@ class OneMore(Shot):
         for i, ((t, *_), m) in enumerate(zip(s.WHEN, words)):
             if b < t: continue
             g = .9 + 1.0 * hit(b, t, .28); g = g * (.16 if stop and i != 4 else .62 if b >= 1.5 and i < 5 and i != 4 else 1.) * (1.5 if stop and i == 4 else 1.)
-            if b >= 2.5: g = .45 + .35 * (math.sin(b * 60 + i * 2) > 0) + .7 * hit(b, 2.93, .5)
+            if b >= 2.5: g = .45 + .35 * (math.sin(b * 60 + i * 2) > 0) + .7 * hit(b, 2.67, .5)
             im = im + (lit - dark) * (m * g)[..., None]
         c = s.digit(n) if n < 9 else lit; share = n / 9 * (.3 if stop else 1.); tick = 1 + .9 * hit(b, last(b, 0, *[w[0] for w in s.WHEN]), .25) * ramp(1652 - grid()[0], 20)[..., None]
         im = im + (c - dark) * (field * (share + (1 - share) * (1 - low)))[..., None] * tick
         if b >= 2.5:
             for i, m in enumerate(tubes):
-                t = 2.5 + (6 - i) * .07
-                if b >= t: im = mix(im, nine * (.85 + 1.3 * hit(b, t, .22) + .5 * hit(b, 2.93, .4)), m)
+                t = 2.5 + (6 - i) * .024
+                if b >= t: im = mix(im, nine * (.85 + 1.3 * hit(b, t, .22) + .9 * hit(b, 2.67, .4)), m)
         return im
     def halo(s, b): return both(part(b, 1.72, .05))
     def ball(s, b):
@@ -459,9 +452,9 @@ class OneMore(Shot):
             if b < e: t = (b - a) / (e - a); return x, y - 34 * 4 * t * (1 - t), r
         return x, y, r
     def cam(s, b):
-        h = last(b, *[w[0] for w in s.WHEN], 2.5, 2.93); k = hit(b, h, .3)
+        h = last(b, *[w[0] for w in s.WHEN], 2.5, 2.67); k = hit(b, h, .3)
         if 1. <= b < 1.5: x, y = quake(b, 1., 16, 62); return Cam(1.6 + .12 * k + .05 * (b - 1), 960 - 1320 + x, 540 - 590 + y, 0, 1320, 590)
-        x, y = quake(b, h, {2.93: 15}.get(h, 4), 63); cx, cy = ((500, 560), (1000, 560), (1300, 560), (1450, 560), 0, (500, 620), (1000, 620), (1300, 620), (1600, 640))[[w[0] for w in s.WHEN].index(h)] if h < 2.5 else (960, 900); return Cam(1.012 + (.045 if h < 2.9 else .09) * k, x, y, 0, cx, cy)
+        x, y = quake(b, h, {2.67: 15}.get(h, 4), 63); cx, cy = ((500, 560), (1000, 560), (1300, 560), (1450, 560), 0, (500, 620), (1000, 620), (1300, 620), (1600, 640))[[w[0] for w in s.WHEN].index(h)] if h < 2.5 else (960, 900); return Cam(1.012 + (.045 if h < 2.6 else .09) * k, x, y, 0, cx, cy)
 
 
 class Million(Shot):
@@ -667,12 +660,13 @@ class Laughing(Shot):
 
 
 class Talks(Shot):
-    """A hand makes the shadow of a wolf, and the shadow speaks. THIS ISN'T ME TALKING. The dot is its eye."""
+    """A hand makes the shadow of a wolf, and the shadow speaks: THIS ISN'T. Then its jaws snap shut, and the sentence goes on without it: ME TALKING. The dot is its eye."""
     name, at, bloom, glow, near = "talking", (165, 2), .05, .0, 2.6
     WORDS, TIP = ((0, -20, 583), (.5, 583, 866), (1., 866, 1062), (1.5, 1062, 1960)), (425, 585)
     def jaw(s, b):
         h = last(b, 0, .5, 1., 1.5); t = b - h
-        return 1 if t < .03 else 4 if t < .07 else 8 if t < (.30 if h < 1.5 else .60) else 4 if t < (.34 if h < 1.5 else .60) else 1 if t < .38 else 0
+        if h >= 1.: return 2 if h == 1. and t < .05 else 0
+        return 1 if t < .03 else 4 if t < .07 else 8 if t < (.30 if h < .5 else .60) else 4 if t < .34 else 1 if t < .38 else 0
     def look(s, b):
         x, y = grid(); wall = between(s.name, s.jaw(b)); dark = s.own("dark", lambda: (ramp(luma(pic(s.name, 0)) / np.maximum(luma(pic(s.name, 3)), .01) - .62, .7) * ramp(.10 - luma(pic(s.name, 3)), .08))[..., None] * F([.985] * 3)); up = ramp(y - 984, 4); im = wall * (1 + .5 * hit(b, last(b, 0, .5, 1., 1.5), .3))
         for h, u, v in s.WORDS:

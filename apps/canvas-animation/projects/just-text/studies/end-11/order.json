@@ -84,5 +84,5 @@
  "kietakunai": ["a", [0, 1]],
  "tasukete": ["a", [0, 1]],
  "tomaranai": ["a", [0, 1]],
- "owari": ["a", [0, 1]]
-}
+ "owari": ["a", [0, 1]],
+ "full_stop": ["a", [0, 1, 2, 3]]}

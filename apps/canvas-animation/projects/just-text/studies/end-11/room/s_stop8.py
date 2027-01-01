@@ -20,12 +20,12 @@ def spline(keys,t):
     (a,p),(b,q)=keys[n],keys[n+1]; h=b-a; u=(t-a)/h; return (2*u**3-3*u*u+1)*p+(u**3-2*u*u+u)*h*m(n)+(3*u*u-2*u**3)*q+(u**3-u*u)*h*m(n+1)
 R0=.33
 # where the ball lands, in beats; the letter under it is lit by then
-LAND=[(.5,(-5.05,1.62)),(1.,(-3.4,1.88)),(1.5,(-.95,2.4)),(2.,(.9,3.2)),(2.5,(3.45,3.94)),(3.,(5.62,4.68))]
-LIT=[(0,-3.5),(.24,-.3),(.5,.075*LONG),(1.,.185*LONG),(1.5,.315*LONG),(2.,.59*LONG),(2.5,.735*LONG),(3.,.885*LONG),(3.3,LONG+.4),(3.6,LONG+14)]
+STRIKE=(-6.5,.37); LAND=[(.5,(-5.05,1.62)),(1.,(-3.4,1.88)),(1.5,(-.95,2.4)),(2.,(.9,3.2)),(2.5,(3.45,3.94)),(3.,(5.62,4.68))]
+LIT=[(0,-.05),(.5,.075*LONG),(1.,.185*LONG),(1.5,.315*LONG),(2.,.59*LONG),(2.5,.735*LONG),(3.,.885*LONG),(3.3,LONG+.4),(3.6,LONG+14)]
 HOPS=[(4.,(4.55,-.74,R0)),*((b,(5.62,GAP*k,R0+4.68)) for k,b in enumerate((4.5,5.,5.25,5.5,5.625,5.75,5.875,6.,6.125),1))]      # then it hops from sentence to sentence
 def ball(t):
     """x, y, z and how flat it is pressed"""
-    if t<.5: k=t/.5; return -5.32+.27*k,-.02,R0+1.62+2.1*(1-k**1.7),1.
+    if t<.5: k=max(t-.03,0)/.47; p,q=STRIKE,LAND[0][1]; return p[0]+(q[0]-p[0])*k,-.02,R0+p[1]+(q[1]-p[1])*k+4*k*(1-k)*1.25,1-.30*max(0,1-k*6)     # it strikes the line on the drum, and that lights it
     for (a,p),(b,q) in zip(LAND,LAND[1:]):
         if a<=t<b: k=(t-a)/(b-a); up=.85+.25*(b>2.2); return p[0]+(q[0]-p[0])*k,-.02,R0+p[1]+(q[1]-p[1])*k+4*k*(1-k)*up,1-.22*max(0,1-k*6)
     if t<4:
@@ -71,8 +71,8 @@ def act(R,f):
     t=beat(f); x,y,z,flat=ball(t); R.dot.location=(x,y,z); R.dot.scale=(1/math.sqrt(flat),1/math.sqrt(flat),flat)
     w=spline(LIT,t); tail=1.5
     for m in R.first:
-        flash=t<.24; R.value(m,"front",w if not flash and t<6 else 1e6); R.value(m,"head",2.2 if t<4 else 0); R.value(m,"soft",.12); R.value(m,"tail",tail)
-        s=max([q for q in (3.,3.5,4.,4.5,5.,5.5) if q<=t],default=None); R.value(m,"again",-1e6 if s is None or t>=6 else -1+(t-s)*40); R.glow(m,1.9*math.exp(-t/.07) if flash else 1.)      # the first drum: everything is there for a moment
+        R.value(m,"front",w if t<6 else 1e6); R.value(m,"head",2.2 if t<4 else 0); R.value(m,"soft",.12); R.value(m,"tail",tail)
+        s=max([q for q in (3.,3.5,4.,4.5,5.,5.5) if q<=t],default=None); R.value(m,"again",-1e6 if s is None or t>=6 else -1+(t-s)*40); R.glow(m,1+1.6*math.exp(-t/.09) if t<.5 else 1.)      # the blow lights it
     for k,m in enumerate(R.rows,1):
         d=t-(R.when[k] if t<6 else R.late[k]); R.value(m,"mid",5.6 if t<6 else HOLE[0]); R.value(m,"front",70*d if d>0 else -1e3); R.value(m,"soft",.9); R.value(m,"head",3.); R.value(m,"tail",2.4); R.value(m,"again",-1e6)
         R.glow(m,(1+1.6*math.exp(-max(d,0)/.12))*(math.exp(-GAP*k/75) if t<6 else 1))

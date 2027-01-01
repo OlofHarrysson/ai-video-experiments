@@ -666,3 +666,13 @@ On the [posters in nine styles](../apps/canvas-animation/projects/just-text/stud
 - **Under the skin:** 36 "looks pretty cool", 37 "not as much actually".
 - **Brush:** 38, 39, 40 "pretty nice. I wonder if we want to detail them more or if we want to keep it simple".
 - Assistant's reading, not confirmed: "too simple" means flat. What he likes has light, depth, reflections or a real material, or a letter form made for the word; he does not ask for more objects or lines.
+
+### 2027-01-01, The End: marks on version 4 as pictures
+
+On the [97 pictures in the order of the film and the light test](../apps/canvas-animation/projects/just-text/studies/end-10/README.md):
+
+- **The style is right:** "I think this looks much better. I like a lot of these." 22 and 23 "look cool". No number turned down.
+- **Brush words:** "I like the deep more than the simple."
+- **29 or 30 for WHO'S IN CONTROL?:** both liked, "maybe 29 is better here and maybe we can use the 30 concept for some other one". 30 went to WHERE IS IT?
+- **Movement:** "I think the motion looks pretty good but maybe there are a couple of things we can improve on later. We'll see. I think it's hard for me to say right now. A lot of it looks good but I'm sure there are things that I would like to change."
+- **How to ask him:** "I do not understand what this daylight or lamp decision you want me to take is." Ask about one thing he can see, in plain words, or decide it.

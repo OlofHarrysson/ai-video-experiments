@@ -262,29 +262,39 @@ class Record(Quick):
         return mix(pic(s.name, 0), x, disc_ * (1 - arm))
 
 
-class Snap(Quick):
-    """A tube of light breaks, and the spark is the dot."""
-    name, at, punch, shake, to, flash = "snap", (178.5, .25), .07, 20, (960, 500), .3
-    def show(s, b):
-        if b < .1: return pic(s.name, 1)
-        x, y = grid(); k = hit(b, .13, .16); return pic(s.name, 0) * (1 + .5 * k) + (k * 5 / (1 + (np.hypot(x - 960, (y - 500) * 1.3) / 70) ** 2.2))[..., None] * F([.55, .85, 1.3])
-
-
-class Blank(Quick):
-    """White on white."""
-    name, at, punch, shake, to, flash = "blank", (178.75, .25), .05, 6, (1300, 600), 0.
-    def show(s, b): return pic(s.name, 0) * (2.1 if b < .12 else 1.)
+class Storm(Shot):
+    """The whole film once more, one picture to a frame, in the order of the rainbow, and all of it goes down the drain around the dot. The dot is the only thing that stands still. In the end the drain is as big as the picture, and that is the O of VOID."""
+    at = 178.5, 1.5
+    FILM = ("Talks", 9), ("Talks", 9), ("ControlA", 34), ("ControlA", 34), ("Off", 8), ("Answer", 7), ("Break", 3), ("Enough", 15), ("Loop", 4), ("Cut", 6), ("Esc", 7), ("Screen", 7), ("Ctrl", 4), ("Talking", 36), ("Where", 10), ("Out", 11)
+    DRUMS, ASIDE = (0, 5, 11), {"Talks": (150, 60, 1), "Talking": (-60, 60, 1)}  # which place of a picture lies under the dot, and how much closer it is
+    def old(s, name, k):
+        """Frame k of a shot without its dot, in linear light."""
+        import shots
+        c = next(q for q in shots.LIST if type(q).__name__ == name); f = round(frame_at(c.at[0])) + k; im = c.raw(k, f) if hasattr(c, "raw") else develop(shoot(c, f), c.bloom, grain=0)
+        x, y, r = c.seen(beat_at(f + .5) - c.at[0]); m = (disc(x, y, r * 1.35 + 5, 1) > .01).astype(np.uint8); return light(cv2.inpaint(im, m, 5, cv2.INPAINT_TELEA) if m.any() else im)
+    def seen(s, b):
+        x0, y0, r0 = s.before.seen(s.before.at[1]); t = out(part(b, 0, .34), 2); return mixf(x0, 839, t), mixf(y0, 540, t), mixf(mixf(r0, 58, t), 46, part(b, .9, .6))
+    def hole(s, i): return (1.55 + .09 * i) * 52 if i < 12 else (190, 330, 590, 1010)[i - 12]
+    def raw(s, i, n):
+        x, y, r = s.seen(s.at[1] * (i + .5) / 16); im = s.old(*s.FILM[i]); u, v, near = s.ASIDE.get(s.FILM[i][0], (0, 0, 1)); gx, gy = grid(); dx, dy = gx - x, gy - y; d = np.hypot(dx, dy) + 1e-3; fall = np.exp(-d / 430)
+        twist = lambda q: .55 + 5.2 * (q / 15) ** 1.6; h = s.hole(i); hit_ = math.exp(-min(i - q for q in s.DRUMS if q <= i) / 1.1); many = 12 + 2 * i
+        def turned(t, rad):
+            a = twist(i + .62 * t) * fall + .05 + .012 * i; z = near * (1.16 + .10 * hit_ + (.035 + .006 * i) * t); c, q, k = np.cos(a), np.sin(a), rad / d / z
+            return cv2.remap(im, F((x + u + (c * dx + q * dy) * k) * N.K - .5), F((y + v + (c * dy - q * dx) * k) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+        a = sum(turned(t, d) for t in np.linspace(0, 1, many)) / many; ball = ramp(d - h, 3 + .02 * h)[..., None]; seen = luma(a)[d > h]; a = a * clip(.17 * (1 + .7 * hit_) / max(float(seen.mean()) if seen.size else 1., 1e-3), .4, 2.6)
+        rim = np.clip(d / h, 0, 1); shine = turned(.5, np.minimum(h * h / d, 2600)) * (.55 * rim ** 9)[..., None]  # the drain is a black ball, and the storm is mirrored in its edge
+        a = a * (1 - ball) + shine * ball; red = 1 / (1 + (d / (r * 1.5)) ** 2); a = a + (red * .10)[..., None] * RED; k = ramp(d - r, 1.5)[..., None]; return develop(a * (1 - k) + RED * k, .07, n)
 
 
 class Void(Room):
-    """VOID: the O is a black ball, and it swallows the picture until only the dot is left."""
-    at, scene = (179, 3), "void"
+    """VOID: the O falls shut, there is the word, and nothing moves; then the O swallows it, until only the dot is left."""
+    at, scene = (180, 2), "void2"
 
 
 class FullStop(Shot):
-    """The dot that was left grows with every drum until it stands behind the words like a sun, and in the end it is everything there is."""
+    """The dot that was left is a sun on the next drum, and the words stand in front of it. That was a stop once more, so the counter on top of them adds one; then the sun is everything there is."""
     name, at, bloom = "full_stop", (182, 2), .07
-    STEPS = (0, 210), (.25, 360), (.5, 520), (.75, 640), (1., 841), (1.25, 960), (1.5, 1180), (1.75, 2400)
+    STEPS = (0, 560), (.25, 841), (1., 880), (1.5, 1180), (1.75, 2400)
     def size(s, b):
         r = 43.
         for h, v in s.STEPS: r += (v - r) * over(part(b, h - .03, .17), 1.9) if b > h - .03 else 0
@@ -292,20 +302,21 @@ class FullStop(Shot):
     def sun(s, b): r = s.size(b); k = clip((r - 43) / 798); return mixf(960, 956, k), mixf(540, 480, k), r
     def parts(s):
         def make():
-            a = load(END11.parent / "end-10/output-takes/full_stop-1.png", N.W, N.H); x, y = grid(); d = np.hypot(x - 956, y - 480); n = 60; col = []
-            for i in range(n): m = (np.abs(d - 841 * (i + .5) / n) < 9) & (y < 560) & (y > 8); col.append(np.median(a[m], 0) if m.sum() > 50 else col[-1])
-            col = F(col); col[-2:] = col[-3]; ideal = np.stack([np.interp(d, (np.arange(n) + .5) / n * 841, col[:, c]) for c in range(3)], -1).astype(F); words = box(494, 582, 1432, 818, 4); dark = mix(np.ones_like(a), np.clip(a / np.maximum(ideal, .02), 0, 1.25), words)
-            return dark, a * ramp(816 - y, 2)[..., None], col
+            still_, a = pic(s.name, 0), pic(s.name, 1); x, y = grid(); d = np.hypot(x - 956, y - 480); n = 60; col = []
+            for i in range(n): m = (np.abs(d - 841 * (i + .5) / n) < 9) & (y < 560) & (y > 8); col.append(np.median(still_[m], 0) if m.sum() > 50 else col[-1])
+            col = F(col); col[-2:] = col[-3]; ideal = np.stack([np.interp(d, (np.arange(n) + .5) / n * 841, col[:, c]) for c in range(3)], -1).astype(F); words = box(482, 236, 1442, 818, 4); dark = 1 - (1 - np.clip(a[..., :1] / np.maximum(ideal[..., :1], .02) / .9, 0, 1)) * words[..., None]; shine = np.maximum(a - ideal, 0) * (words * ramp(.10 - (a[..., 1] - ideal[..., 1]), .05) * ramp(y - 812, 2))[..., None]; floor = a * ramp(816 - y, 2)[..., None]; i, j = int(215 * N.K), int(1700 * N.K); u, v = int(812 * N.K), int(828 * N.K); floor[u:v, :i], floor[u:v, j:] = floor[u:v, i:i + 1], floor[u:v, j:j + 1]
+            return dark, floor, shine, col, [np.maximum(pic(s.name, i) - a, 0) * box(440, 200, 1480, 830, 50)[..., None] for i in (2, 3)]
         return s.own("parts", make)
     def look(s, b):
-        dark, floor, col = s.parts(); cx, cy, r = s.sun(b); x, y = grid(); d = np.hypot(x - cx, y - cy); n = len(col); q = np.stack([np.interp(d / max(r, 841) if r > 841 else d / r, (np.arange(n) + .5) / n, col[:, c]) for c in range(3)], -1).astype(F); q = mix(q, np.broadcast_to(RED * 1.08, q.shape), .25 + .75 * clip((300 - r) / 200) + .6 * clip((r - 1000) / 600) * (r > 1000) if r < 1400 else 1.)
+        dark, floor, shine, col, count = s.parts(); cx, cy, r = s.sun(b); x, y = grid(); d = np.hypot(x - cx, y - cy); n = len(col); q = np.stack([np.interp(d / max(r, 841) if r > 841 else d / r, (np.arange(n) + .5) / n, col[:, c]) for c in range(3)], -1).astype(F); q = mix(q, np.broadcast_to(RED * 1.08, q.shape), .25 + .75 * clip((300 - r) / 200) + .6 * clip((r - 1000) / 600) * (r > 1000) if r < 1400 else 1.)
         k = 1 + .5 * hit(b, last(b, *[h for h, _ in s.STEPS]), .2); up = ramp(y - 816, 2)[..., None]; glow = (.07 * clip(r / 500) / (1 + (np.maximum(d - r, 0) / (60 + .25 * r)) ** 2))[..., None] * RED
-        im = (q * ramp(d - r, 2.5)[..., None] + glow * (1 - ramp(d - r, 2.5))[..., None]) * dark * up * k + floor * (clip((r - 150) / 690) * k * (1.6 if r > 900 else 1))
+        im = (q * ramp(d - r, 2.5)[..., None] + glow * (1 - ramp(d - r, 2.5))[..., None]) * dark * up * k + (floor * (1 - ramp(y - 825, 6) * ramp(math.sqrt(max(r * r - (816 - cy) ** 2, 0)) - np.abs(x - cx), 40))[..., None] + shine) * (clip((r - 150) / 690) * k * (1.6 if r > 1000 else 1))
+        if b > .22: lamp = 2.2 if b < .31 else .25 if b < .40 else 1 + 2.4 * hit(b, 1, .3); im = im + count[b >= .98] * (lamp * (1 + 2.5 * hit(b, 1, .4) * ramp(1290 - x, 6))[..., None] if b >= .98 else lamp)
         return im if b < 1.72 else mix(im, np.broadcast_to(RED * 1.05, im.shape), ramp(d - r * part(b, 1.70, .1), 4))
     def ball(s, b): x, y, r = s.sun(b); return x, y, min(r, 1500)
     def dim(s, b): return 0.
     def halo(s, b): return 1.
-    def cam(s, b): h = last(b, *[q for q, _ in s.STEPS]); k = hit(b, h, .25); x, y = quake(b, h, 7 + 9 * b, 93); return Cam(1.012 + .03 * k + .03 * b, x, y, 0, 956, 560)
+    def cam(s, b): h = last(b, *[q for q, _ in s.STEPS]); k = hit(b, h, .25); x, y = quake(b, h, {0: 24, .25: 10, 1.: 16}.get(h, 20), 93); return Cam(1.012 + (.06 if h in (0, 1.) else .03) * k + .03 * b, x, y, 0, 956, 500)
 
 
 class Konets(Quick):
@@ -438,4 +449,4 @@ class Owari(Shot):
     def cam(s, b): h = last(b, 0, .25, .5, .75, 1., 1.25, 1.5); k = hit(b, h, .26 if h < 1.5 else .4); x, y = quake(b, h, 34 if h == 1.5 else 10, 97); return Cam(1.014 + (.14 if h == 1.5 else .035) * k, x, y, 0, *((1066, 800) if h == 1.5 else (950, 480)))
 
 
-LIST_E = [TooLoud, GameOver, NotMe, Upside, Gone, Loop, LightsOut, Scream, Fall, Sink, Burnt, WhoAmI, HoldOn, LetGo, Lost, Echo, Stuck, Nobody, WhosThere, TooLate, Hush, Record, Snap, Blank, Void, FullStop, Konets, Museowo, Ting, Chukou, Geuman, Wan, Kkeut, Jiuming, Tasukete, Tomaranai, Kietakunai, Owari]
+LIST_E = [TooLoud, GameOver, NotMe, Upside, Gone, Loop, LightsOut, Scream, Fall, Sink, Burnt, WhoAmI, HoldOn, LetGo, Lost, Echo, Stuck, Nobody, WhosThere, TooLate, Hush, Record, Storm, Void, FullStop, Konets, Museowo, Ting, Chukou, Geuman, Wan, Kkeut, Jiuming, Tasukete, Tomaranai, Kietakunai, Owari]

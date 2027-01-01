@@ -500,6 +500,19 @@
   "from": "../end-10/output-takes/blank-2.png",
   "moments": []
  },
+ "full_stop": {
+  "from": "../end-10/output-takes/full_stop-1.png",
+  "moments": [
+   "on the flat top edges of the letters, as if the two words were a shelf, stands a row of seven big glass number tubes like the ones in image 2 (nixie tubes: an upright cylinder of glass with a rounded dome on top and a low black base). They stand side by side, close together, all of the same size, seen exactly from the front, and the row is as wide as the two words together, from the left edge of the F to the right edge of the P; every tube is half as high again as the letters. They are switched off: smoked, almost black glass with a fine black wire mesh and dark wires inside, clear black shapes against the red disc, with a thin red edge of light.",
+   "the same seven tubes in exactly the same places and sizes as in moment 2, now switched on: the glowing wires inside show the seven digits 9 0 0 0 0 0 0 in the amber-yellow light of image 2, thick and very bright, with a small warm glow inside the glass; behind the digits the glass stays dark, so that every digit can be read at once; a little amber light lies on the top edges of the letters.",
+   "the same as moment 3, in exactly the same places and sizes, but the last tube on the right shows a 1 instead of the 0: the digits are 9 0 0 0 0 0 1."
+  ],
+  "but": " (except the huge red disc behind the letters: it is part of the scene and stays in every image exactly as it is in image 1)",
+  "refs": [
+   "../end-10/output-takes/one_more-1.png"
+  ],
+  "takes": 3
+ },
  "konets": {
   "from": "../end-10/output-takes/konets-1.png",
   "moments": [
