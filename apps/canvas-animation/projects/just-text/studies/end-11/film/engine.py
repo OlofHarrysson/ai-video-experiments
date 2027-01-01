@@ -290,6 +290,21 @@ def move(im, x=0., y=0., z=1., turn=0., cx=960., cy=540., edge=cv2.BORDER_CONSTA
     return warp(im, Cam(z, x, y, turn, cx, cy).m(), edge)
 
 
+def burst(im, z0, z1, cx=960., cy=540., edge=cv2.BORDER_REFLECT_101):
+    """Zoomed from z0 to z1 while the shutter is open: 128 copies, twice as many at every step."""
+    q = (z1 / z0) ** (1 / 127); im = move(im, z=z0, cx=cx, cy=cy, edge=edge)
+    for j in range(7): im = (im + move(im, z=q ** 2 ** j, cx=cx, cy=cy, edge=edge)) / 2
+    return im
+
+
+def spin(im, a0, a1, cx, cy):
+    """The same for a turn from a0 to a1 degrees."""
+    im = move(im, turn=a0, cx=cx, cy=cy, edge=cv2.BORDER_REPLICATE)
+    if abs(a1 - a0) < .02: return im
+    for j in range(7): im = (im + move(im, turn=(a1 - a0) / 127 * 2 ** j, cx=cx, cy=cy, edge=cv2.BORDER_REPLICATE)) / 2
+    return im
+
+
 def dolly(im, d, x=0., y=0., z=0., cx=960., cy=540., rest=.5):
     """The camera moves among the things: x, y in pixels for the nearest thing, z = .1 comes ten percent closer to it; what lies at depth `rest` stays."""
     gx, gy = grid(); sx, sy = gx, gy
@@ -355,6 +370,7 @@ class Shot:
     edge = cv2.BORDER_REFLECT_101
     big = 1.             # size of the canvas the picture is made on
     near = 3.2           # how far the ball's own light, shadow and mirror image reach, in radii
+    rind = 1.012         # how far the drawn ball itself reaches: more for one with a thick edge, which would stay behind as a ring
 
     def __init__(s, before=None):
         s.before, s._in = before, None
@@ -444,7 +460,7 @@ def ball_layer(places, sprite, dim=1.):
 
 def halo_pic(s):
     """The still with only its ball taken out: what is left is the ball's light on things."""
-    x, y, r = BALLS[s.name][:3]; return mix(still(s.name), pic(s.name), disc(x, y, r * 1.012 + .5, 3))
+    x, y, r = BALLS[s.name][:3]; return mix(still(s.name), pic(s.name), disc(x, y, r * s.rind + .5, 3))
 
 
 def shoot(s, frame):

@@ -10,13 +10,6 @@ def last(b, *beats):
     return ([beats[0]] + [q for q in beats if q <= b + 1e-6])[-1]
 
 
-def burst(im, z0, z1, cx=960., cy=540., edge=cv2.BORDER_REFLECT_101):
-    """Zoomed from z0 to z1 while the shutter is open: 128 copies, twice as many at every step."""
-    q = (z1 / z0) ** (1 / 127); im = move(im, z=z0, cx=cx, cy=cy, edge=edge)
-    for j in range(7): im = (im + move(im, z=q ** 2 ** j, cx=cx, cy=cy, edge=edge)) / 2
-    return im
-
-
 def rays(im, cx, cy, reach=1.6, fade=.86):
     """Light thrown outward from a point, as through haze: the picture drawn out away from (cx, cy). Made small, it is soft anyway."""
     h, w = N.H // 2, N.W // 2; x = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA); k = N.K / 2; z = reach ** (1 / 32); f = fade ** (1 / 8)
@@ -109,7 +102,7 @@ class Plug(Room):
         if i > 1: return x
         e = s.before.seen(s.before.at[1]); b = beat_at(round(frame_at(s.at[0])) + i + .5) - s.at[0]; lamp = json.loads((END11 / "ball-rooms.json").read_text())[s.scene]["2"]
         def fly(b): t = part(b, 0, .19); return mixf(e[0], lamp[0], t), mixf(e[1], lamp[1], t) - 420 * t * (1 - t), mixf(e[2], lamp[2], out(t, 2))
-        pl = [fly(b + .047 * j / 23) for j in range(24)]; bx, by, r = pl[12]; gx, gy = grid(); x = x + (.16 / (1 + (np.hypot(gx - bx, gy - by) / (1.5 * r)) ** 2))[..., None] * RED; got = ball_layer(pl, None, 1.05)
+        pl = [fly(b + .047 * j / 95) for j in range(96)]; bx, by, r = pl[48]; gx, gy = grid(); x = x + (.16 / (1 + (np.hypot(gx - bx, gy - by) / (1.5 * r)) ** 2))[..., None] * RED; got = ball_layer(pl, None, 1.05)
         if got: (X0, Y0, X1, Y1), col, cov = got; x[Y0:Y1, X0:X1] = x[Y0:Y1, X0:X1] * (1 - cov[..., None]) + col
         return x
 

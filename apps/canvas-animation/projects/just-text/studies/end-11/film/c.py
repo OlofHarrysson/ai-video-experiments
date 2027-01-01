@@ -132,7 +132,7 @@ class Locked(Shot):
         for h, a, c in s.ROWS:
             if b < h - .06 * (h > 0): continue
             row = s.own(h, lambda: d * (ramp(a - y, 3) * ramp(y - c, 3))[..., None]); t = (b - h + .06) / .2; z = mixf(.22, 1, over(t, 1.2)) if t < 1 else 1 + .012 * hit(b, max(q for q in (0, .5, 1, 1.5, 2, 2.5) if q <= b), .3)
-            if t < 1: ink = sum(warp(row, Cam(mixf(.22, 1, over(t + .22 * i / 19, 1.2)), 0, 0, 0, 956, 372).m(), cv2.BORDER_CONSTANT) for i in range(20)) / 20
+            if t < 1: ink = burst(row, mixf(.22, 1, over(t, 1.2)), mixf(.22, 1, over(t + .22, 1.2)), 956, 372, cv2.BORDER_CONSTANT)
             else: ink = warp(row, Cam(z, 0, 0, 0, 956, 372).m(), cv2.BORDER_CONSTANT)
             im = im * (1 - ink)
         n = max(q for q in (0, .5, 1, 1.5, 2, 2.5) if q <= b); k = s.over_(b); im = im * (1 + .75 * hit(b, n, .35)) if b < 2. else im * (1 + 1.5 * (b > 2.5))

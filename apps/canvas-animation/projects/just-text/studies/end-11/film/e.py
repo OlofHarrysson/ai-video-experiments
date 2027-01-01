@@ -2,7 +2,7 @@
 import engine as N  # N.W, N.H, N.K: the size of the canvas that is being drawn on
 from engine import *
 from c import keys
-from d import burst, last, quake, rays, under
+from d import last, quake, rays, under
 from rooms import Room
 
 OPEN = .047  # how long the shutter is open, in beats
@@ -13,9 +13,9 @@ def along(b, *points):
     return tuple(keys(b, *[(p[0], p[i]) for p in points]) for i in (1, 2, 3))
 
 
-def spread(b, n, make):
-    """The mean of n pictures while the shutter is open: make(beat)."""
-    return sum(make(b + OPEN * i / (n - 1)) for i in range(n)) / n
+def spread(b, far, make, most=300):
+    """The mean of the pictures while the shutter is open, make(beat): one for every 2.5 pixels of far, the longest way that anything goes in that time."""
+    n = int(clip(far / 2.5, 1, most)); return sum(make(b + OPEN * (i + .5) / n) for i in range(n)) / n
 
 
 def fill(a, hole, of, deg=3):
@@ -34,9 +34,37 @@ def strokes(lines):
     return tuple(cv2.resize(a, (N.W, N.H), interpolation=cv2.INTER_NEAREST) for a in (who, far))
 
 
+def brush(lines, times, lag=.5, rough=.8, shade=None):
+    """When a brush paints every pixel, in beats. lines: the strokes in the order of writing, as points with half the width of the brush there; times: (start, length) of each.
+    The middle of the brush goes ahead of its sides and every hair ends at a place of its own. Returns that and where the paint is, 0..1. shade: for letters with sides, which way those go from the front: (x, y) up to a place in the picture, (x, y) after it, that place."""
+    y, x = np.mgrid[0:540, 0:960].astype(F) * 2 + 1; rng = np.random.default_rng(5); hairs = [cv2.GaussianBlur(rng.standard_normal((4, 400)).astype(F), (0, 0), sigmaX=q, sigmaY=.01) for q in (1.2, 3.5)]; hairs = [h / h.std() for h in hairs]; when, far, rest = np.full(x.shape, 1e9, F), np.full(x.shape, 1e9, F), np.zeros(x.shape, F)
+    for k, (l, (a, n)) in enumerate(zip(lines, times)):
+        p = np.float64(l); u = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))]; p = np.stack([np.interp(np.linspace(0, u[-1], max(14, int(u[-1] / 12))), u, p[:, i]) for i in range(3)], 1)
+        for _ in range(4): p[1:-1] = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4  # no corners
+        t = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))]; L = t[-1]; d, go, side, half = np.full(x.shape, 1e12, F), np.zeros(x.shape, F), np.zeros(x.shape, F), np.ones(x.shape, F)
+        for i in range(len(p) - 1):
+            v = p[i + 1, :2] - p[i, :2]; s = max(math.hypot(*v), 1e-3); v = v / s; w0, w1 = p[i, 2], p[i + 1, 2]; dx, dy = x - F(p[i, 0]), y - F(p[i, 1]); g = dx * F(v[0]) + dy * F(v[1]); c = dy * F(v[0]) - dx * F(v[1]); e = np.clip(g, 0 if i else -w0, s if i < len(p) - 2 else s + w1); w = np.maximum(w0 + (w1 - w0) * np.clip(e / s, 0, 1), 3); q = np.sqrt((g - e) ** 2 + c * c) / w; n_ = q < d  # where a stroke bends back on itself the wide part wins
+            d[n_], go[n_], side[n_], half[n_] = q[n_], (t[i] + e)[n_], np.copysign(q, c)[n_], w[n_]
+        hair = sum(h[k % 4][np.clip(200 + side * 60, 0, 399).astype(int)] * q for h, q in zip(hairs, (.45, .55))); at = a + n * (go + half * (lag * np.minimum(d * d, 2) + rough * .5 * hair)) / L; when = np.where(d * half < half + 1, np.minimum(when, at), when); rest = np.where(d < far, at, rest); far = np.minimum(far, d)
+    edge = lambda m, r: cv2.dilate(m.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)) > 0; out_ = F(np.where(when < 1e8, when, rest)); front = edge(when < 1e8, 3)
+    if shade:
+        first = F(np.where(front, out_, 1e9))
+        for (dx, dy), here in zip(shade[:2], (x < shade[2], x >= shade[2])):
+            got = first; n = int(max(abs(dx), abs(dy)) / 2)
+            for i in range(1, n + 1):
+                q = cv2.warpAffine(first, np.float64([[1, 0, dx * i / n / 2], [0, 1, dy * i / n / 2]]), (960, 540), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=1e9); got = np.where(got > 1e8, q, got)
+            side = here & (got < 1e8) & ~front; out_ = np.where(side, got, out_); front = front | side
+    return cv2.resize(out_, (N.W, N.H), interpolation=cv2.INTER_LINEAR), blur(cv2.resize(edge(front, 4).astype(F), (N.W, N.H), interpolation=cv2.INTER_LINEAR), 3)
+
+
+def painted(paint, b, fade=.45):
+    """What of it is there while the shutter is open from b on. Around the letters, where there is only their light, it comes softly."""
+    when, there = paint; m = blur(np.clip((b + OPEN * (1 - fade * .5) - when) / (OPEN * fade), 0, 1).astype(F), 1.2); return blur(m, 36) * (1 - there) + m * there
+
+
 def reach(line, t):
     """The point at t (0..1) of a stroke."""
-    p = np.float64(line); u = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; return float(np.interp(t * u[-1], u, p[:, 0])), float(np.interp(t * u[-1], u, p[:, 1]))
+    p = np.float64(line)[:, :2]; u = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; return float(np.interp(t * u[-1], u, p[:, 0])), float(np.interp(t * u[-1], u, p[:, 1]))
 
 
 class Quick(Shot):
@@ -74,13 +102,13 @@ class NotMe(Quick):
     FROM = 1837, 613
     def parts(s):
         def make():
-            a = pic(s.name, 1); x, y = grid(); wall = ramp(y - (925 - .19 * x), 4) * (1 - poly([(1080, 690), (1290, 660), (1920, 660), (1920, 1080), (1080, 1080)], 10)); hole = poly([(1060, 770), (1130, 395), (1330, 400), (1890, 510), (1890, 650), (1420, 700), (1290, 690), (1200, 740)], 24); clean = fill(a, hole, wall); dark = 1 - np.clip(pic(s.name, 0) / np.maximum(clean, .003), 0, 1)
-            return clean, dark, poly([(1272, 1000), (1352, 690), (1790, 692), (1748, 990)], 3)[..., None]
+            a = pic(s.name, 1); x, y = grid(); wall = ramp(y - (933 - .1845 * x), 4) * (1 - poly([(1080, 690), (1290, 660), (1920, 660), (1920, 1080), (1080, 1080)], 10)); hole = poly([(1060, 770), (1130, 395), (1330, 400), (1890, 510), (1890, 650), (1420, 700), (1290, 690), (1200, 740)], 24); clean = fill(a, hole, wall); dark = 1 - np.clip(pic(s.name, 0) / np.maximum(clean, .003), 0, 1)
+            clean = mix(a, clean, ramp(y - (933 - .1845 * x), 4)); dark = np.clip(dark * 1.35 - .22, 0, 1) * ramp(y - (933 - .1845 * x), 4)[..., None] * ramp(-y, 24)[..., None]; return clean, dark, poly([(1272, 1000), (1352, 690), (1790, 692), (1748, 990)], 3)[..., None]
         return s.own("parts", make)
     def size(s, b): return keys(b, (0, .40), (.07, .46), (.16, .72), (.25, 1.08), (.33, .98), (.4, 1.))
     def show(s, b):
         if b > .40: return pic(s.name, 0)
-        clean, dark, me = s.parts(); return mix(clean * (1 - spread(b, 22, lambda t: move(dark, z=s.size(t), cx=s.FROM[0], cy=s.FROM[1]))), pic(s.name, 1), me[..., 0])
+        clean, dark, me = s.parts(); return mix(clean * (1 - burst(dark, s.size(b), s.size(b + OPEN), *s.FROM, cv2.BORDER_CONSTANT)), pic(s.name, 1), me[..., 0])
 
 
 class Upside(Quick):
@@ -89,13 +117,16 @@ class Upside(Quick):
     def turned(s, a):
         """The picture turned by a degrees round the line y = 570."""
         c, n = math.cos(math.radians(a)), math.sin(math.radians(a)); q = lambda x, y: (960 + (x - 960) / (1 + (y - 570) * n / 1900), 570 + (y - 570) * c / (1 + (y - 570) * n / 1900)); return stand(pic(s.name, 0), [q(0, 0), q(1920, 0), q(1920, 1080), q(0, 1080)])
-    def show(s, b): a = lambda t: keys(t, (0, 0), (.07, 0), (.26, 166), (.33, 193), (.43, 180)); return s.turned(a(b)) if a(b) == a(b + OPEN) else spread(b, 16, lambda t: s.turned(a(t)))
+    def show(s, b): a = lambda t: keys(t, (0, 0), (.07, 0), (.26, 166), (.33, 193), (.43, 180)); return spread(b, 16 * abs(a(b + OPEN) - a(b)), lambda t: s.turned(a(t)))
 
 
 class Gone(Quick):
     """Letters of sand, and a wind."""
     name, at, hits, to, punch, shake = "gone", (172, .5), (0, .25), (700, 560), .05, 8
-    def show(s, b): p = keys(b, (0, 0), (.09, 2), (.18, 6), (.27, 10.5), (.37, 13), (.46, 16)); return mix(between(s.name, math.floor(p)), between(s.name, math.floor(p) + 1), p % 1)
+    def show(s, b):
+        if b > .37: return pic(s.name, 2)
+        if b > .28: rest = pic(s.name, 2); d = (np.clip(between(s.name, 10) / np.maximum(rest, .02), .2, 1.3) - 1) * ramp(grid()[1] - 590, 70)[..., None]; return rest * (1 + .9 * cv2.blur(move(d, x=170, y=-12), (int(330 * N.K), max(1, int(14 * N.K))), borderType=cv2.BORDER_CONSTANT))  # the last of it, swept off in one gust
+        p = keys(b, (0, 0), (.09, 2), (.18, 6), (.27, 10.5)); return mix(between(s.name, math.floor(p)), between(s.name, math.floor(p) + 1), p % 1)
     def ball(s, b): x, y, r = s.place(); d = 520 * max(0, b - .2) ** 1.3; return s.travel(b, (x, y, r)) if b < .2 else (x + d, y + .05 * d, r)
     def halo(s, b): return 0.
 
@@ -128,11 +159,11 @@ class Scream(Quick):
     """Letters that go up and down like the lamps of a loudness meter."""
     name, at, hits, to, punch, shake = "scream", (173.5, .5), (0, .25), (960, 900), .05, 20
     LETTERS = (0, 360), (360, 616), (616, 889), (889, 1138), (1138, 1488), (1488, 1920)
-    def tall(s, i, b): u = part(b, .025 * i - .02, .15); return mixf(.10, 1, over(u, 4.2)) + (.34, -.3, .22, .8, -.22, .3)[i] * hit(b, .25, .26) * (1 if b > .24 else 0)
+    def tall(s, i, b): u = part(b, .025 * i - .02, .15); return mixf(.02, 1, over(u, 4.2)) + (.34, -.3, .22, .8, -.22, .3)[i] * hit(b, .25, .26) * (1 if b > .24 else 0)
     def show(s, b):
         x, y = grid(); who = s.own("who", lambda: np.digitize(x[0], [q for _, q in s.LETTERS[:-1]]))
-        def one(t): k = F([max(.05, s.tall(i, t)) for i in range(6)])[who][None]; return cv2.remap(pic(s.name, 0), F(x * N.K - .5), F((921 + (y - 921) / k) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        return spread(b, 48 if b < .1 else 12, one)
+        def one(t): k = F([max(.02, s.tall(i, t)) for i in range(6)])[who][None]; return cv2.remap(pic(s.name, 0), F(x * N.K - .5), F((921 + (y - 921) / k) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        u = [b + OPEN * i / 12 for i in range(13)]; return spread(b, 830 * max(sum(abs(s.tall(i, q) - s.tall(i, p)) for p, q in zip(u, u[1:])) for i in range(6)), one)
     def ball(s, b): x, y, r = s.place(); top = 921 - 814 * max(.05, s.tall(2, b)) - 40; q = s.travel(b, (x, min(top, 880), r), 0, .1); return q[0], q[1] - 120 * math.sin(math.pi * part(b, .25, .24)), q[2]
     def halo(s, b): return 0.
 
@@ -146,7 +177,7 @@ class Fall(Quick):
 
 class Sink(Quick):
     """Letters of glass go down in the sea."""
-    name, at, hits, shake, near = "sink", (174.5, .5), (0, .25), 6, 2.
+    name, at, hits, shake, near, rind = "sink", (174.5, .5), (0, .25), 6, 2., 1.3
     LINE = 499
     def parts(s):
         def make():
@@ -158,9 +189,10 @@ class Sink(Quick):
         def one(t):
             h = s.deep(t); d = 590 * h; A = move(al, y=d); top = pic(s.name, 2) * (1 - A[..., None]) + move(pic(s.name, 1), y=d, edge=cv2.BORDER_REPLICATE) * A[..., None]
             low = cv2.remap(pic(s.name, 2), F(x * N.K - .5), F(np.minimum(np.maximum(y + 430 * (1 - h), 512), 1079) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return low * (1 - up) + top * up
-        return pic(s.name, 2) if s.deep(b) >= 1 else spread(b, 8, one)
+        return pic(s.name, 2) if s.deep(b) >= 1 else spread(b, 590 * (s.deep(b + OPEN) - s.deep(b)), one)
     def cam(s, b): k = both(part(b, .05, .45)); q = hit(b, last(b, 0, .25), .26); x, y = quake(b, last(b, 0, .25), 8, 92); return Cam(1.012 + .22 * k + .03 * q, x, y - 118 * k, 1.5 * math.sin(b * 12), 960, 540)
     def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y, r), 0, .3)
+    def halo(s, b): return both(part(b, .24, .1))
 
 
 class Burnt(Quick):
@@ -174,7 +206,7 @@ class Burnt(Quick):
 
 class WhoAmI(Quick):
     """The question is there, the dot of the question mark falls into its place, and for one blow somebody stands in front of it."""
-    name, at, hits, to, punch, shake, near = "who_am_i", (175.5, .5), (0, .25), (1340, 620), .07, 12, 2.4
+    name, at, hits, to, punch, shake, near, rind = "who_am_i", (175.5, .5), (0, .25), (1340, 620), .07, 12, 2.4, 1.12
     def show(s, b): return pic(s.name, 0 if .23 <= b < .40 else 1)
     def ball(s, b):
         x, y, r = s.place(); e = s.entry()
@@ -218,7 +250,7 @@ class Stuck(Quick):
         if b > .10: return pic(s.name, 0)
         x = grid()[0]; a = pic(s.name, 1)
         def one(t): d = 175 * part(t, 0, .11); l, r = ramp(x - 604 - d, 5)[..., None], ramp(1318 - d - x, 5)[..., None]; return a * (1 - l - r) + move(a, x=d, edge=cv2.BORDER_REPLICATE) * l + move(a, x=-d, edge=cv2.BORDER_REPLICATE) * r
-        return spread(b, 24, one)
+        return spread(b, 75, one)
     def cam(s, b): h = .12; k = hit(b, h, .22); return Cam(1.02 + .05 * k, 34 * k * math.cos(b * 95), 8 * k, 0, 955, 540)
 
 
@@ -258,7 +290,7 @@ class Record(Quick):
     """ROUND AND ROUND AND. The words turn, the dot is the middle of it."""
     name, at, punch, shake, to, flash, near = "record", (178.25, .25), .06, 6, (748, 520), .2, 1.2
     def show(s, b):
-        disc_, arm = s.own("disc", lambda: (disc(736, 527, 694, 6)[..., None], poly([(-10, 80), (330, 158), (352, 196), (300, 212), (-10, 128)], 3)[..., None])); a = lambda t: keys(t, (0, 0), (.09, 0), (.165, 15), (.26, 95)); x = spread(b, 20, lambda t: move(pic(s.name, 0), turn=a(t), cx=736, cy=527, edge=cv2.BORDER_REPLICATE))
+        disc_, arm = s.own("disc", lambda: (disc(736, 527, 694, 6)[..., None], poly([(-10, 80), (330, 158), (352, 196), (300, 212), (-10, 128)], 3)[..., None])); a = lambda t: keys(t, (0, 0), (.09, 0), (.165, 15), (.26, 95)); x = spin(pic(s.name, 0), a(b), a(b + OPEN), 736, 527)
         return mix(pic(s.name, 0), x, disc_ * (1 - arm))
 
 
@@ -352,9 +384,11 @@ class Geuman(Quick):
 class Wan(Quick):
     """Finished, in Chinese, written in cloud on the sky. The dot pulls the last stroke behind it."""
     name, at, punch, shake, to = "wan", (185.25, .25), .03, 6, (960, 560)
-    TAIL = [(640, 560), (600, 720), (740, 830), (960, 870), (1200, 800), (1450, 690), (1690, 490), (1878, 268)]
+    TAIL = [(578, 540, 72), (527, 665, 64), (612, 859, 108), (771, 893, 114), (909, 895, 116), (1043, 892, 119), (1175, 866, 121), (1307, 821, 111), (1426, 757, 94), (1536, 682, 75), (1635, 592, 53), (1728, 491, 32), (1809, 384, 17), (1886, 275, 8)]
     def show(s, b):
-        who, far = s.own("lines", lambda: strokes([[(480, 40), (560, 90)], [(150, 200), (80, 420)], [(220, 240), (700, 170), (800, 260), (720, 340)], [(300, 420), (600, 360)], [(80, 560), (420, 510), (780, 470)], [(400, 570), (250, 830), (60, 960)], s.TAIL])); h = part(b + OPEN * .7, .06, .13); return mix(pic(s.name, 1), pic(s.name, 0), blur(((who < 6) | (far < h)).astype(F), 10))
+        if b > .2: return pic(s.name, 0)
+        tail = s.own("tail", lambda: brush([s.TAIL], [(.06, .13)])); near = s.own("near", lambda: np.minimum(1, 3 * blur(tail[1], 16)))
+        sky = s.own("sky", lambda: pic(s.name, 1) * blur(pic(s.name, 0) * (1 - near)[..., None], 90) / np.maximum(blur(pic(s.name, 1) * (1 - near)[..., None], 90), 1e-5)); return mix(pic(s.name, 0), sky, near * (1 - painted(tail, b)))  # the two drawings of the sky are not equally bright
     def ball(s, b): h = part(b, .06, .13); x, y = reach(s.TAIL, h); e = s.entry(); k = part(b, 0, .06); g = s.place()[2]; return (mixf(e[0], x, k), mixf(e[1], y, k), mixf(e[2], 26, k)) if b < .06 else (x + 12 * h, y - 12 * h, mixf(26, g * 1.4, h))
     def halo(s, b): return 0.
 
@@ -377,18 +411,21 @@ class Jiuming(Quick):
 class Tasukete(Shot):
     """Help me, in Japanese: a brush of light, faster and faster, and the dot drops into the last stroke."""
     name, at, bloom, glow, near = "tasukete", (186, 1), .06, .5, 2.6
-    LINES = [[(175, 235), (120, 560)], [(185, 240), (305, 190), (235, 510)], [(185, 335), (250, 305)], [(170, 455), (235, 425)], [(80, 640), (290, 480)], [(310, 340), (530, 230), (470, 560), (360, 650), (345, 560)], [(450, 110), (400, 350), (290, 600), (150, 780)], [(650, 150), (580, 350), (555, 570), (655, 380)], [(690, 290), (950, 160)], [(870, 40), (810, 430), (720, 620), (590, 750)], [(915, 320), (1180, 190), (1450, 100), (1800, 60)], [(1640, 130), (1330, 200), (1090, 400), (930, 640), (960, 800), (1200, 880), (1520, 860), (1740, 740), (1850, 560)]]
+    LINES = [[(177, 236, 21), (160, 355, 21), (139, 472, 22), (125, 548, 23)], [(185, 245, 14), (240, 222, 21), (295, 198, 27), (283, 250, 24), (253, 400, 21), (230, 510, 21)], [(180, 350, 18), (250, 314, 18)], [(158, 453, 19), (232, 412, 19)], [(68, 628, 36), (110, 598, 36), (190, 548, 32), (255, 505, 26), (312, 443, 4)],
+             [(322, 326, 35), (380, 290, 32), (440, 262, 33), (505, 228, 37), (528, 224, 34), (482, 350, 29), (455, 450, 29), (435, 540, 34), (405, 600, 44), (378, 640, 33), (365, 590, 25), (337, 527, 5)], [(447, 118, 34), (428, 200, 31), (400, 300, 26), (366, 400, 26), (323, 500, 24), (276, 595, 22), (210, 695, 18), (137, 792, 3)],
+             [(655, 150, 36), (641, 200, 31), (608, 300, 28), (583, 400, 27), (572, 500, 32), (572, 560, 38), (598, 535, 26), (616, 495, 20), (637, 440, 12), (669, 347, 3)], [(698, 282, 42), (760, 246, 37), (850, 208, 35), (920, 172, 37), (942, 165, 35)], [(872, 50, 50), (855, 100, 41), (836, 200, 32), (815, 300, 31), (794, 400, 33), (768, 498, 34), (728, 565, 31), (680, 637, 22), (600, 740, 9), (580, 764, 3)],
+             [(925, 300, 68), (1000, 252, 66), (1100, 200, 60), (1200, 155, 54), (1300, 127, 52), (1400, 105, 54), (1500, 88, 54), (1600, 75, 54), (1700, 66, 52), (1800, 56, 42)],
+             [(1700, 92, 20), (1600, 118, 44), (1500, 142, 52), (1400, 162, 58), (1310, 205, 56), (1230, 262, 56), (1125, 365, 56), (1045, 455, 62), (975, 560, 84), (950, 655, 116), (1003, 748, 172), (1175, 838, 150), (1324, 860, 122), (1497, 863, 104), (1675, 822, 88), (1767, 753, 70), (1818, 675, 54), (1845, 610, 30), (1852, 540, 8)]]
     TIMES = [(-.05, .05), (0, .05), (.03, .04), (.05, .04), (.08, .05), (.11, .08), (.17, .07), (.235, .08), (.31, .05), (.36, .09), (.48, .11), (.60, .20)]
-    def on(s, b): return F([part(b, a, l) for a, l in s.TIMES])
     def show(s, b):
-        who, far = s.own("lines", lambda: strokes(s.LINES)); y = grid()[1]
+        ink = s.own("ink", lambda: np.clip(luma(pic(s.name, 0)) * 6 - .6, 0, 1)); when = s.own("when", lambda: brush(s.LINES, s.TIMES, shade=((44, 62), (0, 140), 1040)))
         if b > .82: return pic(s.name, 0)
-        m = blur((far <= s.on(b + OPEN * .6)[who] * 1.02 - (s.on(b + OPEN * .6)[who] <= 0)).astype(F), 7); low = s.own("floor", lambda: under([(0, 840), (838, 842), (900, 908), (1000, 950), (1100, 968), (1250, 978), (1400, 974), (1600, 942), (1700, 904), (1800, 842), (1920, 840)], 6))
-        ink = s.own("ink", lambda: np.clip(luma(pic(s.name, 0)) * 6 - .6, 0, 1)); floor = cv2.GaussianBlur((m * ink * (1 - low)).max(0)[None].repeat(3, 0), (0, 0), 20 * N.K)[1][None]; return mix(pic(s.name, 1), pic(s.name, 0), (m * (1 - low) + floor * low).astype(F))
+        m = painted(when, b); low = s.own("floor", lambda: under([(0, 840), (838, 842), (900, 908), (1000, 950), (1100, 968), (1250, 978), (1400, 974), (1600, 942), (1700, 904), (1800, 842), (1920, 840)], 6))
+        floor = cv2.GaussianBlur((m * ink * (1 - low)).max(0)[None].repeat(3, 0), (0, 0), 20 * N.K)[1][None]; m = (m * (1 - low) + floor * low).astype(F); return mix(pic(s.name, 1), pic(s.name, 0), m[..., None] ** F([2.2, 1.7, .8]))  # thin light is blue before it is white
     def look(s, b): return s.lit(s.show(b) * (1 + .5 * hit(b, last(b, 0, .25, .5, .75), .2)), b)
     def ball(s, b):
         x, y, r = s.place(); e = s.entry()
-        if b < .80: h = part(b, .60, .20); p = reach(s.LINES[11], h); q = (1640, 130) if b < .6 else p; k = out(part(b, 0, .12), 2); return mixf(e[0], q[0], k), mixf(e[1], q[1], k), mixf(e[2], 30, k)
+        if b < .80: h = part(b, .60, .20); p = reach(s.LINES[11], h); k = out(part(b, 0, .12), 2); return mixf(e[0], p[0], k), mixf(e[1], p[1], k), mixf(e[2], 30, k)
         t = part(b, .80, .1); p = s.LINES[11][-1]; return mixf(p[0], x, t), mixf(p[1], y, t) - 150 * t * (1 - t) * 4 * .5, mixf(30, r, t)
     def halo(s, b): return float(b > .9)
     def cam(s, b): h = last(b, 0, .25, .5, .75); k = hit(b, h, .26); x, y = quake(b, h, {0: 10, .25: 14, .5: 18, .75: 24}[h], 94); cx, cy = {0: (420, 420), .25: (720, 400), .5: (1400, 300), .75: (1400, 700)}[h]; return Cam(1.012 + .06 * k, x, y, 0, cx, cy)
@@ -396,7 +433,7 @@ class Tasukete(Shot):
 
 class Tomaranai(Shot):
     """It won't stop, in Japanese. The dot jumps from sign to sign and lights them, and the last stroke shoots out of the picture."""
-    name, at, bloom, glow, near = "tomaranai", (187, 1), .08, .5, 1.5
+    name, at, bloom, glow, near, flat = "tomaranai", (187, 1), .08, .5, 1.5, True
     SIGNS = [[(60, 900), (120, 500), (300, 760), (420, 120), (330, 560), (560, 440), (40, 980), (560, 760)], [(700, 400), (880, 320), (640, 530), (900, 420), (820, 260), (800, 560), (700, 740), (920, 640)], [(1040, 260), (980, 420), (950, 520), (1120, 410), (1180, 500), (1040, 640), (880, 720)], [(1170, 280), (1290, 220), (1250, 170), (1190, 390), (1340, 240), (1320, 300), (1260, 440), (1370, 390)], [(1400, 140), (1430, 380), (1490, 240)], [(1530, 160), (1550, 270), (1600, 225), (1920, 65)]]
     HITS = 0, .25, .5, .625, .75, .8
     def show(s, b):
@@ -434,11 +471,14 @@ class Kietakunai(Shot):
 class Owari(Shot):
     """The end, in Japanese, on the moon. The dot writes it, stroke by stroke, and is the last one itself."""
     name, at, bloom, glow, near = "owari", (190, 2), .07, .2, 2.
-    LINES = [[(690, 45), (830, 130), (700, 230), (540, 350), (560, 440), (640, 450)], [(770, 330), (880, 250), (760, 400), (580, 560), (520, 640), (590, 690)], [(790, 430), (890, 500), (760, 590)], [(735, 590), (715, 900)], [(600, 720), (510, 830), (580, 910)], [(790, 650), (880, 720), (800, 830)], [(980, 70), (1110, 90), (1020, 250), (870, 410)], [(1080, 220), (1280, 190), (1270, 260), (1080, 430), (850, 600)], [(1020, 310), (1120, 430), (1300, 560), (1530, 710)], [(1050, 560), (1120, 610), (1080, 690)]]
+    LINES = [[(668, 36, 7), (700, 42, 14), (745, 62, 42), (775, 120, 72), (700, 212, 68), (610, 300, 68), (558, 372, 64), (575, 410, 60), (630, 395, 44), (690, 345, 33), (735, 305, 25), (765, 285, 12)], [(690, 318, 12), (760, 285, 32), (845, 272, 62), (815, 320, 55), (766, 384, 40), (700, 462, 34), (640, 536, 42), (560, 590, 54), (542, 638, 58), (580, 655, 46), (640, 620, 40), (690, 585, 34)],
+             [(690, 530, 16), (750, 508, 36), (812, 474, 56), (858, 495, 56), (845, 545, 38), (800, 582, 10)], [(732, 560, 42), (732, 640, 40), (737, 700, 43), (732, 820, 53), (721, 917, 71)], [(635, 668, 12), (600, 700, 32), (550, 760, 64), (545, 830, 72), (575, 868, 58), (640, 770, 42), (692, 705, 22)], [(775, 655, 24), (830, 672, 46), (860, 715, 57), (845, 775, 38), (800, 820, 13)],
+             [(935, 66, 9), (985, 62, 26), (1055, 60, 60), (1085, 90, 68), (1060, 150, 64), (1014, 212, 47), (978, 285, 35), (930, 350, 27), (855, 408, 7)], [(1030, 272, 16), (1065, 245, 29), (1120, 210, 46), (1195, 190, 70), (1265, 205, 92), (1225, 265, 70), (1163, 305, 58), (1088, 400, 47), (1010, 487, 38), (938, 562, 25), (835, 616, 6)],
+             [(990, 300, 16), (1040, 345, 38), (1095, 405, 50), (1170, 475, 62), (1250, 545, 80), (1330, 575, 82), (1400, 592, 70), (1470, 620, 50), (1518, 668, 27), (1545, 728, 7)], [(1030, 551, 9), (1075, 568, 31), (1105, 600, 49), (1065, 645, 43), (1065, 690, 14)]]
     TIMES = [(0, .12), (.125, .12), (.25, .08), (.36, .09), (.46, .06), (.54, .06), (.66, .12), (.82, .13), (1., .17), (1.25, .09)]; LAND = 1.5
     def show(s, b):
         if b > 1.36: return pic(s.name, 0)
-        who, far = s.own("lines", lambda: strokes(s.LINES)); h = F([part(b + OPEN * .6, a, l) for a, l in s.TIMES])[who]; m = blur((far <= h * 1.03 - (h <= 0)).astype(F), 7); y = grid()[1]; low = s.own("low", lambda: np.minimum(2 * 912 * N.K - np.arange(N.H), N.H - 1).clip(0).astype(int)); m = np.where(y < 912, m, blur(m[low], 14)).astype(F); return mix(pic(s.name, 1), pic(s.name, 0), m)
+        when = s.own("when", lambda: brush(s.LINES, s.TIMES)); m = painted(when, b); y = grid()[1]; low = s.own("low", lambda: np.minimum(2 * 912 * N.K - np.arange(N.H), N.H - 1).clip(0).astype(int)); m = np.where(y < 912, m, blur(m[low], 14)).astype(F); return mix(pic(s.name, 1), pic(s.name, 0), m)
     def look(s, b): return s.lit(s.show(b) * (1 + .25 * hit(b, last(b, 0, .25, .5, .75, 1., 1.25, 1.5), .2)), b)
     def ball(s, b):
         x, y, r = s.place(); e = s.entry(); R = 34; pts = [(0., *e)]
