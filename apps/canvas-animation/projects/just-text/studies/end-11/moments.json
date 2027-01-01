@@ -580,5 +580,34 @@
   "moments": [
    "there is no writing: only the empty background with its light."
   ]
+ },
+ "puppet_disc1": {
+  "from": "output-moments/puppet-a1.png",
+  "edit": "behind the hand there is now one flat red disc, exactly the disc of image 2: the same red, the same size (its diameter is 71 percent of the height of the frame) and exactly the same place (its centre at 49.6 percent of the width and 33 percent of the height, its top cut off by the frame).\nThe hand, the cuffs, the strings and the letters lie in front of the disc. In image 1 the black shadows of the hand cannot be told from the black background; now they are seen against the red, and they are drawn exactly the way image 2 draws them: a firm, solid black shadow all along the right-hand side and the underside of every finger and fingertip, so that each finger is a full, round finger and not a notched one; black under and behind every white cuff; black in the folds between the fingers; black under the wide cuff at the wrist; and the sleeve is solid black between its white stripes, with the disc seen only on the left and the right of the sleeve.\nFlat red, flat black, flat light blue and white, nothing else: no outline round the disc, no glow, no gradient, no texture, no red spots between the lines of the hand.",
+  "refs": [
+   "../end-9/output-takes/puppet-1.png"
+  ],
+  "versions": 3
+ },
+ "puppet_disc2": {
+  "from": "output-moments/puppet-a2.png",
+  "edit": "behind the hand there is now one flat red disc, exactly the disc of image 2: the same red, the same size (its diameter is 71 percent of the height of the frame) and exactly the same place (its centre at 49.6 percent of the width and 33 percent of the height, its top cut off by the frame).\nThe hand, the cuffs, the strings and the letters lie in front of the disc. In image 1 the black shadows of the hand cannot be told from the black background; now they are seen against the red, and they are drawn exactly the way image 2 draws them: a firm, solid black shadow all along the right-hand side and the underside of every finger and fingertip, so that each finger is a full, round finger and not a notched one; black under and behind every white cuff; black in the folds between the fingers; black under the wide cuff at the wrist; and the sleeve is solid black between its white stripes, with the disc seen only on the left and the right of the sleeve.\nFlat red, flat black, flat light blue and white, nothing else: no outline round the disc, no glow, no gradient, no texture, no red spots between the lines of the hand.",
+  "refs": [
+   "../end-9/output-takes/puppet-1.png"
+  ],
+  "versions": 3
+ },
+ "puppet_disc3": {
+  "from": "output-moments/puppet-a3.png",
+  "edit": "behind the hand there is now one flat red disc, exactly the disc of image 2: the same red, the same size (its diameter is 71 percent of the height of the frame) and exactly the same place (its centre at 49.6 percent of the width and 33 percent of the height, its top cut off by the frame).\nThe hand, the cuffs, the strings and the letters lie in front of the disc. In image 1 the black shadows of the hand cannot be told from the black background; now they are seen against the red, and they are drawn exactly the way image 2 draws them: a firm, solid black shadow all along the right-hand side and the underside of every finger and fingertip, so that each finger is a full, round finger and not a notched one; black under and behind every white cuff; black in the folds between the fingers; black under the wide cuff at the wrist; and the sleeve is solid black between its white stripes, with the disc seen only on the left and the right of the sleeve.\nFlat red, flat black, flat light blue and white, nothing else: no outline round the disc, no glow, no gradient, no texture, no red spots between the lines of the hand.",
+  "refs": [
+   "../end-9/output-takes/puppet-1.png"
+  ],
+  "versions": 3
+ },
+ "control_bare": {
+  "from": "output-plates/control_a/0.png",
+  "edit": "the hand and the arm are gone, all of it: the fingers, the thumb, the back of the hand with its turquoise light, and the wrist at the right edge of the frame. What was behind them is there, as if they had never been in front of it: the whole foot of the big glowing L with its straight lower edge and its pointed end, the dark wall to the right of it, the metal table top with its golden light, and the whole big round black knob with its thin golden rim all the way round and its side. There is no red light and no red dot.",
+  "versions": 3
  }
 }

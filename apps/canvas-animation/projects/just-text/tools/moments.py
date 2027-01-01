@@ -8,6 +8,7 @@
 
 FOLDER/moments.json: {"burn": {"from": "../end-10/output-takes/burn_paper-3.png", "moments": ["the sheet is still whole", "small holes"], "takes": 1}}
 Moment 0 is always the picture itself without its red ball. FOLDER/output-moments/burn-a0.png, burn-a1.png ... are the moments of take a, 2560x1440; burn-a.jpg shows them beside the original.
+{"from": ..., "refs": [...], "edit": "what is changed", "versions": 2} instead of moments: that one change to the picture, drawn so many times.
 Takes go on where they stopped (a, b, c), so nothing is ever overwritten."""
 import fcntl, json, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -29,6 +30,12 @@ What a moment does describe changes clearly and physically right, like a real th
 Moment 1: image 1 exactly as it is, only without the red ball.
 {moments}"""
 
+EDIT = """Image 1 is one frame of a film. Make {n} separate images, one image_gen call each, every one of them by making this same edit to image 1:
+
+{edit}
+
+Everything the edit does not name stays exactly as it is in image 1, down to the pixel: the framing, every shape, its size and its place, the colours, the style. No new objects, no new text. Landscape 16:9, as large as possible."""
+
 
 def slot():
     while True:
@@ -45,7 +52,8 @@ def slot():
 def make(job):
     name, take = job
     d = spec[name]
-    brief = BRIEF.format(n=len(d["moments"]) + 1, but=d.get("but", ""), moments="\n".join(f"Moment {i + 2}: {m}" for i, m in enumerate(d["moments"])))
+    want = d.get("versions", 2) if "edit" in d else len(d["moments"]) + 1
+    brief = EDIT.format(n=want, edit=d["edit"]) if "edit" in d else BRIEF.format(n=want, but=d.get("but", ""), moments="\n".join(f"Moment {i + 2}: {m}" for i, m in enumerate(d["moments"])))
     with slot(), tempfile.TemporaryDirectory() as tmp:
         cmd = [sys.executable, str(SKILL), "--out", tmp, "--name", name]
         for r in [d["from"], *d.get("refs", [])]:
@@ -62,7 +70,7 @@ def make(job):
         if i:
             im.save(out / f"{name}-{take}{i - 1}.png")
     strip.save(out / f"{name}-{take}.jpg", quality=88)
-    return f"{name}-{take}: {len(images)} moments" + ("" if len(images) == len(d["moments"]) + 1 else f", but {len(d['moments']) + 1} ordered")
+    return f"{name}-{take}: {len(images)} moments" + ("" if len(images) == want else f", but {want} ordered")
 
 
 jobs = []

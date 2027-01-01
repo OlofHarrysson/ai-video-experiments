@@ -210,6 +210,13 @@ M = {
  "tomaranai": ("tomaranai_rich-1", ["the light is off: the letters are dark, clear glass with thin golden edges, the floor is black."]),
  "owari": ("owari_rich-1", ["there is no writing: only the empty background with its light."]),
 }
+DISC = """behind the hand there is now one flat red disc, exactly the disc of image 2: the same red, the same size (its diameter is 71 percent of the height of the frame) and exactly the same place (its centre at 49.6 percent of the width and 33 percent of the height, its top cut off by the frame).
+The hand, the cuffs, the strings and the letters lie in front of the disc. In image 1 the black shadows of the hand cannot be told from the black background; now they are seen against the red, and they are drawn exactly the way image 2 draws them: a firm, solid black shadow all along the right-hand side and the underside of every finger and fingertip, so that each finger is a full, round finger and not a notched one; black under and behind every white cuff; black in the folds between the fingers; black under the wide cuff at the wrist; and the sleeve is solid black between its white stripes, with the disc seen only on the left and the right of the sleeve.
+Flat red, flat black, flat light blue and white, nothing else: no outline round the disc, no glow, no gradient, no texture, no red spots between the lines of the hand."""
+E = {  # one change to a drawing that is there
+ **{f"puppet_disc{i}": (f"output-moments/puppet-a{i}.png", DISC, {"refs": ["../end-9/output-takes/puppet-1.png"], "versions": 3}) for i in (1, 2, 3)},
+ "control_bare": ("output-plates/control_a/0.png", """the hand and the arm are gone, all of it: the fingers, the thumb, the back of the hand with its turquoise light, and the wrist at the right edge of the frame. What was behind them is there, as if they had never been in front of it: the whole foot of the big glowing L with its straight lower edge and its pointed end, the dark wall to the right of it, the metal table top with its golden light, and the whole big round black knob with its thin golden rim all the way round and its side. There is no red light and no red dot.""", {"versions": 3}),
+}
 if __name__ == "__main__":
-    json.dump({k: {"from": P(a), "moments": m, **(x[0] if x else {})} for k, (a, m, *x) in M.items()}, open(HERE / "moments.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({**{k: {"from": P(a), "moments": m, **(x[0] if x else {})} for k, (a, m, *x) in M.items()}, **{k: {"from": a, "edit": m, **x} for k, (a, m, x) in E.items()}}, open(HERE / "moments.json", "w"), ensure_ascii=False, indent=1)
     print(len(M), "pictures,", sum(len(v[1]) + 1 for v in M.values()), "drawings")

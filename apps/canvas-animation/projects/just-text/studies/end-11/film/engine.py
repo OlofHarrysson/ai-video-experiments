@@ -262,6 +262,10 @@ class Cam:
     def same(s, o):
         return np.abs(s.m() - o.m()).max() < 1e-4
 
+    def back(s, k, x=960., y=1080.):
+        """The same camera, but everything k times as large on the screen, pinned at (x, y): room around the picture."""
+        return Cam(s.z * k, k * s.x + (1 - k) * (x - s.cx), k * s.y + (1 - k) * (y - s.cy), s.turn, s.cx, s.cy)
+
 
 def px(m):
     """A 1920 matrix for the size that is rendered."""
@@ -297,6 +301,15 @@ def smear(im, dx, dy, n=32):
     for i in range(n):
         t = i / (n - 1) - .5; s += warp(im, np.float64([[1, 0, dx * t], [0, 1, dy * t]]), cv2.BORDER_REPLICATE)
     return s / n
+
+
+def bend(p, q):
+    """The smoothest bend (thin-plate spline) that puts what lies at the points q of a picture to the points p: two maps for cv2.remap."""
+    p, q, n = np.float64(p) / 1000, np.float64(q), len(p); u = lambda r2: r2 * np.log(r2 + 1e-12)
+    L = np.c_[np.ones(n), p]; w = np.linalg.solve(np.block([[u(((p[:, None] - p[None]) ** 2).sum(2)), L], [L.T, np.zeros((3, 3))]]), np.r_[q, np.zeros((3, 2))])
+    x, y = np.meshgrid((np.arange(480) + .5) * .004, (np.arange(270) + .5) * .004); g = np.stack([x.ravel(), y.ravel()], 1)
+    m = np.concatenate([u(((a[:, None] - p[None]) ** 2).sum(2)) @ w[:n] + np.c_[np.ones(len(a)), a] @ w[n:] for a in np.array_split(g, 16)]).reshape(270, 480, 2)
+    return tuple(cv2.resize(F(m[..., i]), (W, H), interpolation=cv2.INTER_CUBIC) * K - .5 for i in (0, 1))
 
 
 def flat(im, quad, size):
