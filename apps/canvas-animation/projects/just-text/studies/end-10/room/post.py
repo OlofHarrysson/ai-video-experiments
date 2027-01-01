@@ -1,6 +1,7 @@
 """EXR to PNG: bloom, soft shoulder, grain. post.py IN.exr OUT.png"""
 import sys
 import cv2, numpy as np, OpenEXR
+LOOK={"halt":dict(bloom=.035)}                                         # scenes in daylight need less glow
 def read(p):
     with OpenEXR.File(p) as f:
         c=f.channels(); k="RGBA" if "RGBA" in c else "RGB"; return np.array(c[k].pixels)[...,:3].astype(np.float32)

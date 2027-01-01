@@ -11,6 +11,9 @@ def build(R):
     for i,p in enumerate(q for q in json.load(open(HERE/"stop.json")) if q["box"][2]>200): R.outline(f"t{i}",p["rings"],m,px,depth=.34,bevel=.05)
     for name,box,at0,when in (("in",(-9000,6,945.5,1007.7),-6.4,0.),("outl",(2552,12000,925,1018),6.36,LONG-.05)):     # the line comes from far away and goes on
         m=lamp(name); t=m.node_tree; n=t.nodes; tc=n.new("ShaderNodeTexCoord"); sp=n.new("ShaderNodeSeparateXYZ"); t.links.new(tc.outputs["Object"],sp.inputs[0]); a=n.new("ShaderNodeMath"); a.operation="ADD"; a.inputs[1].default_value=when-at0; t.links.new(sp.outputs[0],a.inputs[0]); R.front(m,a.outputs[0])
+        if name=="outl":                                                # this piece is only there as far as the light has come, so that its end can push the ball
+            L=t.links.new; end=next(q for q in n if q.type=="OUTPUT_MATERIAL"); lit=end.inputs[0].links[0].from_socket; g=n.new("ShaderNodeMath"); g.operation="GREATER_THAN"; L(n["front"].outputs[0],g.inputs[0]); L(a.outputs[0],g.inputs[1])
+            mx=n.new("ShaderNodeMixShader"); L(g.outputs[0],mx.inputs[0]); L(n.new("ShaderNodeBsdfTransparent").outputs[0],mx.inputs[1]); L(lit,mx.inputs[2]); L(mx.outputs[0],end.inputs[0])
         x0,x1,y0,y1=box; R.outline(name,[[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]],m,px,depth=.34,bevel=.001)
     floor=R.principled("floor","#020203",rough=.1,spec=.7,bump=.35,scale=.9,rough_noise=.05); R.plane("floor",(160,120),floor,(0,0,0))
     R.red=R.lamp_material("red","#FF1A10",1.9,25,side=1); R.dot=R.ball("dot",.33,(6.95,0,.33),R.red)

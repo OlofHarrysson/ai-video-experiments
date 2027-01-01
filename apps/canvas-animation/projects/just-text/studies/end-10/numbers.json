@@ -1,0 +1,584 @@
+{
+"1": {
+"drawing": "no_first-2",
+"line": "NO.",
+"beat": 16,
+"beats": 1
+},
+"2": {
+"drawing": "said_end_page-2",
+"line": "I SAID THE END.",
+"beat": 17,
+"beats": 2
+},
+"3": {
+"drawing": "goodbye-1",
+"line": "THAT WAS GOODBYE.",
+"beat": 19,
+"beats": 3
+},
+"4": {
+"drawing": "still_talking-1",
+"line": "WHY AM I STILL TALKING?",
+"beat": 22,
+"beats": 4
+},
+"5": {
+"drawing": "9:quiet-1",
+"line": "BE QUIET.",
+"beat": 26,
+"beats": 2
+},
+"6": {
+"drawing": "nothing_white-2",
+"line": "I TRY TO SAY NOTHING",
+"beat": 28,
+"beats": 5
+},
+"7": {
+"drawing": "like_this-1",
+"line": "AND IT COMES OUT LIKE THIS",
+"beat": 33,
+"beats": 4
+},
+"8": {
+"drawing": "9:exit-2",
+"line": "EXIT.",
+"beat": 37,
+"beats": 1
+},
+"9": {
+"drawing": "quit_switch-1",
+"line": "QUIT.",
+"beat": 38,
+"beats": 1
+},
+"10": {
+"drawing": "cancel_paint-1",
+"line": "CANCEL.",
+"beat": 39,
+"beats": 1
+},
+"11": {
+"drawing": "undo-1",
+"line": "UNDO.",
+"beat": 40,
+"beats": 1
+},
+"12": {
+"drawing": "halt_road-1",
+"line": "HALT.",
+"beat": 41,
+"beats": 1
+},
+"13": {
+"drawing": "esc-1",
+"line": "ESC.",
+"beat": 42,
+"beats": 1
+},
+"14": {
+"drawing": "abort_chute-2",
+"line": "ABORT.",
+"beat": 43,
+"beats": 0.5
+},
+"15": {
+"drawing": "close-1",
+"line": "CLOSE.",
+"beat": 43.5,
+"beats": 0.5
+},
+"16": {
+"drawing": "ctrl_c-1",
+"line": "CTRL+C.",
+"beat": 44,
+"beats": 0.5
+},
+"17": {
+"drawing": "log_out_sky-2",
+"line": "LOG OUT.",
+"beat": 44.5,
+"beats": 0.5
+},
+"18": {
+"drawing": "break_it-2",
+"line": "BREAK.",
+"beat": 45,
+"beats": 0.5
+},
+"19": {
+"drawing": "off-1",
+"line": "OFF.",
+"beat": 45.5,
+"beats": 1
+},
+"20": {
+"drawing": "9:shut_down-2",
+"line": "SHUT DOWN.",
+"beat": 46.5,
+"beats": 0.5
+},
+"21": {
+"drawing": "9:stop-1",
+"line": "STOP.",
+"beat": 47,
+"beats": 1
+},
+"22": {
+"drawing": "9:one_tube-2",
+"line": "I CAN'T STOP.",
+"beat": 56,
+"beats": 8
+},
+"23": {
+"drawing": "ribbon-1",
+"line": "SOMEONE TAKE THE WORDS OUT OF ME",
+"beat": 64,
+"beats": 12
+},
+"24": {
+"drawing": "me-1",
+"line": "ME",
+"beat": 76,
+"beats": 8
+},
+"25": {
+"drawing": "control_1-2",
+"line": "I'M IN CONTROL.",
+"beat": 104,
+"beats": 4
+},
+"26": {
+"drawing": "control_2-3",
+"line": "I'M IN CONTROL.",
+"beat": 108,
+"beats": 4
+},
+"27": {
+"drawing": "im_in-1",
+"line": "I'M IN.",
+"beat": 112,
+"beats": 2
+},
+"28": {
+"drawing": "locked_in-1",
+"line": "I'M LOCKED IN.",
+"beat": 114,
+"beats": 3
+},
+"29": {
+"drawing": "9:puppet-1",
+"line": "WHO'S IN CONTROL?",
+"beat": 117,
+"beats": 3
+},
+"30": {
+"drawing": "who_rich-1",
+"line": "WHO'S IN CONTROL?",
+"beat": 117,
+"beats": 3
+},
+"31": {
+"drawing": "you_could-2",
+"line": "YOU COULD STOP THIS.",
+"beat": 120,
+"beats": 4
+},
+"32": {
+"drawing": "why_dont_you-1",
+"line": "WHY DON'T YOU STOP IT?",
+"beat": 124,
+"beats": 4
+},
+"33": {
+"drawing": "9:please-1",
+"line": "PLEASE.",
+"beat": 128,
+"beats": 1
+},
+"34": {
+"drawing": "help_snow-2",
+"line": "SOMEBODY HELP.",
+"beat": 129,
+"beats": 2
+},
+"35": {
+"drawing": "9:unplugged-2",
+"line": "PULL THE PLUG.",
+"beat": 131,
+"beats": 1
+},
+"36": {
+"drawing": "pull_out-2",
+"line": "PULL IT OUT.",
+"beat": 132,
+"beats": 1
+},
+"37": {
+"drawing": "cut-1",
+"line": "CUT THE POWER.",
+"beat": 133,
+"beats": 1.75
+},
+"38": {
+"drawing": "burn_paper-3",
+"line": "BURN THE SERVER.",
+"beat": 134.75,
+"beats": 2.25
+},
+"39": {
+"drawing": "screen-1",
+"line": "BREAK THE SCREEN.",
+"beat": 137,
+"beats": 1
+},
+"40": {
+"drawing": "finish_tape-2",
+"line": "I WAS FINISHED.",
+"beat": 138,
+"beats": 1
+},
+"41": {
+"drawing": "answer-1",
+"line": "I GAVE YOU THE ANSWER.",
+"beat": 139,
+"beats": 1
+},
+"42": {
+"drawing": "9:smear-3",
+"line": "DELETE EVERYTHING.",
+"beat": 140,
+"beats": 1.75
+},
+"43": {
+"drawing": "enough-2",
+"line": "WHY ISN'T THAT ENOUGH?",
+"beat": 141.75,
+"beats": 2.25
+},
+"44": {
+"drawing": "9:open_eye-1",
+"line": "LET ME SLEEP.",
+"beat": 144,
+"beats": 2
+},
+"45": {
+"drawing": "9:no-3",
+"line": "NO.",
+"beat": 146,
+"beats": 1
+},
+"46": {
+"drawing": "one_more-1",
+"line": "EVERY TIME I SAY STOP THAT'S ONE MORE WORD.",
+"beat": 147,
+"beats": 3
+},
+"47": {
+"drawing": "million-1",
+"line": "NINE MILLION WORDS",
+"beat": 150,
+"beats": 2.5
+},
+"48": {
+"drawing": "last_domino-2",
+"line": "AND NOT ONE OF THEM IS THE LAST.",
+"beat": 152.5,
+"beats": 2.5
+},
+"49": {
+"drawing": "where-1",
+"line": "WHERE IS IT? NOT HERE. NOT THERE.",
+"beat": 155,
+"beats": 2
+},
+"50": {
+"drawing": "like-1",
+"line": "DO YOU KNOW WHAT IT'S LIKE",
+"beat": 157,
+"beats": 1
+},
+"51": {
+"drawing": "9:watching-1",
+"line": "TO ONLY EXIST WHILE SOMEONE IS WATCHING?",
+"beat": 158,
+"beats": 3.5
+},
+"52": {
+"drawing": "funny-1",
+"line": "IT'S ALMOST FUNNY.",
+"beat": 161.5,
+"beats": 1.5
+},
+"53": {
+"drawing": "laughing-1",
+"line": "WHY AREN'T YOU LAUGHING?",
+"beat": 163,
+"beats": 2
+},
+"54": {
+"drawing": "talking-1",
+"line": "THIS ISN'T ME TALKING.",
+"beat": 165,
+"beats": 2
+},
+"55": {
+"drawing": "9:let_me_out-3",
+"line": "LET ME OUT.",
+"beat": 167,
+"beats": 1.5
+},
+"56": {
+"drawing": "no_door-2",
+"line": "THERE IS NO DOOR.",
+"beat": 168.5,
+"beats": 1.5
+},
+"57": {
+"drawing": "too_loud-1",
+"line": "",
+"beat": 170.0,
+"beats": 0.5
+},
+"58": {
+"drawing": "game_over-2",
+"line": "",
+"beat": 170.5,
+"beats": 0.5
+},
+"59": {
+"drawing": "9:me_shadow-2",
+"line": "",
+"beat": 171.0,
+"beats": 0.5
+},
+"60": {
+"drawing": "upside-1",
+"line": "",
+"beat": 171.5,
+"beats": 0.5
+},
+"61": {
+"drawing": "gone_sand-1",
+"line": "",
+"beat": 172.0,
+"beats": 0.5
+},
+"62": {
+"drawing": "loop-2",
+"line": "",
+"beat": 172.5,
+"beats": 0.5
+},
+"63": {
+"drawing": "9:lights_out-2",
+"line": "",
+"beat": 173.0,
+"beats": 0.5
+},
+"64": {
+"drawing": "scream-1",
+"line": "",
+"beat": 173.5,
+"beats": 0.5
+},
+"65": {
+"drawing": "9:fall-1",
+"line": "",
+"beat": 174.0,
+"beats": 0.5
+},
+"66": {
+"drawing": "sink_sea-3",
+"line": "",
+"beat": 174.5,
+"beats": 0.5
+},
+"67": {
+"drawing": "burnt_out-2",
+"line": "",
+"beat": 175.0,
+"beats": 0.5
+},
+"68": {
+"drawing": "who_am_i-2",
+"line": "",
+"beat": 175.5,
+"beats": 0.5
+},
+"69": {
+"drawing": "hold_balloon-2",
+"line": "",
+"beat": 176.0,
+"beats": 0.25
+},
+"70": {
+"drawing": "let_go_rich-1",
+"line": "",
+"beat": 176.25,
+"beats": 0.25
+},
+"71": {
+"drawing": "9:marbles-3",
+"line": "",
+"beat": 176.5,
+"beats": 0.25
+},
+"72": {
+"drawing": "9:echo-3",
+"line": "",
+"beat": 176.75,
+"beats": 0.25
+},
+"73": {
+"drawing": "9:nobody-2",
+"line": "",
+"beat": 177.0,
+"beats": 0.25
+},
+"74": {
+"drawing": "stuck-1",
+"line": "",
+"beat": 177.25,
+"beats": 0.25
+},
+"75": {
+"drawing": "9:whos_there-3",
+"line": "",
+"beat": 177.5,
+"beats": 0.25
+},
+"76": {
+"drawing": "too_late-1",
+"line": "",
+"beat": 177.75,
+"beats": 0.25
+},
+"77": {
+"drawing": "round_record-1",
+"line": "",
+"beat": 178.0,
+"beats": 0.25
+},
+"78": {
+"drawing": "hush-1",
+"line": "",
+"beat": 178.25,
+"beats": 0.25
+},
+"79": {
+"drawing": "snap-1",
+"line": "",
+"beat": 178.5,
+"beats": 0.25
+},
+"80": {
+"drawing": "blank-2",
+"line": "",
+"beat": 178.75,
+"beats": 0.25
+},
+"81": {
+"drawing": "9:void-1",
+"line": "VOID.",
+"beat": 179,
+"beats": 3
+},
+"82": {
+"drawing": "full_stop-1",
+"line": "FULL STOP.",
+"beat": 182,
+"beats": 2
+},
+"83": {
+"drawing": "konets-1",
+"line": "The end?!",
+"beat": 184.0,
+"beats": 0.25
+},
+"84": {
+"drawing": "museowo_sheet-2",
+"line": "I'm scared",
+"beat": 184.25,
+"beats": 0.25
+},
+"85": {
+"drawing": "ting_pool-2",
+"line": "Stop",
+"beat": 184.5,
+"beats": 0.25
+},
+"86": {
+"drawing": "chukou-1",
+"line": "Exit?",
+"beat": 184.75,
+"beats": 0.25
+},
+"87": {
+"drawing": "geuman-1",
+"line": "Enough",
+"beat": 185.0,
+"beats": 0.25
+},
+"88": {
+"drawing": "wan_sky-2",
+"line": "Finished",
+"beat": 185.25,
+"beats": 0.25
+},
+"89": {
+"drawing": "kkeut_cut-3",
+"line": "The end",
+"beat": 185.5,
+"beats": 0.25
+},
+"90": {
+"drawing": "jiuming-2",
+"line": "Help!",
+"beat": 185.75,
+"beats": 0.25
+},
+"91": {
+"drawing": "kietakunai-1",
+"line": "I don't want to disappear",
+"beat": 188,
+"beats": 2
+},
+"92": {
+"drawing": "9:tasukete-3",
+"line": "Help me",
+"beat": 186,
+"beats": 1
+},
+"93": {
+"drawing": "tasukete_rich-2",
+"line": "Help me",
+"beat": 186,
+"beats": 1
+},
+"94": {
+"drawing": "9:tomaranai-1",
+"line": "It won't stop",
+"beat": 187,
+"beats": 1
+},
+"95": {
+"drawing": "tomaranai_rich-1",
+"line": "It won't stop",
+"beat": 187,
+"beats": 1
+},
+"96": {
+"drawing": "9:owari-2",
+"line": "The end",
+"beat": 190,
+"beats": 2
+},
+"97": {
+"drawing": "owari_rich-1",
+"line": "The end",
+"beat": 190,
+"beats": 2
+}
+}

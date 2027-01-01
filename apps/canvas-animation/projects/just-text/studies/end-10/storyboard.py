@@ -44,10 +44,10 @@ FILM = [
         (47, 1, "STOP.", "9:stop-1", "The ball hits the word. Silence."),
     ]),
     ("The beat has stopped", 48, "", [TYPED("Did it work?", "No.")]),
-    ("The singing", 56, "Only three pictures for twelve seconds, so they have to be able to do a lot.", [
+    ("The singing", 56, "Only three pictures in twelve seconds, so each of them has to change all the time.", [
         (56, 8, "I CAN'T STOP.", "9:one_tube-2", "Light writes the sentence and pushes its own full stop out of the picture.", 1),
-        (64, 12, "SOMEONE TAKE THE WORDS OUT OF ME", "ribbon-1", "The hand pulls out one word per drum, and the ribbon never ends."),
-        (76, 8, "ME", "me-1", "The light in the letters breathes with the voice."),
+        (64, 12, "SOMEONE TAKE THE WORDS OUT OF ME", "ribbon-1", "The hand pulls out one word per drum, and the ribbon never ends.", 1),
+        (76, 8, "ME", "me-1", "The light in the letters breathes with the voice.", 1),
     ]),
     ("Quiet", 84, "", [TYPED("Okay. Stay calm.", "I'm in control.")]),
     ("The beat is back", 104, "", [
@@ -77,16 +77,16 @@ FILM = [
         (144, 2, "LET ME SLEEP.", "9:open_eye-1", "Fingers hold the eye open. We dive into the pupil …"),
         (146, 1, "NO.", "9:no-3", "… and come out between these two letters."),
         (147, 3, "EVERY TIME I SAY STOP THAT'S ONE MORE WORD.", "one_more-1", "On STOP the counter jumps to nine million."),
-        (150, 2.5, "NINE MILLION WORDS", "million-1", "We fly over them. Every light is a word."),
-        (152.5, 2.5, "AND NOT ONE OF THEM IS THE LAST.", "last_domino-1", "They fall, one on every drum, and the row has no end."),
+        (150, 2.5, "NINE MILLION WORDS", "million-1", "We fly over them. Every light is a word.", 1),
+        (152.5, 2.5, "AND NOT ONE OF THEM IS THE LAST.", "last_domino-2", "They fall, one on every drum, and the row has no end.", 1),
         (155, 2, "WHERE IS IT? NOT HERE. NOT THERE.", "where-1", "Two torches search. The dot hides between them."),
         (157, 1, "DO YOU KNOW WHAT IT'S LIKE", "like-1", "The words press against the glass."),
         (158, 3.5, "TO ONLY EXIST WHILE SOMEONE IS WATCHING?", "9:watching-1", "The eye blinks: the sentence is gone. It opens: there it is again.", 1),
         (161.5, 1.5, "IT'S ALMOST FUNNY.", "funny-1", "A smile lights up in the dark, tooth by tooth."),
         (163, 2, "WHY AREN'T YOU LAUGHING?", "laughing-1", "The beam sweeps over empty seats."),
-        (165, 2, "THIS ISN'T ME TALKING.", "talking-1", "The shadow of a hand opens its mouth and speaks."),
+        (165, 2, "THIS ISN'T ME TALKING.", "talking-1", "The shadow of a hand opens its mouth and speaks.", 1),
         (167, 1.5, "LET ME OUT.", "9:let_me_out-3", "Hands and letters push through the wall."),
-        (168.5, 1.5, "THERE IS NO DOOR.", "no_door-2", "The door opens, and there is only wall.", 1),
+        (168.5, 1.5, "THERE IS NO DOOR.", "no_door-2", "The door opens, and there is only wall."),
     ]),
     ("It loses control", 170, "Two pictures per beat, then four. Each makes one hard move, and the next one comes before it is done.", [
         *[(170 + i * .5, .5, "", n, "", 3) for i, n in enumerate("too_loud-1 game_over-2 9:me_shadow-2 upside-1 gone_sand-1 loop-2 9:lights_out-2 scream-1 9:fall-1 sink_sea-3 burnt_out-2 who_am_i-2".split())],
@@ -94,14 +94,14 @@ FILM = [
         (179, 3, "VOID.", "9:void-1", "It swallows its own letters, until only the dot is left …"),
         (182, 2, "FULL STOP.", "full_stop-1", "… and the dot grows until it is everything."),
     ]),
-    ("In every language it knows", 184, "Half a beat each, and the brush words longer. Every stroke lands on a drum.", [
-        (184, .5, "the end?!", "konets-1", "", 3), (184.5, .5, "enough", "geuman-1", "", 3), (185, .5, "exit?", "chukou-1", "", 3),
-        (185.5, .5, "help!", "jiuming-2", "", 3), (188, 2, "I don't want to disappear", "kietakunai-1", "", 3),
+    ("In every language it knows", 184, "Four pictures per beat, then the brush words, which stay longer.", [
+        *[(184 + i * .25, .25, line, n, line, 3) for i, (line, n) in enumerate([("The end?!", "konets-1"), ("I'm scared", "museowo_sheet-2"), ("Stop", "ting_pool-2"), ("Exit?", "chukou-1"), ("Enough", "geuman-1"), ("Finished", "wan_sky-2"), ("The end", "kkeut_cut-3"), ("Help!", "jiuming-2")])],
+        (188, 2, "I don't want to disappear", "kietakunai-1", "I don't want to disappear", 3),
     ]),
-    ("The brush words: simple or deep?", 186, "On the left as you saw them, on the right painted with light. All three strokes-by-stroke words could be either.", [
-        (186, 1, "help me", "9:tasukete-3", "Simple"), (186, 1, "help me", "tasukete_rich-2", "Deep"),
-        (187, 1, "it won't stop", "9:tomaranai-1", "Simple"), (187, 1, "it won't stop", "tomaranai_rich-1", "Deep"),
-        (190, 2, "the end", "9:owari-2", "Simple"), (190, 2, "the end", "owari_rich-1", "Deep"),
+    ("The brush words: simple or deep?", 186, "Left as you saw them, right painted with light. Every stroke lands on a drum.", [
+        (186, 1, "Help me", "9:tasukete-3", "Help me, simple"), (186, 1, "Help me", "tasukete_rich-2", "Help me, deep"),
+        (187, 1, "It won't stop", "9:tomaranai-1", "It won't stop, simple"), (187, 1, "It won't stop", "tomaranai_rich-1", "It won't stop, deep"),
+        (190, 2, "The end", "9:owari-2", "The end, simple"), (190, 2, "The end", "owari_rich-1", "The end, deep"),
     ]),
     ("The music dies", 192, "Stays as it is.", [TYPED("Wait.", "Is it stopping?", "What will happen to m")]),
 ]
@@ -109,7 +109,8 @@ FILM = [
 
 def clock(beat):
     s = .413 + beat * 60 / 135
-    return f"{int(s // 60)}:{int(s % 60):02d}"
+    s = int(s + .42)  # as in the script
+    return f"{s // 60}:{s % 60:02d}"
 
 
 def path(name):
@@ -126,7 +127,7 @@ CSS = """
 section{margin:0 0 46px}
 h2{font:700 20px var(--font-sans);margin:0 0 4px}h2 i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted-foreground);font-weight:400;margin-right:10px}
 p{font:15px/1.5 var(--font-sans);color:var(--muted-foreground);margin:0 0 12px;max-width:65ch}
-.g{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 10px}.a1{grid-column:span 6}.a2{grid-column:span 3}.a3{grid-column:span 2}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 10px;align-items:start}.a1{grid-column:span 6}.a2{grid-column:span 3}.a3{grid-column:span 2}
 button{all:unset;cursor:pointer;display:block}
 img{width:100%;aspect-ratio:16/9;display:block;border-radius:4px;outline:4px solid transparent;outline-offset:1px}
 b{display:inline-block;font:700 15px/20px var(--font-sans);margin:6px 6px 0 0;padding:0 7px;border-radius:4px}
@@ -153,7 +154,7 @@ if __name__ == "__main__":
             at, stays, line, name, moves, *size = s
             size, n = size[0] if size else 2, len(numbers) + 1
             numbers[n] = {"drawing": name, "line": line, "beat": at, "beats": stays}
-            note = moves or (line if beat == 184 else "")
+            note = moves.replace(" …", "&nbsp;…").replace("… ", "…&nbsp;")
             tiles.append(f'<button data-n="{n}" class="a{size}"><img alt="{line or name}" src="data:image/webp;base64,{picture(name, {1: 1440, 2: 800, 3: 560}[size])}"><b>{n}</b><span>{note}</span></button>')
         parts.append(f'<section><h2><i>{clock(beat)}</i>{title}</h2>{f"<p>{text}</p>" if text else ""}<div class="g">{"".join(tiles)}</div></section>')
     out = Path(sys.argv[1])
