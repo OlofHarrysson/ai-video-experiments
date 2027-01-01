@@ -1,10 +1,10 @@
-"""SOMEONE TAKE THE WORDS OUT OF ME, twelve beats. The full stop flies out of a singing mouth and pulls a satin ribbon after it: the words. A hand takes the ball and pulls everything out;
-then the dot comes back and is swallowed. The ribbon has the shape of the one in studies/end-10/output-takes/ribbon-1.png when it is seen through the first camera."""
+"""SOMEONE TAKE THE WORDS OUT OF ME, twelve beats. The full stop shoots out of a singing mouth and pulls a satin ribbon after it: the words. It pulls on the drum: every drum one tug, and a tug is one word.
+The ribbon is taut when it is pulled and sags until the next tug; the eye flies along with the ball and stands still in between. A hand takes the ball and pulls everything out; then the dot comes back and is swallowed. The ribbon has the shape of the one in studies/end-10/output-takes/ribbon-1.png when it is seen through the first camera."""
 import json, math, bpy
 import numpy as np
 from pathlib import Path
 HERE=Path(__file__).parent; TXT=json.load(open(HERE/"ribbon-text.json")); DIST,MM=32.,60.
-beat=lambda f:(f+.5-.58)/10.6667                                        # beats since this scene began (its first picture comes .42 of a frame after the beat)
+beat=lambda f:(f+.5+.42)/10.6667                                        # beats since this scene began, in the middle of a picture (the first one comes .42 of a frame after the beat)
 N,M=1100,21
 # the two edges of the ribbon: upper point, lower point (pixels of a 1920 x 1080 picture), how far behind the plane of the picture
 WAY=[((258,228),(258,240),.0),((300,222),(304,262),-.15),((350,208),(342,282),-.35),((400,188),(388,290),-.55),((462,150),(445,283),-.75),((560,117),(553,262),-.95),((660,89),(660,236),-1.05),((760,64),(765,213),-1.1),((860,44),(868,192),-1.1),((960,30),(970,177),-1.),((1060,23),(1074,166),-.8),((1150,23),(1170,161),-.55),((1215,32),(1240,170),-.25),
@@ -33,14 +33,21 @@ def spline(keys,t):
     n=next(i for i in range(len(keys)-1) if keys[i+1][0]>=t); s=[(keys[i+1][1]-keys[i][1])/(keys[i+1][0]-keys[i][0]) for i in range(len(keys)-1)]
     m=lambda i: s[0] if i==0 else s[-1] if i==len(keys)-1 else 0 if s[i-1]*s[i]<=0 else 2*s[i-1]*s[i]/(s[i-1]+s[i])
     (a,p),(b,q)=keys[n],keys[n+1]; h=b-a; u=(t-a)/h; return (2*u**3-3*u*u+1)*p+(u**3-2*u*u+u)*h*m(n)+(3*u*u-2*u**3)*q+(u**3-u*u)*h*m(n+1)
+# the tugs: when, and how far along the ribbon the ball is then (where the words end: SOME 6.7, ONE 10, TAKE 27.7, THE 30.8, WORDS 36.2, OUT 63.7, OF 67.6, ME 71.9); with 1.5 and 4.74 it whips round the bend
+TUGS=[(-9.,.12),(0.,4.95),(1.,11.3),(1.5,18.3),(2.,29.3),(3.,32.5),(4.,38.1),(4.74,50.2),(5.,65.4),(6.,69.3),(7.,72.9),(8.,None)]; LEAD=.06
+START=lambda b: b+.086 if b==0 else b-.17                               # it sets off before the drum, so that it arrives with it
+HITS=[0.,1.,1.5,2.,3.,4.,4.74,5.,6.,7.,8.,9.,10.,10.5,11.,11.5]
+def since(t): return t-max([h for h in HITS if h-LEAD<=t] or [0.])+LEAD        # beats since the last tug
 def ahead(A,t):
-    """How far the ball has come along the ribbon."""
-    if t>=9: return A.L
-    n=next(i for i in range(len(A.front)-1) if A.front[i+1][0]>t) if t>0 else 0; (a,p),(b,q)=A.front[n],A.front[n+1]; k=max(0,(t-a)/(b-a)); return p+(q-p)*(.72*out(k,2.6)+.28*k)
+    """How far the ball has come along the ribbon: it jumps there, then gives back a little."""
+    give=lambda e: .38*ease((e-.25)/.6); p=TUGS[0][1]
+    for (b,q),(c,_) in zip(TUGS[1:],TUGS[2:]+[(99.,0)]):
+        q=A.L if q is None else q
+        e=max(min(t,START(c))-START(b),0); v=p+(q-p)*out(e/(.23 if q-p<9 else .26),2.6)-(0 if q==A.L else give(e))
+        if t<START(c) or c==99.: return min(v,A.L)
+        p=v
 def build(R):
     sc=R.scene; A=R.A=type("A",(),{})(); A.S,A.T,A.B,A.w,A.U,A.V,A.at=shape(); at=A.at; A.L=A.S[-1]
-    x=lambda i,d=0.: at[i]+d
-    A.front=[(0,.12),(.5,x(5)),(1,x(8,.6)),(1.42,x(12,.3)),(2,x(20,.2)),(3,x(27,.2)),(4,x(30,.3)),(5,x(36)),(6,x(44,-.3)),(7,x(51)),(8,x(54,.4)),(9,A.L)]  # where it is on each drum
     # the satin
     m=bpy.data.materials.new("satin"); m.use_nodes=True; t=m.node_tree; n=t.nodes; L=t.links.new; b=n["Principled BSDF"]; uv=n.new("ShaderNodeUVMap"); uv.uv_map="words"; im=n.new("ShaderNodeTexImage"); im.image=bpy.data.images.load(str(HERE/"ribbon-text.png")); im.image.colorspace_settings.name="Non-Color"; im.extension="CLIP"; L(uv.outputs[0],im.inputs[0])
     mx=n.new("ShaderNodeMix"); mx.data_type="RGBA"; mx.inputs[6].default_value=(.56,.0002,.235,1); mx.inputs[7].default_value=(.86,.82,.9,1); L(im.outputs[0],mx.inputs[0]); L(mx.outputs[2],b.inputs["Base Color"])
@@ -58,22 +65,29 @@ def build(R):
     a.data.foreach_set("uv",W); c.data.foreach_set("uv",C); ob=R.ribbon=R.add(bpy.data.objects.new("ribbon",me)); ob.shape_key_add(name="Basis"); k=ob.shape_key_add(name="next"); k.value=0; k.keyframe_insert("value",frame=0); k.value=1; k.keyframe_insert("value",frame=1)
     so=ob.modifiers.new("thick","SOLIDIFY"); so.thickness=.035; so.offset=0
     # light: a large soft lamp in front, a hard one from behind for the edges
-    R.area("key",(13,8),6800,"#FFF2FB",(-9,-17,13),(0,0,0)); R.area("rim",(26,2),6000,"#FFA0DC",(2,9,12),(0,-1,0)); R.area("side",(4,12),2600,"#FF8AD8",(19,-7,2),(0,0,0)); R.area("low",(18,5),900,"#C850FF",(0,-12,-13),(0,0,-1))
-    w=sc.world.node_tree; n=w.nodes; L=w.links.new; bg=n["Background"]; lp=n.new("ShaderNodeLightPath"); mi=n.new("ShaderNodeMix"); mi.data_type="RGBA"; mi.inputs[6].default_value=(.10,.0,.16,1); mi.inputs[7].default_value=(0,.0006,.77,1); L(lp.outputs["Is Camera Ray"],mi.inputs[0]); L(mi.outputs[2],bg.inputs[0])
+    R.key=R.area("key",(13,8),6800,"#FFF2FB",(-9,-17,13),(0,0,0)); R.area("rim",(26,2),6000,"#FFA0DC",(2,9,12),(0,-1,0)); R.area("side",(4,12),2600,"#FF8AD8",(19,-7,2),(0,0,0)); R.area("low",(18,5),900,"#C850FF",(0,-12,-13),(0,0,-1))
+    w=sc.world.node_tree; n=w.nodes; L=w.links.new; bg=n["Background"]; lp=n.new("ShaderNodeLightPath"); mi=n.new("ShaderNodeMix"); mi.data_type="RGBA"; mi.inputs[6].default_value=(.10,.0,.16,1); mi.inputs[7].default_value=(0,.0006,.77,1); R.sky=mi.inputs[7]; L(lp.outputs["Is Camera Ray"],mi.inputs[0]); L(mi.outputs[2],bg.inputs[0])
     R.red=R.lamp_material("red","#FF1A10",1.9,16,side=1); R.dot=R.ball("dot",.24,(0,0,0),R.red); R.camera((0,-DIST,0),(0,0,0),mm=MM); R.cam.data.clip_start=.05
     # the drawn head and hand stand in front of the cameras they were drawn for
     def card(name,file,d):
         p=bpy.data.materials.new(name); p.use_nodes=True; t=p.node_tree; n=t.nodes; n.clear(); L=t.links.new; im=n.new("ShaderNodeTexImage"); im.image=bpy.data.images.load(str(HERE/file)); im.image.alpha_mode="STRAIGHT"; em=n.new("ShaderNodeEmission"); L(im.outputs[0],em.inputs[0]); tr=n.new("ShaderNodeBsdfTransparent"); mx=n.new("ShaderNodeMixShader"); lp=n.new("ShaderNodeLightPath"); mu=n.new("ShaderNodeMath"); mu.operation="MULTIPLY"; L(im.outputs[1],mu.inputs[0]); L(lp.outputs["Is Camera Ray"],mu.inputs[1]); L(mu.outputs[0],mx.inputs[0]); L(tr.outputs[0],mx.inputs[1]); L(em.outputs[0],mx.inputs[2]); o=n.new("ShaderNodeOutputMaterial"); L(mx.outputs[0],o.inputs[0]); p.cycles.emission_sampling="NONE"
         q=R.plane(name,(1,9/16),p); q.data.uv_layers.new(name="u"); q.data.uv_layers[0].data.foreach_set("uv",[0,0,1,0,1,1,0,1]); q.visible_shadow=False; q.visible_diffuse=False; q.visible_glossy=False; return q
     R.cards={k:card(f"card_{k}",f"../output-cards/{k}.png",0) for k in ("head_shut","head_open","hand_open","hand_shut","big_open","big_half","big_shut") if (HERE/f"../output-cards/{k}.png").exists()}
-def pull(t): u=max(0,t-10)/1.02; return 64*u**1.55-.35*math.sin(min(1,max(0,t-9.8)/.2)*math.pi)*(t<10.)
+def pull(t):
+    """The hand: a first tug with 73, then twice as hard as it can."""
+    if t<9-LEAD: return 0.
+    if t<10-LEAD: e=t-9+LEAD; return .62*out(e/.16,2.6)*(1-.75*ease((e-.25)/.5))-.5*ease((e-.78)/.2)
+    if t<10.5-LEAD: return -.3+26.3*out((t-10+LEAD)/.46,2.3)
+    return 26+33*out((t-10.5+LEAD)/.5,1.9)
 def body(A,t):
     """The ribbon at beat t: points of the grid, place of the ball."""
     S,T,B,w=A.S,A.T,A.B,A.w; C=(T+B)/2; X=(T-B)/w[:,None]; F=ahead(A,t); G=np.gradient(C,S,axis=0); G/=np.linalg.norm(G,axis=1)[:,None]; Q=np.cross(G,X); Q/=np.linalg.norm(Q,axis=1)[:,None]
-    far=np.minimum(S,F); tap=np.clip((F-S)/(1.15*np.maximum(np.interp(far,S,w),.3)),0,1); q=tap*tap*(3-2*tap); q=.06+.94*q if F<A.L else np.ones(N); q=np.where(S>=F,0,q)   # drawn together behind the ball
-    wave=.13*np.sin(S*1.15-t*2.1)+.07*np.sin(S*2.3-t*3.3+1)
-    for h in (1,2,3,4,5,6,7,8,9,9.5): wave+=.34*np.exp(-((S-(t-h)*26)/1.3)**2)*(t>=h)*math.exp(-max(t-h,0)*1.1)                           # every drum sends a wave along it
-    v=np.linspace(0,1,M)[None]; slant=S[:,None]+.55*w[:,None]*(v-.5); fold=.055*np.sin(slant*2.6-t*2.6)+.035*np.sin(slant*4.3+t*1.9+2)+.03*np.sin(S[:,None]*1.7-1.1*w[:,None]*v*2-t*3.1)   # creases that wander through the cloth
+    e=since(t); loose=ease((e-.06)/.62); twang=math.exp(-e/.16)*math.sin(e*24)
+    if t<11: near=np.clip((F-S)/8.5,0,1); hang=np.sin(near*math.pi)*np.clip(S/2.5,0,1); C=C.copy(); C[:,2]+=hang*(.16*twang-.42*loose*(t<8.9))                         # it hangs between the mouth and the ball and is pulled straight again
+    far=np.minimum(S,F); tap=np.clip((F-S)/((1.2-.45*loose)*np.maximum(np.interp(far,S,w),.3)),0,1); q=tap*tap*(3-2*tap); q=.06+.94*q if F<A.L else np.ones(N); q=np.where(S>=F,0,q)   # drawn together behind the ball
+    wave=(.13*np.sin(S*1.15-t*2.1)+.07*np.sin(S*2.3-t*3.3+1))*(.25+1.35*loose)
+    for h in HITS[:12]: k=t-h+LEAD; wave+=.42*np.exp(-((S-(F-.8-k*44))/1.25)**2)*(k>0)*math.exp(-max(k,0)*2.2)                              # every tug runs back along it to the mouth
+    v=np.linspace(0,1,M)[None]; soft=.45+.85*loose; slant=S[:,None]+.55*w[:,None]*(v-.5); fold=.055*np.sin(slant*2.6-t*2.6)+.035*np.sin(slant*4.3+t*1.9+2)+.03*np.sin(S[:,None]*1.7-1.1*w[:,None]*v*2-t*3.1); fold=fold*soft   # creases that wander through the cloth, more of them when it is slack
     wave*=np.clip(S/2,0,1)*np.clip((F-S)/2.5,0,1)
     W0=np.maximum(w,.9+.55*np.clip(S/3,0,1)); pl=np.clip(1-(w*q)/W0,0,1); n=5.
     y=(v-.5)*(w*q)[:,None]; d=wave[:,None]+fold*(np.clip(w/1.6,0,1.6)*q)[:,None]+.05*w[:,None]*(1-(2*v-1)**2)*q[:,None]+(pl*np.minimum(w*q*.16,.12))[:,None]*np.sin(v*math.pi*2*n/2+1.)
@@ -94,21 +108,24 @@ def back(t):
     big=lambda x,y,d: (-5.95+(x-960)/1920*6.9*(4.6+d)/4.6,d,3.05+(540-y)/1920*6.9*(4.6+d)/4.6)
     if t<11.5: k=ease((t-11.2)/.3)*.5+.5*max(0,(t-11.2)/.3); a,b=np.array(big(2150,330,-1.6)),np.array(big(640,532,-.14)); return a+(b-a)*min(k,1)+np.array([0,0,.28])*4*min(k,1)*(1-min(k,1))
     keys=[(11.5,(640,532)),(11.6,(530,556)),(11.7,(400,620)),(11.8,(275,700)),(11.9,(175,800)),(12.,(112,905))]; return np.array(big(spline([(a,p[0]) for a,p in keys],t),spline([(a,p[1]) for a,p in keys],t),-.14))
-SHOTS=[(0,"big"),(1,"row1"),(2,"take"),(3,"the"),(4,"words"),(5,"side"),(6,"out"),(7,"of"),(8,"me"),(9,"all"),(11,"back")]
 first=lambda b:round((.413+(64+b)*60/135)*24)-693
-CUTS=tuple(first(b) for b,_ in SHOTS[1:])
-def see(x,y,deep,wide,yaw,pitch,roll,mm):
-    """A camera that has the point x, y (1920 x 1080) in the middle and `wide` pixels of it in view; yaw: from the right, pitch: from above."""
-    p=world((x,y),deep); d=wide/100*mm/36; a,b=math.radians(yaw),math.radians(pitch); return (p[0]+d*math.sin(a)*math.cos(b),p[1]-d*math.cos(a)*math.cos(b),p[2]+d*math.sin(b)),p,roll,mm
-def view(name,t,k):
-    """Where the camera stands: place, looks at, roll, lens. k dies away after the cut: a push on every drum."""
-    z=1+.10*k
-    return {"big":((-5.95,-4.6+.28*k,3.05),(-5.95,0,3.05),0,24),"row1":see(850,160,-.8,930*z,-15,-12,3.5-2*k,24),"take":see(570,478,-1.2,760*z,17,9,-5+2*k,24),"the":see(925,408,-1.5,690*z,-18,-13,5-2*k,24),"words":see(1330,400,-1.1,800*z,16,11,-4+2*k,24),
-      "side":see(930,520,.4,1650*z,-34,-13,-3*k,35),"out":see(455,868,-1.7,1060*z,15,-9,-4+2*k,24),"of":see(1000,858,-1.9,860*z,-16,11,4-2*k,24),"me":see(1400,850,-1.3,760*z,14,-8,-3+2*k,24),"all":((0,-DIST+.9*k,0),(0,0,0),0,MM),"back":((-5.95,-4.6+.25*math.exp(-max(0,t-11.5)/.12)*(t>=11.5),3.05),(-5.95,0,3.05),0,24)}[name]
+CUTS=(first(11),)
+# one flight: what is in the middle of the picture (x, depth, z), how wide the piece is that we see, from where (yaw: from the right, pitch: from above), tilt and lens
+VIEWS=[(-9.,(-5.95,0,3.05),6.9,0,0,0,24),(0.,(-4.55,0,3.07),6.95,0,0,0,24),(1.,(-1.0,-.8,3.62),10.2,-13,-9,3,24),(2.,(-4.0,-1.2,.72),8.9,15,8,-4,24),(3.,(-1.35,-1.5,1.0),8.7,-15,-10,4,24),(4.,(2.1,-1.,.75),11.2,13,9,-3.5,24),
+       (5.,(-5.0,-1.5,-2.95),11.2,13,-7,-3.5,24),(6.,(-.45,-1.9,-3.0),10.2,-14,9,3.5,24),(7.,(2.2,-1.5,-3.0),10.4,12,-7,-3,24),(8.,(0,0,0),19.2,0,0,0,60),(11.,(-5.95,0,3.05),6.9,0,0,0,24)]
+def view(t):
+    """It follows the ball like something heavy on a spring: there within a quarter of a beat, a little too far, then still. Every drum shakes it."""
+    n=[i for i,v in enumerate(VIEWS) if (START(v[0]) if v[0]<11 else 11)<=t][-1]; v=VIEWS[n]; c,W,*r=v[1:]
+    if -9<v[0]<11:
+        e=t-START(v[0]); k=1-math.exp(-e/.105)*math.cos(e*11); c0,W0,*r0=VIEWS[n-1][1:]; big=min(k,1.) if v[0]==8 else k; W=W0*(W/W0)**big; m=lambda a,b:a+(b-a)*(big if v[0]==8 else k); c=tuple(m(a,b) for a,b in zip(c0,c)); r=[m(a,b) for a,b in zip(r0,r)]
+    yaw,pitch,roll,mm=r; e=since(t); q=math.exp(-e/.11); W*=1-.035*q*(t>=8)*(t<11); a,b=math.radians(yaw),math.radians(pitch); d=W*mm/36
+    if t>=11: d-=.25*math.exp(-max(0,t-11.5+LEAD)/.12)*(t>=11.5-LEAD)
+    s=.0045*W*q*(.4 if t<1 else 1.); c=(c[0]+s*math.sin(e*41),c[1],c[2]+s*math.cos(e*37))
+    return (c[0]+d*math.sin(a)*math.cos(b),c[1]-d*math.cos(a)*math.cos(b),c[2]+d*math.sin(b)),c,roll+.9*q*math.cos(e*33)*(t<11),mm
 def cards(R,t,big):
     """Which drawing of the head and the hand is there, and where."""
-    far=1-out((t-8.35)/.62,2.4) if t<9 else 0; go=pull(t) if t>=9 else 0
-    on={"head_shut":not big and t<10.45,"head_open":not big and t>=10.45,"hand_open":8.3<t<9.02,"hand_shut":9.02<=t<11,"big_open":big and t<11.56,"big_half":big and 11.56<=t<11.66,"big_shut":big and t>=11.66}
+    far=1-out((t-7.34)/.6,2.4) if t<8-LEAD else 0; go=pull(t) if t>=9-LEAD else 0
+    on={"head_shut":not big and t<10.45,"head_open":not big and t>=10.45,"hand_open":7.3<t<8-LEAD,"hand_shut":8-LEAD<=t<11,"big_open":big and t<11.56,"big_half":big and 11.56<=t<11.66,"big_shut":big and t>=11.66}
     for k,q in R.cards.items():
         q.hide_render=not on[k]; s=(1,1,1); q.rotation_euler=(math.pi/2,0,0)
         if k.startswith("big"): q.location=(-5.95,-.06,3.05); w=6.9*4.54/4.6
@@ -117,5 +134,6 @@ def cards(R,t,big):
         q.scale=(w,w,w)
         go_on=1 if k.startswith("hand") else -1; q.scale=(w*1.25,w*1.25,w*1.25); q.location=(q.location[0]+go_on*w/8,q.location[1],q.location[2]-go_on*w*9/16/8)      # the head is continued to the left and upwards, the arm to the right and downwards
 def act(R,f):
-    A=R.A; b,name=[q for q in SHOTS if first(q[0])<=f][-1]; t=max(beat(f),b); P,e=body(A,t); P2,_=body(A,max(beat(f+1),b)); k=R.ribbon.data.shape_keys.key_blocks; k["Basis"].data.foreach_set("co",P.ravel()); k["next"].data.foreach_set("co",P2.ravel()); R.ribbon.data.update()
-    R.dot.location=e; R.dot.scale=[.9 if t>11.5 else 1]*3; cards(R,t,name in ("big","back")); at,to,roll,mm=view(name,t,math.exp(-max(0,t-b)/.18)); R.cam.data.lens=mm; R.aim(at,to,roll=math.radians(roll))
+    A=R.A; n=sum(f>=c for c in CUTS); t=beat(f); t=max(t,11.) if n else t; P,e=body(A,t); P2,_=body(A,beat(f+1) if n or f+1<CUTS[0] else 10.999); k=R.ribbon.data.shape_keys.key_blocks; k["Basis"].data.foreach_set("co",P.ravel()); k["next"].data.foreach_set("co",P2.ravel()); R.ribbon.data.update()
+    R.dot.location=e; R.dot.scale=[.9 if t>11.5 else 1]*3; cards(R,t,t<1.35 or n>0); at,to,roll,mm=view(t); R.cam.data.lens=mm; R.aim(at,to,roll=math.radians(roll))
+    q=math.exp(-since(t)/.15); R.key.data.energy=6800*(.86+.62*q); R.sky.default_value=tuple(c*(.80+.55*q) for c in (0,.0006,.77))+(1,)        # the light beats with the tugs

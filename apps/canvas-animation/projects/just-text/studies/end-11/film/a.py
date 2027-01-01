@@ -12,24 +12,59 @@ class No(Shot):
         return s.lit(im, b)
     def cam(s, b):
         k = hit(b, .08, .5); return Cam(1.004 + .09 * k, 14 * k * noise(1, b, 9), 10 * k * noise(2, b, 9), 0, 620, 720)
+    def up(s, b): t = part(b, .5, .5); return 4 * t * (1 - t)  # it hops, so that it comes down with the next drum
+    def ball(s, b): x, y, r = super().ball(b); u = s.up(b); return x, y - 210 * u, r * (1 + .06 * u)
+    def halo(s, b): return super().halo(b) * (1 - min(1, 3.2 * s.up(b)))
 
 
 class Page(Shot):
-    """The sentence lies there, the ball drops onto its end; then the page is turned and the ball rolls off."""
-    name, at, bloom, glow, fly, near = "page8", (17, 2), .03, .25, .3, 2.
+    """A sheet of thick paper. I SAID strikes it with the first drum, THE END falls past us and strikes it with the second; waves run through the paper as through water, and the ball is the full stop that comes down with the words."""
+    name, at, bloom, glow, big, subs, shutter = "page8", (17, 2), .03, .12, 1.3333, 4, .34
+    AT = [(345, 140), (900, 455)]                                                                     # where the two strike
+    PLACE = (1562, 604, 108)                                                                          # the full stop of THE END
+    def wave(s, i):
+        """What a blow does to the light on the paper, as a logarithm; where the letters lie it is filled in from around them."""
+        def make():
+            h = pic(f"page_hit{i + 1}"); q = np.log(np.clip(blur(h, 1.2) / np.maximum(blur(pic("page_bare"), 1.2), .02), .25, 3.)); m = np.clip(blur(np.clip(s.ink(0, h) + s.ink(1, h), 0, 1), 11) * 3, 0, 1)[..., None]
+            return q * (1 - m) + m * blur(q * (1 - m), 34) / np.maximum(blur((1 - m)[..., 0], 34), .03)[..., None]
+        return s.own(("wave", i), make)
+    def ink(s, i, im=None):
+        """How much of a letter there is: i = 0 for I SAID, 1 for THE END."""
+        def cover(p): k = np.clip((.62 - luma(p) / np.maximum(luma(pic("page_bare")), .02)) / .36, 0, 1); x, y = grid(); up_ = ramp(y - (262 - .07 * (x - 60)), 6) * ramp(x - 640, 6); return (k * (up_ if i == 0 else 1 - up_)).astype(F)
+        return cover(im) if im is not None else s.own(("ink", i), lambda: cover(pic("page", 1)))
+    def run(s, i, q):
+        """The waves q beats after the blow: they are there at once, run outwards and die away."""
+        return 0. if q < 0 else warp(s.wave(i), Cam(1 + .30 * out(part(q, 0, 1.1), 1.7), 0, 0, 0, *s.AT[i]).m()) * (1.7 * math.exp(-q / .8))
+    def fall(s, b):
+        """THE END on its way down: how much closer it is to us than the paper, and where it comes from."""
+        u = part(b, .60, .40); h = .80 * (1 - u ** 1.7); return 1 / (1 - h), h
     def look(s, b):
-        if b < .62: im = pic("page", 1)
-        else: im = pic("page8", min(7, int(8 * into(part(b, .62, 1.34), 1.35))))  # drawn step by step
-        x, y, r = s.ball(b); k = s.halo(b)
-        if k > 0:  # it is glass: a shadow with red light in it
-            gx, gy = grid(); u, v = gx - x - .55 * r, gy - y - .86 * r; d = np.hypot((u * .9 + v * .3) / 1.35, (v * .95 - u * .22) / .42) / r; im = im * (1 - k * np.exp(-(d / .95) ** 2)[..., None] * F([.55, .93, .95])) + (k * .5 * np.exp(-(np.hypot(u + .1 * r, (v - .05 * r) / .34) / r / .5) ** 2))[..., None] * F([1., .12, .03])
+        im = pic("page_bare") * np.exp(s.run(0, b) * (1 - .6 * part(b, 1, .2)) + s.run(1, b - 1))
+        for i in (0, 1):  # a letter that lies there, with the paper pressed in around it
+            if b < i: continue
+            k = math.exp(-(b - i) / .5); hitp, still_ = pic(f"page_hit{i + 1}"), pic("page", 1); near = s.own(("near", i), lambda: blur(np.clip(blur(s.ink(i), 16) * 3, 0, 1), 12)); im = mix(im, mix(still_, hitp, k), near)
+        if .60 < b < 1:
+            z, h = s.fall(b); z1, h1 = s.fall(min(.999, b + .022)); cx, cy = s.AT[1]; a = s.own("loose", lambda: np.dstack([pic("page", 1) * s.ink(1)[..., None], s.ink(1)]))
+            shade = blur(move(s.ink(1), 300 * h, 420 * h, 1 + .5 * h, cx=cx, cy=cy, edge=cv2.BORDER_REPLICATE), 6 + 150 * h); im = im * (1 - .72 * shade * (1 - .45 * h))[..., None]
+            f = burst(blur(a, 1 + 26 * h), z1, z, cx, cy, cv2.BORDER_CONSTANT); im = im * (1 - f[..., 3:]) + f[..., :3]
+        im = im * (.94 + .22 * hit(b, 0, .3) + .30 * hit(b, 1, .3))
+        x, y, r, h = s.fly_(b); gx, gy = grid(); u, v = gx - x - (.55 + 1.5 * h) * r, gy - y - (.86 + 2.3 * h) * r; d = np.hypot((u * .9 + v * .3) / 1.35, (v * .95 - u * .22) / .42) / r  # it is glass: a shadow with red light in it
+        im = im * (1 - .8 / (1 + 2.5 * h) * np.exp(-(d / (.95 + 1.2 * h)) ** 2)[..., None] * F([.55, .93, .95])) + (.5 / (1 + 5 * h) * np.exp(-(np.hypot(u + .1 * r, (v - .05 * r) / .34) / r / (.5 + .8 * h)) ** 2))[..., None] * F([1., .12, .03])
         return im
+    def near_(s, b): return mixf(1.36, 1., both(part(b, .58, .42)))                                   # the camera: near I SAID first, then pushed back by THE END
+    def fly_(s, b):
+        """x, y, r as it is seen, and how high it is over the paper."""
+        X, Y, R = s.PLACE
+        if b < 1:  # thrown up by the first blow, down again with the second; its way is laid out on the screen
+            x0, y0, r0 = s.before.seen(s.before.at[1]); t = b; h = 4 * t * (1 - t); z = s.near_(b); x, y, r = mixf(x0, X, t) - 30 * h, mixf(y0, Y, t) - 300 * h, mixf(r0, R, t) * (1 + .34 * h); return (x - 120) / z + 120, (y - 90) / z + 90, r / z, h
+        if b < 1.4: t = (b - 1) / .4; h = 4 * t * (1 - t) * .18; return X + 14 * t, Y - 170 * h, R * (1 + .62 * h), h
+        t = (b - 1.4) / .6; h = 4 * t * (1 - t) * .7; return mixf(X + 14, 1290, t), mixf(Y, 880, t) - 270 * h, mixf(R, 62, t) * (1 + .5 * h), h
+    def ball(s, b): return s.fly_(b)[:3]
+    def halo(s, b): return 1.
+    def lit(s, im, b): return im
     def cam(s, b):
-        k = hit(b, 0, .4); j = hit(b, .33, .3); t = both(part(b, .7, 1.2)); return Cam(1.01 + .07 * k + .05 * t, 0, 9 * j, -1.2 * k + 1.5 * t, 1000, 600)
-    def ball(s, b):
-        x, y, r = s.travel(b, s.place())
-        t = max(0, b - .66); return x + 560 * t ** 1.9, y + 60 * t + 760 * t ** 2.6, r * (1 + .35 * t)
-    def halo(s, b): return both(part(b, .2, .14)) * (1 - both(part(b, .66, .16)))
+        k, j = hit(b, 0, .35), hit(b, 1, .45); z = s.near_(b); q = k + j
+        return Cam(z + .05 * k + .07 * j, 13 * q * noise(4, b, 9), 15 * q * noise(5, b, 9), -1.1 * k + 1.3 * j * math.cos(9 * b), 120, 90)
 
 
 class Talking(Shot):
