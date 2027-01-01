@@ -5,6 +5,7 @@ import numpy as np
 import engine as E
 from engine import END11, Fixed, Shot
 from a import *
+from b import *
 from rooms import Room
 
 
@@ -34,7 +35,7 @@ class Halt(Room):
     at, scene = (41, 1), "halt1"
 
 
-ORDER = [Typed0, No, Page, Train, Talking, Quiet, Nothing, Prism, Exit, Quit, Cancel, Undo, Halt, Esc, Abort, Close, Ctrl, LogOut, Break, Off, ShutDown, Stop, Typed48]
+ORDER = [Typed0, No, Page, Train, Talking, Quiet, Nothing, Prism, Exit, Quit, Cancel, Undo, Halt, Esc, Abort, Close, Ctrl, LogOut, Break, Off, ShutDown, Stop, Typed48, CantStop, Ribbon, Me, Typed84]
 LIST, before = [], Fixed(1010, 540, 890)
 for c in ORDER:
     LIST.append(c(before)); before = LIST[-1]

@@ -56,6 +56,23 @@
    "image 1 at far too much power: the rainbow and the letters glow overbright and wide, with white-hot cores in every stripe and long coloured streaks over the floor."
   ]
  },
+ "rib": {
+  "from": "../end-10/output-takes/ribbon-1.png",
+  "moments": [
+   "no ribbon and no hand anywhere: only the smooth ultramarine ground and the dark head at the upper left, in the same place and size, its lips closed softly.",
+   "no ribbon and no hand anywhere: only the smooth ultramarine ground and the dark head at the upper left, in the same place and size; the mouth is wide open now, the chin has dropped, as in a long high note: a clear dark opening between the lips in the outline of the profile.",
+   "no ribbon and no head anywhere: only the smooth ultramarine ground and the dark hand at the lower right, in the same place and size, finger and thumb pressed together as if they held a small ball, though there is none.",
+   "no ribbon and no head anywhere: only the smooth ultramarine ground and the dark hand at the lower right, its wrist in the same place, but the hand open: finger and thumb spread wide apart, about to grasp something small that flies between them.",
+   "the empty ultramarine ground and nothing else: no ribbon, no head, no hand."
+  ]
+ },
+ "head": {
+  "from": "output-takes/head_big-1.png",
+  "moments": [
+   "the mouth is closed: the lips rest softly on each other and the chin has come up with them; forehead, eye, nose and throat stay exactly where they are.",
+   "the mouth is only a little open, a hand's breadth less than in image 1: the lips are about to close; forehead, eye, nose and throat stay exactly where they are."
+  ]
+ },
  "exit": {
   "from": "../end-9/output-takes/exit-2.png",
   "moments": [

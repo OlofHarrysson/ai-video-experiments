@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-P = lambda name: f"../end-9/output-takes/{name[2:]}.png" if name.startswith("9:") else f"../end-10/output-takes/{name}.png"
+P = lambda name: f"output-takes/{name[3:]}.png" if name.startswith("11:") else f"../end-9/output-takes/{name[2:]}.png" if name.startswith("9:") else f"../end-10/output-takes/{name}.png"
 M = {
  # 16-37
  "no_first": ("no_first-2", [
@@ -28,6 +28,16 @@ M = {
   "there is no light yet: no white ray, no small line of text, no rainbow. Only the clear glass prism with faint edges; the letters T H I S are unlit black glass that can just be made out; the floor is black.",
   "the thin white ray with its small line of text comes in from the left and hits the prism, whose edges shine white; but nothing comes out yet: there is no rainbow and T H I S are unlit black glass.",
   "image 1 at far too much power: the rainbow and the letters glow overbright and wide, with white-hot cores in every stripe and long coloured streaks over the floor."]),
+ # 64-76: the ribbon is a real one in Blender; the head and the hand come from here
+ "rib": ("ribbon-1", [
+  "no ribbon and no hand anywhere: only the smooth ultramarine ground and the dark head at the upper left, in the same place and size, its lips closed softly.",
+  "no ribbon and no hand anywhere: only the smooth ultramarine ground and the dark head at the upper left, in the same place and size; the mouth is wide open now, the chin has dropped, as in a long high note: a clear dark opening between the lips in the outline of the profile.",
+  "no ribbon and no head anywhere: only the smooth ultramarine ground and the dark hand at the lower right, in the same place and size, finger and thumb pressed together as if they held a small ball, though there is none.",
+  "no ribbon and no head anywhere: only the smooth ultramarine ground and the dark hand at the lower right, its wrist in the same place, but the hand open: finger and thumb spread wide apart, about to grasp something small that flies between them.",
+  "the empty ultramarine ground and nothing else: no ribbon, no head, no hand."]),
+ "head": ("11:head_big-1", [
+  "the mouth is closed: the lips rest softly on each other and the chin has come up with them; forehead, eye, nose and throat stay exactly where they are.",
+  "the mouth is only a little open, a hand's breadth less than in image 1: the lips are about to close; forehead, eye, nose and throat stay exactly where they are."]),
  # 37-48
  "exit": ("9:exit-2", ["the light is off: black, only the faintest dark green hint of the letters E X I T."]),
  "quit": ("quit_switch-1", [
