@@ -187,7 +187,8 @@ class Sink(Quick):
         def one(t):
             h = s.deep(t); d = 590 * h; A = move(al, y=d); top = pic(s.name, 2) * (1 - A[..., None]) + move(pic(s.name, 1), y=d, edge=cv2.BORDER_REPLICATE) * A[..., None]
             low = cv2.remap(pic(s.name, 2), F(x * N.K - .5), F(np.minimum(np.maximum(y + 430 * (1 - h), 512), 1079) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return low * (1 - up) + top * up
-        return pic(s.name, 2) if s.deep(b) >= 1 else spread(b, 590 * (s.deep(b + OPEN) - s.deep(b)), one)
+        im = pic(s.name, 2) if s.deep(b) >= 1 else spread(b, 590 * (s.deep(b + OPEN) - s.deep(b)), one); k = (1 - up[..., 0]) * ramp(im[..., 1] - .42, .5)  # under water glass is emerald, not olive
+        r, g, c = cv2.split(im); return cv2.merge([r * F(1 - .72 * k), g * F(1 + .10 * k), c + F(.30 * k) * np.maximum(r - c, 0)])
     def cam(s, b): k = both(part(b, .05, .45)); q = hit(b, last(b, 0, .25), .26); x, y = quake(b, last(b, 0, .25), 8, 92); return Cam(1.012 + .22 * k + .03 * q, x, y - 118 * k, 1.5 * math.sin(b * 12), 960, 540)
     def ball(s, b): x, y, r = s.place(); return s.travel(b, (x, y, r), 0, .3)
     def halo(s, b): return both(part(b, .24, .1))
@@ -198,7 +199,8 @@ class Burnt(Quick):
     name, at, hits, to, punch, shake, flash, bloom = "burnt", (175, .5), (0, .25), (1150, 560), .05, 14, 0., .10
     def show(s, b):
         d = s.own("light", lambda: np.maximum(pic(s.name, 0) - pic(s.name, 1), 0)); k = 1.5 if b < .13 else .45 if b < .23 else 4.5 if b < .33 else .16 if b < .42 else .05
-        im = pic(s.name, 1) + d * k * (F([1, .55, .3]) if k < .3 else 1); return im + rays(d, 1150, 560, 1.7, .9) * 1.4 if k > 4 else im
+        wire = np.clip(d.max(2, keepdims=True) / .25, 0, 1); dead = pic(s.name, 1); dead = dead + wire * (dead @ F([.5, .4, .1])[:, None] * F([.95, .22, 2.6]) - dead)  # the cold wire is violet
+        im = dead + d * k * (F([1, .14, .8]) if k < .3 else 1); return im + rays(d, 1150, 560, 1.7, .9) * 1.4 if k > 4 else im
     def halo(s, b): return both(part(b, .1, .05))
 
 

@@ -387,9 +387,10 @@ class OneMore(Shot):
         return im
     def halo(s, b): return both(part(b, 1.72, .05))
     def ball(s, b):
-        x, y, r = s.place(); x0, y0, r0 = s.entry(); way = [(-.001, x0, y0, r0)] + [(.06 + .25 * i, u, v - 2, 17) for i, (u, v) in enumerate(s.DOMES)] + [(1., 1808, 446, 14), (1.5, 1808, 446, 14), (1.76, x, y, r)]
+        x, y, r = s.place(); x0, y0, r0 = s.entry(); way = [(-.001, x0, y0, r0)] + [(.06 + .25 * i if i else .18, u, v - 2, 17) for i, (u, v) in enumerate(s.DOMES)]  # first across the whole picture, to where one starts to read
+        way += [(1., 1808, 446, 14), (1.5, 1808, 446, 14), (1.76, x, y, r)]
         for (t0, a, c, q), (t1, u, v, w) in zip(way, way[1:]):
-            if b < t1: t = clip((b - t0) / (t1 - t0)); up = 0 if (a, c) == (u, v) else (52 if t1 < 1 else 120 if t1 == 1 else 30 if t1 > 1.5 else 0); return mixf(a, u, t), mixf(c, v, t * t if t1 > 1.5 or t1 < .1 else t) - up * 4 * t * (1 - t), mixf(q, w, t)
+            if b < t1: t = clip((b - t0) / (t1 - t0)); up = 0 if (a, c) == (u, v) else (52 if t1 < 1 else 120 if t1 == 1 else 30 if t1 > 1.5 else 0); return mixf(a, u, t), mixf(c, v, t * t if t1 > 1.5 else t) - up * 4 * t * (1 - t), mixf(q, w, t)
         for a in (1.76, 2., 2.25):
             e = {1.76: 2., 2.: 2.25, 2.25: 2.5}[a]
             if b < e: t = (b - a) / (e - a); return x, y - 34 * 4 * t * (1 - t), r
@@ -470,6 +471,9 @@ class Where(Shot):
     def cam(s, b): h = last(b, 0, .5, .84); k = hit(b, h, .3); x, y = quake(b, h, {0: 8, .5: 14, .84: 8}[h], 65); return Cam(1.012 + .05 * k, x, y, (.8 if h == .5 else -.6) * k, 960, 520)
 
 
+GREY = F([.25, .65, .10])
+
+
 class NotHere(Shot):
     """A spotlight hunts for the dot: NOT HERE. A second one: NOT THERE. It sits in the dark between them, and is gone."""
     name, at, bloom, glow, near = "not_here", (156, 1), .05, .5, 5.
@@ -480,10 +484,11 @@ class NotHere(Shot):
         if b >= .46: t = over(part(b, .46, .14), 1.6); a.append((mixf(1230, s.TWO[0], t), mixf(640, s.TWO[1], t), mixf(330, s.TWO[2], clip(t))))
         return a
     def look(s, b):
-        night = s.own("night", lambda: mix(pic(s.name, 0), pic(s.name, 2), np.maximum(disc(*s.ONE[:2], s.ONE[2] + 30, 30), disc(*s.TWO[:2], s.TWO[2] + 30, 30)))); wall, x = pic(s.name, 1), grid()[0]; m = 0.
+        night = s.own("night", lambda: mix(pic(s.name, 0), pic(s.name, 2), np.maximum.reduce([disc(*s.ONE[:2], s.ONE[2] + 30, 30), disc(*s.TWO[:2], s.TWO[2] + 30, 30), ramp(971 - grid()[1], 3)]))); wall, x = pic(s.name, 1), grid()[0]; m = 0.
         way = [s.spots(b + .047 * i / 48) for i in range(49)]; far = max(sum(np.abs(np.subtract(p[k], q[k])).sum() for p, q in zip(way, way[1:]) if len(p) > k and len(q) > k) for k in range(len(way[-1]))); way = way[::max(1, int(48 / clip(far / 3, 1, 48)))]
         for spots in way: m = m + np.minimum(1, sum(disc(cx, cy, r, 9) for cx, cy, r in spots)) / len(way)
-        up = s.own("up", lambda: ramp(grid()[1] - 971, 3)); g = 1 + .55 * hit(b, last(b, 0, .5), .3); im = mix(night, wall * g, m * up); lo = (1 - up) * np.where(x < 1180, part(b, .1, .08), part(b, .52, .05)); return mix(im, pic(s.name, 0) * g, lo.astype(F))
+        up = s.own("up", lambda: ramp(grid()[1] - 971, 3)); g = 1 + .55 * hit(b, last(b, 0, .5), .3); m = m * up; left = ramp(x - 1180, 300); lo = (1 - up) * (left * part(b, .1, .08) + (1 - left) * part(b, .52, .05)); near = blur(m, 110); v = wall @ GREY * g * m * (.10 + 1.25 * near ** 2) + night @ GREY * (1 - m) * (1 + 11 * near); v = v * (1 - lo) + pic(s.name, 0) @ GREY * g * lo
+        return np.stack([np.interp(v, (0, .03, .16, .45, .9), c) for c in ((0, 0, .02, .34, 1.02), (0, .035, .30, .92, 1.25), (0, .03, .13, .06, .22))], 2).astype(F)  # lime in the light, emerald where it gets weak
     def ball(s, b):
         x, y, r = s.place(); x0, y0, r0 = s.entry()
         if b < .80:

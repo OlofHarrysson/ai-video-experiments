@@ -19,9 +19,9 @@ def build(R):
     # the wedge and the beam, turning on its edge
     R.outline("wedge",[[(-1.0,0),(1.0,0),(.03,HIGH-.02),(-.03,HIGH-.02)]],steel,depth=DEEP*1.12,bevel=.03)
     R.pivot=R.add(bpy.data.objects.new("pivot",None)); R.pivot.location=(0,0,HIGH); s,x0,cut=.64,-LONG+.50,.30; box=lambda a,b: [(a,0),(b,0),(b,THICK),(a,THICK)]
-    plate=R.outline("plate",[box(-LONG,SHORT)]+[[(x0+x*s,(THICK-s)/2+.01+y*s) for x,y in r] for l in T["WHY ISN'T THAT"] for p in l for r in p],steel,depth=cut,bevel=.014); plate.location.y=-DEEP/2+cut/2; plate.parent=R.pivot        # the question is open in the front plate, and behind it is light
+    plate=R.outline("plate",[box(-LONG,SHORT)]+[[(x0+x*s,(THICK-s)/2+.01+y*s) for x,y in r] for l in T["WHY ISN'T THAT"] for p in l for r in p],steel,depth=cut,bevel=.014); plate.location.y=-DEEP/2+cut/2; plate.parent=R.pivot        # the question is open in the front plate, and close behind its edge is light, so that it can also be read from the side
     back=R.outline("back",[box(-LONG+.002,SHORT-.002)],steel,depth=DEEP-cut-.06,bevel=.03); back.location.y=(cut+.06)/2; back.parent=R.pivot
-    R.inside=light("inside",lin("#FFE0B0"),4.5,9.); pl=R.plane("glow",(9.88*s+.2,s+.16),R.inside,(x0+9.88*s/2,-DEEP/2+cut+.03,THICK/2+.01),(math.pi/2,0,0)); pl.parent=R.pivot
+    R.inside=light("inside",lin("#FFE0B0"),4.5,9.); pl=R.plane("glow",(9.88*s+.2,s+.16),R.inside,(x0+9.88*s/2,-DEEP/2+.07,THICK/2+.01),(math.pi/2,0,0)); pl.parent=R.pivot
     R.letters=[]
     for i,l in enumerate(T["ENOUGH?"]):
         xs=[x for p in l for x,_ in p[0]]; mid=(min(xs)+max(xs))/2; o=R.outline(f"e{i}",[[((x-mid)*SX,y*SZ) for x,y in r] for p in l for r in p],enamel,depth=1.16,bevel=.035); e=R.add(bpy.data.objects.new(f"stand{i}",None)); e.parent=R.pivot; o.parent=e; e["x"]=-LONG+.14+mid*SX; R.letters.append(e)

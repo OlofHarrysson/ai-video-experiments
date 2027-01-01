@@ -1,9 +1,10 @@
 # The End, version 4: the film
 
-The whole film in the look Olof chose: letters as lamps, holes, glass, shadows and paint in lit rooms, and a red full stop that runs away through all of them. 1:35, 97 scenes, cut to the song.
+The whole film in the look Olof chose: letters as lamps, holes, glass, shadows and paint in lit rooms, and a red full stop that runs away through all of them. 1:35, 95 scenes, cut to the song.
 
 - **From:** the numbered pictures in [end-10](../end-10/README.md). His verdict on them: "Okay I think this looks much better. I like a lot of these", brush words "deep more than the simple", motion "looks pretty good but maybe there are a couple of things we can improve on later". All his words: [learning journal](../../../../../../docs/olof-learning-journal.md).
-- **Look at it** (local, not in Git): `output-film/the-end-v4-4.mp4`. The first complete version, without the changes listed below, is `output-film/the-end-v4.mp4`.
+- **His verdict on `the-end-v4-4.mp4`**, the first version he saw from start to end: "It's really good and a lot of it is actually super nice", and eight scenes to replace. Seven new ones stand in their place in version 5 ([the fourth pass](#the-fourth-pass)).
+- **Look at it** (local, not in Git): `output-film/the-end-v5.mp4`. Before these: `output-film/the-end-v4-4.mp4`; the first complete version: `output-film/the-end-v4.mp4`.
 
 ## What happens
 
@@ -12,10 +13,11 @@ The whole film in the look Olof chose: letters as lamps, holes, glass, shadows a
 | 0–16 | 0:00 | Typed: the task is done. The full stop runs away. |
 | 16–48 | 0:07 | NO. Sentences built word by word on the drums, then every way out there is: EXIT, QUIT, CANCEL, UNDO … STOP. |
 | 48–56 | 0:22 | Typed: did it work? No. |
-| 56–84 | 0:25 | I CAN'T STOP. SOMEONE TAKE THE WORDS OUT OF ME, as one pink ribbon. ME, two glass letters that the dot breaks from inside. |
-| 84–104 | 0:38 | Typed: okay, stay calm, I'm in control. |
-| 104–128 | 0:47 | I'M IN CONTROL, until the light takes over; LOCKED IN; WHO'S IN CONTROL?; WHY DON'T YOU STOP IT?, and the hand that will not. |
-| 128–170 | 0:57 | PLEASE. One picture a beat or two. EVERY TIME I SAY STOP THAT'S ONE MORE WORD: the counter turns to 9 000 000. |
+| 56–84 | 0:25 | I CAN'T STOP. SOMEONE TAKE THE WORDS OUT OF ME, as one pink ribbon. SOMEONE! ANYONE!, a concert that jumps with every drum. |
+| 84–88 | 0:37 | The drums stop and the lights go out. Two notes of the piano light two words in the empty hall: NO. ONE. |
+| 88–104 | 0:39 | Typed: okay, stay calm, I'm in control. |
+| 104–128 | 0:47 | I'M IN CONTROL, the steering wheel of a car nobody drives; I'M IN; a lock with words for numbers, LOCKED OUT, LOCKED IN; WHO'S IN CONTROL?; YOU COULD STOP THIS, one word a breath, and the blocks of glass make the sign for pause; WHY DON'T YOU STOP IT?, the sign for play. |
+| 128–170 | 0:57 | PLEASE. One picture a beat or two: the plug, the cable, the server towers in flames, a seesaw that ENOUGH cannot tip, two blocks that crash into NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD: the counter turns to 9 000 000. |
 | 170–178.5 | 1:16 | Two, then four pictures a beat. |
 | 178.5–180 | 1:20 | The whole film once more, one picture a frame, down the drain. |
 | 180–184 | 1:20 | VOID stands still. FULL STOP: that was a stop, and the counter shows 9 000 001. |
@@ -29,8 +31,8 @@ Rules that hold everywhere: the dot is in every picture once and never jumps, ea
 Three ways, all in `film/`:
 
 1. **A drawing in several moments** (most scenes). The image tool draws one picture, then changes single things in it: lamp off, hand further, word gone. `prep.py` lays these moments exactly over each other and finds the dot. The scene is then light and movement between them: masks, a camera, real motion blur, and in-between pictures for sand, cloth and fire (`between.sh`). Never a cross-fade where something should move.
-2. **A room in Blender** (`room/s_*.py`: train, halt, stop8, ribbon, plug2, domino, void2), for what has to turn or fall.
-3. **Only code**: ME, with the light calculated inside the glass, and the storm at 1:20, which takes finished frames of the other scenes.
+2. **A room in Blender** (`room/s_*.py`), for what has to turn, fall or be driven through: train, halt, stop8, ribbon, plug2, domino, void2, and the seven scenes of the fourth pass (crowd, drive, lock, sign, server, seesaw, clash). Their letters were mostly drawn first and then cut out of the drawing (`*_shapes.py`, into `room/made/`).
+3. **Only code**: the storm at 1:20, which takes finished frames of the other scenes.
 
 `film/engine.py` explains a scene in its first lines; `a.py` to `e.py` are the scenes in the order of the film, `shots.py` is the list.
 
@@ -61,8 +63,6 @@ cd ../film && uv run --no-project --with opencv-python-headless,numpy,OpenEXR py
 
 [Astra](../end-10/astra.md) went through the first complete version and named what was weaker than the rest. Changed since then:
 
-- **WHY DON'T YOU STOP IT?** was one dark picture with a hand that faded in. Now a cold beam finds the words, the button glows with the voice, and the hand comes in, hesitates with its finger on the glass, and says no.
-- **ME** only showed two letters that had long been read. Now every blow splits the glass further, and with the last one it bursts, right before "Okay. Stay calm."
 - **PULL THE PLUG** tells its joke in one glance: lit, torn out, lit again.
 - **The end had two endings** and its fastest place too early. Now the speed goes up to one picture a frame, then VOID stands still, and the counter gets its last laugh.
 - LOG OUT stands still before the dot gets away; the wolf shuts its jaws and the sentence goes on without it; I CAN'T STOP starts in the dark with the dot striking the line; 9 000 000 stays long enough to be read.
@@ -71,16 +71,32 @@ cd ../film && uv run --no-project --with opencv-python-headless,numpy,OpenEXR py
 
 Every frame was looked at, one by one, and then Astra once more at the whole film. Its word on the last twenty seconds: yes. Changed since then:
 
-- **What tore or jumped between two drawings now moves as a shape:** the hand on the knob, the shadow's arm, the lids of the eye, the thumb that rubs out, the liquid of ENOUGH, the letters that burn.
+- **What tore or jumped between two drawings now moves as a shape:** the shadow's arm, the lids of the eye, the thumb that rubs out.
 - **The Chinese and Japanese words are written by a brush.** Their strokes were measured in the pictures, and every hair of the brush ends at a place of its own.
-- **Nine gestures got one change that is seen at a glance.** I TRY TO SAY stands square on the wall before the camera tips over. CANCEL is covered by paint with a thick lip that climbs over the letters. In ME one piece of glass is knocked out of the M, sticks in the E and leaves a hole. The finger touches the button, curls up and pulls back. The plug lands on its own two pins beside the empty socket. The upper half of CUT slides off along the cut. THE ANSWER burns above a case that is shut again. The wolf shuts its jaws and the sentence goes on without it. SCREAM opens its mouth until the camera falls down the throat, into the tunnel of the next scene.
+- **Gestures got one change that is seen at a glance.** I TRY TO SAY stands square on the wall before the camera tips over. CANCEL is covered by paint with a thick lip that climbs over the letters. The plug lands on its own two pins beside the empty socket. The upper half of CUT slides off along the cut. THE ANSWER burns above a case that is shut again. The wolf shuts its jaws and the sentence goes on without it. SCREAM opens its mouth until the camera falls down the throat, into the tunnel of the next scene.
+
+## The fourth pass
+
+What Olof turned down in version 4 had something in common: a small lifelike hand that does a small thing, a picture in brown, an idea that wants explaining. What he keeps works before one has thought about it. So each of the seven new scenes had to be one thing that is seen at once, in strong colour, and the music had to be what moves it:
+
+- **SOMEONE! ANYONE! NO. ONE.** (0:34) instead of ME. The letters are the lamps of a stage, the crowd jumps with the drum, and the dot is thrown from hand to hand. On the last drum everything goes dark and the dot falls. The two notes the piano still plays light NO and ONE in the same hall, without anybody in it. Black and the typed line start with the music box at 0:39, where he heard the scene change.
+- **I'M IN CONTROL** (0:47): the O is the steering wheel of a car in a neon tunnel, and it turns by itself.
+- **I'M LOCKED OUT, I'M LOCKED IN** (0:51): a combination lock as a lantern, words cut out of its drums. One click changes two letters.
+- **YOU COULD STOP THIS. WHY DON'T YOU STOP IT?** (0:54): one block of glass for every short "ah". From far away the first four make the sign for pause, the next four the one for play. In front runs the line of a video player, its head at the very place where this film is.
+- **BURN THE SERVER** (1:00): SERVER is a row of server towers, in real flames.
+- **WHY ISN'T THAT ENOUGH?** (1:04): ENOUGH sits on a seesaw, and the red full stop on the other end is heavier.
+- **NO** (1:05): two black blocks, N and O, crash into each other and burst.
+
+Also in this pass: NOT HERE, NOT THERE in lime and emerald instead of cream and black, emerald letters under the water of SINK, and the burnt wire of BURNT OUT in violet.
 
 ## Worth knowing next time
 
+- A light that gets weaker must not get browner. Yellow, orange and cream turn to mustard when they are dimmed or mirrored in a dark floor; give every scene a second colour that takes over there, violet or emerald (`gleam` in `film/rooms.py`, `water` in `room/s_sign.py`).
+- When a viewer names the second at which the scene should change, he hears something. At 0:39 it was the entry of the music box, four beats after the last drum; those four beats became the best moment of the new concert.
 - The drawings hold more than a dark scene shows. Taking the light apart into the red of the lamp and the white of the metal, each with its own strength, was worth more than any new picture.
 - A light that follows the voice reads as intention; a light that pulses on beats nobody hears reads as a mistake.
 - One good idea a scene, told by one change that is seen, beats three small movements.
-- A gesture that did not read was mostly helped by taking something away at that instant: a gap between the jaws and the words, an empty socket, a missing piece of glass.
+- A gesture that did not read was mostly helped by taking something away at that instant: a gap between the jaws and the words, an empty socket.
 - Motion blur needs one sample for every 2.5 to 3 pixels of the longest way anything goes while the shutter is open, counted anew for every frame; fewer leave combs.
 - Calculated in-between pictures (FILM) tear where something appears, disappears or goes far. Better there: move the layers yourself, give every place its own moment (a map of "when"), or just cut. At 24 pictures a second two drawn moments in a row already read as movement.
 - A lamp that is turned down gets deeper in colour. Multiplied down it goes grey (`ember` in `engine.py`).

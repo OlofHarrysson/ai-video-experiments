@@ -41,6 +41,11 @@ def glass(R,name,tint):
     """Tinted glass one can look into, ribbed on its flanks."""
     m,n,L=nodes(name); g=n.new("ShaderNodeBsdfPrincipled"); g.inputs["Base Color"].default_value=(*R.lin(tint),1); g.inputs["Transmission Weight"].default_value=1.; g.inputs["Roughness"].default_value=.03; g.inputs["IOR"].default_value=1.42; g.inputs["Coat Weight"].default_value=.5
     tc=n.new("ShaderNodeTexCoord"); sp=n.new("ShaderNodeSeparateXYZ"); L(tc.outputs["Object"],sp.inputs[0]); no=n.new("ShaderNodeTexNoise"); no.noise_dimensions="1D"; no.inputs["Scale"].default_value=9.; no.inputs["Detail"].default_value=2.; L(sp.outputs[2],no.inputs["W"]); bu=n.new("ShaderNodeBump"); bu.inputs["Strength"].default_value=.5; bu.inputs["Distance"].default_value=.04; L(no.outputs[0],bu.inputs["Height"]); L(bu.outputs[0],g.inputs["Normal"]); o=n.new("ShaderNodeOutputMaterial"); L(g.outputs[0],o.inputs[0]); return m
+def water(R):
+    """A floor that mirrors in its own colour and keeps the deep colour of the room where the light gives out."""
+    m,n,L=nodes("floor"); tc=n.new("ShaderNodeTexCoord"); no=n.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=1.3; no.inputs["Detail"].default_value=6; L(tc.outputs["Object"],no.inputs["Vector"]); bu=n.new("ShaderNodeBump"); bu.inputs["Strength"].default_value=.06; bu.inputs["Distance"].default_value=.02; L(no.outputs[0],bu.inputs["Height"])
+    fr=n.new("ShaderNodeFresnel"); fr.inputs["IOR"].default_value=2.1; tint=n.new("ShaderNodeRGB"); tint.name="tint"; mx=n.new("ShaderNodeVectorMath"); mx.operation="SCALE"; L(tint.outputs[0],mx.inputs[0]); L(fr.outputs[0],mx.inputs["Scale"]); g=n.new("ShaderNodeBsdfGlossy"); g.inputs["Roughness"].default_value=.10; L(mx.outputs[0],g.inputs["Color"]); L(bu.outputs[0],g.inputs["Normal"])
+    e=n.new("ShaderNodeEmission"); e.name="deep"; L(mat(n,L,"MULTIPLY",seen(n,L),num(n,"on",1)),e.inputs[1]); a=n.new("ShaderNodeAddShader"); L(g.outputs[0],a.inputs[0]); L(e.outputs[0],a.inputs[1]); o=n.new("ShaderNodeOutputMaterial"); L(a.outputs[0],o.inputs[0]); return m
 def rounded(p,r,k=7):
     """The outline with its corners turned at the radius r."""
     out=[]
@@ -67,7 +72,7 @@ def build(R):
     for i in range(4,8):
         m=milk(R,i,2.64,2.3,"#FFF65A","#5CFF1E","#00C890"); R.lamps.append(m); o=keep(R.outline(f"letters{i}",[r for l in WORDS[i] for r in l],m,depth=.06,bevel=.011),1,R.sign); o.location=(X0,-.012,.075); R.words.append(o)
     # the hall: a floor like dark water, and behind everything a wall of light that turns with us
-    floor=R.principled("floor","#07040c",rough=.10,spec=.8,coat=.4,bump=.06,scale=1.3,rough_noise=.06); R.plane("floor",(160,160),floor,(0,0,0))
+    R.water=water(R); R.plane("floor",(160,160),R.water,(0,0,0))
     m,n,L=nodes("sky"); tc=n.new("ShaderNodeTexCoord"); sp=n.new("ShaderNodeSeparateXYZ"); L(tc.outputs["Object"],sp.inputs[0]); q=mat(n,L,"DIVIDE",mat(n,L,"SUBTRACT",sp.outputs[0],num(n,"x",0)),7.); r=mat(n,L,"DIVIDE",mat(n,L,"SUBTRACT",sp.outputs[1],num(n,"z",0)),4.6); d=mat(n,L,"SQRT",mat(n,L,"ADD",mat(n,L,"MULTIPLY",q,q),mat(n,L,"MULTIPLY",r,r)))
     cr=n.new("ShaderNodeValToRGB"); cr.name="colours"; e=cr.color_ramp; e.interpolation="B_SPLINE"; e.elements.new(.5)
     for el,p in zip(e.elements,(.0,.5,1.)): el.position=p
@@ -93,6 +98,7 @@ def act(R,f):
     for i,m in enumerate(R.lamps): m.node_tree.nodes["on"].outputs[0].default_value=env if (i==k or (all_ and i//4==k//4)) else .0
     A,Q,B=(R.lin(h) for h in ROOM[k]); die=min(1,max(0,(1-env)*1.15)); A,Q=(tuple(p+(3*q-p)*die for p,q in zip(v,B)) for v in (A,Q)); n=R.sky.node_tree.nodes; n["on"].outputs[0].default_value=(1. if all_ else .9)*env+.010; n["x"].outputs[0].default_value,n["z"].outputs[0].default_value=c["sun"]
     for el,col in zip(n["colours"].color_ramp.elements,(A,tuple(v*.5 for v in Q),tuple(v*.16 for v in B))): el.color=(*col,1)
+    n=R.water.node_tree.nodes; n["tint"].outputs[0].default_value=((1.,.50,1.,1) if k<4 else (.60,1.,1.,1)); n["deep"].inputs[0].default_value=(*B,1); n["on"].outputs[0].default_value=.16*env
     R.wall.rotation_euler=(math.pi/2,0,c["yaw"]); R.wall.location=(-10*math.sin(c["yaw"]),10*math.cos(c["yaw"]),0)
     for o,g in zip(R.key,(A,Q)): o.data.color=g; o.data.energy=90*env
     # the play sign draws back and shoots off to the right

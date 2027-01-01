@@ -7,9 +7,9 @@ from pathlib import Path
 from mathutils import Matrix, Vector
 HERE=Path(__file__).resolve().parent; D=json.loads((HERE/"made/lock.json").read_text()); BLUR=.5; CUTS=()
 beat=lambda f: ((1226+f+.5)/24-.413)*135/60-114                            # beat 114 is frame 1226
-R0=2.35; N=5; THICK=.13; TALL,WIDE=2.05,1.09; GAP=.13; BALL=.215; STEP=math.tau/N
-DRUM=[1.95,4.25,2.55]; TEXT=[["I’M"]*5,["LOCKED","TUCKED","WALLED","LOGGED","FENCED"],["IN","OUT","IN","OUT","OUT"]]; X=[-(sum(DRUM)/2+GAP)+DRUM[0]/2]; X+=[X[0]+DRUM[0]/2+GAP+DRUM[1]/2]; X+=[X[1]+DRUM[1]/2+GAP+DRUM[2]/2]
-HOLE=(.50,.25)                                                            # the full stop behind IN: along the drum, and above the foot of the letters
+R0=2.35; N=5; THICK=.13; TALL,WIDE=2.05,(1.09,1.09,1.75); GAP=.13; BALL=.215; STEP=math.tau/N
+DRUM=[1.85,3.95,3.45]; TEXT=[["I’M"]*5,["LOCKED","TUCKED","WALLED","LOGGED","FENCED"],["IN","OUT","IN","OUT","OUT"]]; X=[-(sum(DRUM)/2+GAP)+DRUM[0]/2]; X+=[X[0]+DRUM[0]/2+GAP+DRUM[1]/2]; X+=[X[1]+DRUM[1]/2+GAP+DRUM[2]/2]
+HOLE=(.80,.25)                                                            # the full stop behind IN: along the drum, and above the foot of the letters
 def over(t,s=1.9): t=min(1,max(0,t))-1; return 1+(s+1)*t**3+s*t*t
 def smooth(t): t=min(1,max(0,t)); return t*t*(3-2*t)
 _y=np.linspace(0,1,401); _g=np.where((_y<.18)|(_y>.82)|(abs(_y-.5)<.09),1.,1.9); _g=np.convolve(np.pad(_g,30,"edge"),np.hanning(61)/np.hanning(61).sum(),"valid"); _h=np.r_[0,np.cumsum((_g[1:]+_g[:-1])/2)]; _h/=_h[-1]
@@ -22,7 +22,7 @@ def mat(n,L,op,*a,clamp=False):
         else: L(v,o.inputs[i])
     return o.outputs[0]
 def num(n,name,v): o=n.new("ShaderNodeValue"); o.name=name; o.outputs[0].default_value=v; return o.outputs[0]
-def shell(R,name,wide,words,metal,hole=None):
+def shell(R,name,wide,words,metal,most,hole=None):
     """A sheet of steel with words cut out, bent into a tube round the x axis. Word i is in front (towards -y) when the drum is turned by i quarters."""
     way=2*math.pi*R0; c=bpy.data.curves.new(name,"CURVE"); c.dimensions="2D"; c.fill_mode="BOTH"; c.extrude=THICK/2; c.bevel_depth=.014; c.bevel_resolution=2; c.offset=0
     def ring(pts):
@@ -30,7 +30,7 @@ def shell(R,name,wide,words,metal,hole=None):
         for q,(x,y) in zip(sp.points,pts): q.co=(x,y,0,1)
     ring([(-wide/2,0),(wide/2,0),(wide/2,way),(-wide/2,way)])
     for i,w in enumerate(words):
-        d=next(v for ws in D for v in ws if v["text"]==w); k=min(WIDE,(wide-.34)/d["wide"]); dx=(-.24 if hole and w=="IN" else 0); s0=(i+.5)*way/N-TALL/2
+        d=next(v for ws in D for v in ws if v["text"]==w); k=min(most,(wide-.34)/d["wide"]); dx=(-.25 if hole and w=="IN" else 0); s0=(i+.5)*way/N-TALL/2
         for r in d["rings"]:
             q=[]
             for (x0,y0),(x1,y1) in zip(r,r[1:]+r[:1]): m_=max(1,int(abs(y1-y0)/.04)); q+=[(x0+(x1-x0)*j/m_,y0+(y1-y0)*j/m_) for j in range(m_)]
@@ -63,7 +63,7 @@ def build(R):
     lin=R.lin; sc=R.scene; sc.cycles.max_bounces=6; sc.cycles.glossy_bounces=4; sc.cycles.diffuse_bounces=3; R.camera((0,-5,0),(0,0,0),mm=24)
     metal=steel(R,"drum","#2a2a33",.34); dark=steel(R,"knurl","#1b1b22",.30,.3); R.cutmat=R.principled("cut","#f4f0e0",rough=.45); R.drums=[]; R.lamps=[]
     for i in range(3):
-        o=shell(R,f"drum{i}",DRUM[i],TEXT[i],metal,HOLE if i==2 else None); o.location=(X[i],0,0); k=[knurl(R,f"teeth{i}{s}",s*(DRUM[i]/2-.07),.15,dark) for s in (-1,1)]
+        o=shell(R,f"drum{i}",DRUM[i],TEXT[i],metal,WIDE[i],HOLE if i==2 else None); o.location=(X[i],0,0); k=[knurl(R,f"teeth{i}{s}",s*(DRUM[i]/2-.07),.15,dark) for s in (-1,1)]
         for q in k: q.parent=o
         m=milk(f"milk{i}"); g=R.lathe(f"floor_glass{i}",[(-DRUM[i]/2+.02,R0-.19),(DRUM[i]/2-.02,R0-.19)],m); g.location=(X[i],0,0); R.drums.append(o); R.lamps.append(m)
         for s in (-1,1): R.lathe(f"floor_end{i}{s}",[(0,0),(0,R0-.11)],dark).location=(X[i]+s*(DRUM[i]/2-.02),0,0)
@@ -83,7 +83,7 @@ def turn(i,b):
     r=.07*math.exp(-(b-2)*6)*math.sin((b-2)*26)
     for at,w in ((2.5,-.17),(2.75,.13)): e=b-at; r+=w*math.sin(min(1,e/.11)*math.pi) if 0<=e<.11 else 0
     return 2+r
-EYES=[(-.05,Vector((-1.75,-6.55,-.15)),Vector((-2.15,0,.10)),-3.),(1.,Vector((.30,-7.7,.0)),Vector((.35,0,.0)),-4.),(2.,Vector((.03,-8.95,.0)),Vector((.03,0,.0)),-3.),(3.1,Vector((.03,-8.65,.0)),Vector((.03,0,.0)),-2.5)]
+EYES=[(-.05,Vector((-2.05,-6.55,-.15)),Vector((-2.45,0,.10)),-3.),(1.,Vector((.20,-8.1,.0)),Vector((.25,0,.0)),-4.),(2.,Vector((-.05,-9.45,.0)),Vector((-.05,0,.0)),-3.),(3.1,Vector((-.05,-9.15,.0)),Vector((-.05,0,.0)),-2.5)]
 def eye(b):
     for (a,p,t,r),(a2,p2,t2,r2),(lo,hi) in zip(EYES,EYES[1:],((.50,1.02),(1.16,1.62),(2.,3.1))):
         if b<hi or a2>3: k=smooth((b-lo)/(hi-lo)) if a2<3 else (b-2)/1.1; return p.lerp(p2,k),t.lerp(t2,k),r+(r2-r)*k
