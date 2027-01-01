@@ -351,7 +351,7 @@ class Stop(Shot):
     def place(s): return s.PLACE
     def setup(s): s.fly = .22
     def look(s, b):
-        x, y, r = s.PLACE; im = s.own("dark", lambda: still(s.name) * (1 - disc(x, y, r + 15, 10))[..., None]); k = part(b, .14, .05) * (1 + 2.6 * hit(b, .19, .5)); return im * k
+        x, y, r = s.PLACE; im = s.own("dark", lambda: still(s.name) * (1 - disc(x, y, r + 15, 10))[..., None]); k = part(b, .14, .05) * (1 + 2.6 * hit(b, .19, .5)); return (im + blur(im[..., 1], 1.2)[..., None] * F([1.05, 1.05, 1.3]) * (1.9 + 1.6 * hit(b, .19, .6))) * k  # the faces of the letters are a little less black
     def cam(s, b): k = hit(b, .2, .35); return Cam(1. + .045 * k, 0, 16 * k, 0, 1157, 565)
     def halo(s, b): return 1
     def cut(s): return None

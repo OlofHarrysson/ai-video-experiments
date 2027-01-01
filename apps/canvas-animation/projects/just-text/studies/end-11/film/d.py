@@ -563,9 +563,9 @@ class Where(Shot):
         x, y, r = s.run(b); j = b - .84; return x, y - (70 * 4 * (j / .16) * (1 - j / .16) * .35 if 0 < j < .16 else 0), r
     def look(s, b):
         lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); low, tail = s.own("m", lambda: (under(s.SEP, 9), under(s.LOW, 9))); d = lit - dark; im = dark * (1 + 2.5 * hit(b, 0, .3))
-        w = ramp(x - 1600 * part(b, -.05, .22), 260); g = 1 + 1.3 * hit(b, .05, .3); im = im + d * ((1 - low) * w * (g if b < .5 else 1 + .7 * hit(b, .5, .3)))[..., None]
+        w = ramp(x - 1600 * part(b, -.05, .22), 260); g = 1 + 1.3 * hit(b, .05, .3); im = im + d * ember(w, 1.5, 2.8, 1.) * ((1 - low) * (g if b < .5 else 1 + .7 * hit(b, .5, .3)))[..., None]
         if b >= .44:
-            w = ramp(x - 2100 * part(b, .44, .17), 260); im = im + d * (low * (1 - tail) * w * (1 + 1.3 * hit(b, .5, .35)))[..., None]; fx = s.run(b)[0]; near_ = np.exp(-np.maximum(fx - x, 0) / 260); im = im + d * (tail * mixf(ramp(x - fx + 150, 420), ramp(x - fx, 60), s.own("way", s.way)) * (1 + 1.6 * near_ * (b < .95)))[..., None]  # the line ends at the dot, its light on the floor fades out before it
+            w = ramp(x - 2100 * part(b, .44, .17), 260); im = im + d * ember(w, 1.5, 2.8, 1.) * (low * (1 - tail) * (1 + 1.3 * hit(b, .5, .35)))[..., None]; fx = s.run(b)[0]; near_ = np.exp(-np.maximum(fx - x, 0) / 260); im = im + d * ember(mixf(ramp(x - fx + 150, 420), ramp(x - fx, 60), s.own("way", s.way)), 1.3, 1.9, 1.) * (tail * (1 + 1.6 * near_ * (b < .95)))[..., None]  # the line ends at the dot, its light on the floor fades out before it
         return im
     def way(s):
         """1 on the line that the dot draws, 0 away from it."""

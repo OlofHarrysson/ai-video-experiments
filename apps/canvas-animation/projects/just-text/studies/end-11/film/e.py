@@ -44,7 +44,7 @@ def brush(lines, times, lag=.5, rough=.8, shade=None):
         t = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))]; L = t[-1]; d, go, side, half = np.full(x.shape, 1e12, F), np.zeros(x.shape, F), np.zeros(x.shape, F), np.ones(x.shape, F)
         for i in range(len(p) - 1):
             v = p[i + 1, :2] - p[i, :2]; s = max(math.hypot(*v), 1e-3); v = v / s; w0, w1 = p[i, 2], p[i + 1, 2]; dx, dy = x - F(p[i, 0]), y - F(p[i, 1]); g = dx * F(v[0]) + dy * F(v[1]); c = dy * F(v[0]) - dx * F(v[1]); e = np.clip(g, 0 if i else -w0, s if i < len(p) - 2 else s + w1); w = np.maximum(w0 + (w1 - w0) * np.clip(e / s, 0, 1), 3); q = np.sqrt((g - e) ** 2 + c * c) / w; n_ = q < d  # where a stroke bends back on itself the wide part wins
-            d[n_], go[n_], side[n_], half[n_] = q[n_], (t[i] + e)[n_], np.copysign(q, c)[n_], w[n_]
+            d[n_], go[n_], side[n_], half[n_] = q[n_], (t[i] + e)[n_], (c / w)[n_], w[n_]
         hair = sum(h[k % 4][np.clip(200 + side * 60, 0, 399).astype(int)] * q for h, q in zip(hairs, (.45, .55))); at = a + n * (go + half * (lag * np.minimum(d * d, 2) + rough * .5 * hair)) / L; when = np.where(d * half < half + 1, np.minimum(when, at), when); rest = np.where(d < far, at, rest); far = np.minimum(far, d)
     edge = lambda m, r: cv2.dilate(m.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)) > 0; out_ = F(np.where(when < 1e8, when, rest)); front = edge(when < 1e8, 3)
     if shade:
@@ -314,7 +314,7 @@ class Storm(Shot):
         def turned(t, rad):
             a = twist(i + .62 * t) * fall + .05 + .012 * i; z = near * (1.16 + .10 * hit_ + (.035 + .006 * i) * t); c, q, k = np.cos(a), np.sin(a), rad / d / z
             return cv2.remap(im, F((x + u + (c * dx + q * dy) * k) * N.K - .5), F((y + v + (c * dy - q * dx) * k) * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-        a = sum(turned(t, d) for t in np.linspace(0, 1, many)) / many; ball = ramp(d - h, 3 + .02 * h)[..., None]; seen = luma(a)[d > h]; a = a * clip(.17 * (1 + .7 * hit_) / max(float(seen.mean()) if seen.size else 1., 1e-3), .4, 2.6)
+        a = sum(turned(t, d) for t in np.linspace(0, 1, many)) / many; there = clip((i + .6) / 4.6); there = there * there * (3 - 2 * there); ball = there * ramp(d - h, 3 + .02 * h + 60 * (1 - there))[..., None]; seen = luma(a)[d > h]; a = a * clip(.17 * (1 + .7 * hit_) / max(float(seen.mean()) if seen.size else 1., 1e-3), .4, 2.6)
         rim = np.clip(d / h, 0, 1); shine = turned(.5, np.minimum(h * h / d, 2600)) * (.55 * rim ** 9)[..., None]  # the drain is a black ball, and the storm is mirrored in its edge
         a = a * (1 - ball) + shine * ball; red = 1 / (1 + (d / (r * 1.5)) ** 2); a = a + (red * .10)[..., None] * RED; k = ramp(d - r, 1.5)[..., None]; return develop(a * (1 - k) + RED * k, .07, n)
 
@@ -479,7 +479,7 @@ class Owari(Shot):
     TIMES = [(0, .12), (.125, .12), (.25, .08), (.36, .09), (.46, .06), (.54, .06), (.66, .12), (.82, .13), (1., .17), (1.25, .09)]; LAND = 1.5
     def show(s, b):
         if b > 1.36: return pic(s.name, 0)
-        when = s.own("when", lambda: brush(s.LINES, s.TIMES)); m = painted(when, b); y = grid()[1]; low = s.own("low", lambda: np.minimum(2 * 912 * N.K - np.arange(N.H), N.H - 1).clip(0).astype(int)); m = np.where(y < 912, m, blur(m[low], 14)).astype(F); return mix(pic(s.name, 1), pic(s.name, 0), m)
+        when = s.own("when", lambda: brush(s.LINES, s.TIMES, rough=.45)); m = painted(when, b, .7); y = grid()[1]; low = s.own("low", lambda: np.minimum(2 * 912 * N.K - np.arange(N.H), N.H - 1).clip(0).astype(int)); m = np.where(y < 912, m, blur(m[low], 14)).astype(F); return mix(pic(s.name, 1), pic(s.name, 0), m)
     def look(s, b): return s.lit(s.show(b) * (1 + .25 * hit(b, last(b, 0, .25, .5, .75, 1., 1.25, 1.5), .2)), b)
     def ball(s, b):
         x, y, r = s.place(); e = s.entry(); R = 34; pts = [(0., *e)]

@@ -115,7 +115,7 @@ def cards(R,t,big):
         elif k.startswith("head"): q.location=(0,-.06,0); w=19.2*(DIST-.06)/DIST
         else: q.location=(far*6.5+go*.996,-.42,-far*1.6-go*.09); w=19.2*(DIST-.42)/DIST
         q.scale=(w,w,w)
-        if not k.startswith("hand"): q.scale=(w*1.25,w*1.25,w*1.25); q.location=(q.location[0]-w/8,q.location[1],q.location[2]+w*9/16/8)      # the drawing is continued to the left and upwards
+        go_on=1 if k.startswith("hand") else -1; q.scale=(w*1.25,w*1.25,w*1.25); q.location=(q.location[0]+go_on*w/8,q.location[1],q.location[2]-go_on*w*9/16/8)      # the head is continued to the left and upwards, the arm to the right and downwards
 def act(R,f):
     A=R.A; b,name=[q for q in SHOTS if first(q[0])<=f][-1]; t=max(beat(f),b); P,e=body(A,t); P2,_=body(A,max(beat(f+1),b)); k=R.ribbon.data.shape_keys.key_blocks; k["Basis"].data.foreach_set("co",P.ravel()); k["next"].data.foreach_set("co",P2.ravel()); R.ribbon.data.update()
     R.dot.location=e; R.dot.scale=[.9 if t>11.5 else 1]*3; cards(R,t,name in ("big","back")); at,to,roll,mm=view(name,t,math.exp(-max(0,t-b)/.18)); R.cam.data.lens=mm; R.aim(at,to,roll=math.radians(roll))
