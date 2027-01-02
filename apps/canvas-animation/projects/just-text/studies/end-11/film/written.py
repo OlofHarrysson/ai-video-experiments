@@ -156,11 +156,11 @@ HOME = sit(2, 21, DOT)                                        # where the last s
 
 
 class Opening(Written):
-    """The end. Finally. Quiet. And then the full stop after "The end" turns red. It tugs, it pulls, it gets loose, and it comes at us. What's that?"""
+    """The end. Finally. Quiet. And then the full stop after "The end" turns red. What's that? It tugs, as if it had heard the question, it pulls, it gets loose, and it comes at us."""
     at = (-.929, 16.929); Z = .929                            # everything here in beats of the song: the notes of the music box
-    lines = [([1., 1.12, 1.24, 1.36, 1.5, 1.62, 1.74, 1.98], "The end."), ([3.99, 4.11, 4.23, 4.35, 4.47, 4.59, 4.71, 4.99, 5.5, 5.99, 6.11, 6.23, 6.35, 6.47, 6.77], "Finally. Quiet."), (14., "What's that?")]
+    lines = [([1., 1.12, 1.24, 1.36, 1.5, 1.62, 1.74, 1.98], "The end."), ([3.99, 4.11, 4.23, 4.35, 4.47, 4.59, 4.71, 4.99, 5.5, 5.99, 6.11, 6.23, 6.35, 6.47, 6.77], "Finally. Quiet."), ([8.24, 8.33, 8.42, 8.52, 8.62, 8.71, 8.76, 8.82, 8.90, 8.98, 9.07, 9.26], "What's that?")]
     last = (1010, 540, 890)
-    RED_, LOOSE = 9.02, 12.02
+    RED_, LOOSE = 7.99, 12.02
     TUGS = [(9.98, 13., .16, .22), (10.78, 19., .09, .09), (10.98, 30., .11, .16)]                        # when it pulls, how far, how long it gets there, how long it takes to be back
     PULL = 11.38, 62.                                          # then once more, and now it does not let go
     WAY = [(13., 1050., touch(28.), 28., 350), (13.99, 1300., touch(60.), 60., 470), (15.17, 770., touch(95.), 95., 120), (15.52, 1130., touch(165.), 165., 60), (16., 1010., 540., 4000., 0)]  # what it touches: beat, x, y, size; how high it goes after that
