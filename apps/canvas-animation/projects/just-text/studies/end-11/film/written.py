@@ -3,6 +3,7 @@
 At first it is white like any other. Then it turns red, pulls until it is free, and comes at us. After STOP it lies there as if it had worked. "I'm in control" it stops again and again, until the sentence says something else. At the very end it comes back, and with the last note it is the full stop of a sentence that is not finished.
 The screen stands on a dark, polished floor: what the dot touches answers with its light. Everything is counted in beats from the start of the scene."""
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -158,9 +159,13 @@ HOME = sit(2, 21, DOT)                                        # where the last s
 class Opening(Written):
     """The end. Finally. Quiet. And then the full stop after "The end" turns red. What's that? It tugs, as if it had heard the question, it pulls, it gets loose, and it comes at us."""
     at = (-.929, 16.929); Z = .929                            # everything here in beats of the song: the notes of the music box
-    lines = [([1., 1.12, 1.24, 1.36, 1.5, 1.62, 1.74, 1.98], "The end."), ([3.99, 4.11, 4.23, 4.35, 4.47, 4.59, 4.71, 4.99, 5.5, 5.99, 6.11, 6.23, 6.35, 6.47, 6.77], "Finally. Quiet."), ([8.24, 8.33, 8.42, 8.52, 8.62, 8.71, 8.76, 8.82, 8.90, 8.98, 9.07, 9.26], "What's that?")]
+    ASK = [0., .09, .18, .28, .38, .47, .52, .58, .66, .74, .83, 1.02]
+    if os.environ.get("INTRO") == "small":                    # two ways to pace it, until Olof has chosen: about half a second for every step, or nearly a whole one
+        RED_, lines = 6.77, [([1., 1.12, 1.24, 1.36, 1.5, 1.62, 1.74, 1.98], "The end."), ([2.99, 3.11, 3.23, 3.35, 3.47, 3.59, 3.71, 3.99, 4.5, 4.99, 5.11, 5.23, 5.35, 5.47, 5.77], "Finally. Quiet."), ([7.99 + .8 * v for v in ASK], "What's that?")]
+    else:
+        RED_, lines = 4.99, [([0., .12, .24, .36, .5, .62, .74, .98], "The end."), ([1.99, 2.09, 2.19, 2.29, 2.39, 2.49, 2.59, 2.77, 2.88, 2.99, 3.09, 3.2, 3.3, 3.41, 3.77], "Finally. Quiet."), ([6.99 + v for v in ASK], "What's that?")]
     last = (1010, 540, 890)
-    RED_, LOOSE = 7.99, 12.02
+    LOOSE = 12.02
     TUGS = [(9.98, 13., .16, .22), (10.78, 19., .09, .09), (10.98, 30., .11, .16)]                        # when it pulls, how far, how long it gets there, how long it takes to be back
     PULL = 11.38, 62.                                          # then once more, and now it does not let go
     WAY = [(13., 1050., touch(28.), 28., 350), (13.99, 1300., touch(60.), 60., 470), (15.17, 770., touch(95.), 95., 120), (15.52, 1130., touch(165.), 165., 60), (16., 1010., 540., 4000., 0)]  # what it touches: beat, x, y, size; how high it goes after that
@@ -169,7 +174,7 @@ class Opening(Written):
     def when(s, k): return [v + s.Z for v in super().when(k)]
     def words(s, b): got, at, busy = super().words(b); return [g for g in got if b - s.Z < s.RED_ or g[1:] != (0, 7)], at, busy
     def block(s, b, at, busy): return super().block(b - s.Z, at, busy)
-    def size(s, t): return mixf(TYPED, 7.2, over_(part(t, s.RED_, .34))) + (DOT - 7.2) * both(part(t, 10.8, 1.2))
+    def size(s, t): return mixf(TYPED, 7.2, over_(part(t, s.RED_, .34))) + 2.6 * math.sin(math.pi * part(t, s.RED_, .9)) ** 2 + (DOT - 7.2) * both(part(t, 10.8, 1.2))
     def pale(s, b): return 1 - part(b - s.Z, s.RED_, .16)
     def body(s, lamp): return clip(.9 + .1 * lamp, .9, 1.15)
     def pull(s, t):
@@ -181,7 +186,7 @@ class Opening(Written):
     def way(s, b):
         t = b - s.Z; sx = sy = 1.
         if t < s.RED_: return *sit(0, 7, TYPED), .01, FLOOR + LOW, 1., 1., 0.
-        if t < s.LOOSE: r = s.size(t); x, y = sit(0, 7, r); d = s.pull(t); return x + d, y - .16 * abs(d), r, FLOOR + LOW * r, 1. + min(.16, abs(d) / 240), 1. - min(.10, abs(d) / 380), .22 + .5 * part(t, 10.7, 1.3) + .7 * math.exp(-(t - s.RED_) / .3)
+        if t < s.LOOSE: r = s.size(t); x, y = sit(0, 7, r); d = s.pull(t); return x + d, y - .16 * abs(d), r, FLOOR + LOW * r, 1. + min(.16, abs(d) / 240), 1. - min(.10, abs(d) / 380), .22 + .5 * part(t, 10.7, 1.3) + 1.5 * both(part(t, s.RED_, .2)) * math.exp(-(t - s.RED_) / .55)
         x, y = sit(0, 7, DOT); start = (s.LOOSE, x + s.PULL[1], y - .16 * s.PULL[1], DOT); n = max([i for i, p in enumerate(s.WAY) if p[0] <= t] or [-1])
         if n == len(s.WAY) - 1: x, y, r = s.WAY[-1][1:4]
         else: p = s.WAY[n] if n >= 0 else start; x, y, r = s.hop(t, p[:4], s.WAY[n + 1][:4], p[4] if n >= 0 else 330)
