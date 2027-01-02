@@ -120,7 +120,7 @@ His notes came down to two things: who leads, and when exactly.
 - **What is seen last must be the drum itself.** The Japanese signs ended with a light that went on dying after the last drum, so the scene seemed to stop late. Something has to be left over for the last drum to bring: now it is the last stroke of the sign. In the end the dot hit the e more than a beat after the last note, while the song breathes in; now the note is the blow, and the breath is the dot breathing in the sentence.
 - **A stack of equal lines looks still.** In the typed scene at 0:40 the same sentence is written again with every note. In a list nobody saw it: the lines looked alike, and the misspelled ones were not noticed. Each line now flies in from the side and disappears in the dot, and on the strongest note there is one single other sentence: I'm in a loop.
 
-No scene became longer or shorter; everything after 0:16 that is not named here is as it was in version 6.
+No scene became longer or shorter; everything after 0:16 that is not named here is as it was in version 6. Measured on the finished film, every drum shows. Fourteen beats inside a scene still move no more on the beat than beside it: eleven in the typed scenes, where no drum plays, two in the piano scene, where the colours run on between the drums, and the turn of the lock.
 
 ## Worth knowing next time
 
