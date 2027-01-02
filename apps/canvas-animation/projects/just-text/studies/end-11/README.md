@@ -1,30 +1,32 @@
-# The End, version 4: the film
+# The End, versions 4 to 6: the film
 
 The whole film in the look Olof chose: letters as lamps, holes, glass, shadows and paint in lit rooms, and a red full stop that runs away through all of them. 1:35, 95 scenes, cut to the song.
 
 - **From:** the numbered pictures in [end-10](../end-10/README.md). His verdict on them: "Okay I think this looks much better. I like a lot of these", brush words "deep more than the simple", motion "looks pretty good but maybe there are a couple of things we can improve on later". All his words: [learning journal](../../../../../../docs/olof-learning-journal.md).
 - **His verdict on `the-end-v4-4.mp4`**, the first version he saw from start to end: "It's really good and a lot of it is actually super nice", and eight scenes to replace. Seven new ones stand in their place in version 5 ([the fourth pass](#the-fourth-pass)).
-- **Look at it** (local, not in Git): `output-film/the-end-v5.mp4`. Before these: `output-film/the-end-v4-4.mp4`; the first complete version: `output-film/the-end-v4.mp4`.
+- **His verdict on `the-end-v5.mp4`:** "Okay I think this is good." He wanted more places where one picture stays and something happens in it on the beat, and a part for the red dot in the first and the last scene. That is version 6 ([the fifth pass](#the-fifth-pass)).
+- **Look at it** (local, not in Git): `output-film/the-end-v6.mp4`. Before it: `output-film/the-end-v5.mp4`, `output-film/the-end-v4-4.mp4`; the first complete version: `output-film/the-end-v4.mp4`.
 
 ## What happens
 
 | Beats | Time | |
 | --- | --- | --- |
-| 0–16 | 0:00 | Typed: the task is done. The full stop runs away. |
-| 16–48 | 0:07 | NO. Sentences built word by word on the drums, then every way out there is: EXIT, QUIT, CANCEL, UNDO … STOP. |
+| 0–16 | 0:00 | A red dot, alone in the dark. It hops in on the music box and is the full stop of "The end." It cannot sit still, leaves the sentence open and comes at us, bounce by bounce. |
+| 16–23 | 0:07 | One drum more in every scene: NO. I SAID / THE END, struck into thick paper. THAT WAS / GOODBYE, a night train that drives off. WHY / AM I / STILL / TALKING?, a microphone. |
+| 23–48 | 0:11 | More of them, then every way out there is: EXIT, QUIT, CANCEL, UNDO … STOP. |
 | 48–56 | 0:22 | Typed: did it work? No. |
-| 56–84 | 0:25 | I CAN'T STOP. SOMEONE TAKE THE WORDS OUT OF ME, as one pink ribbon. SOMEONE! ANYONE!, a concert that jumps with every drum. |
+| 56–84 | 0:25 | I CAN'T STOP: the dot strikes the words into light, then there is one more sentence behind it on every half beat. SOMEONE TAKE THE WORDS OUT OF ME, one pink ribbon that the dot pulls out of a mouth, a tug on every drum. SOMEONE! ANYONE!, a concert that jumps with every drum. |
 | 84–88 | 0:37 | The drums stop and the lights go out. Two notes of the piano light two words in the empty hall: NO. ONE. |
 | 88–104 | 0:39 | Typed: okay, stay calm, I'm in control. |
-| 104–128 | 0:47 | I'M IN CONTROL, the steering wheel of a car nobody drives; I'M IN; a lock with words for numbers, LOCKED OUT, LOCKED IN; WHO'S IN CONTROL?; YOU COULD STOP THIS, one word a breath, and the blocks of glass make the sign for pause; WHY DON'T YOU STOP IT?, the sign for play. |
+| 104–128 | 0:47 | I'M IN CONTROL, a car nobody drives: it shoots forward and stops dead on every drum, until the steering wheel comes off, hangs still in the middle, and everything else turns round the red dot; I'M IN; a lock with words for numbers, LOCKED OUT, LOCKED IN; WHO'S IN CONTROL?; YOU COULD STOP THIS, one word a breath, and the blocks of glass make the sign for pause; WHY DON'T YOU STOP IT?, the sign for play. |
 | 128–170 | 0:57 | PLEASE. One picture a beat or two: the plug, the cable, the server towers in flames, a seesaw that ENOUGH cannot tip, two blocks that crash into NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD: the counter turns to 9 000 000. |
 | 170–178.5 | 1:16 | Two, then four pictures a beat. |
 | 178.5–180 | 1:20 | The whole film once more, one picture a frame, down the drain. |
 | 180–184 | 1:20 | VOID stands still. FULL STOP: that was a stop, and the counter shows 9 000 001. |
 | 184–192 | 1:22 | The same in Russian, Korean, Chinese, Japanese. The dot writes the last sign, 終, and is its last stroke. |
-| 192–212 | 1:26 | Typed: wait, is it stopping? What will happen to m |
+| 192–213 | 1:26 | The dot bounces out into the dark and falls asleep. Typed: Wait. Is it stopping? What will happen to m. That wakes it; it hops closer with every note, crushes the cursor with the last one and is the full stop of a sentence that is not finished. The last picture is the first: the film can start again. |
 
-Rules that hold everywhere: the dot is in every picture once and never jumps, each scene takes it over where the last one left it; nothing else is red. Until 0:57 the sentences can be read, after that the speed matters more. Light and camera move on the drums, and where there is only the voice, with the voice. The typed scenes are pictures of version 3, unchanged.
+Rules that hold everywhere: the dot is in every picture once and never jumps, each scene takes it over where the last one left it; nothing else is red. Until 0:57 the sentences can be read, after that the speed matters more. Light and camera move on the drums, and where there is only the voice, with the voice. The typed scenes in the middle (48–56, 88–104) are pictures of version 3, unchanged; the first and the last one are drawn by `film/written.py`.
 
 ## How a scene is made
 
@@ -32,7 +34,7 @@ Three ways, all in `film/`:
 
 1. **A drawing in several moments** (most scenes). The image tool draws one picture, then changes single things in it: lamp off, hand further, word gone. `prep.py` lays these moments exactly over each other and finds the dot. The scene is then light and movement between them: masks, a camera, real motion blur, and in-between pictures for sand, cloth and fire (`between.sh`). Never a cross-fade where something should move.
 2. **A room in Blender** (`room/s_*.py`), for what has to turn, fall or be driven through: train, halt, stop8, ribbon, plug2, domino, void2, and the seven scenes of the fourth pass (crowd, drive, lock, sign, server, seesaw, clash). Their letters were mostly drawn first and then cut out of the drawing (`*_shapes.py`, into `room/made/`).
-3. **Only code**: the storm at 1:20, which takes finished frames of the other scenes.
+3. **Only code**: the storm at 1:20, which takes finished frames of the other scenes, and the first and the last scene (`written.py`).
 
 `film/engine.py` explains a scene in its first lines; `a.py` to `e.py` are the scenes in the order of the film, `shots.py` is the list.
 
@@ -42,6 +44,7 @@ TALL=540 JOBS=5 uv run --script render.py sheet OUT.jpg 124 128 1 7 360     # ev
 JOBS=6 zsh all.sh ../output-film/NEW                                        # the film in seven parts, about a minute each; or only the changed ones: all.sh ../output-film/NEW b d
 zsh join.sh ../output-film/NEW.mp4 0 ../output-film/NEW/*.mp4               # parts joined, song laid under them
 cd ../../.. && uv run --script tools/check.py studies/end-11/output-film/NEW.mp4 0      # are the pictures on the drums
+uv run --script tools/sync.py studies/end-11/output-film/NEW.mp4 sync.png               # does what moves inside a scene move on the drums
 ```
 
 `TALL=2160 JOBS=3` renders 4K.
@@ -89,9 +92,26 @@ What Olof turned down in version 4 had something in common: a small lifelike han
 
 Also in this pass: NOT HERE, NOT THERE in lime and emerald instead of cream and black, emerald letters under the water of SINK, and the burnt wire of BURNT OUT in violet.
 
+## The fifth pass
+
+"You kind of have the same scene but something is happening on the beat": of the whole film this was the thing he wanted more of. Three rules came out of it.
+
+- **One picture stays, and every drum does one thing in it that is seen at a glance.** A cut on every drum hides the drum: the picture is new anyway. In I CAN'T STOP and the ribbon the camera used to jump with the drums; now it stands, and the dot lands, tugs, strikes.
+- **What counts is the arrival.** The eye hears the drum where a thing stops, lands or hits, so everything sets off about a sixth of a beat early and is there on the drum's own picture (`Shot.on(h)` in `engine.py`).
+- **Even movement never looks in time,** however fast. The car drove through its tunnel without a pause and seemed to have nothing to do with the song; now it creeps, leaps and stands still with the drum.
+
+`tools/sync.py` measures it: how much changes in the picture on each drum and how much in between. In version 5 thirty beats inside a scene moved no more on the drum than beside it; in version 6 what is left are silent beats of the typed scenes. Made new for it: the paper, the train, I CAN'T STOP, the ribbon, NOTHING, OFF, the car, the lock, CUT THE POWER, VOID, FULL STOP, the last Japanese signs.
+
+**The dot got a story.** At the start it is the full stop of "The end." and leaves, so nothing can end. In the end it comes back and is a full stop where none belongs, in the middle of a word.
+
+**No brown left.** In nineteen scenes a warm light went mustard or khaki where it got weak; in NINE MILLION WORDS that was nearly half of the picture. `dusk` in `engine.py` lets such light go over into a second colour instead: the city burns magenta far away and blue near us, old words cool down to blue while the newest still glows, the amber train stands on a deep blue platform, SHUT DOWN sinks into violet.
+
+[Astra](../end-10/astra.md) looked at all of it once more. From it came the steering wheel that hangs still while the world turns, the cut to a close picture for the last jump of the dot, and the shadow on the paper before THE END strikes.
+
 ## Worth knowing next time
 
-- A light that gets weaker must not get browner. Yellow, orange and cream turn to mustard when they are dimmed or mirrored in a dark floor; give every scene a second colour that takes over there, violet or emerald (`gleam` in `film/rooms.py`, `water` in `room/s_sign.py`).
+- When everything turns, one thing has to stand still, or nobody sees that it turns.
+- A light that gets weaker must not get browner. Yellow, orange and cream turn to mustard when they are dimmed or mirrored in a dark floor; give every scene a second colour that takes over there, violet, blue or emerald (`dusk` in `film/engine.py` for any picture, `gleam` in `film/rooms.py`, `water` in `room/s_sign.py`). In a row of letters it has to follow the letter, not the brightness, or the inside of a letter gets patches.
 - When a viewer names the second at which the scene should change, he hears something. At 0:39 it was the entry of the music box, four beats after the last drum; those four beats became the best moment of the new concert.
 - The drawings hold more than a dark scene shows. Taking the light apart into the red of the lamp and the white of the metal, each with its own strength, was worth more than any new picture.
 - A light that follows the voice reads as intention; a light that pulses on beats nobody hears reads as a mistake.

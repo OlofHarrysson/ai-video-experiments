@@ -243,11 +243,11 @@ class Answer(Shot):
     def power(s, b): return next(v for h, v in ((.47, 3), (.22, 2), (-1, 1)) if b >= h)  # 1 a hand's width open, 2 open, 3 shut, and the words burn
     def look(s, b):
         v = s.power(b)
-        if v == 3: return s.own("words", s.words) * (.86 + 1.1 * hit(b, .5, .3) + .08 * noise(54, b, 14))
+        if v == 3: return dusk(s.own("words", s.words) * (.86 + 1.1 * hit(b, .5, .3) + .08 * noise(54, b, 14)), (1., .0, .55), .5)
         im = pic(s.name, 2 if v == 1 else 0); ray = s.own(("ray", v), lambda: rays(np.maximum(im - .12, 0) * ramp(grid()[1] - 840, 90)[..., None], 955, 872, 1.9, .9))
         air = s.own(("air", v), lambda: (.16 + .84 * np.clip(blur(luma(im), 3) * 3.2, 0, 1))[..., None])  # before the letters there is only a little haze
-        if v == 1: return im * (.55 + 1.3 * part(b, 0, .2)) + .35 * ray * air
-        g = 1 + 1.1 * hit(b, .25, .4); return im * F([1, g ** .25, 1]) * g ** .5 + ray * air * (.22 + .75 * hit(b, .25, .55))
+        if v == 1: return dusk(im * (.55 + 1.3 * part(b, 0, .2)) + .35 * ray * air, (1., .0, .55), .5)
+        g = 1 + 1.1 * hit(b, .25, .4); return dusk(im * F([1, g ** .25, 1]) * g ** .5 + ray * air * (.22 + .75 * hit(b, .25, .55)), (1., .0, .55), .5)
     def words(s):
         """The letters as an open furnace: gold at their edges, white-hot inside."""
         a = pic("answer_words", 0); m = ramp(.40 - a.min(2), .5); d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5) / N.K; core = blur(np.clip(d / 52, 0, 1) ** .7, 5); return mix(np.minimum(a, 1.) * F([1.1, .80, .40]), mix(F([1.25, .60, .06]), F([2.0, 1.66, .98]), core), m)
@@ -372,19 +372,19 @@ class OneMore(Shot):
             e = cv2.distanceTransform(m, cv2.DIST_L2, 5) / N.K; near_ = np.stack([np.interp(e, d, col[:, c]) for c in range(3)], 2).astype(F); return np.maximum(base, near_ * ramp(e - 11, 6)[..., None])
         return s.own(("digit", n), make)
     def look(s, b):
-        lit, dark, nine = pic(s.name, 0), pic(s.name, 1), pic(s.name, 2); words, field, low, tubes = s.areas(); n = sum(b >= w[0] for w in s.WHEN); stop = 1. <= b < 1.5; im = dark.copy()
+        lit, dark, nine = pic(s.name, 0), pic(s.name, 1), pic(s.name, 2); words, field, low, tubes = s.areas(); n = sum(b >= w[0] for w in s.WHEN); stop = 1. <= b < 1.5; im = dark.copy(); cold = s.own("cold", lambda: luma(np.maximum(lit - dark, 0))[..., None] * F([.22, .30, 2.3]))
         for i, ((t, *_), m) in enumerate(zip(s.WHEN, words)):
             if b < t: continue
-            g = .9 + 1.0 * hit(b, t, .28); g = g * (.16 if stop and i != 4 else .62 if b >= 1.5 and i < 5 and i != 4 else 1.) * (1.5 if stop and i == 4 else 1.)
-            if b >= 2.5: g = .45 + .35 * (math.sin(b * 60 + i * 2) > 0) + .9 * hit(b, 2.75, .5)
-            im = im + (lit - dark) * (m * g)[..., None]
+            hot = 1. if i == 4 else min(1., 1.7 * math.exp(-(b - t) / .16)); g = .9 + 1.0 * hit(b, t, .28); g = g * (.42 if stop and i != 4 else .8 if b >= 1.5 and i < 5 and i != 4 else 1.) * (1.5 if stop and i == 4 else 1.)  # the newest word is hot, the ones before it cool down to blue
+            if b >= 2.5: hot = 1. if b >= 2.75 or i == 4 else float(math.sin(b * 60 + i * 2) > 0); g = .5 + .35 * hot + .9 * hit(b, 2.75, .5)
+            im = im + ((lit - dark) * hot + cold * (1 - hot)) * (m * g)[..., None]
         c = s.digit(n) if n < 9 else lit; share = n / 9 * (.3 if stop else 1.); tick = 1 + .9 * hit(b, last(b, 0, *[w[0] for w in s.WHEN]), .25) * ramp(1652 - grid()[0], 20)[..., None]
         im = im + (c - dark) * (field * (share + (1 - share) * (1 - low)))[..., None] * tick
         if b >= 2.5:
             for i, m in enumerate(tubes):
                 t = 2.5 + (6 - i) * .036
                 if b >= t: im = mix(im, nine * (.85 + 1.3 * hit(b, t, .22) + 1.1 * hit(b, 2.75, .4)), m)
-        return im
+        return dusk(im, (.02, .16, 1.), .42)
     def halo(s, b): return both(part(b, 1.72, .05))
     def ball(s, b):
         x, y, r = s.place(); x0, y0, r0 = s.entry(); way = [(-.001, x0, y0, r0)] + [(.06 + .25 * i if i else .18, u, v - 2, 17) for i, (u, v) in enumerate(s.DOMES)]  # first across the whole picture, to where one starts to read
@@ -422,8 +422,9 @@ class Million(Shot):
     def look(s, b):
         v0, v1 = s.along(b), s.along(b + .047); n = int(clip((v1 - v0) * 9e4, 1, 14)); im = s.city(b); out_ = 0.
         for i in range(n): X, Y = s.ground(v0 + (v1 - v0) * i / n); out_ = out_ + cv2.remap(im, F(X * N.K - .5), F(Y * N.K - .5), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) / n
+        x, y = grid(); u = np.clip((y - s.HORIZON) / 900, 0, 1)[..., None]; out_ = dusk(out_, (1 - u) * F([1., .0, .52]) + u * F([.02, .12, 1.]), .95, .02, 1.05)  # the brightest lights stay gold; between them it is magenta far away and blue under us
         if b > 1.96:  # the city goes dark from the horizon towards us
-            x, y = grid(); q = part(b, 1.97, .26); out_ = out_ * ramp(s.HORIZON - 40 + 1100 * q ** 1.5 - y, 90 + 200 * q)[..., None] * (q < 1)
+            q = part(b, 1.97, .26); out_ = out_ * ramp(s.HORIZON - 40 + 1100 * q ** 1.5 - y, 90 + 200 * q)[..., None] * (q < 1)
         return out_
     def on(s, b):
         """The red light on the ground as the flight carries it."""
@@ -582,7 +583,7 @@ class Funny(Shot):
             if b >= h: a = a + ramp(u - x, 10) * ramp(x - v, 10) * ramp(x - (u + (v - u + 90) * part(b, h, .11)), 60) * (1 + .9 * hit(b, h + .05, .3))
         return a
     def look(s, b):
-        lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); up = ramp(850 - y, 3)[..., None]; on = s.on(b); flick = 1 - .35 * (b > 1.14) * (math.sin(b * 50) > .2); light = lambda a: dark + (lit - dark) * ember(.09 + .91 * a * flick, 1, 1.5, 1)
+        lit, dark = pic(s.name, 0), pic(s.name, 1); x, y = grid(); up = ramp(850 - y, 3)[..., None]; on = s.on(b); flick = 1 - .35 * (b > 1.14) * (math.sin(b * 50) > .2); cold = s.own("cold", lambda: luma(np.maximum(lit - dark, 0))[..., None] * F([.20, .03, .62]) * .62); light = lambda a: dark + (lit - dark) * ember(.91 * a * flick, 1, 1.5, 1) + cold * np.clip(1 - a * 1.4, 0, 1)[..., None]  # what is not lit yet is violet: a yellow lamp that is turned down would be brown
         floor = light(cv2.GaussianBlur(np.repeat(on, 3, 0), (0, 0), 46 * N.K, borderType=cv2.BORDER_REFLECT)[1:2]); im = light(on) * (1 - s.own("below", lambda: under(s.EDGE, 12) * ramp(np.abs(x - 960) - 780, 230)))[..., None]; u = np.clip((x - 960) / 890, -1, 1); yc = 665 - 535 * u * u; got = 0.
         K = [s.smile(b + .047 * i / 96) for i in range(97)]; far = sum(abs(p[0] - q[0]) * 350 + abs(p[1] - q[1]) for p, q in zip(K, K[1:])); K = K[::max(1, int(97 / clip(far / 3, 1, 97)))]  # a step every three pixels
         for k, dy in K: Y = y - (480 + (yc - 480) * k + dy - yc); got = got + cv2.remap(im, F(x * N.K - .5), F(np.minimum(Y, 847) * N.K - .5), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) * ((Y < 847) | (y < 0))[..., None] / len(K)
@@ -644,7 +645,7 @@ class Talks(Shot):
     def look(s, b):
         x, y = grid(); wall = between(s.name, s.jaw(b)); small = Cam(s.ROOM, 0, 0, 0, 0, 1080).m(); still = sum(b >= s.since(j) + (.13 if j < 3 else .09) for j in range(10)); grows = still < 10 and b + .047 > s.since(still); D = np.abs((s.group(b + .047) - s.group(b)) @ F([[430, 1060], [560, 560], [1, 1]])).max()
         n = int(clip((D + grows * (190 if b < 1.4 else 70)) / 3, 1, 90)); ink = sum(s.ink(b + .047 * (i + .5) / n, still) for i in range(n)) / n
-        return mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (.86 + .42 * hit(b, last(b, 0, .5, 1., 1.5), .3)) * (1 - .985 * ink)[..., None]
+        return dusk(mix(warp(wall, small, cv2.BORDER_REFLECT_101), warp(rim(wall), small, cv2.BORDER_REPLICATE), ramp(y - 72, 14)) * (.86 + .42 * hit(b, last(b, 0, .5, 1., 1.5), .3)), (1., .0, .5), .17) * (1 - .985 * ink)[..., None]
     def ball(s, b):
         x, y, r = s.place(); k = s.ROOM
         if b < .24: return s.travel(b, (x * k, 1080 - (1080 - y) * k, r * k), 0, .24)

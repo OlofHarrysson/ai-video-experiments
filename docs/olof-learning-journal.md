@@ -686,3 +686,14 @@ On [version 4](../apps/canvas-animation/projects/just-text/studies/end-11/README
 - **Music and picture at 0:35–0:39:** "try to have it really sync up with the beat there because the beat goes from high music to low music. [...] the beat stops and then there are a few more piano notes and I feel like the black background and the white text should start around 0:39. [...] Before that it should still be like the previous scene. That scene should have something happening when the beat disappears but then there's a small bridge, I guess, before we transition to the black scene."
 - **How to work:** "I don't want to give you new ideas or a plan or anything. I just want you to think about these ones and come up with replacements and make a new movie. You can change other parts in the movie if you want but these are the ones that I want changed".
 - Assistant's reading, not confirmed: what he turned down shares a small lifelike hand gesture that has to be understood first, or a brown, murky picture. What he keeps works at first sight: the words themselves are the event.
+
+### 2027-01-02, The End: version 5
+
+On [version 5](../apps/canvas-animation/projects/just-text/studies/end-11/README.md) (`the-end-v5.mp4`), with the seven new scenes:
+
+- **Verdict:** "Okay I think this is good." None of the new scenes turned down.
+- **What he wants more of, seen at 10 s (WHY / AM I / STILL / TALKING?):** "I like that the text is kind of showing up with the beat so you kind of have the same scene but something is happening on the beat. I would like to do the same thing from 7 seconds. Until, let's say, 11 seconds [...] because I think it's a very cool kind of intro where you really get stuff synced to the music."
+- **The ribbon at 30 s:** "it's gorgeous. Doesn't feel like it's super synced to the music." I CAN'T STOP at 26 s: "also not super synced". "Maybe that little red dot can jump in sync with the beat. I don't know. You can also do some sort of camera shaking, camera vibrating, or some sort of effect like that, just so that we get more syncing between the beat, the music, and the video."
+- **The red dot:** "pretty cool. But I think that we could maybe redesign the intro and outro a bit, just with the theme of the red dot, because in the intro this red dot kind of jumps from one place to another. [...] it doesn't look super good. The scene, 46 seconds in, when the red dot runs away, that's much more interesting. For the ending scene we don't even have the red dot present, which is weird."
+- **How to work:** "I trust your judgment. Just do the best that you can and then I will review it and possibly give you more feedback."
+- Assistant's reading, not confirmed: a cut on every drum does not look synced to him, because the picture is new anyway. Synced is one picture that stays, in which something lands on the drum.

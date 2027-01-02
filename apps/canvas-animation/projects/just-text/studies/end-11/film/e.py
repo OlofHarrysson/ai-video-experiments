@@ -406,7 +406,7 @@ class Jiuming(Quick):
     name, at, punch, shake, to, flash = "jiuming", (185.75, .25), .05, 22, (1100, 560), .5
     def show(s, b):
         who, _ = s.own("signs", lambda: strokes([[(250, 560), (330, 450), (600, 380), (560, 700), (150, 960), (560, 980), (850, 300), (900, 560), (1080, 740)], [(1180, 340), (1330, 120), (1620, 230), (1420, 330), (1180, 480), (1150, 570), (1500, 480), (1360, 610)], [(1860, 60), (1720, 380)]])); n = 1 if b < .09 else 2 if b < .19 else 3; y = grid()[1]
-        return pic(s.name, 1) + np.maximum(pic(s.name, 0) - pic(s.name, 1), 0) * (blur((who < n).astype(F), 8)[..., None] if n < 3 else 1)
+        return dusk(pic(s.name, 1) + np.maximum(pic(s.name, 0) - pic(s.name, 1), 0) * (blur((who < n).astype(F), 8)[..., None] if n < 3 else 1), (.40, .0, 1.), .5)
     def halo(s, b): return float(b > .09)
 
 
@@ -440,7 +440,7 @@ class Tomaranai(Shot):
     HITS = 0, .25, .5, .625, .75, .8
     def show(s, b):
         who, far = s.own("signs", lambda: strokes(s.SIGNS)); d = s.own("light", lambda: np.maximum(pic(s.name, 0) - pic(s.name, 1), 0)); k = F([(b >= h - .02) * (1 + 1.1 * hit(b, h, .25)) for h in s.HITS])[who]; k = np.where(who == 5, k * (far < part(b, .80, .10)), k)
-        return pic(s.name, 1) + d * blur(k.astype(F), 9)[..., None]
+        return dusk(pic(s.name, 1) + d * blur(k.astype(F), 9)[..., None], (1., .0, .45), .34)
     def look(s, b): return s.show(b)
     def ball(s, b):
         e = s.entry(); P = (0, *e), (.05, 470, -20, 40), (.14, 660, 40, 40), (.25, 815, 190, 40), (.38, 930, 60, 40), (.5, 1040, 190, 40), (.625, 1240, 120, 40), (.75, 1400, 90, 40), (.80, 1560, 180, 44); x, y, r = s.place()

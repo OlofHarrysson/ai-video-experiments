@@ -268,7 +268,7 @@ class Undo(Shot):
     def front(s, b): return 1.12 * part(b, .16, .8) ** 1.15
     def look(s, b):
         w, f = s.way(), s.front(b); on = ramp(f - w, .03); head = np.exp(-((w - f) / .035) ** 2) * (b > .16) * (f < 1.1)
-        return mix(pic(s.name, 1), pic(s.name, 0) * (1 + 1.4 * hit(b, 0, .4) + 2.6 * head)[..., None], on)
+        return dusk(mix(pic(s.name, 1), pic(s.name, 0) * (1 + 1.4 * hit(b, 0, .4) + 2.6 * head)[..., None], on), (.06, .12, 1.), .26)
     def cam(s, b): k = hit(b, 0, .4); t = s.front(b); return Cam(1.03 + .07 * k, 26 - 52 * t, -10 + 20 * t, 1.1 - 2.2 * t)
     def ball(s, b):
         t = s.track(); f = clip(s.front(b)) * 89; i = min(88, int(f)); p = t[i] + (t[i + 1] - t[i]) * (f - i); q = s.travel(b, (1875, 237, 24), 0, .17); k = part(b, .15, .08); return mixf(q[0], p[0], k), mixf(q[1], p[1], k), q[2] + 16 * s.front(b)
@@ -346,8 +346,9 @@ class Break(Shot):
     name, at, bloom, fly, bow = "break_it", (45, .5), .07, .1, .0
     def look(s, b):
         i = s.i; k = hit(b, .09, .3)
-        if i < 1: return pic(s.name, 1) * 1.6
-        return s.lit(pic(s.name, 0) * (1 + 1.8 * k), 1) if i < 3 else pic(s.name, 2) * (1.25 + .3 * k)
+        if i < 1: return dusk(pic(s.name, 1) * 1.6, s.DIM)
+        return s.lit(dusk(pic(s.name, 0) * (1 + 1.8 * k), s.DIM), 1) if i < 3 else dusk(pic(s.name, 2) * (1.25 + .3 * k), s.DIM)
+    DIM = 1., .0, .45  # what the yellow light fades into
     def cam(s, b): k = hit(b, .09, .3); return Cam(1.01 + .08 * k + .05 * part(b, .28, .2), 14 * k * noise(16, b, 9), 12 * k * noise(17, b, 9), 0, 733, 412)
 
 
@@ -367,7 +368,7 @@ class Off(Shot):
             around = lambda m: blur(m, 40) + .03 * blur(m, 260) + 1e-4; l = around(on * near) / s.own("all", lambda: around(near)); on = l + (on - l) * near
         on = on * (1 + .22 * np.sin(q * 50 + b * 40) * near * (b > .5)) * (1 + 1.3 * hit(b, .5, .3))
         if b > .75: on = on * math.exp(-(b - .75) / .045) + .10 * math.exp(-(b - .75) / .2)
-        return s.lit(pic(s.name, 1) + (pic(s.name, 0) - pic(s.name, 1)) * ember(on, 1, 1.45, 2.4), b)
+        return s.lit(dusk(pic(s.name, 1) + (pic(s.name, 0) - pic(s.name, 1)) * ember(on, 1, 1.45, 2.4), (.06, .12, 1.), .34), b)
     def halo(s, b): return both(part(b, .36, .08)) * (b < .75)
     def cam(s, b): k = hit(b, 0, .3) + 1.3 * hit(b, .5, .3); return Cam(1.01 + .05 * k, 0, 0, -.8 * k, 1714, 974)
 
@@ -376,7 +377,7 @@ class ShutDown(Shot):
     """Somebody lets the shutter down."""
     name, at, bloom, fly = "shut_down", (46.5, .5), .05, .2
     def look(s, b):
-        x, y = grid(); f = mixf(-120, 946, into(part(b, .06, .36), 1.5)); return s.lit(mix(pic(s.name, 1), pic(s.name, 0) * (1 + .7 * hit(b, 0, .2)), ramp(f - y, 46)), b)
+        x, y = grid(); f = mixf(-120, 946, into(part(b, .06, .36), 1.5)); return s.lit(dusk(mix(pic(s.name, 1), pic(s.name, 0) * (1 + .7 * hit(b, 0, .2)), ramp(f - y, 46)), (.75, .0, 1.), .40), b)
     def cam(s, b): k = hit(b, .42, .15); return Cam(1.01, 0, 12 * k)
 
 

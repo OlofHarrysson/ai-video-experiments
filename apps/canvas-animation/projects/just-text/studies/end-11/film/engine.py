@@ -160,6 +160,12 @@ def luma(x):
     return x @ F([.2126, .7152, .0722])
 
 
+def dusk(im, rgb, hi=.30, lo=.01, much=.7):
+    """Warm light that gets weak turns brown and khaki. Here it goes over into another colour instead, like the sky after the sun: rgb, one colour or one for every pixel. What is brighter than hi stays as it is, and so does the red of the ball."""
+    l = luma(im); top = np.maximum(im.max(2), 1e-4); warm = np.clip((np.minimum(im[..., 0], 1.6 * im[..., 1]) - im[..., 2]) / top * 2, 0, 1); k = np.clip((l - lo) / (hi - lo), 0, 1); w = (warm * (1 - k * k * (3 - 2 * k)))[..., None]; c = F(rgb); c = c / np.maximum(luma(c), 1e-4)[..., None] if c.ndim == 3 else c / luma(c)
+    return im * (1 - w) + (much * l)[..., None] * c * w
+
+
 def ember(k, *deep):
     """A lamp turned down to k (a number, or one per pixel): factors for its red, green and blue. It gets deeper in colour and not grey; deep: how much faster than its own colour (1) each of them goes."""
     k = np.maximum(F(k), 0)[..., None]; return np.where(k < 1, k ** F(deep), k).astype(F)
