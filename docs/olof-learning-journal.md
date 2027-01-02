@@ -711,3 +711,14 @@ On [version 6](../apps/canvas-animation/projects/just-text/studies/end-11/README
 - **The last note:** "the red dot should hit the E on the latest piano note, not on the breathe-in sound."
 - **Timing:** the rest of the film is in time, so nothing may be shortened or moved.
 - Assistant's reading, not confirmed: the dot is best small and still, as a full stop, and large only when that is the event. Where there are words to read, nothing else may move.
+
+### 2027-01-02, The End: version 7
+
+On [version 7](../apps/canvas-animation/projects/just-text/studies/end-11/README.md) (`the-end-v7.mp4`):
+
+- **The new ending:** "very good".
+- **The opening:** "I think the text that says "What's that?" should come before the little red dot kind of breaks free. You can write the text "What's that?" pretty quickly after "finally quiet.""
+- **The ribbon at 0:29:** "it kind of pulls out two words. There are not enough beats to pull it out one word at a time. To fix that, instead of pulling out words two times per beat as we do in the beginning, it's best if some of it is already pulled out beforehand [...] maybe we can start it, beginning with someone."
+- **The glass blocks at 0:55:** "I can't really read that text, which is a shame because that is a pretty calm part of the song. It would be good to be able to read it." And: "maybe it would line up better with the music if it's something: "You can stop it. Why don't you?" because I think it's one word per beat then". When offered the same signs with the words staying lit: "I think we need new graphics. These play buttons, or whatever it is, make it too difficult to read the text so we need to come up with something new".
+- **How to work:** for a scene with words he asked for the plan in text first: "Could you just write out the text and the number of beats? Tell me if that would work."
+- Assistant's reading, not confirmed: letters that have to form an object (a pause sign, a play sign) lose to plain words in a picture, and the calmer the music, the more he wants to read.
