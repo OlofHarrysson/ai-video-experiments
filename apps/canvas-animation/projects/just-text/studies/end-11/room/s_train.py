@@ -1,5 +1,5 @@
-"""THAT WAS GOODBYE. A night train stands at a wet platform, its windows are the words. The ball strikes the platform on the first drum and the light runs along the train: THAT WAS;
-it drops into the empty holder of the tail lamp on the second: GOODBYE; on the third the train jerks and is gone. f = frame since beat 19, 10.667 to the beat."""
+"""THAT WAS GOODBYE. A night train stands at a wet platform, its windows are the words. With the first drum the light runs along the train: THAT WAS;
+with the second it has moved on by one word: GOODBYE, and its red tail lamp is the full stop; with the third it jerks and is gone. f = frame since beat 19, 10.667 to the beat."""
 import math, bpy
 from mathutils import Vector
 from pathlib import Path
@@ -69,21 +69,14 @@ def build(R):
     R.camera((1.75,-3.5,1.1),(0,0,1.5),mm=28.8)
 def ease(a): a=min(max(a,0),1); return a*a*(3-2*a)
 beat=lambda f:(f+.418)/10.6667                                          # beats since 19; the first picture comes .42 of a frame after the drum
-STAND,WORD,TWO=-.48,9.5,.975; HIT=(-1.42,-.52,.135); SEAT=(-.3,-.1,.8)                      # where the train stands, how far back it stands at first, the second drum (the picture that is nearest to it), where the ball strikes the platform, its holder at the tail
+STAND,WORD,TWO=-.48,9.5,.975                                            # where the train stands, how far back it stands at first, the second drum (the picture that is nearest to it)
 def train(f):
     """Stands with its first two words before us, jerks forward by one word, stands again and is gone."""
     b=beat(f); k=min(1,max(0,(b-.56)/(TWO-.56))); k=k**1.7*(2.7-1.7*k) if k<1 else 1+.008*math.exp(-(b-TWO)/.10)*math.sin((b-TWO)*26); return STAND+WORD*(1-k)+.07*ease((b-1.72)/.2)-(.07*ease((b-1.99)/.05) if b>=1.99 else 0)-.30*max(0,f-20.9)**2.22
 def flash(b,at,peak): return 0. if b<at else 1+peak*math.exp(-(b-at)/.10)
-def ball(f):
-    """Strikes the platform on the first drum and hops into the holder of the tail lamp, where it is on the second."""
-    b=beat(f); X=train(f); seat=(SEAT[0]+(STAND if b<TWO else X),SEAT[1],SEAT[2])
-    if b>=TWO: return seat,1.
-    k=b/TWO; return tuple(p+(q-p)*k for p,q in zip(HIT,seat))[:2]+(HIT[2]+(seat[2]-HIT[2])*k+4*k*(1-k)*.62,),1-.30*max(0,1-k*9)
 def act(R,f):
     b=beat(f); X=train(f)
-    for o in R.parts:
-        if o is not R.dot: o.location.x=o["x"]+X
-    (x,y,z),flat=ball(f); R.dot.location=(x,y,z); R.dot.scale=(1/math.sqrt(flat),1/math.sqrt(flat),flat)
+    for o in R.parts: o.location.x=o["x"]+X
     on=lambda m,v: setattr(m.node_tree.nodes["on"].outputs[0],"default_value",v)
     for i,m in enumerate(R.ahead): on(m,.012+flash(b,.0+.011*(12-i),.9))       # the light comes running from the front of the train
     on(R.lamps["that"],.012+flash(b,.0,1.5)); on(R.lamps["was"],.005+flash(b,.0,1.5)); on(R.lamps["bye"],.005+flash(b,TWO,1.5)*(1-.35*(1.72<b<1.99)))

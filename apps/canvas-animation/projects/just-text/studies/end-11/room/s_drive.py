@@ -1,4 +1,4 @@
-"""I'M IN CONTROL. A tunnel, seen from the driver's seat. The last O is the steering wheel. Nobody is driving: the car shoots forward and stops dead on every drum. With the blow the wheel has wrenched itself round, the tunnel bends the other way and has another colour, a wave of light runs off into it, and the letters jump on the dashboard.
+"""I'M IN CONTROL. A tunnel, seen from the driver's seat. The last O is the steering wheel, and the button of its horn is the red dot, where the typed line before had it. Nobody is driving: the car shoots forward and stops dead on every drum. With the blow the wheel has wrenched itself round, the tunnel bends the other way and has another colour, a wave of light runs off into it, and the letters jump on the dashboard.
 On the fifth drum the wheel comes off, flies to the middle of the picture and hangs there, the red dot in its centre; and everything else, the car, the letters and the tunnel, turns round it, a quarter with every drum. f = frame since beat 104."""
 import bpy, math
 import numpy as np
@@ -141,7 +141,7 @@ def car(R):
             sp=c.splines.new("POLY"); sp.points.add(len(ring)-1); sp.use_cyclic_u=True
             for q,(u,w) in zip(sp.points,ring): q.co=(u,w,0,1)
         c.materials.append(metal); o=on(R.add(bpy.data.objects.new(f"spoke{k}",c))); o.matrix_parent_inverse=Matrix(); o.matrix_basis=Matrix.Rotation(a,4,"X")@Matrix(((0,0,1,-.004),(1,0,0,0),(0,1,0,0),(0,0,0,1)))
-    hub=on(R.lathe("hub",[(.035,0),(.035,.060),(.01,.078),(-.012,.080),(-.026,.074),(-.030,.064),(-.026,.060)],metal,round_=2)); cap=R.cap=on(R.ball("cap",.056,(-.016,0,0),R.red)); cap.scale=(.42,1,1); R.dot=R.ball("dot",.056,(0,0,0),R.red)
+    hub=on(R.lathe("hub",[(.035,0),(.035,.060),(.01,.078),(-.012,.080),(-.026,.074),(-.030,.064),(-.026,.060)],metal,round_=2)); cap=R.cap=on(R.ball("cap",.056,(-.016,0,0),R.red)); cap.scale=(.42,1,1)
     R.stub=R.lathe("stub",[(.40,.050),(.06,.050),(.05,.046),(.045,.020),(-.02,.020),(-.03,.016),(-.03,0)],black,round_=1); R.nut=R.lathe("nut",[(.045,.0),(.045,.030),(.0,.030),(-.004,.026),(-.004,0)],metal,seg=6,smooth=False)
 def over(t,s=1.9):
     t=min(1,max(0,t))-1; return 1+(s+1)*t**3+s*t*t
@@ -174,8 +174,3 @@ def act(R,f):
         m=k-4; near=NEAR[m]+(NEAR[m+1]-NEAR[m])*go-.018*math.exp(-e/.10)*(m>0); p=p.lerp(Vector((0,near,0)),loose)+Vector((0,-.10,0))*math.sin(math.pi*loose)*(b<4.4); q=q.slerp(Matrix.Rotation(math.pi/2,4,"Z").to_quaternion(),loose)
     R.wheel.location=p; R.wheel.rotation_euler=q.to_euler("XYZ",Euler((0,0,math.pi/2))); R.spin.rotation_euler=(math.radians(a),0,0)
     for o in (R.stub,R.nut): o.matrix_world=Matrix.Translation(R.hub)@base
-    # the full stop comes in from the left, where the typed line lost it, and is the button of the horn from then on
-    R.cap.hide_render=f<3.5; R.dot.hide_render=not f<3.5; u=1-(1-min(1,max(0,f/3.6)))**1.8; a,b_=seen(-40,503,.9),R.hub+(base@Vector((-.05,0,0))); R.dot.location=a.lerp(b_,u)+Vector((0,0,.10*4*u*(1-u))); k=(.0179*.9/.056)*(1-u)+u; R.dot.scale=(k,k,k)
-def seen(x,y,far):
-    """The place that is seen at x, y in a picture of 1920 x 1080, so far in front of the camera."""
-    p=math.atan(.17); w=18/23.; return far*(Vector((0,math.cos(p),-math.sin(p)))+Vector((1,0,0))*(x-960)/960*w+Vector((0,math.sin(p),math.cos(p)))*(540-y)/960*w)

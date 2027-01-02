@@ -16,6 +16,7 @@ from written import Calm, Ending, Opening, Still
 class Train(Room):
     """THAT WAS GOODBYE. A night train with words for windows; its tail lamp is the full stop."""
     at, scene = (19, 3), "train"
+    def take(s, i): return {5: 4, 6: 5, 7: 6}.get(i, i)  # it stands a little longer on the first drum, and moves on only just before the second
     def grade(s, x, i): m = x.max(2, keepdims=True); return dusk(x * (1 + .9 * np.clip((m - .25) / .8, 0, 1) * (x[..., 1:2] > .2 * x[..., :1])), (.03, .14, 1.), .24, .002, .9)
 
 

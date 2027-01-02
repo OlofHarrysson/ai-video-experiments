@@ -1,32 +1,34 @@
-# The End, versions 4 to 6: the film
+# The End, versions 4 to 7: the film
 
 The whole film in the look Olof chose: letters as lamps, holes, glass, shadows and paint in lit rooms, and a red full stop that runs away through all of them. 1:35, 95 scenes, cut to the song.
 
 - **From:** the numbered pictures in [end-10](../end-10/README.md). His verdict on them: "Okay I think this looks much better. I like a lot of these", brush words "deep more than the simple", motion "looks pretty good but maybe there are a couple of things we can improve on later". All his words: [learning journal](../../../../../../docs/olof-learning-journal.md).
 - **His verdict on `the-end-v4-4.mp4`**, the first version he saw from start to end: "It's really good and a lot of it is actually super nice", and eight scenes to replace. Seven new ones stand in their place in version 5 ([the fourth pass](#the-fourth-pass)).
 - **His verdict on `the-end-v5.mp4`:** "Okay I think this is good." He wanted more places where one picture stays and something happens in it on the beat, and a part for the red dot in the first and the last scene. That is version 6 ([the fifth pass](#the-fifth-pass)).
-- **Look at it** (local, not in Git): `output-film/the-end-v6.mp4`. Before it: `output-film/the-end-v5.mp4`, `output-film/the-end-v4-4.mp4`; the first complete version: `output-film/the-end-v4.mp4`.
+- **His notes on `the-end-v6.mp4`:** the dot too big a part of the opening and of NO. and I SAID THE END; everything on the beat until the piano comes in at 0:14; something for that piano; another idea for the typed scene at 0:40; the Japanese signs and the last note must end exactly on their beat; and no timing may shift. That is version 7 ([the sixth pass](#the-sixth-pass)).
+- **Look at it** (local, not in Git): `output-film/the-end-v7.mp4`. Before it: `the-end-v6.mp4`, `the-end-v5.mp4`, `the-end-v4-4.mp4`; the first complete version: `the-end-v4.mp4`.
 
 ## What happens
 
 | Beats | Time | |
 | --- | --- | --- |
-| 0–16 | 0:00 | A red dot, alone in the dark. It hops in on the music box and is the full stop of "The end." It cannot sit still, leaves the sentence open and comes at us, bounce by bounce. |
-| 16–23 | 0:07 | One drum more in every scene: NO. I SAID / THE END, struck into thick paper. THAT WAS / GOODBYE, a night train that drives off. WHY / AM I / STILL / TALKING?, a microphone. |
-| 23–48 | 0:11 | More of them, then every way out there is: EXIT, QUIT, CANCEL, UNDO … STOP. |
+| 0–16 | 0:00 | A cursor in the dark. Typed: The end. Finally. Quiet. On a note of the music box the full stop after "end" turns red. It tugs, it pulls, it is drawn out like honey, it tears off and comes at us, bounce by bounce. What's that? |
+| 16–32 | 0:07 | Only bass and drums, and one thing on every drum: NO. I SAID / THE END., struck into thick paper. THAT WAS / GOODBYE., a night train that drives off. WHY / AM I / STILL / TALKING?, a microphone. BE QUIET: a mouth, a finger. I TRY / TO SAY. / NO. / THING., a white wall. The dot is a full stop and does not move. |
+| 32–37 | 0:14 | The piano comes in. Its first note is a white ray with a small sentence on it, AND IT COMES OUT LIKE; each of the next seven lights one colour behind a prism, and with the seventh THIS is complete. |
+| 37–48 | 0:16 | Every way out there is: EXIT, QUIT, CANCEL, UNDO … STOP. |
 | 48–56 | 0:22 | STOP goes out, and its O drops on the floor and lies still. Typed: Did it work? It twitches. No. Three jumps, and it is on the first letter of the next scene. |
 | 56–84 | 0:25 | I CAN'T STOP: the dot strikes the words into light, then there is one more sentence behind it on every half beat. SOMEONE TAKE THE WORDS OUT OF ME, one pink ribbon that the dot pulls out of a mouth, a tug on every drum. SOMEONE! ANYONE!, a concert that jumps with every drum. |
 | 84–88 | 0:37 | The drums stop and the lights go out. Two notes of the piano light two words in the empty hall: NO. ONE. |
-| 88–104 | 0:39 | Typed: Okay. Stay calm. The dot breathes in and out beside it, slowly, then faster and faster. It holds its breath for "I'm in control", is its full stop, and runs away. |
-| 104–128 | 0:47 | I'M IN CONTROL, a car nobody drives: it shoots forward and stops dead on every drum, until the steering wheel comes off, hangs still in the middle, and everything else turns round the red dot; I'M IN; a lock with words for numbers, LOCKED OUT, LOCKED IN; WHO'S IN CONTROL?; YOU COULD STOP THIS, one word a breath, and the blocks of glass make the sign for pause; WHY DON'T YOU STOP IT?, the sign for play. |
+| 88–104 | 0:39 | Typed: Okay. Stay calm. I'm in control. The camera comes closer, and the full stop turns red. With every note the sentence is written once more and runs into the dot, which holds it. Then it says: I'm in a loop. Two more of the right ones, quickly. Dark. I'm / not / in / control, a word a note. |
+| 104–128 | 0:47 | I'M IN CONTROL, a car nobody drives; its steering wheel stands round the dot of the sentence before. It shoots forward and stops dead on every drum, until the steering wheel comes off, hangs still in the middle, and everything else turns round the red dot; I'M IN; a lock with words for numbers, LOCKED OUT, LOCKED IN; WHO'S IN CONTROL?; YOU COULD STOP THIS, one word a breath, and the blocks of glass make the sign for pause; WHY DON'T YOU STOP IT?, the sign for play. |
 | 128–170 | 0:57 | PLEASE. One picture a beat or two: the plug, the cable, the server towers in flames, a seesaw that ENOUGH cannot tip, two blocks that crash into NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD: the counter turns to 9 000 000. |
 | 170–178.5 | 1:16 | Two, then four pictures a beat. |
 | 178.5–180 | 1:20 | The whole film once more, one picture a frame, down the drain. |
 | 180–184 | 1:20 | VOID stands still. FULL STOP: that was a stop, and the counter shows 9 000 001. |
-| 184–192 | 1:22 | The same in Russian, Korean, Chinese, Japanese. The dot writes the last sign, 終, and is its last stroke. |
-| 192–213 | 1:26 | The dot bounces out into the dark and falls asleep. Typed: Wait. Is it stopping? What will happen to m. That wakes it; it hops closer with every note, crushes the cursor with the last one and is the full stop of a sentence that is not finished. The last picture is the first: the film can start again. |
+| 184–192 | 1:22 | The same in Russian, Korean, Chinese, Japanese. The dot writes the last sign, 終, leaves one stroke out, and strikes it with the last drum. The moon behind it burns down to an ember while the drum dies away. |
+| 192–213 | 1:26 | The dot bounces out into the dark and falls asleep. Typed: Wait. Is it stopping? What will happen to me. That wakes it; it hops closer with every note, and with the last one it comes down on the e. The song breathes in, and the dot breathes in the whole sentence. It is alone, turns white like the first full stop of the film, and goes out. |
 
-Rules that hold everywhere: the dot is in every picture once and never jumps, each scene takes it over where the last one left it; nothing else is red. Until 0:57 the sentences can be read, after that the speed matters more. Light and camera move on the drums, and where there is only the voice, with the voice. The four typed scenes are drawn by `film/written.py`: the same type, the same black floor, and the dot does something on the notes in each of them.
+Rules that hold everywhere: the dot is in a picture once, and each scene takes it over where the last one left it; only the typed scenes begin with a full stop that is still white. Nothing else is red. Where there are words to read, the dot stands still. Until 0:57 the sentences can be read, after that the speed matters more. Light and camera move on the drums, and where there is only the voice, with the voice. The four typed scenes are drawn by `film/written.py`: the same type, the same black floor, and the dot does something on the notes in each of them.
 
 ## How a scene is made
 
@@ -107,6 +109,18 @@ Also in this pass: NOT HERE, NOT THERE in lime and emerald instead of cream and 
 **No brown left.** In thirteen scenes a warm light went mustard or khaki where it got weak; in NINE MILLION WORDS that was nearly half of the picture. `dusk` in `engine.py` lets such light go over into a second colour instead: the city burns magenta far away and blue near us, old words cool down to blue while the newest still glows, the amber train stands on a deep blue platform, SHUT DOWN sinks into violet.
 
 [Astra](../end-10/astra.md) looked at all of it once more. From it came the steering wheel that hangs still while the world turns, the cut to a close picture for the last jump of the dot, and the shadow on the paper before THE END strikes.
+
+## The sixth pass
+
+His notes came down to two things: who leads, and when exactly.
+
+- **Where there are words to read, the dot is a full stop and nothing more.** In version 6 it was red from the first second and hopped through NO. and I SAID THE END; he found it cute where it sits like a full stop and then runs away, and in the way everywhere else. Now the film opens with white words only. The full stop turns red on a note of the music box when everything has been said, and only then wants out. From the first drum until the piano it lies still.
+- **Before the piano comes in there are only bass and drums, so there are only arrivals.** From 0:07 to 0:14 every drum brings one word or one object, and next to nothing moves in between. I TRY TO SAY NOTHING used to come in more pieces, some of them between the drums; now there are four, one a drum, and NO. has one for itself.
+- **When the piano comes in, it is the light.** A white ray on its first note, and then one colour for each note; the drums have the floor, which lights up with each of them. From there on things may also move between the beats.
+- **What is seen last must be the drum itself.** The Japanese signs ended with a light that went on dying after the last drum, so the scene seemed to stop late. Something has to be left over for the last drum to bring: now it is the last stroke of the sign. In the end the dot hit the e more than a beat after the last note, while the song breathes in; now the note is the blow, and the breath is the dot breathing in the sentence.
+- **A stack of equal lines looks still.** In the typed scene at 0:40 the same sentence is written again with every note. In a list nobody saw it: the lines looked alike, and the misspelled ones were not noticed. Each line now flies in from the side and disappears in the dot, and on the strongest note there is one single other sentence: I'm in a loop.
+
+No scene became longer or shorter; everything after 0:16 that is not named here is as it was in version 6.
 
 ## Worth knowing next time
 

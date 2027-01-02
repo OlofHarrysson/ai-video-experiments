@@ -474,24 +474,28 @@ class Kietakunai(Shot):
 
 
 class Owari(Shot):
-    """The end, in Japanese, on the moon. The dot writes it, stroke by stroke, and is the last one itself."""
-    name, at, bloom, glow, near = "owari", (190, 2), .07, .2, 2.
+    """The end, in Japanese, on the moon. The dot writes it, stroke by stroke, and is the last one itself: it comes down with the last drum of the song and knocks the light out."""
+    name, at, bloom, glow, near = "owari", (190, 2.5), .07, .2, 2.
     LINES = [[(668, 36, 7), (700, 42, 14), (745, 62, 42), (775, 120, 72), (700, 212, 68), (610, 300, 68), (558, 372, 64), (575, 410, 60), (630, 395, 44), (690, 345, 33), (735, 305, 25), (765, 285, 12)], [(690, 318, 12), (760, 285, 32), (845, 272, 62), (815, 320, 55), (766, 384, 40), (700, 462, 34), (640, 536, 42), (560, 590, 54), (542, 638, 58), (580, 655, 46), (640, 620, 40), (690, 585, 34)],
              [(690, 530, 16), (750, 508, 36), (812, 474, 56), (858, 495, 56), (845, 545, 38), (800, 582, 10)], [(732, 560, 42), (732, 640, 40), (737, 700, 43), (732, 820, 53), (721, 917, 71)], [(635, 668, 12), (600, 700, 32), (550, 760, 64), (545, 830, 72), (575, 868, 58), (640, 770, 42), (692, 705, 22)], [(775, 655, 24), (830, 672, 46), (860, 715, 57), (845, 775, 38), (800, 820, 13)],
              [(935, 66, 9), (985, 62, 26), (1055, 60, 60), (1085, 90, 68), (1060, 150, 64), (1014, 212, 47), (978, 285, 35), (930, 350, 27), (855, 408, 7)], [(1030, 272, 16), (1065, 245, 29), (1120, 210, 46), (1195, 190, 70), (1265, 205, 92), (1225, 265, 70), (1163, 305, 58), (1088, 400, 47), (1010, 487, 38), (938, 562, 25), (835, 616, 6)],
              [(990, 300, 16), (1040, 345, 38), (1095, 405, 50), (1170, 475, 62), (1250, 545, 80), (1330, 575, 82), (1400, 592, 70), (1470, 620, 50), (1518, 668, 27), (1545, 728, 7)], [(1030, 551, 9), (1075, 568, 31), (1105, 600, 49), (1065, 645, 43), (1065, 690, 14)]]
-    TIMES = [(0, .12), (.125, .12), (.25, .08), (.36, .09), (.46, .06), (.54, .06), (.66, .12), (.82, .13), (1., .17), (1.25, .09)]; LAND = 1.5
+    TIMES = [(0, .12), (.125, .12), (.25, .08), (.36, .09), (.46, .06), (.54, .06), (.66, .12), (.82, .13), (1., .17), (2., .01)]; LAND = 2.; BLOWS = 0, .25, .5, .75, 1., 1.5, 2.  # the last stroke is there with the last drum: the dot strikes it
     def show(s, b):
-        if b > 1.36: return pic(s.name, 0)
+        if b >= s.on(s.LAND) - .03: return pic(s.name, 0)
         when = s.own("when", lambda: brush(s.LINES, s.TIMES, rough=.45)); m = painted(when, b, .7); y = grid()[1]; low = s.own("low", lambda: np.minimum(2 * 912 * N.K - np.arange(N.H), N.H - 1).clip(0).astype(int)); m = np.where(y < 912, m, blur(m[low], 14)).astype(F); return mix(pic(s.name, 1), pic(s.name, 0), m)
-    def look(s, b): return s.lit(s.show(b) * (1 + .25 * hit(b, last(b, 0, .25, .5, .75, 1., 1.25, 1.5), .2)), b)
+    def look(s, b):
+        h = last(b, *s.BLOWS); im = s.show(b) * (1 + (1.1 if h == s.LAND else .25) * hit(b, h, .2)); return s.lit(im, b) if h < s.LAND else s.lit(im * (1 - part(b, h + .05, .40)) ** F([1.35, 6.5, 7.]), b)  # the moon dies down to an ember
     def ball(s, b):
         x, y, r = s.place(); e = s.entry(); R = 34; pts = [(0., *e)]
-        for (a, l), line in zip(s.TIMES, s.LINES): pts += [(a + .02 + (l - .02) * j / 6, *reach(line, j / 6), R) for j in range(7)]
-        if b < 1.34: return along(b, *pts)
-        t = part(b, 1.36, .14); p = reach(s.LINES[-1], 1); sq = hit(b, s.LAND, .2) if b >= s.LAND else 0; return mixf(p[0], x, t), mixf(p[1], y, t ** 2) - 420 * t * (1 - t), mixf(R, r, t) * (1 + .22 * sq)
-    def halo(s, b): return float(b > s.LAND - .01)
-    def cam(s, b): h = last(b, 0, .25, .5, .75, 1., 1.25, 1.5); k = hit(b, h, .26 if h < 1.5 else .4); x, y = quake(b, h, {1.: 22, 1.5: 34}.get(h, 10), 97); return Cam(1.014 + {0: .07, 1.: .08, 1.5: .14}.get(h, .03) * k, x, y, 0, *((1066, 800) if h == 1.5 else (950, 480)))
+        for (a, l), line in zip(s.TIMES[:-1], s.LINES): pts += [(a + .02 + (l - .02) * j / 6, *reach(line, j / 6), R) for j in range(7)]
+        if b < 1.5: return along(b, *pts)
+        L = s.on(s.LAND); p = pts[-1]; top = 70; t = part(b, 1.5, L - 1.5 - .16); u = part(b, L - .16, .16)  # up over the sign, and down
+        if b < L: return mixf(p[1], x, both(t)), mixf(mixf(p[2], top, out(t, 2)), y, u ** 1.8), mixf(R, r, both(t))
+        return x, y, r * (1 + .22 * hit(b, L, .2))
+    def halo(s, b): return float(b > s.LAND - .01) * (1 - both(part(b, s.LAND + .18, .24)))
+    def lit(s, im, b): return mix(im, super().lit(im, b), ramp(910 - grid()[1], 4))  # only on the floor: the moon is brighter than the dot
+    def cam(s, b): h = last(b, *s.BLOWS); k = hit(b, h, .26 if h < s.LAND else .4); x, y = quake(b, h, {1.: 22, s.LAND: 38}.get(h, 10), 97); return Cam(1.014 + {0: .07, 1.: .08, s.LAND: .16}.get(h, .03) * k, x, y, 0, *((1066, 800) if h == s.LAND else (950, 480)))
 
 
 LIST_E = [TooLoud, GameOver, NotMe, Upside, Gone, Loop, LightsOut, Scream, Fall, Sink, Burnt, WhoAmI, HoldOn, LetGo, Lost, Echo, Stuck, Nobody, WhosThere, TooLate, Hush, Record, Storm, Void, FullStop, Konets, Museowo, Ting, Chukou, Geuman, Wan, Kkeut, Jiuming, Tasukete, Tomaranai, Kietakunai, Owari]

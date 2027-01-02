@@ -4,21 +4,22 @@ from engine import *
 
 
 class No(Shot):
-    """The full stop that filled the screen races into a dark room; the word hits it with its light."""
-    name, at, bloom, fly, bow, near = "no_first", (16, 1), .07, .5, .05, 2.2
+    """NO. and its full stop. What filled the screen lies behind the word and does not move any more."""
+    name, at, bloom, big, glow = "no_first", (16, 1), .07, 1.3333, .3
+    edge = cv2.BORDER_REPLICATE
+    def place(s): return 786, 668, 54
+    def ball(s, b): return s.place()
+    def halo(s, b): return 1.
     def look(s, b):
-        if b < .06: im = mix(pic(s.name, 1), pic(s.name, 2), 1.) * 1.3
-        else: im = pic(s.name) * (1 + 1.7 * hit(b, .1, .55))
-        return s.lit(im, b)
-    def cam(s, b):
-        k = hit(b, .08, .5); return Cam(1.004 + .09 * k, 14 * k * noise(1, b, 9), 10 * k * noise(2, b, 9), 0, 620, 720)
-    def up(s, b): t = part(b, .5, .5); return 4 * t * (1 - t)  # it hops, so that it comes down with the next drum
-    def ball(s, b): x, y, r = super().ball(b); u = s.up(b); return x, y - 210 * u, r * (1 + .06 * u)
-    def halo(s, b): return super().halo(b) * (1 - min(1, 3.2 * s.up(b)))
+        im = pic(s.name) * (1 + 1.5 * hit(b, 0, .5)); x, y, r = s.place(); gx, gy = grid(); foot = y + r
+        d = np.maximum(gy - foot, 0); low = blur(disc(x, foot + r, r, 2) * np.exp(-d / (1.3 * r)), 5) * ramp(foot - gy, 3)           # its mirror image in the wet floor, and its light on it
+        air = 1 / (1 + ((gx - x) / (1.5 * r)) ** 2 + ((gy - foot) / (.55 * r)) ** 2) ** 1.5 * ramp(foot - 10 - gy, 14)
+        return im + (.62 * low + .30 * air)[..., None] * RED
+    def cam(s, b): k = hit(b, 0, .5); return Cam(1.36 + .10 * k, 408 + 20 * k * noise(1, b, 9), 173 + 15 * k * noise(2, b, 9), 0, 472, 370)
 
 
 class Page(Shot):
-    """A sheet of thick paper. I SAID strikes it with the first drum, THE END falls past us and strikes it with the second; waves run through the paper as through water, and the ball is the full stop that comes down with the words."""
+    """A sheet of thick paper. I SAID strikes it with the first drum, THE END falls past us and strikes it with the second, and the ball is a part of it, its full stop; waves run through the paper as through water."""
     name, at, bloom, glow, big, subs, shutter = "page8", (17, 2), .03, .12, 1.3333, 4, .34
     AT = [(345, 140), (900, 455)]                                                                     # where the two strike
     PLACE = (1562, 604, 108)                                                                          # the full stop of THE END
@@ -37,13 +38,13 @@ class Page(Shot):
         return 0. if q < 0 else warp(s.wave(i), Cam(1 + .30 * out(part(q, 0, 1.1), 1.7), 0, 0, 0, *s.AT[i]).m()) * (1.7 * math.exp(-q / .8))
     def fall(s, b):
         """THE END on its way down: how much closer it is to us than the paper, and where it comes from."""
-        u = part(b, .60, .40); h = .80 * (1 - u ** 1.7); return 1 / (1 - h), h
+        u = part(b, .80, .20); h = .80 * (1 - u ** 1.7); return 1 / (1 - h), h
     def look(s, b):
         im = pic("page_bare") * np.exp(s.run(0, b) * (1 - .6 * part(b, 1, .2)) + s.run(1, b - 1))
         for i in (0, 1):  # a letter that lies there, with the paper pressed in around it
             if b < i: continue
             k = math.exp(-(b - i) / .5); hitp, still_ = pic(f"page_hit{i + 1}"), pic("page", 1); near = s.own(("near", i), lambda: blur(np.clip(blur(s.ink(i), 16) * 3, 0, 1), 12)); im = mix(im, mix(still_, hitp, k), near)
-        if .60 < b < 1:
+        if .80 < b < 1:
             z, h = s.fall(b); z1, h1 = s.fall(min(.999, b + .022)); cx, cy = s.AT[1]; a = s.own("loose", lambda: np.dstack([pic("page", 1) * s.ink(1)[..., None], s.ink(1)]))
             shade = blur(move(s.ink(1), 120 * h, 200 * h, 1 + .34 * h, cx=cx, cy=cy, edge=cv2.BORDER_REPLICATE), 5 + 44 * h); im = im * (1 - .74 * shade * (1 - .30 * h))[..., None]  # it is behind us at first: then there is only its shadow
             if h < .40: f = burst(blur(a, 1 + 26 * h), z1, z, cx, cy, cv2.BORDER_CONSTANT); im = im * (1 - f[..., 3:]) + f[..., :3]
@@ -51,27 +52,23 @@ class Page(Shot):
         x, y, r, h = s.fly_(b); gx, gy = grid(); u, v = gx - x - (.55 + 1.5 * h) * r, gy - y - (.86 + 2.3 * h) * r; d = np.hypot((u * .9 + v * .3) / 1.35, (v * .95 - u * .22) / .42) / r  # it is glass: a shadow with red light in it
         im = im * (1 - .8 / (1 + 2.5 * h) * np.exp(-(d / (.95 + 1.2 * h)) ** 2)[..., None] * F([.55, .93, .95])) + (.5 / (1 + 5 * h) * np.exp(-(np.hypot(u + .1 * r, (v - .05 * r) / .34) / r / (.5 + .8 * h)) ** 2))[..., None] * F([1., .12, .03])
         return im
-    def near_(s, b): return mixf(1.36, 1., both(part(b, .58, .42)))                                   # the camera: near I SAID first, then pushed back by THE END
+    def near_(s, b): return 1.74 if b < s.on(1.) - .03 else 1.                                        # the camera: near I SAID first, then thrown back by THE END
     def fly_(s, b):
         """x, y, r as it is seen, and how high it is over the paper."""
-        X, Y, R = s.PLACE
-        if b < 1:  # thrown up by the first blow, down again with the second; its way is laid out on the screen
-            x0, y0, r0 = s.before.seen(s.before.at[1]); t = b; h = 4 * t * (1 - t); z = s.near_(b); x, y, r = mixf(x0, X, t) - 30 * h, mixf(y0, Y, t) - 300 * h, mixf(r0, R, t) * (1 + .34 * h); return (x - 120) / z + 120, (y - 90) / z + 90, r / z, h
-        if b < 1.4: t = (b - 1) / .4; h = 4 * t * (1 - t) * .18; return X + 14 * t, Y - 170 * h, R * (1 + .62 * h), h
-        t = (b - 1.4) / .6; h = 4 * t * (1 - t) * .7; return mixf(X + 14, 1290, t), mixf(Y, 880, t) - 270 * h, mixf(R, 62, t) * (1 + .5 * h), h
+        X, Y, R = s.PLACE; x, y = s.AT[1]; z, h = s.fall(b) if b < 1 else (1., 0.)
+        return (x + (X - x) * z, y + (Y - y) * z, R * z, h) if h < .40 else (X + 4000, Y, R, h)
     def ball(s, b): return s.fly_(b)[:3]
     def halo(s, b): return 1.
     def lit(s, im, b): return im
     def cam(s, b):
         k, j = hit(b, 0, .35), hit(b, 1, .45); z = s.near_(b); q = k + j
-        return Cam(z + .05 * k + .07 * j, 13 * q * noise(4, b, 9), 15 * q * noise(5, b, 9), -1.1 * k + 1.3 * j * math.cos(9 * b), 120, 90)
+        return Cam(z + .05 * k + .07 * j, 13 * q * noise(4, b, 9), 15 * q * noise(5, b, 9), -1.1 * k + 1.3 * j * math.cos(9 * b), 120, 90 if z == 1 else 10)   # close, it holds on to the upper edge, so that I SAID is whole
 
 
 class Talking(Shot):
     """A microphone that spits its words onto the wall, one on every drum."""
     name, at, bloom, near, subs = "talking_mic", (22, 4), .06, 1.9, 4
-    HITS = [.12, 1., 2., 3.]
-    def setup(s): s.fly = .3
+    HITS = [0., 1., 2., 3.]
     def word(s, i):
         """What the wall keeps of its light behind word i."""
         def make():
@@ -82,7 +79,7 @@ class Talking(Shot):
         return s.own(i, make)
     def look(s, b):
         near = min((abs(b - h) if b >= h else 9) for h in s.HITS); v = s.drum(b, "voice")
-        im = pic(s.name, 1) * (.6 + .5 * v + 1.0 * hit(near, 0, .4) if b > .12 else .35 + 3 * b)
+        im = pic(s.name, 1) * (.6 + .5 * v + 1.0 * hit(near, 0, .4))
         for i, h in enumerate(s.HITS):
             t = (b - h + .24) / .24
             if t <= 0: continue
@@ -99,41 +96,42 @@ class Talking(Shot):
                 im = im * (gate / n)
             else:
                 a = (.6 + 2.2 * part(b, 3.4, .6)) * v; im = im * warp(w, Cam(1, a * 3 * noise(i, b, 9), a * 2 * noise(i + 9, b, 9)).m(), cv2.BORDER_REPLICATE)
-        return dolly(s.lit(im, b) if b < .5 else s.lit(im, 1), depth("still_talking-1"), x=s.slide(b), rest=.25)
-    def slide(s, b): return mixf(-22, 26, b / 4)  # the camera passes slowly behind the microphone
-    def ball(s, b): x, y, r = s.travel(b, s.place()); d = s.own("near", lambda: float(depth("still_talking-1")[int(466 * K), int(400 * K)])); return x + s.slide(b) * (d - .25), y, r
+        return dolly(s.lit(im, b), depth("still_talking-1"), x=s.slide(b), rest=.25)
+    def slide(s, b): return -22 + 14 * sum(out(part(b, h, .35)) for h in s.HITS)  # the camera moves past the microphone, a step with every drum
+    def halo(s, b): return 1.
+    def ball(s, b): x, y, r = s.place(); d = s.own("near", lambda: float(depth("still_talking-1")[int(466 * K), int(400 * K)])); return x + s.slide(b) * (d - .25), y, r
     def cam(s, b):
-        n = max((h for h in s.HITS if h <= b), default=0.); i = s.HITS.index(n) if n in s.HITS else 0; k = hit(b, n, .35) if b >= .12 else 0
+        n = max((h for h in s.HITS if h <= b), default=0.); i = s.HITS.index(n) if n in s.HITS else 0; k = hit(b, n, .35)
         return Cam(1.02 + .045 * k + .01 * i, 12 * k * noise(3, b, 9), 9 * k * noise(4, b, 9), (.9 if i % 2 else -.9) * k, 1560, 540)
 
 
 class Quiet(Shot):
-    """It shouts; a finger comes and closes its mouth. Then nothing moves."""
-    name, at, bloom, glow, fly = "quiet", (26, 2), .03, .1, .3
+    """It shouts with the first drum; with the second a finger closes its mouth."""
+    name, at, bloom, glow = "quiet", (26, 2), .03, .1
     def look(s, b):
-        keys = [(0, 0), (.22, 0), (.34, 4), (.44, 1), (.5, 0), (.7, 0), (.8, 4), (.88, 8), (1., 12), (9, 12)]
+        keys = [(0, 0), (.74, 0), (.83, 4), (.90, 8), (1., 12), (9, 12)]
         for (a, p), (c, q) in zip(keys, keys[1:]):
             if a <= b < c: pos = mixf(p, q, (b - a) / (c - a)); break
         im = between(s.name, pos if pos < .5 else max(pos, 3))
         return s.lit(im, b) * (1 - .12 * both(part(b, 1.05, .5)))
     def cam(s, b):
-        if b < .8: a = (1 if b < .25 or .45 < b < .74 else .35); return Cam(1.02 + .03 * s.drum(b, "voice"), 13 * a * noise(5, b, 9), 11 * a * noise(6, b, 9), .7 * a * noise(7, b, 9), 966, 420)
-        k = hit(b, 1., .3); return Cam(1 + .05 * k, 0, 10 * k, 0, 966, 372)
+        if b < .8: k = hit(b, 0, .5); return Cam(1.02 + .06 * k, 24 * k * noise(5, b, 9), 20 * k * noise(6, b, 9), 1.3 * k * noise(7, b, 9), 966, 420)
+        k = hit(b, 1., .3); return Cam(1 + .06 * k, 0, 12 * k, 0, 966, 372)
     def ball(s, b):  # it sits in the open mouth, then it is the nail of the finger
-        x, y, r = s.travel(b, (966, 512, 46)); y += 22 * noise(8, b, 9) * (b < .8); t = out(part(b, .84, .2)); q = s.place()
+        x, y, r = 966, 512, 46; t = both(part(b, .80, .18)); q = s.place()
         return mixf(x, q[0], t), mixf(y, q[1], t) - 120 * 4 * t * (1 - t) * .5, mixf(r, q[2], t)
     def halo(s, b): return both(part(b, .98, .1))
 
 
 class Nothing(Shot):
-    """A white wall, seen square: I TRY TO SAY, small words that come out of it one by one. Then the camera tips over until it looks along the wall, and NOTHING rises out of it, and every one of its letters pushes us further back."""
-    name, at, bloom, glow, big = "nothing", (28, 5), .02, .12, 1.3333
+    """A white wall, and one thing with every drum: I TRY comes out of it, TO SAY comes out of it; the camera has tipped over and looks along the wall, and NO rises; THING rises, and throws us back. In between nothing moves."""
+    name, at, bloom, glow, big = "nothing", (28, 4), .02, .12, 1.3333
     EDGE = [(60, 90), (193, 200), (322, 330), (472, 466), (682, 678), (822, 824), (1188, 1196), (1990, 1990)]
-    HITS = [1.5, 2., 2.5, 3., 3.5, 4., 4.5]
-    SAID = [(0., 440, 544), (.5, 544, 893), (.75, 893, 1148), (1., 1148, 1500)]                            # the small words: when, and where they stand on the wall
-    TIP, LONG = 1.25, .25                                                                             # when the camera tips over
+    SAID = [(440, 893, 906), (893, 1500, 1498)]                                                       # the small words: where they stand on the wall, and where their full stop is
+    LEAD = [0, 0, 1, 1, 0, 0, 0]                                                                      # how many pictures before its drum a letter of NO THING is out
+    TIP, LONG = 1.68, .27                                                                             # when the camera tips over
     SQUARE, SLANT = [(480, 470.2), (1440, 470.2), (1440, 609.8), (480, 609.8)], [(117, 562.5), (354, 438.6), (341.4, 491.4), (113.4, 596.4)]  # the small line: seen square, and in the big picture
-    def setup(s): s.fly = .3; s.ON = [s.on(h) for h in s.HITS]; s.SAID = [(s.on(h) if h else 0., u, v) for h, u, v in s.SAID]
+    def setup(s): s.T = [0., s.on(1.), s.on(2.), s.on(3.)]; s.ON = [s.T[2 + (i > 1)] - n * (beat_at(1) - beat_at(0)) for i, n in enumerate(s.LEAD)]
     def zone(s, i):
         def make():
             (a, c), (d, e) = s.EDGE[i], s.EDGE[i + 1]; a, c = (-400, -400) if i == 0 else (a, c); m = poly([(a + 26, -60), (d + 26, -60), (e, 1160), (c, 1160)], 58)
@@ -144,13 +142,15 @@ class Nothing(Shot):
         """The wall from the front."""
         def make():
             a = pic("nothing_line", 0); m = blur(box(446, 436, 1484, 660, 12), 8)[..., None]; wall = blur(a * (1 - m), 70) / np.maximum(blur(1 - m[..., 0], 70), 1e-3)[..., None]; grain = a - blur(a, 5); k = int(236 * N.K); bare = a + (wall + np.roll(grain, -k, 0) - a) * m; return bare, a - bare
-        bare, line = s.own("square", make); x, _ = grid(); k = sum(ramp(u - x, 10) * ramp(x - v, 10) * over(part(b, h - .07 * (h > 0), .20), 3.) for h, u, v in s.SAID); j = hit(b, s.SAID[-1][0], .4); return np.maximum(bare + (1.6 * line + 1.7 * j * luma(line)[..., None] * F([.92, .96, 1.12])) * k[..., None], 0) * (.90 + .17 * hit(b, max(h for h, *_ in s.SAID if h <= b + 1e-6), .3) + .10 * j)  # with the drum the whole line jumps further out of the wall
+        bare, line = s.own("square", make); x, _ = grid(); n = int(b >= s.T[1] - 1e-6); j = hit(b, s.T[n], .4)
+        k = sum(ramp(u - x, 10) * ramp(x - v, 10) * over(part(b, s.T[i] - .07 * i, .20), 3.) for i, (u, v, _) in enumerate(s.SAID))
+        return np.maximum(bare + (1.6 * line + 1.7 * j * luma(line)[..., None] * F([.92, .96, 1.12])) * k[..., None], 0) * (.90 + .27 * j)  # with the drum the whole line jumps further out of the wall
     def along(s, b):
         """The wall as we look along it."""
         a, c = pic(s.name, 1), pic(s.name, 0); d = s.own("d", lambda: c - a); k = np.zeros(d.shape[:2], F)
         for i, h in enumerate(s.ON):
             if b > h - .08: k += s.zone(i) * over(part(b, h - .08, .25), 2.6)
-        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3); n = max([i for i, h in enumerate(s.ON) if h <= b + 1e-6], default=0); return np.maximum(a + d * k[..., None] + small, 0) * (.90 + (.30 if n % 2 else .12) * hit(b, s.ON[n], .3))
+        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3); return np.maximum(a + d * k[..., None] + small, 0) * (.90 + .30 * hit(b, s.T[3 if b >= s.T[3] - 1e-6 else 2], .3))
     def tip(s, b):
         """The camera tipping over: what it does to the wall seen square, 3 x 3 (1920), and how far it is."""
         t = both(part(b, s.TIP, s.LONG)); end = np.vstack([s.back(b).m(), [0, 0, 1]]) @ np.c_[np.float64(s.SLANT), np.ones(4)].T; p = np.float64(s.SQUARE) * (1 - t) + end[:2].T * t; return cv2.getPerspectiveTransform(np.float32(s.SQUARE), np.float32(p)), t
@@ -161,48 +161,52 @@ class Nothing(Shot):
         for i in range(24): m, t = s.tip(b + .047 * (i + .5) / 24); got = got + mix(show(one, m), show(two, m @ back), both(part(t, .12, .6))) / 24
         return got
     def back(s, b):
-        """The camera that looks along the wall, and is pushed back."""
-        zs = [2.5, 2.2, 1.95, 1.72, 1.5, 1.32, 1.14, 1.]; z = zs[0]; n = s.ON[0]
-        for i, h in enumerate(s.ON): z = mixf(z, zs[i + 1], part(b, h - .19, .19) ** 2.2); n = h if b >= h - 1e-6 else n
-        q = (z - 1) / 1.5; k = hit(b, n, .3) * (3.2 if s.ON.index(n) % 2 else .7) if b > s.ON[0] - 1e-6 else 0  # a drum and an off-beat in turn
-        return Cam(z * (1 + .022 * k), (960 - 215) * q * .62 + 9 * k * noise(8, b, 9), -18 * q + 15 * k * noise(9, b, 9), .35 * k * (1 if k and s.ON.index(n) % 2 else -1), 215 + 30 * (1 - q), 600 + 110 * (1 - q))
+        """The camera that looks along the wall, near NO, and is thrown back by THING."""
+        n = 3 if b >= s.T[3] - 1e-6 else 2; k = 3.2 * hit(b, s.T[n], .3); return Cam(mixf(1.82, 1., part(b, s.T[3] - .15, .15) ** 2.2) * (1 + .022 * k), 9 * k * noise(8, b, 9), 15 * k * noise(9, b, 9), .35 * k * (1 if n == 2 else -1), 0, 917)
     def cam(s, b):
         if b >= s.TIP + s.LONG: return s.back(b)
         if b >= s.TIP - .047: return Cam()
-        h = [h for h, *_ in s.SAID if h <= b + 1e-6][-1]; last = h == s.SAID[-1][0]; k = hit(b, h, .55 if last else .3) * part(s.TIP - .05 - b, 0, .1) * (2.9 if last else 1); return Cam(1. + .07 * k, 0, 14 * k * noise(19, b, 9), 0, 960, 540)
+        k = 2.4 * hit(b, s.T[int(b >= s.T[1] - 1e-6)], .4) * part(s.TIP - .05 - b, 0, .1); return Cam(1. + .07 * k, 0, 14 * k * noise(19, b, 9), 0, 960, 540)
     def ball(s, b):
-        xs = [(386, 474, 9), (300, 770, 17), (420, 842, 21), (566, 896, 28), (762, 922, 35), (930, 930, 42), (1300, 944, 53), s.place()]; x, y, r = xs[0]  # where it lands the next letter comes out of the wall
-        for i, h in enumerate(s.ON):
-            t = part(b, h - .36, .36)
-            if t > 0: u = t; q = xs[i + 1]; x, y, r = mixf(x, q[0], u), mixf(y, q[1], u) - 4 * t * (1 - t) * (26 + 16 * i), mixf(r, q[2], u)
+        t = part(b, s.T[3] - .15, .15); u = s.place(); x, y, r = mixf(402, u[0], t), mixf(948, u[1], t), mixf(25, u[2], t)  # the full stop of NO, and of NOTHING
         if b >= s.TIP + s.LONG: return x, y, r
-        px_ = list(zip([h for h, *_ in s.SAID], (556, 906, 1160, 1498))); u, v, w = s.travel(b, (px_[0][1], 590, 19))  # the full stop behind the small words
-        for h, e in px_[1:]: t = part(b, h - .2, .2); u = mixf(u, e, t); v -= 46 * 4 * t * (1 - t)
-        if b < s.TIP - .047: return u, v, w
-        m, t = s.tip(b); q = m @ [u, v, 1]; c = s.back(b); z = c.m() @ [x, y, 1]; return mixf(q[0] / q[2], z[0], t), mixf(q[1] / q[2], z[1], t), mixf(w, r * c.z, t)
-    def halo(s, b): return both(part(b, 4.72, .12))
+        h = [q for *_, q in s.SAID]; q = (mixf(h[0], h[1], part(b, s.T[1] - .14, .14)), 590, 19)                            # and the one of the small words
+        if b < s.TIP - .047: return q
+        m, t = s.tip(b); q = m @ [*q[:2], 1]; c = s.back(b); z = c.m() @ [x, y, 1]; return mixf(q[0] / q[2], z[0], t), mixf(q[1] / q[2], z[1], t), mixf(19, r * c.z, t)
+    def halo(s, b): return both(part(b, s.T[3] - .05, .05))
 
 
 class Prism(Shot):
-    """A small white sentence goes in and comes out like THIS."""
-    name, at, bloom, near, big = "prism", (33, 4), .08, 2.5, 1.3333
-    X = [578, 1013, 1313, 1518, 2100]; HITS = [1., 1.5, 2., 2.5]
+    """The piano comes in. Its first note is the white ray that carries a small sentence into the glass; each of the next seven plays one colour, from below to above, and with the seventh THIS is complete. Then the colours run on through the letters, and every note sends a wave of white light after them. The piano has the air, the drums have the floor: it lights up with each of them."""
+    name, at, bloom, near, big = "prism", (32, 5), .08, 2.5, 1.3333
+    NOTES, MORE = [.51, .74, 1.25, 1.54, 1.74, 2.26, 2.5], [3.03, 3.26, 3.53, 4.02, 4.29, 4.5, 4.74]   # the seven, and the ones after them
+    EDGES = [-58, -3, 43, 85, 160, 200, 242, 302]                                                     # where one colour ends and the next begins, in degrees
+    RISE = [-9, -.304, -.1185, -.007, .185, .289, .54, 9]                                             # and how steeply they rise inside the glass
+    DRUMS = [1., 2., 3., 4.]
+    def setup(s): s.NOTES, s.MORE, s.DRUMS = [s.on(h) for h in s.NOTES], [s.on(h) for h in s.MORE], [s.on(h) for h in s.DRUMS]
+    def colours(s):
+        """How much of each of the seven there is in a pixel. What has no colour belongs a little to all of them. Inside the glass the seven are told apart by their direction."""
+        c = pic(s.name, 0); top = c.max(2); q = cv2.cvtColor(np.clip(c / np.maximum(top, 1e-4)[..., None], 0, 1), cv2.COLOR_RGB2HSV); h = (q[..., 0] + 58) % 360 - 58; own = np.clip(1.6 * q[..., 1] - .3, 0, 1) * np.clip(12 * top, 0, 1)
+        x, y = grid(); rise = np.where(x > 626, (776 - y) / np.maximum(x - 625, 1), 0); glass = poly([(759, 516), (877, 907), (530, 907)], 4) * ramp(rise + .52, .05)
+        return [blur(1 / 7 + (mixf(ramp(a - h, 12) * ramp(h - z, 12), ramp(u - rise, .03) * ramp(rise - v, .03), glass) - 1 / 7) * own, 1.5) for a, z, u, v in zip(s.EDGES, s.EDGES[1:], s.RISE, s.RISE[1:])]
     def look(s, b):
-        x, y = grid(); ray = ramp(x - mixf(-60, 2200, into(part(b, .0, .34), 1.3)), 50); im = mix(pic(s.name, 1), pic(s.name, 2), ray) * (1 + .5 * hit(b, .26, .4))
+        x, y = grid(); ray = ramp(x - mixf(-60, 2200, into(part(b, -.02, .20), 1.3)), 50); im = mix(pic(s.name, 1), pic(s.name, 2), ray) * (1 + .6 * hit(b, .1, .4)); on = white = 0.
+        for h, w in zip(s.NOTES, s.own("colours", s.colours)):
+            if b < h - .06: break
+            w = w * ramp(x - mixf(560, 2150, out(part(b, h - .06, .12), 1.5)), 200); on = on + w; white = white + .95 * hit(b, h, .5) * w
+        if np.isscalar(on): return im
+        for h in s.MORE: white = white + .9 * hit(b, h, 1.1) * np.exp(-((x - 560 - 1900 * part(b, h - .04, .62)) / 210) ** 2)
         col, hot = pic(s.name, 0), pic(s.name, 3)
-        if b > 3: t = b - 3; col = s.turn(col, t); hot = s.turn(hot, t)
-        for i, h in enumerate(s.HITS):
-            if b < h - .05: continue
-            m = ramp(s.X[i] - x, 12) * ramp(x - s.X[i + 1], 12)
-            n = max([h] + [h + q * .5 for q in range(1, 9) if h + q * .5 <= b and q * .5 + h >= 3]); k = hit(b, n, .5) * (.95 if b < 3 else .6)
-            im = mix(im, mix(col, hot, k) * (1 + .6 * k), m * out(part(b, h - .05, .14)))
-        return s.lit(im, b)
-    def turn(s, im, t):  # the rainbow runs through the colours, light and dark stay
-        h = cv2.cvtColor(np.clip(im / 3, 0, 1), cv2.COLOR_RGB2HSV); h[..., 0] = (h[..., 0] - 360 * out(t, 1.4) * 1.) % 360; return cv2.cvtColor(h, cv2.COLOR_HSV2RGB) * 3
-    def ball(s, b): x, y, r = s.travel(b, s.place()); return x, y, r * (1 + .45 * hit(b, max((h for h in [*s.HITS, 3., 3.25, 3.5, 3.75] if h <= b), default=-9), .3))
+        if b > 2.7: a = 62 * (b - 2.7) + 48 * sum(out(part(b, h - .05, .24)) for h in s.MORE); col, hot = s.turn(col, a), s.turn(hot, a)
+        col = np.maximum(col - pic(s.name, 2), 0) * on[..., None]; hot = np.maximum(hot - pic(s.name, 2), 0) * on[..., None]; im = im + mix(col, hot, np.clip(white, 0, 1)) * (1 + .6 * np.clip(white, 0, 1.2))[..., None]
+        return s.lit(im * (1 + 2.4 * max(hit(b, h, .36) for h in s.DRUMS) * ramp(914 - y, 14))[..., None], b)
+    def turn(s, im, a):  # the rainbow runs through the colours, light and dark stay
+        h = cv2.cvtColor(np.clip(im / 3, 0, 1), cv2.COLOR_RGB2HSV); h[..., 0] = (h[..., 0] - a) % 360; return cv2.cvtColor(h, cv2.COLOR_HSV2RGB) * 3
+    def ball(s, b): x, y, r = s.place(); return x, y, r * (1 + .30 * hit(b, max(h for h in [0., *s.NOTES, *s.MORE] if h <= b + 1e-6), .3))
+    def halo(s, b): return 1.
     def cam(s, b):
-        n = max((h for h in [*s.HITS, 3., 3.5] if h <= b), default=-9); k = hit(b, n, .3); t = 1 - out(part(b, .84, .3), 4)  # first close to the small sentence
-        return Cam(1.005 + .05 * k + 1.5 * t, 10 * k * noise(10, b, 9) + 862 * t - 30 * t * part(b, 0, .84), 6 * k * noise(11, b, 9) - 200 * t, 0, 600, 768)
+        n = max(h for h in [0., *s.DRUMS, *s.NOTES] if h <= b + 1e-6); k = hit(b, n, .3) * (1.7 if n == s.NOTES[-1] else 1.3 if n in s.DRUMS else .8); t = 1 - both(part(b, .97, .28))  # first close to the small sentence and the glass
+        return Cam(1.005 + .05 * k + 1.2 * t, 10 * k * noise(10, b, 9) + 655 * t, 6 * k * noise(11, b, 9) - 148 * t, 0, 600, 768)
 
 
 class Exit(Shot):
