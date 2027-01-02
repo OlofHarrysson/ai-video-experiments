@@ -697,3 +697,17 @@ On [version 5](../apps/canvas-animation/projects/just-text/studies/end-11/README
 - **The red dot:** "pretty cool. But I think that we could maybe redesign the intro and outro a bit, just with the theme of the red dot, because in the intro this red dot kind of jumps from one place to another. [...] it doesn't look super good. The scene, 46 seconds in, when the red dot runs away, that's much more interesting. For the ending scene we don't even have the red dot present, which is weird."
 - **How to work:** "I trust your judgment. Just do the best that you can and then I will review it and possibly give you more feedback."
 - Assistant's reading, not confirmed: a cut on every drum does not look synced to him, because the picture is new anyway. Synced is one picture that stays, in which something lands on the drum.
+
+### 2027-01-02, The End: version 6
+
+On [version 6](../apps/canvas-animation/projects/just-text/studies/end-11/README.md) (`the-end-v6.mp4`), in which one picture stays and every drum does one thing in it:
+
+- **The opening:** "I think the intro should be less focused on the red dot. I like that it jumps towards the camera but I don't like that it kind of starts showing up in the scene in the beginning. Maybe the dot after the end could turn red. And then it starts off white, then it turns red. It's going to try to get out, gets loose, and then manages to, when it comes, go to the camera. The bouncing looks good as it does now." And: "4 to 5 seconds in, I think the red dot has too much dominance. It's better that it's this kind of small thing that seems to be in control until the last part, where it kind of runs away."
+- **NO and I SAID THE END:** "I don't see why the red ball needs to be bouncing there. It kind of takes away focus from the text."
+- **From 0:07 to the piano at 0:14:** "Up until the piano it's just the bassline so then everything should be on the beat." The scene at 0:13 "is good if it could also be on the beat". The piano itself: "Maybe we could do something with that."
+- **After the piano:** "it's okay to go off the beat a little bit [...] it doesn't need to be this very dramatic change on every beat and nothing in between the beat. Once the piano comes in it's okay to have these more continuous animations as we already do."
+- **The two typed scenes in the middle:** "The 22-second one is much better than the 46-second one." For 0:46 he wants something different, since running away from the sentence now belongs to the opening.
+- **The Japanese signs at 1:26** "should end on the beat. Right now it doesn't quite end on the beat."
+- **The last note:** "the red dot should hit the E on the latest piano note, not on the breathe-in sound."
+- **Timing:** the rest of the film is in time, so nothing may be shortened or moved.
+- Assistant's reading, not confirmed: the dot is best small and still, as a full stop, and large only when that is the event. Where there are words to read, nothing else may move.
