@@ -1,6 +1,7 @@
-"""Beats 104 to 128: I'M IN CONTROL, I'M IN, I'M LOCKED OUT / IN, WHO'S IN CONTROL?, YOU COULD STOP THIS, WHY DON'T YOU STOP IT?"""
+"""Beats 104 to 128: I'M IN CONTROL, I'M IN, I'M LOCKED OUT / IN, WHO'S IN CONTROL?, YOU CAN STOP IT. WHY DON'T YOU?"""
 import engine as N  # N.W, N.H, N.K: the size of the canvas that is being drawn on
 from engine import *
+from night import Night
 from rooms import Room, gleam
 
 
@@ -75,9 +76,4 @@ class Puppet(Shot):
     def cam(s, b): h, i = [q for q in s.POSE if q[0] <= b][-1]; k = hit(b, h, .25); return Cam(1.0 + .03 * k, 0, (22 if i == 3 else 0) * k, {0: 0, 1: -.9, 2: .9, 3: 0}[i] * k)
 
 
-class Sign(Room):
-    """YOU COULD STOP THIS / WHY DON'T YOU STOP IT? A word for every breath of the voice and dark in between; four of them make the sign for pause, four the one for play, and the dot runs on along the line of the player, at the place where this film is just then."""
-    at, scene = (120, 8), "sign"
-
-
-LIST_C = [Drive, ImIn, Lock, Puppet, Sign]
+LIST_C = [Drive, ImIn, Lock, Puppet, Night]

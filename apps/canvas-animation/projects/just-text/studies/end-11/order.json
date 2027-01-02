@@ -94,6 +94,10 @@
  "nothing_line": ["a", [1]],
  "why_hand": ["b", [0, 4, 3, 2, 1]],
  "scream_r": ["b", [1, 2, 0, 3]],
+ "night": ["a", [0, 1]],
+ "night_sea": ["a", [0, 1]],
+ "night_pink": ["a", [0, 1]],
+ "night_why_sea": ["a", [0, 1]],
  "page_bare": ["a", [0, 1]],
  "page_hit1": ["a", [0, 1]],
  "page_hit2": ["a", [0, 1]]
