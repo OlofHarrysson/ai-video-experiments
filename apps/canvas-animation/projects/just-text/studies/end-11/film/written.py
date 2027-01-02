@@ -1,6 +1,6 @@
-"""The first and the last scene: words typed on a dark screen, and the full stop, which has a will of its own.
+"""The typed scenes: words on a dark screen, and the full stop, which has a will of its own.
 
-It belongs to "The end." and cannot sit still; it leaves the sentence open and comes at us. At the very end it comes back, and with the last note it is the full stop of a sentence that is not finished.
+It belongs to "The end." and cannot sit still; it leaves the sentence open and comes at us. After STOP it lies there as if it had worked. It tries to stay calm, and runs away. At the very end it comes back, and with the last note it is the full stop of a sentence that is not finished.
 The screen stands on a dark, polished floor: what the dot touches answers with its light. Everything is counted in beats from the start of the scene."""
 import math
 from functools import lru_cache
@@ -47,7 +47,7 @@ def print_(size, letters, block, zoom=1.):
 
 class Written(Shot):
     """lines: when a line starts (or a list: when each letter comes) and what it says. hops: where the dot touches something, see way()."""
-    lines, quick, name, mirror = [], .125, None, .06
+    lines, quick, name, mirror = [], .125, None, .06         # mirror: how clearly the floor shows the words
     bloom = .075
 
     # ---- the words
@@ -99,7 +99,7 @@ class Written(Shot):
         if s.mirror and up.any(): im[j:] += (cv2.GaussianBlur(up, (0, 0), sigmaX=3.4 * K, sigmaY=6 * K)[..., None] * np.exp(-d / 46) + cv2.GaussianBlur(up, (0, 0), sigmaX=9 * K, sigmaY=17 * K)[..., None] * 1.2 * (1 - np.exp(-d / 46))) * np.exp(-d / 105) * WHITE * s.mirror * F([.93, .96, 1.1])
         f = int(round(py(FLOOR + 4))); rr = (gy[f:] - FLOOR) / LOW; X, Z = (gx[f:] - 960) / rr, FAR / rr                     # the floor, measured in balls
         for bx, by, br, bf, *_ in balls[:: max(1, m // 3)]:
-            h = (bf - by) / br; d2 = (X - (bx - 960) / br) ** 2 + (Z - FAR / br) ** 2; im[f:] += (lamp * near * .62 * h / (d2 + h * h) ** 1.5 / len(balls[:: max(1, m // 3)]))[..., None] * RED
+            far = (bf - FLOOR) / LOW; h = (bf - by) / far; d2 = (X - (bx - 960) / far) ** 2 + (Z - FAR / far) ** 2; im[f:] += (lamp * near * .62 * (br / far) ** 2 * h / (d2 + h * h) ** 1.5 / len(balls[:: max(1, m // 3)]))[..., None] * RED
         ring = np.zeros((H - f, W), F)
         for t, tx, tr, hard in s.touches:                                                                                    # where it touched, rings of light run out; a large ball does not wait for them
             a = b - t
@@ -113,6 +113,7 @@ class Written(Shot):
                 u, v = (gx[y0:y1, x0:x1] - bx) / sx, (gy[y0:y1, x0:x1] - mid) / sy; d = np.hypot(u, v); al = np.clip((br - d) * K + .5, 0, 1) / len(balls); to[y0:y1, x0:x1] += al; br_ = br * zoom
                 if c: e = np.clip(d / br, 0, 1); lay[y0:y1, x0:x1] += al * (1. - .42 * e ** 4 * clip(br_ / 30) + .12 * np.exp(-((u / br + .34) ** 2 + (v / br + .42) ** 2) / .12) * clip(br_ / 40))
         high = (foot - y) / r; soft = 5. + .07 * r + .16 * max(0, foot - y - r); low_[: max(0, int(py(FLOOR)))] = 0
+        low_ *= .8 * np.exp(-np.maximum(0, gy - foot) / r)                                                                   # the mirror image gets lost in the depth, or there would be two dots
         im += (cv2.GaussianBlur(low_, (0, 0), sigmaX=max(.6, soft * .45 * K), sigmaY=max(.6, soft * K)) * lamp * (.17 + .6 * clip(r / 60)) * near / (1 + .09 * max(0, high - 1) ** 1.3))[..., None] * RED
         im += (lamp * .085 * near * glow / ((gx - x) ** 2 + (gy - y) ** 2 + glow) * (1 - cov))[..., None] * RED                # the air around it
         im = im * (1 - cov[..., None]) + lay[..., None] * RED * 1.5 * min(1.15, .2 + .8 * lamp)
@@ -161,6 +162,68 @@ class Opening(Written):
 
 
 SIT_X = Opening.SIT[0]
+
+
+class Still(Written):
+    """Did it work? STOP has gone out and its O lies on the floor and does not move. Then it twitches. No. And it is off, in three jumps to the first letter of I CAN'T STOP."""
+    at = (48, 8)
+    lines = [([1., 1.12, 1.24, 1.4, 1.5, 1.62, 1.8, 2., 2.12, 2.24, 2.36, 2.5], "Did it work?"), ([6., 6.12, 6.3], "No.")]
+    X, R = 1300., 30.
+    OFF = [(7.05, 1300., touch(30.), 30.), (7.42, 1030., touch(48.), 48.), (7.69, 745., touch(76.), 76.), (8.01, 441., 488.5, 109.)]; HIGH = [150, 170, 250]
+    touches = [(1.02, 1300., 30., 2.), (5.28, 1300., 30., .7), (7.05, 1300., 30., 1.5), (7.42, 1030., 48., 1.7), (7.69, 745., 76., 2.)]
+    def setup(s): s.start = s.before.seen(s.before.at[1]) if s.before else (1157, 565, 247)
+    def way(s, b):
+        sx = sy = lamp = 1.
+        if b < 1.02: x, y, r = s.hop(max(b, .34), (.34, *s.start), (1.02, s.X, touch(s.R), s.R), 30)                       # alone in the dark for a moment, then it drops
+        elif b < 7.05: x, y, r = s.X, touch(s.R), s.R; t = part(b, 5.01, .27); y -= 4 * 20 * t * (1 - t)
+        else: n = max(i for i, p in enumerate(s.OFF[:-1]) if p[0] <= b); x, y, r = s.hop(b, s.OFF[n], s.OFF[n + 1], s.HIGH[n])
+        if b > .9: sx, sy = s.press(b, [1.02, 5.28, 7.05, 7.42, 7.69], r, .32)
+        lamp += .6 * math.exp(-max(0, b - 1.02) / .25) * (b >= 1.02) + .5 * math.exp(-max(0, b - 5.01) / .2) * (b >= 5.01)
+        return x, y + r * (1 - sy), r, max(FLOOR + LOW * r, y + r), sx, sy, lamp
+    def nudge(s, b, k, i):
+        d = [0., 0.]
+        for p, hard in ((1.02, 0.), (7.42, 7.), (7.69, 15.)):
+            if b >= p: w = math.exp(-(b - p) / .22) * hard; d[1] -= w * abs(math.sin((b - p) * 13 + .9 + .35 * i)); d[0] += .35 * w * noise(i + 31 * k, b * 9, 1)
+        return d
+    def shake(s, b): a = sum(h * math.exp(-(b - p) / .12) for p, h in ((1.02, 9.), (7.42, 7.), (7.69, 13.)) if b >= p); return a * noise(7, b, 11), a * noise(8, b, 11)
+
+
+class Calm(Written):
+    """Okay. Stay calm. The dot does its breathing exercise: in, out, and in, and out, and faster and faster. It holds its breath while the next line says I'm in control, lets go, is its full stop for a moment, and runs away."""
+    at = (88, 16)
+    lines = [([0., .12, .24, .36, .5, .9, 1., 1.12, 1.24, 1.36, 1.8, 2., 2.12, 2.24, 2.36, 2.5], "Okay. Stay calm."), ([8., 8.1, 8.2, 8.4, 8.5, 8.6, 8.8, 9., 9.12, 9.24, 9.36, 9.48, 9.6, 9.72], "I'm in control")]
+    X, R, FOOT, END = 1360., 20., FLOOR + LOW * 20., spot(1, 14)
+    COME = [(1.04, 1296., touch(24.), 24.), (1.51, 1344., touch(21.), 21.), (2., 1360., touch(20.), 20.)]; HIGH = [200, 44, 9]
+    BREATH = [(2.5, 20), (4., 132), (5.25, 24), (6., 114), (6.5, 32), (6.75, 90), (7., 42), (7.25, 98), (7.5, 48), (7.75, 108), (8., 146)]      # how large it is, between the notes
+    GO, SITS = 10.5, 11.
+    RUN = [(13., *END, DOT), (13.5, 985., touch(12.), 12.), (14., 1085., touch(14.), 14.), (14.5, 1225., touch(16.), 16.), (15., 1395., touch(18.), 18.), (15.25, 1505., touch(19.), 19.), (15.5, 1630., touch(20.), 20.), (15.75, 1780., touch(21.), 21.), (16., 1965., touch(22.), 22.)]; LEAP = [125, 84, 92, 100, 40, 42, 44, 46]
+    touches = [(1.04, 1296., 24., 1.4), (1.51, 1344., 21., .7)] + [(t, 1360., 20., h) for t, h in ((4., .9), (6., .8), (6.75, .6), (7.25, .6), (7.75, .7), (10.5, 1.6))] + [(t, x, r, 1.3) for t, x, _, r in RUN[1:]]
+    def setup(s): s.start = s.before.seen(s.before.at[1]) if s.before else (786.5, 814.5, 35.5)
+    def breath(s, b):
+        n = max([i for i, k in enumerate(s.BREATH) if k[0] <= b] or [0]); p, q = s.BREATH[n], s.BREATH[min(n + 1, len(s.BREATH) - 1)]; return mixf(p[1], q[1], both(part(b, p[0], max(1e-3, q[0] - p[0]))))
+    def way(s, b):
+        sx = sy = lamp = 1.; foot = 0
+        if b < 1.04: x, y, r = s.hop(max(b, .5), (.5, *s.start), s.COME[0], s.HIGH[0]); lamp = both(part(b, .0, .12))         # the hall is dark; the dot is the one lamp that goes on again
+        elif b < 2.: n = max(i for i, p in enumerate(s.COME[:-1]) if p[0] <= b); x, y, r = s.hop(b, s.COME[n], s.COME[n + 1], s.HIGH[n + 1])
+        elif b < s.GO:
+            r = s.breath(b); held = (.8 + 3.6 * part(b, 8., 2.5) ** 2) * (b >= 8); x = s.X + held * noise(4, b, 19); r += held * .8 * noise(3, b, 17) - 5 * hold(b); lamp = .72 + .75 * (r - s.R) / 120 + .5 * part(b, 8., 2.5)     # it gets harder and harder
+            return x, s.FOOT - r, r, s.FOOT, 1., 1., lamp
+        elif b < s.SITS: p = s.breath(s.GO) - 5 * hold(s.GO); x, y, _ = s.hop(b, (s.GO, s.X, s.FOOT - p, 1.), (s.SITS, *s.END, 1.), 130); t = part(b, s.GO, s.SITS - s.GO); r = p * (DOT / p) ** t; foot = mixf(s.FOOT, FLOOR + LOW * DOT, t)
+        elif b < 13.: x, y = s.END; r = DOT; t = part(b, 12.03, .42); y -= 4 * 26 * t * (1 - t)
+        else: n = max(i for i, p in enumerate(s.RUN[:-1]) if p[0] <= b); x, y, r = s.hop(b, s.RUN[n], s.RUN[n + 1], s.LEAP[n])
+        sx, sy = s.press(b, [1.04, 1.51, s.SITS, 12.03, 12.45] + [p[0] for p in s.RUN], r, .30)
+        lamp += sum(h * math.exp(-(b - p) / .25) for p, h in ((s.SITS, .9), (12.03, .8), (13., 1.)) if b >= p)
+        return x, y + r * (1 - sy), r, foot or max(FLOOR + LOW * r, y + r), sx, sy, lamp
+    def words(s, b):
+        got, at, busy = super().words(b); return got, (1, 15) if b >= s.SITS else at, busy                                      # the dot has come: the cursor makes room
+    def nudge(s, b, k, i):
+        if k != 1: return 0., 0.
+        return 0., -sum(h * math.exp(-(b - p) / .2) * abs(math.sin((b - p) * 13 + .9 + .35 * i)) for p, h in ((s.SITS, 1.6), (13., 5.)) if b >= p) * math.exp(-(13 - i) / 2.4)
+
+
+def hold(b):
+    """How much air it has lost while it holds its breath, in jerks with the words: it is not easy."""
+    return sum(out(part(b, t, .12)) - .6 * part(b, t + .15, .3) for t in (8.5, 9., 9.54))
 
 
 class Ending(Written):

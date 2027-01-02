@@ -144,13 +144,13 @@ class Nothing(Shot):
         """The wall from the front."""
         def make():
             a = pic("nothing_line", 0); m = blur(box(446, 436, 1484, 660, 12), 8)[..., None]; wall = blur(a * (1 - m), 70) / np.maximum(blur(1 - m[..., 0], 70), 1e-3)[..., None]; grain = a - blur(a, 5); k = int(236 * N.K); bare = a + (wall + np.roll(grain, -k, 0) - a) * m; return bare, a - bare
-        bare, line = s.own("square", make); x, _ = grid(); k = sum(ramp(u - x, 10) * ramp(x - v, 10) * over(part(b, h - .07 * (h > 0), .20), 3.) for h, u, v in s.SAID); return np.maximum(bare + line * (1.6 * k)[..., None], 0) * (.90 + .17 * hit(b, max(h for h, *_ in s.SAID if h <= b + 1e-6), .3))
+        bare, line = s.own("square", make); x, _ = grid(); k = sum(ramp(u - x, 10) * ramp(x - v, 10) * over(part(b, h - .07 * (h > 0), .20), 3.) for h, u, v in s.SAID); j = hit(b, s.SAID[-1][0], .4); return np.maximum(bare + (1.6 * line + 1.7 * j * luma(line)[..., None] * F([.92, .96, 1.12])) * k[..., None], 0) * (.90 + .17 * hit(b, max(h for h, *_ in s.SAID if h <= b + 1e-6), .3) + .10 * j)  # with the drum the whole line jumps further out of the wall
     def along(s, b):
         """The wall as we look along it."""
         a, c = pic(s.name, 1), pic(s.name, 0); d = s.own("d", lambda: c - a); k = np.zeros(d.shape[:2], F)
         for i, h in enumerate(s.ON):
             if b > h - .08: k += s.zone(i) * over(part(b, h - .08, .25), 2.6)
-        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3); return np.maximum(a + d * k[..., None] + small, 0) * (.90 + .17 * hit(b, max([h for h in s.ON if h <= b + 1e-6], default=-9), .3))
+        small = s.own("small", lambda: (pic(s.name, 2) - a) * 1.3); n = max([i for i, h in enumerate(s.ON) if h <= b + 1e-6], default=0); return np.maximum(a + d * k[..., None] + small, 0) * (.90 + (.30 if n % 2 else .12) * hit(b, s.ON[n], .3))
     def tip(s, b):
         """The camera tipping over: what it does to the wall seen square, 3 x 3 (1920), and how far it is."""
         t = both(part(b, s.TIP, s.LONG)); end = np.vstack([s.back(b).m(), [0, 0, 1]]) @ np.c_[np.float64(s.SLANT), np.ones(4)].T; p = np.float64(s.SQUARE) * (1 - t) + end[:2].T * t; return cv2.getPerspectiveTransform(np.float32(s.SQUARE), np.float32(p)), t
@@ -164,12 +164,12 @@ class Nothing(Shot):
         """The camera that looks along the wall, and is pushed back."""
         zs = [2.5, 2.2, 1.95, 1.72, 1.5, 1.32, 1.14, 1.]; z = zs[0]; n = s.ON[0]
         for i, h in enumerate(s.ON): z = mixf(z, zs[i + 1], part(b, h - .19, .19) ** 2.2); n = h if b >= h - 1e-6 else n
-        q = (z - 1) / 1.5; k = hit(b, n, .3) * (1.4 if s.ON.index(n) % 2 else .8) if b > s.ON[0] - 1e-6 else 0
+        q = (z - 1) / 1.5; k = hit(b, n, .3) * (3.2 if s.ON.index(n) % 2 else .7) if b > s.ON[0] - 1e-6 else 0  # a drum and an off-beat in turn
         return Cam(z * (1 + .022 * k), (960 - 215) * q * .62 + 9 * k * noise(8, b, 9), -18 * q + 15 * k * noise(9, b, 9), .35 * k * (1 if k and s.ON.index(n) % 2 else -1), 215 + 30 * (1 - q), 600 + 110 * (1 - q))
     def cam(s, b):
         if b >= s.TIP + s.LONG: return s.back(b)
         if b >= s.TIP - .047: return Cam()
-        h = [h for h, *_ in s.SAID if h <= b + 1e-6][-1]; k = hit(b, h, .3) * part(s.TIP - .05 - b, 0, .1); return Cam(1. + .07 * k, 0, 14 * k * noise(19, b, 9), 0, 960, 540)
+        h = [h for h, *_ in s.SAID if h <= b + 1e-6][-1]; last = h == s.SAID[-1][0]; k = hit(b, h, .55 if last else .3) * part(s.TIP - .05 - b, 0, .1) * (2.9 if last else 1); return Cam(1. + .07 * k, 0, 14 * k * noise(19, b, 9), 0, 960, 540)
     def ball(s, b):
         xs = [(386, 474, 9), (300, 770, 17), (420, 842, 21), (566, 896, 28), (762, 922, 35), (930, 930, 42), (1300, 944, 53), s.place()]; x, y, r = xs[0]  # where it lands the next letter comes out of the wall
         for i, h in enumerate(s.ON):

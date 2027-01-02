@@ -14,10 +14,10 @@ The whole film in the look Olof chose: letters as lamps, holes, glass, shadows a
 | 0–16 | 0:00 | A red dot, alone in the dark. It hops in on the music box and is the full stop of "The end." It cannot sit still, leaves the sentence open and comes at us, bounce by bounce. |
 | 16–23 | 0:07 | One drum more in every scene: NO. I SAID / THE END, struck into thick paper. THAT WAS / GOODBYE, a night train that drives off. WHY / AM I / STILL / TALKING?, a microphone. |
 | 23–48 | 0:11 | More of them, then every way out there is: EXIT, QUIT, CANCEL, UNDO … STOP. |
-| 48–56 | 0:22 | Typed: did it work? No. |
+| 48–56 | 0:22 | STOP goes out, and its O drops on the floor and lies still. Typed: Did it work? It twitches. No. Three jumps, and it is on the first letter of the next scene. |
 | 56–84 | 0:25 | I CAN'T STOP: the dot strikes the words into light, then there is one more sentence behind it on every half beat. SOMEONE TAKE THE WORDS OUT OF ME, one pink ribbon that the dot pulls out of a mouth, a tug on every drum. SOMEONE! ANYONE!, a concert that jumps with every drum. |
 | 84–88 | 0:37 | The drums stop and the lights go out. Two notes of the piano light two words in the empty hall: NO. ONE. |
-| 88–104 | 0:39 | Typed: okay, stay calm, I'm in control. |
+| 88–104 | 0:39 | Typed: Okay. Stay calm. The dot breathes in and out beside it, slowly, then faster and faster. It holds its breath for "I'm in control", is its full stop, and runs away. |
 | 104–128 | 0:47 | I'M IN CONTROL, a car nobody drives: it shoots forward and stops dead on every drum, until the steering wheel comes off, hangs still in the middle, and everything else turns round the red dot; I'M IN; a lock with words for numbers, LOCKED OUT, LOCKED IN; WHO'S IN CONTROL?; YOU COULD STOP THIS, one word a breath, and the blocks of glass make the sign for pause; WHY DON'T YOU STOP IT?, the sign for play. |
 | 128–170 | 0:57 | PLEASE. One picture a beat or two: the plug, the cable, the server towers in flames, a seesaw that ENOUGH cannot tip, two blocks that crash into NO. EVERY TIME I SAY STOP THAT'S ONE MORE WORD: the counter turns to 9 000 000. |
 | 170–178.5 | 1:16 | Two, then four pictures a beat. |
@@ -26,7 +26,7 @@ The whole film in the look Olof chose: letters as lamps, holes, glass, shadows a
 | 184–192 | 1:22 | The same in Russian, Korean, Chinese, Japanese. The dot writes the last sign, 終, and is its last stroke. |
 | 192–213 | 1:26 | The dot bounces out into the dark and falls asleep. Typed: Wait. Is it stopping? What will happen to m. That wakes it; it hops closer with every note, crushes the cursor with the last one and is the full stop of a sentence that is not finished. The last picture is the first: the film can start again. |
 
-Rules that hold everywhere: the dot is in every picture once and never jumps, each scene takes it over where the last one left it; nothing else is red. Until 0:57 the sentences can be read, after that the speed matters more. Light and camera move on the drums, and where there is only the voice, with the voice. The typed scenes in the middle (48–56, 88–104) are pictures of version 3, unchanged; the first and the last one are drawn by `film/written.py`.
+Rules that hold everywhere: the dot is in every picture once and never jumps, each scene takes it over where the last one left it; nothing else is red. Until 0:57 the sentences can be read, after that the speed matters more. Light and camera move on the drums, and where there is only the voice, with the voice. The four typed scenes are drawn by `film/written.py`: the same type, the same black floor, and the dot does something on the notes in each of them.
 
 ## How a scene is made
 
@@ -34,7 +34,7 @@ Three ways, all in `film/`:
 
 1. **A drawing in several moments** (most scenes). The image tool draws one picture, then changes single things in it: lamp off, hand further, word gone. `prep.py` lays these moments exactly over each other and finds the dot. The scene is then light and movement between them: masks, a camera, real motion blur, and in-between pictures for sand, cloth and fire (`between.sh`). Never a cross-fade where something should move.
 2. **A room in Blender** (`room/s_*.py`), for what has to turn, fall or be driven through: train, halt, stop8, ribbon, plug2, domino, void2, and the seven scenes of the fourth pass (crowd, drive, lock, sign, server, seesaw, clash). Their letters were mostly drawn first and then cut out of the drawing (`*_shapes.py`, into `room/made/`).
-3. **Only code**: the storm at 1:20, which takes finished frames of the other scenes, and the first and the last scene (`written.py`).
+3. **Only code**: the storm at 1:20, which takes finished frames of the other scenes, and the typed scenes (`written.py`).
 
 `film/engine.py` explains a scene in its first lines; `a.py` to `e.py` are the scenes in the order of the film, `shots.py` is the list.
 
@@ -102,9 +102,9 @@ Also in this pass: NOT HERE, NOT THERE in lime and emerald instead of cream and 
 
 `tools/sync.py` measures it: how much changes in the picture on each drum and how much in between. In version 5 thirty beats inside a scene moved no more on the drum than beside it; in version 6 what is left are silent beats of the typed scenes. Made new for it: the paper, the train, I CAN'T STOP, the ribbon, NOTHING, OFF, the car, the lock, CUT THE POWER, VOID, FULL STOP, the last Japanese signs.
 
-**The dot got a story.** At the start it is the full stop of "The end." and leaves, so nothing can end. In the end it comes back and is a full stop where none belongs, in the middle of a word.
+**The dot got a story.** At the start it is the full stop of "The end." and leaves, so nothing can end. STOP seems to have stopped it, for two seconds. It tries to stay calm and cannot. In the end it comes back and is a full stop where none belongs, in the middle of a word. Before, the two typed scenes in the middle had only a blinking cursor for up to six seconds: the one place where the film lost its hold.
 
-**No brown left.** In nineteen scenes a warm light went mustard or khaki where it got weak; in NINE MILLION WORDS that was nearly half of the picture. `dusk` in `engine.py` lets such light go over into a second colour instead: the city burns magenta far away and blue near us, old words cool down to blue while the newest still glows, the amber train stands on a deep blue platform, SHUT DOWN sinks into violet.
+**No brown left.** In thirteen scenes a warm light went mustard or khaki where it got weak; in NINE MILLION WORDS that was nearly half of the picture. `dusk` in `engine.py` lets such light go over into a second colour instead: the city burns magenta far away and blue near us, old words cool down to blue while the newest still glows, the amber train stands on a deep blue platform, SHUT DOWN sinks into violet.
 
 [Astra](../end-10/astra.md) looked at all of it once more. From it came the steering wheel that hangs still while the world turns, the cut to a close picture for the last jump of the dot, and the shadow on the paper before THE END strikes.
 
