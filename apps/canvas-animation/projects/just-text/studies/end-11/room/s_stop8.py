@@ -22,7 +22,7 @@ R0=.33
 # where the ball lands, in beats: on the I, on the T, on the P; then on the floor behind the P, where the full stop belongs
 LAND=[(0.,(-5.17,1.64)),(1.,(-1.0,2.42)),(2.,(5.62,4.68))]; POINT=(7.0,-.62)
 # how far the line is lit: it leaps at every drum and stands still until the next one; (beat, from, to, how long the leap takes)
-LIT=[(-.12,-.05,.125*LONG,.16),(.94,.125*LONG,.385*LONG,.20),(1.94,.385*LONG,.945*LONG,.22),(2.95,.945*LONG,LONG+15,.34)]
+LIT=[(-.12,-.05,.125*LONG,.16),(.94,.125*LONG,.385*LONG,.14),(1.94,.385*LONG,.945*LONG,.15),(2.95,.945*LONG,LONG+15,.34)]
 WALL=-5.40                                                             # on the first drum the light ends between I and C, along a line that leans like the letters
 HOPS=[(3.5,(*POINT,R0)),*((b,(5.62,GAP*k,R0+4.68)) for k,b in enumerate((4.,4.5,5.,5.25,5.5,5.75,6.,6.125),1))]                  # then it hops from sentence to sentence
 def lit(t):
